@@ -155,6 +155,8 @@ namespace DeckParty.EditorTools
             emotes.floatArea = effects.particleRoot;
             var banner = BuildBanner(overlay);
             var splash = BuildOutcomeSplash(overlay);
+            // Server Down (2026-11-21): the last four viewers in, shown with the crash screen. It builds its card at runtime.
+            var serverDown = EditorUI.Rect(overlay, "ServerDown").Stretch().gameObject.AddComponent<ServerDownView>();
             var picker = BuildPicker(overlay, prefabs);
             var rolodex = BuildRolodex(overlay, prefabs);
             var roundSummary = BuildRoundSummary(overlay);
@@ -182,6 +184,7 @@ namespace DeckParty.EditorTools
             controller.viewerEmojis = viewerEmojis;
             controller.communityBeats = beats;
             controller.outcomeSplash = splash;
+            controller.serverDown = serverDown;
             controller.roundSummary = roundSummary;
             controller.recap = recap;
             controller.shopRecapPanel = shopRecap;
@@ -867,8 +870,13 @@ namespace DeckParty.EditorTools
 
             var titleLine = EditorUI.Line(shop.transform, "TitleLine", SitePalette.Divider);
             titleLine.rectTransform.TopBand(toolbarTop + toolbarHeight + 10, HDivider, DividerInset, DividerInset);
+            // The shop filter (2026-11-21): a button above the cards whose tray of filters slides out to the right. It builds
+            // its own visuals at runtime (ShopFilterView); this band is where it sits.
+            const float filterTop = toolbarTop + toolbarHeight + 22;
+            var filterBand = EditorUI.Rect(shop.transform, "Filter").TopBand(filterTop, ShopFilterView.BandHeight, 24, 24);
+            var filter = filterBand.gameObject.AddComponent<ShopFilterView>();
             var scroll = EditorUI.Scroll(shop.transform, "Grid", out var shopContent, 16, EditorUI.Pad(8), new Vector2(220, 260));
-            scroll.GetComponent<RectTransform>().Box(Vector2.zero, Vector2.one, new Vector2(16, 16), new Vector2(-16, -(toolbarTop + toolbarHeight + 22)));
+            scroll.GetComponent<RectTransform>().Box(Vector2.zero, Vector2.one, new Vector2(16, 16), new Vector2(-16, -(filterTop + ShopFilterView.BandHeight)));
             var grid = shopContent.GetComponent<GridLayoutGroup>();
             grid.childAlignment = TextAnchor.UpperLeft;
             // Each tile has a pile of card backs peeking out straight above it (up to 21 px). They no longer stick out to the
@@ -905,6 +913,7 @@ namespace DeckParty.EditorTools
             view.shopItemPrefab = prefabs.ShopItem;
             view.power = power;
             view.gate = gate;
+            view.filter = filter;
             // Narrower, playing-card shaped tiles (about 5:7).
             view.minTileWidth = 160f;
             view.maxTileWidth = 196f;
@@ -1648,32 +1657,26 @@ namespace DeckParty.EditorTools
 
         static PauseMenuView BuildPauseMenu(RectTransform overlay)
         {
-            // Three columns: stream setup + audio | display & language | quick rules.
-            var host = EditorUI.ModalShell(overlay, "PauseMenu", new Vector2(1720, 900), out var root, out var panel);
+            // Two cards (2026-11-21; the Quick Rules column is gone): Audio and motion | Display & Language, with Apply in the
+            // Display card's bottom-right corner. Resume and Quit under them.
+            var host = EditorUI.ModalShell(overlay, "PauseMenu", new Vector2(1560, 880), out var root, out var panel);
             var title = EditorUI.Text(panel, "Title", "-", 50, UIPalette.Text, TextAlignmentOptions.Center, true, true, false);
             title.rectTransform.TopBand(26, 64, 40, 40);
 
-            var left = EditorUI.Rect(panel, "Settings").Box(new Vector2(0, 0), new Vector2(0.34f, 1), new Vector2(44, 140), new Vector2(-16, -116));
-            EditorUI.VLayout(left, 14, EditorUI.Pad(0), TextAnchor.UpperCenter, true, true, true, false);
-            var master = MainMenuSceneBuilder.SliderRow(left, "Master", "settings.master", 200);
-            var music = MainMenuSceneBuilder.SliderRow(left, "Music", "settings.music", 200);
-            var sfx = MainMenuSceneBuilder.SliderRow(left, "Sfx", "settings.sfx", 200);
-            var fast = EditorUI.Toggle(left, "FastAnimations", "settings.fast_animations");
-            EditorUI.Layout(fast, -1, 60);
+            const float top = 116f;
+            const float bottom = 140f;
+            var left = PauseCard(panel, "AudioCard", "pause.audio", new Vector2(0, 0), new Vector2(0.46f, 1), new Vector2(44, bottom), new Vector2(-14, -top), out var leftColumn);
+            var master = MainMenuSceneBuilder.SliderRow(leftColumn, "Master", "settings.master", 220);
+            var music = MainMenuSceneBuilder.SliderRow(leftColumn, "Music", "settings.music", 220);
+            var sfx = MainMenuSceneBuilder.SliderRow(leftColumn, "Sfx", "settings.sfx", 220);
+            var gap = EditorUI.Rect(leftColumn, "Gap");
+            EditorUI.Layout(gap, -1, 6);
+            var fast = EditorUI.Toggle(leftColumn, "FastAnimations", "settings.fast_animations");
+            EditorUI.Layout(fast, -1, 56);
 
-            var middle = EditorUI.Rect(panel, "DisplayColumn").Box(new Vector2(0.34f, 0), new Vector2(0.68f, 1), new Vector2(16, 140), new Vector2(-16, -116));
-            EditorUI.VLayout(middle, 8, EditorUI.Pad(0), TextAnchor.UpperCenter, true, true, true, false);
-            var display = SceneCommon.DisplayBlock(middle, 220f);
-
-            var right = EditorUI.Panel(panel, "Rules", UIPalette.PanelAlt, SkinSlot.PanelAlt);
-            right.rectTransform.Box(new Vector2(0.68f, 0), new Vector2(1, 1), new Vector2(16, 140), new Vector2(-44, -116));
-            var rulesHeader = EditorUI.Text(right.transform, "Header", "pause.rules", 26, UIPalette.Gold, TextAlignmentOptions.MidlineLeft, true, true, false);
-            rulesHeader.rectTransform.TopBand(16, 36, 24, 24);
-            var rules = EditorUI.Text(right.transform, "Text", string.Empty, 21, UIPalette.Text, TextAlignmentOptions.TopLeft);
-            rules.rectTransform.Box(Vector2.zero, Vector2.one, new Vector2(24, 18), new Vector2(-24, -60));
-            rules.enableAutoSizing = true;
-            rules.fontSizeMin = 14;
-            rules.fontSizeMax = 21;
+            var right = PauseCard(panel, "DisplayCard", "settings.display", new Vector2(0.46f, 0), new Vector2(1, 1), new Vector2(14, bottom), new Vector2(-44, -top), out var rightColumn);
+            // Screen Shake, Reduce Flashing and the Activity Log (multiplayer only) sit with the audio, so the cards balance.
+            var display = SceneCommon.DisplayBlock(rightColumn, right, 220f, leftColumn);
 
             var resume = EditorUI.Button(panel, "Resume", "pause.resume_esc", ButtonStyle.Primary, 30);
             resume.GetComponent<RectTransform>().Place(new Vector2(0.5f, 0), new Vector2(-200, 34), new Vector2(360, 84), new Vector2(0.5f, 0));
@@ -1689,10 +1692,26 @@ namespace DeckParty.EditorTools
             view.sfxSlider = sfx;
             view.fastAnimationsToggle = fast;
             view.display = display;
-            view.rulesText = rules;
+            view.rulesText = null;
             view.quitButton = quit;
             view.quitLabel = quitLabel;
             return view;
+        }
+
+        /// <summary>One card of the in-game menu: a soft panel with a gold heading and a column of settings under it.</summary>
+        static RectTransform PauseCard(Transform panel, string name, string headerKey, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax,
+            out RectTransform column)
+        {
+            var card = EditorUI.Panel(panel, name, UIPalette.PanelAlt, SkinSlot.PanelAlt);
+            card.rectTransform.Box(anchorMin, anchorMax, offsetMin, offsetMax);
+            var header = EditorUI.Text(card.transform, "Header", headerKey, 28, UIPalette.Gold, TextAlignmentOptions.MidlineLeft, true, true, false);
+            header.rectTransform.TopBand(20, 40, 30, 30);
+            var line = EditorUI.Line(card.transform, "HeaderLine", UIPalette.TextDim);
+            line.color = new Color(1f, 1f, 1f, 0.12f);
+            line.rectTransform.TopBand(68, 2, 30, 30);
+            column = EditorUI.Rect(card.transform, "Settings").Box(Vector2.zero, Vector2.one, new Vector2(30, 20), new Vector2(-30, -86));
+            EditorUI.VLayout(column, 10, EditorUI.Pad(0), TextAnchor.UpperCenter, true, true, true, false);
+            return card.rectTransform;
         }
 
         static GameOverView BuildGameOver(RectTransform overlay, UIPrefabs prefabs)

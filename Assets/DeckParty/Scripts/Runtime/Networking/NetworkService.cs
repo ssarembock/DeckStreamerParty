@@ -113,8 +113,11 @@ namespace DeckParty.Networking
         /// deckparty-27: small changes (2026-11-18): state format v17 (removed and retired viewers stay out of the shop),
         /// Remove a Viewer 5 then +5, Staff also pays +1 Cash per point.
         /// deckparty-28: Endless extra streams cost 1, 2, 3, 5, 8... Trophies (2026-11-18).
+        /// deckparty-29: every Boomer costs 4 more Cash, and Clippo The Clanker is a Boomer that costs 20 (2026-11-19).
+        /// deckparty-30: Clippo The Clanker back to 25, and a retiring Boomer takes its seat (Sub Cap -1 for good; 2026-11-19).
+        /// deckparty-31: Early Retirement retires every copy of the card in chat (one scoring), MrShark's active 5 then +5 (2026-11-19).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-28";
+        public const string ProtocolVersion = "deckparty-31";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

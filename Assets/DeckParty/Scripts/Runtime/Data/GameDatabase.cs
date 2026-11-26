@@ -235,9 +235,10 @@ namespace DeckParty
         /// cards that have them by default (the Isolationists, Forever Alone, Risky Orbiter and two risky variants); your other
         /// edits are kept. 9: the community updates of 2026-11-18 (Boomers get Early Retirement): every card with an action of
         /// its own leaves the Boomers, and one left in no community joins the Core Fanbase unless it's a Trophy viewer
-        /// (<see cref="GuestCatalog.WithoutActionBoomers"/>, run on your edits; nothing else changes).
+        /// (<see cref="GuestCatalog.WithoutActionBoomers"/>, run on your edits; nothing else changes). 10: Clippo The Clanker
+        /// joins the Boomers (2026-11-19; added to its communities, nothing else changes).
         /// </summary>
-        public const int CommunityDefaultsRevision = 9;
+        public const int CommunityDefaultsRevision = 10;
 
         /// <summary>Whether a revision's built-in communities replace a roster card's (instead of merging into them).</summary>
         static bool IsRosterTableRevision(int revision) => revision == 3 || revision == 4 || revision == 6 || revision == 7;
@@ -273,6 +274,11 @@ namespace DeckParty
                 if (revision == 9)
                 {
                     mask = GuestCatalog.WithoutActionBoomers(art.type, mask);
+                    continue;
+                }
+                if (revision == 10)
+                {
+                    if (art.type == GuestType.ClippoTheClanker) mask |= CommunityMask.Boomer;
                     continue;
                 }
                 if (IsRosterTableRevision(revision))

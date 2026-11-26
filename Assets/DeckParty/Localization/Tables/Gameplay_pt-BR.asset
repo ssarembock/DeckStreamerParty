@@ -1540,7 +1540,8 @@ MonoBehaviour:
   - m_Id: 675190142091286
     m_Localized: "Dinheiro velho, opini\xF5es velhas. Cada Boomer tem a a\xE7\xE3o
       <b>Aposentadoria antecipada</b>: o chat inteiro pontua na hora e a live continua;
-      depois o Boomer sai de vez. Sozinho, ele sempre se aposenta; com {first} Boomers
+      depois o Boomer sai de vez e leva o lugar junto (limite -1), assim como todas
+      as c\xF3pias dele no chat. Sozinho, ele sempre se aposenta; com {first} Boomers
       diferentes no chat, s\xF3 em {r1}% das vezes, e com {maxv}, em {top}%."
     m_Metadata:
       m_Items: []
@@ -1668,21 +1669,23 @@ MonoBehaviour:
       pontuar duas vezes.\\n{icon:Staff} <b>Equipe</b>: +1 {icon:influence} e +1
       {icon:cash} por ponto (at\xE9 3) quando a live pontua.\\n{icon:Boomer} <b>Boomers</b>:
       cada Boomer tem a a\xE7\xE3o <b>Aposentadoria antecipada</b>: o chat inteiro
-      pontua na hora e a live continua; depois o Boomer deixa sua audi\xEAncia de
-      vez. Sozinho, ele sempre se aposenta; com 1 ponto, s\xF3 em 50% das vezes,
-      e com 2, em 25%.\\n{icon:Millennial} <b>Millennials</b>: quando um Boomer se
-      aposenta, um Millennial seu aleat\xF3rio ganha +1 {icon:cash} pra sempre, +1
-      a mais por ponto (at\xE9 +3).\\n{icon:GenZ} <b>Gera\xE7\xE3o Z</b>: depois
-      de uma live, cada espectador da Gera\xE7\xE3o Z cresce +1 {icon:cash} ou {icon:influence}
-      pra sempre por ponto (at\xE9 2).\\n{icon:Mods} <b>Mods</b>: mais uma expuls\xE3o
-      por ponto nesta live.\\n{icon:Gatekeepers} <b>Porteiros</b>: a a\xE7\xE3o de
-      um Porteiro manda 3 espectadores aleat\xF3rios de volta pra fila, 6 com 1 ponto
-      e todos os outros com 2.\\n{icon:HypeMen} <b>Animadores</b>: 1 lugar extra
-      acima do limite por ponto (at\xE9 2) pros espectadores que eles trazem.\\n{icon:Lurkers}
-      <b>Fantasmas</b>: quando a live pontua, +1 {icon:cash} por vaga livre por ponto
-      (at\xE9 2).\\n{icon:Trolls} <b>Ex\xE9rcito troll</b>: quando a live pontua,
-      +2 {icon:cash} por cada ponto de {icon:risk} nela ({icon:risk} anulado conta).\\n{icon:Voyeurs}
-      <b>Bisbilhoteiros</b>: mais uma espiada por ponto nesta live (at\xE9 1)."
+      pontua na hora e a live continua; depois o Boomer e todas as c\xF3pias dele
+      no chat deixam sua audi\xEAncia de vez e cada uma leva o lugar junto (limite
+      -1 por c\xF3pia). Sozinho, ele sempre se aposenta; com 1 ponto, s\xF3 em 50%
+      das vezes, e com 2, em 25%.\\n{icon:Millennial} <b>Millennials</b>: quando
+      um Boomer se aposenta, um Millennial seu aleat\xF3rio ganha +1 {icon:cash}
+      pra sempre, +1 a mais por ponto (at\xE9 +3).\\n{icon:GenZ} <b>Gera\xE7\xE3o
+      Z</b>: depois de uma live, cada espectador da Gera\xE7\xE3o Z cresce +1 {icon:cash}
+      ou {icon:influence} pra sempre por ponto (at\xE9 2).\\n{icon:Mods} <b>Mods</b>:
+      mais uma expuls\xE3o por ponto nesta live.\\n{icon:Gatekeepers} <b>Porteiros</b>:
+      a a\xE7\xE3o de um Porteiro manda 3 espectadores aleat\xF3rios de volta pra
+      fila, 6 com 1 ponto e todos os outros com 2.\\n{icon:HypeMen} <b>Animadores</b>:
+      1 lugar extra acima do limite por ponto (at\xE9 2) pros espectadores que eles
+      trazem.\\n{icon:Lurkers} <b>Fantasmas</b>: quando a live pontua, +1 {icon:cash}
+      por vaga livre por ponto (at\xE9 2).\\n{icon:Trolls} <b>Ex\xE9rcito troll</b>:
+      quando a live pontua, +2 {icon:cash} por cada ponto de {icon:risk} nela ({icon:risk}
+      anulado conta).\\n{icon:Voyeurs} <b>Bisbilhoteiros</b>: mais uma espiada por
+      ponto nesta live (at\xE9 1)."
     m_Metadata:
       m_Items: []
   - m_Id: 736682300358656
@@ -2198,8 +2201,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526835720019968
     m_Localized: "O chat inteiro pontua na hora e a live continua. Depois este Boomer
-      se aposenta (deixa sua audi\xEAncia de vez): sozinho, sempre; com {m1} Boomers
-      diferentes no chat, em {r1}% das vezes; com {m2}, em {r2}%."
+      e todas as c\xF3pias dele no chat se aposentam (deixam sua audi\xEAncia de
+      vez e cada uma leva o lugar junto: limite -1 por c\xF3pia): sozinho, sempre;
+      com {m1} Boomers diferentes no chat, em {r1}% das vezes; com {m2}, em {r2}%."
     m_Metadata:
       m_Items: []
   - m_Id: 6526835761963008
@@ -2208,6 +2212,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526835761963009
     m_Localized: '{viewer} mudou de ideia e fica ({chance}% de chance de se aposentar).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6901320981766144
+    m_Localized: '{viewer} saiu de vez e levou o lugar junto: limite -1.'
     m_Metadata:
       m_Items: []
   references:

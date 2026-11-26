@@ -286,7 +286,16 @@ namespace DeckParty.EditorTools
         /// The Display &amp; Language block (language, window mode, resolution + Apply, screen shake, reduce flashing, Activity
         /// log), shared by the Settings screen and the in-game menu.
         /// </summary>
-        public static DisplaySettingsView DisplayBlock(Transform parent, float labelWidth = 260f)
+        /// <summary>Size of the Apply button and its gap from the panel's bottom-right corner.</summary>
+        public static readonly Vector2 ApplySize = new Vector2(220, 64);
+        public const float ApplyMargin = 26f;
+
+        /// <param name="applyCorner">
+        /// The panel whose bottom-right corner holds Apply (2026-11-21: it used to sit beside Resolution, too high up). The panel
+        /// should leave <see cref="ApplySize"/> + <see cref="ApplyMargin"/> free at its bottom.
+        /// </param>
+        /// <param name="comfortParent">Where Screen Shake, Reduce Flashing and the Activity Log go (null: under the display settings).</param>
+        public static DisplaySettingsView DisplayBlock(Transform parent, RectTransform applyCorner, float labelWidth = 260f, Transform comfortParent = null)
         {
             var root = EditorUI.Rect(parent, "Display");
             EditorUI.VLayout(root, 10, EditorUI.Pad(0), TextAnchor.UpperCenter, true, true, true, false);
@@ -295,24 +304,27 @@ namespace DeckParty.EditorTools
             EditorUI.Layout(language, -1, 96);
             var mode = EditorUI.Selector(root, "WindowMode", "settings.window_mode");
             EditorUI.Layout(mode, -1, 96);
-
-            var resolutionRow = EditorUI.Rect(root, "ResolutionRow");
-            EditorUI.Layout(resolutionRow, -1, 96);
-            EditorUI.HLayout(resolutionRow, 12, EditorUI.Pad(0), TextAnchor.LowerCenter, true, true, false, false);
-            var resolution = EditorUI.Selector(resolutionRow, "Resolution", "settings.resolution");
-            EditorUI.Layout(resolution, -1, 96, 1);
-            var apply = EditorUI.Button(resolutionRow, "Apply", "settings.apply", ButtonStyle.Secondary, 22, out var applyLabel);
-            EditorUI.Layout(apply, 200, 60, 0);
-            Object.DestroyImmediate(applyLabel.GetComponent<LocalizedLabel>());
+            var resolution = EditorUI.Selector(root, "Resolution", "settings.resolution");
+            EditorUI.Layout(resolution, -1, 96);
 
             var hint = EditorUI.Text(root, "Hint", "settings.fullscreen_hint", 18, UIPalette.TextDim, TextAlignmentOptions.MidlineLeft, false, false, false);
             EditorUI.Layout(hint, -1, 24);
 
-            var shake = MainMenuSceneBuilder.SliderRow(root, "Shake", "settings.shake", labelWidth);
-            var reduce = EditorUI.Toggle(root, "ReduceFlashing", "settings.reduce_flashing");
+            // Apply sits in the panel's bottom-right corner, outside the column's layout.
+            var apply = EditorUI.Button(applyCorner, "Apply", "settings.apply", ButtonStyle.Secondary, 24, out var applyLabel);
+            apply.GetComponent<RectTransform>().Place(new Vector2(1, 0), new Vector2(-ApplyMargin, ApplyMargin), ApplySize, new Vector2(1, 0));
+            var applyElement = apply.GetComponent<LayoutElement>();
+            if (applyElement == null) applyElement = apply.gameObject.AddComponent<LayoutElement>();
+            applyElement.ignoreLayout = true;
+            Object.DestroyImmediate(applyLabel.GetComponent<LocalizedLabel>());
+
+            var comfort = comfortParent != null ? comfortParent : root;
+            var shake = MainMenuSceneBuilder.SliderRow(comfort, "Shake", "settings.shake", labelWidth);
+            var reduce = EditorUI.Toggle(comfort, "ReduceFlashing", "settings.reduce_flashing");
             EditorUI.Layout(reduce, -1, 56);
-            // The Activity log is off by default (the side panel stays clear); players can switch it on here.
-            var activityLog = EditorUI.Toggle(root, "ActivityLog", "settings.activity_log");
+            // The Activity log is off by default (the side panel stays clear); players can switch it on here. It's a
+            // multiplayer-only panel since 2026-11-21, so the in-game menu hides this in single player.
+            var activityLog = EditorUI.Toggle(comfort, "ActivityLog", "settings.activity_log");
             EditorUI.Layout(activityLog, -1, 56);
 
             var view = root.gameObject.AddComponent<DisplaySettingsView>();

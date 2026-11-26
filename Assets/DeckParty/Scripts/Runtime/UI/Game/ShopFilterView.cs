@@ -1,0 +1,518 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using DeckParty.Core;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace DeckParty.UI
+{
+    /// <summary>
+    /// The shop filter (2026-11-21), in the band above the viewer cards. A single button shows the filter in use; clicking it
+    /// slides a tray out to its right with one button per filter: All, every community in the game, then Risk, Shield and
+    /// Trophies. Each shows how many viewers in this shop match, and is greyed out when none do. Picking one filters the shop
+    /// and the tray slides back into the button. Clicking anywhere else (or the button again) closes it too.
+    /// <para>
+    /// Everything is built in code on this object's RectTransform, so it follows the UI Skin: the button's funnel is the Shop
+    /// Filter slot, the community icons come from the Game Database, Risk / Trophies use the resource icons, Shield the Cancels
+    /// Risk badge, and the colours are the shop panel's Site Colours. Move or resize the band in the Game scene.
+    /// </para>
+    /// </summary>
+    public sealed class ShopFilterView : MonoBehaviour
+    {
+        /// <summary>Height of the band the builder (and older scenes, at runtime) makes for the filter above the shop grid.</summary>
+        public const float BandHeight = 74f;
+
+        [Tooltip("Height of the button and the tray.")]
+        public float height = 56f;
+        [Tooltip("Width of the button (icon, the filter's name and the arrow).")]
+        public float buttonWidth = 210f;
+        [Tooltip("Size of each filter in the tray (it shrinks when the shop is too narrow for them all).")]
+        public float optionSize = 46f;
+        public float optionSpacing = 8f;
+        [Tooltip("Seconds the tray takes to slide out, and back in (the Fast Animations setting shortens both).")]
+        public float openSeconds = 0.24f;
+        public float closeSeconds = 0.16f;
+
+        /// <summary>Sorting order of the open tray: above the game screen, below the overlays (tooltips, dialogs: 100).</summary>
+        const int OpenSortingOrder = 50;
+        const float TrayGap = 10f;
+        const float TrayPadding = 8f;
+        const float SeparatorWidth = 18f;
+        const float BorderPixelsPerUnit = 1.4f;
+
+        /// <summary>The filter changed (the shop draws itself again).</summary>
+        public event Action<ShopFilter> Changed;
+
+        public ShopFilter Current { get; private set; } = ShopFilter.All;
+        public bool IsOpen { get; private set; }
+
+        sealed class Option
+        {
+            public ShopFilter Filter;
+            public RectTransform Rect;
+            public Button Button;
+            public CanvasGroup Group;
+            public Image Selected;
+            public Image Icon;
+            public TMP_Text Count;
+            public TooltipTrigger Tooltip;
+            public float X;
+            public int Matches;
+        }
+
+        readonly List<Option> m_Options = new List<Option>();
+        readonly List<RectTransform> m_Separators = new List<RectTransform>();
+
+        bool m_Built;
+        RectTransform m_Root;
+        Button m_Button;
+        Image m_ButtonFill;
+        Image m_ButtonBorder;
+        Image m_ButtonIcon;
+        TMP_Text m_ButtonLabel;
+        RectTransform m_Chevron;
+        TooltipTrigger m_ButtonTooltip;
+        RectTransform m_Tray;
+        Image m_TrayFill;
+        Image m_TrayBorder;
+        RectTransform m_TrayContent;
+        Canvas m_Canvas;
+        GameObject m_Blocker;
+        Coroutine m_Motion;
+        float m_TrayWidth;
+        PlayerState m_State;
+
+        void Awake()
+        {
+            Build();
+            UISkin.SkinChanged += OnSkinChanged;
+            Loc.Changed += OnLanguageChanged;
+        }
+
+        void OnDestroy()
+        {
+            UISkin.SkinChanged -= OnSkinChanged;
+            Loc.Changed -= OnLanguageChanged;
+            DestroyBlocker();
+        }
+
+        /// <summary>The shop was hidden (a stream started): the tray closes at once.</summary>
+        void OnDisable() => CloseNow();
+
+        void OnSkinChanged()
+        {
+            if (this == null || !m_Built) return;
+            Paint();
+            if (m_State != null) Refresh(m_State);
+        }
+
+        void OnLanguageChanged()
+        {
+            if (m_State != null) Refresh(m_State);
+        }
+
+        /// <summary>Whether the shop keeps this viewer on show.</summary>
+        public bool Matches(GuestType type) => Current.Matches(type);
+
+        /// <summary>
+        /// Counts what each filter would keep in this shop (and greys out the ones that keep nothing), and writes the button's
+        /// name and tooltips. Call on every shop render.
+        /// </summary>
+        public void Refresh(PlayerState s)
+        {
+            Build();
+            m_State = s;
+            foreach (var option in m_Options)
+            {
+                int matches = 0;
+                if (s != null)
+                    foreach (var type in s.Shop)
+                        if (option.Filter.Matches(type)) matches++;
+                option.Matches = matches;
+                bool usable = matches > 0 || option.Filter.IsAll;
+                option.Button.interactable = usable;
+                option.Group.alpha = usable ? 1f : 0.32f;
+                option.Count.text = option.Filter.IsAll || matches == 0 ? string.Empty : matches.ToString();
+                option.Selected.enabled = option.Filter == Current;
+                option.Tooltip.Text = TipText.Titled(NameOf(option.Filter), Loc.Get("shop.filter_count", "count", matches)).Line(DescriptionOf(option.Filter));
+            }
+            PaintButton();
+        }
+
+        // ------------------------------------------------------------------ open and close
+
+        void Toggle()
+        {
+            if (IsOpen) Close();
+            else Open();
+        }
+
+        public void Open()
+        {
+            if (IsOpen || !isActiveAndEnabled) return;
+            IsOpen = true;
+            Layout();
+            // Above everything on the game screen while open, with a click catcher just under it that closes it.
+            m_Canvas.overrideSorting = true;
+            m_Canvas.sortingOrder = OpenSortingOrder;
+            CreateBlocker();
+            m_Tray.gameObject.SetActive(true);
+            Animate(1f, openSeconds);
+        }
+
+        public void Close()
+        {
+            if (!IsOpen) return;
+            IsOpen = false;
+            DestroyBlocker();
+            Animate(0f, closeSeconds);
+        }
+
+        void CloseNow()
+        {
+            IsOpen = false;
+            DestroyBlocker();
+            if (m_Motion != null) StopCoroutine(m_Motion);
+            m_Motion = null;
+            if (!m_Built) return;
+            SetOpenness(0f);
+            m_Tray.gameObject.SetActive(false);
+            m_Canvas.overrideSorting = false;
+        }
+
+        void Animate(float to, float seconds)
+        {
+            if (m_Motion != null) StopCoroutine(m_Motion);
+            m_Motion = isActiveAndEnabled ? StartCoroutine(Slide(to, seconds)) : null;
+            if (m_Motion == null) CloseNow();
+        }
+
+        float m_Openness;
+
+        IEnumerator Slide(float to, float seconds)
+        {
+            float from = m_Openness;
+            float duration = Mathf.Max(0.01f, UITween.Scaled(seconds) * Mathf.Abs(to - from));
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                float k = t / duration;
+                // Out: quick start, soft landing. In: gathers speed as it tucks away.
+                float eased = to > from ? UITween.EaseOutCubic(k) : k * k;
+                SetOpenness(Mathf.Lerp(from, to, eased));
+                yield return null;
+            }
+            SetOpenness(to);
+            m_Motion = null;
+            if (to <= 0f)
+            {
+                m_Tray.gameObject.SetActive(false);
+                m_Canvas.overrideSorting = false;
+            }
+        }
+
+        /// <summary>0 = tucked into the button, 1 = fully out. The tray's mask reveals the filters left to right as it grows.</summary>
+        void SetOpenness(float openness)
+        {
+            m_Openness = Mathf.Clamp01(openness);
+            float width = m_TrayWidth * m_Openness;
+            m_Tray.sizeDelta = new Vector2(width, height);
+            m_Tray.gameObject.SetActive(width > 0.5f || IsOpen);
+            // Each filter pops in as the edge passes it.
+            foreach (var option in m_Options)
+            {
+                float reveal = Mathf.Clamp01((width - option.X) / (optionSize * 0.9f));
+                // The icon pops, not the button (ButtonFeedback scales the button on hover and press).
+                option.Icon.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.4f, 1f, UITween.EaseOutBack(reveal));
+            }
+            // The arrow turns round to point back at the button while the tray is out.
+            if (m_Chevron != null) m_Chevron.localEulerAngles = new Vector3(0f, 0f, 180f * m_Openness);
+        }
+
+        /// <summary>A filter was picked in the tray: it's used at once, and the tray slides back into the button.</summary>
+        void Choose(ShopFilter filter)
+        {
+            bool changed = filter != Current;
+            Current = filter;
+            foreach (var option in m_Options) option.Selected.enabled = option.Filter == Current;
+            PaintButton();
+            Close();
+            if (changed) Changed?.Invoke(Current);
+        }
+
+        void CreateBlocker()
+        {
+            DestroyBlocker();
+            var root = m_Canvas.rootCanvas != null ? m_Canvas.rootCanvas.transform : null;
+            if (root == null) return;
+            var rect = UiFactory.Rect("ShopFilterBlocker", root);
+            UiFactory.Stretch(rect);
+            var canvas = rect.gameObject.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = OpenSortingOrder - 1;
+            rect.gameObject.AddComponent<GraphicRaycaster>();
+            rect.gameObject.AddComponent<CanvasRenderer>();
+            var catcher = rect.gameObject.AddComponent<Image>();
+            catcher.color = Color.clear;
+            catcher.raycastTarget = true;
+            var button = rect.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            var navigation = button.navigation;
+            navigation.mode = Navigation.Mode.None;
+            button.navigation = navigation;
+            // Not a target for the gamepad selector (it only closes the tray).
+            PadSelectorSkip.Add(button);
+            button.onClick.AddListener(Close);
+            m_Blocker = rect.gameObject;
+        }
+
+        void DestroyBlocker()
+        {
+            if (m_Blocker != null) Destroy(m_Blocker);
+            m_Blocker = null;
+        }
+
+        // ------------------------------------------------------------------ building
+
+        void Build()
+        {
+            if (m_Built) return;
+            m_Built = true;
+            m_Root = (RectTransform)transform;
+
+            // Its own canvas, so the open tray can draw above the shop cards and take clicks before the blocker.
+            m_Canvas = gameObject.GetComponent<Canvas>();
+            if (m_Canvas == null) m_Canvas = gameObject.AddComponent<Canvas>();
+            if (gameObject.GetComponent<GraphicRaycaster>() == null) gameObject.AddComponent<GraphicRaycaster>();
+
+            // The button: [funnel or the chosen filter's icon] [its name] [>]
+            var buttonRect = UiFactory.Rect("FilterButton", m_Root);
+            UiFactory.Place(buttonRect, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, -height * 0.5f), new Vector2(buttonWidth, height * 0.5f));
+            m_ButtonFill = UiFactory.Image("Fill", buttonRect, Color.white, RuntimeSprites.Rounded, true);
+            UiFactory.Stretch(m_ButtonFill.rectTransform);
+            m_ButtonFill.raycastTarget = true;
+            m_ButtonBorder = UiFactory.Image("Border", buttonRect, Color.black, RuntimeSprites.RoundedFrame, true);
+            m_ButtonBorder.pixelsPerUnitMultiplier = BorderPixelsPerUnit;
+            UiFactory.Stretch(m_ButtonBorder.rectTransform);
+            m_ButtonIcon = UiFactory.Image("Icon", buttonRect, Color.black);
+            m_ButtonIcon.preserveAspect = true;
+            float icon = height * 0.56f;
+            UiFactory.Place(m_ButtonIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(16f, -icon * 0.5f), new Vector2(16f + icon, icon * 0.5f));
+            m_ButtonLabel = UiFactory.Text("Label", buttonRect, 24f, Color.black, TextAlignmentOptions.MidlineLeft);
+            m_ButtonLabel.fontStyle = FontStyles.Bold;
+            m_ButtonLabel.overflowMode = TextOverflowModes.Ellipsis;
+            UiFactory.Place(m_ButtonLabel.rectTransform, Vector2.zero, Vector2.one, new Vector2(16f + icon + 10f, 4f), new Vector2(-40f, -4f));
+            var chevron = UiFactory.Image("Arrow", buttonRect, Color.black, RuntimeSprites.Chevron);
+            m_Chevron = chevron.rectTransform;
+            UiFactory.Place(m_Chevron, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-34f, -10f), new Vector2(-14f, 10f));
+            m_Button = buttonRect.gameObject.AddComponent<Button>();
+            m_Button.targetGraphic = m_ButtonFill;
+            m_Button.transition = Selectable.Transition.None;
+            m_Button.onClick.AddListener(Toggle);
+            buttonRect.gameObject.AddComponent<ButtonFeedback>();
+            m_ButtonTooltip = buttonRect.gameObject.AddComponent<TooltipTrigger>();
+
+            // The tray: grows out of the button's right edge; its mask shows the filters as they're uncovered.
+            m_Tray = UiFactory.Rect("Tray", m_Root);
+            m_Tray.anchorMin = m_Tray.anchorMax = new Vector2(0f, 0.5f);
+            m_Tray.pivot = new Vector2(0f, 0.5f);
+            m_Tray.anchoredPosition = new Vector2(buttonWidth + TrayGap, 0f);
+            m_TrayFill = UiFactory.Image("Fill", m_Tray, Color.white, RuntimeSprites.Rounded, true);
+            UiFactory.Stretch(m_TrayFill.rectTransform);
+            m_TrayFill.raycastTarget = true;
+            var mask = UiFactory.Rect("Mask", m_Tray);
+            UiFactory.Stretch(mask);
+            mask.gameObject.AddComponent<RectMask2D>();
+            m_TrayContent = UiFactory.Rect("Filters", mask);
+            m_TrayContent.anchorMin = m_TrayContent.anchorMax = new Vector2(0f, 0.5f);
+            m_TrayContent.pivot = new Vector2(0f, 0.5f);
+            m_TrayBorder = UiFactory.Image("Border", m_Tray, Color.black, RuntimeSprites.RoundedFrame, true);
+            m_TrayBorder.pixelsPerUnitMultiplier = BorderPixelsPerUnit;
+            UiFactory.Stretch(m_TrayBorder.rectTransform);
+
+            AddOption(ShopFilter.All);
+            AddSeparator();
+            foreach (var community in Communities.All) AddOption(ShopFilter.Of(community));
+            AddSeparator();
+            AddOption(new ShopFilter(ShopFilterKind.Risk));
+            AddOption(new ShopFilter(ShopFilterKind.Shield));
+            AddOption(new ShopFilter(ShopFilterKind.Trophies));
+
+            Paint();
+            m_Tray.gameObject.SetActive(false);
+            m_Canvas.overrideSorting = false;
+        }
+
+        void AddOption(ShopFilter filter)
+        {
+            var rect = UiFactory.Rect("Filter_" + (filter.Kind == ShopFilterKind.Community ? filter.Community.ToString() : filter.Kind.ToString()), m_TrayContent);
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            var group = rect.gameObject.AddComponent<CanvasGroup>();
+            // The highlight behind the filter in use.
+            var selected = UiFactory.Image("Selected", rect, SiteTheme.AccentSoft, RuntimeSprites.Rounded, true);
+            UiFactory.Stretch(selected.rectTransform);
+            var hit = UiFactory.Image("Hit", rect, Color.clear);
+            UiFactory.Stretch(hit.rectTransform);
+            hit.raycastTarget = true;
+            var iconImage = UiFactory.Image("Icon", rect, Color.white);
+            iconImage.preserveAspect = true;
+            UiFactory.Stretch(iconImage.rectTransform, 7f);
+            var count = UiFactory.Text("Count", rect, 15f, Color.black, TextAlignmentOptions.BottomRight);
+            count.fontStyle = FontStyles.Bold;
+            UiFactory.Place(count.rectTransform, Vector2.zero, Vector2.one, new Vector2(0f, -6f), new Vector2(5f, 0f));
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = hit;
+            button.transition = Selectable.Transition.None;
+            rect.gameObject.AddComponent<ButtonFeedback>();
+            var tooltip = rect.gameObject.AddComponent<TooltipTrigger>();
+            var option = new Option
+            {
+                Filter = filter, Rect = rect, Button = button, Group = group, Selected = selected, Icon = iconImage, Count = count, Tooltip = tooltip,
+            };
+            button.onClick.AddListener(() => Choose(option.Filter));
+            m_Options.Add(option);
+        }
+
+        void AddSeparator()
+        {
+            var line = UiFactory.Image("Separator", m_TrayContent, Color.black, RuntimeSprites.Square);
+            line.rectTransform.anchorMin = line.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            line.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            m_Separators.Add(line.rectTransform);
+            // Placed in Layout, between the options either side.
+            line.gameObject.name = "Separator" + m_Separators.Count;
+            m_SeparatorAfter.Add(m_Options.Count);
+        }
+
+        readonly List<int> m_SeparatorAfter = new List<int>();
+
+        /// <summary>Places the filters in a row (shrinking them if the band is too narrow) and works out the tray's full width.</summary>
+        void Layout()
+        {
+            float available = m_Root.rect.width - buttonWidth - TrayGap;
+            int count = m_Options.Count;
+            float separators = m_Separators.Count * SeparatorWidth;
+            float needed = TrayPadding * 2f + count * optionSize + (count - 1) * optionSpacing + separators;
+            float size = optionSize;
+            if (available > 1f && needed > available)
+                size = Mathf.Max(24f, (available - TrayPadding * 2f - separators - (count - 1) * optionSpacing) / count);
+            size = Mathf.Min(size, height - 8f);
+
+            float x = TrayPadding;
+            int separator = 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (separator < m_SeparatorAfter.Count && m_SeparatorAfter[separator] == i)
+                {
+                    var line = m_Separators[separator];
+                    line.sizeDelta = new Vector2(3f, height * 0.56f);
+                    line.anchoredPosition = new Vector2(x - optionSpacing * 0.5f + SeparatorWidth * 0.5f, 0f);
+                    x += SeparatorWidth;
+                    separator++;
+                }
+                var option = m_Options[i];
+                option.Rect.sizeDelta = new Vector2(size, size);
+                option.Rect.anchoredPosition = new Vector2(x + size * 0.5f, 0f);
+                option.X = x;
+                x += size + optionSpacing;
+            }
+            m_TrayWidth = x - optionSpacing + TrayPadding;
+            m_TrayContent.sizeDelta = new Vector2(m_TrayWidth, height);
+            m_TrayContent.anchoredPosition = Vector2.zero;
+        }
+
+        // ------------------------------------------------------------------ looks
+
+        /// <summary>Colours (the shop panel's Site Colours) and icons (the UI Skin and Game Database).</summary>
+        void Paint()
+        {
+            var fill = SiteColours.Get(SiteColourRole.PanelFill, transform);
+            var border = SiteColours.Get(SiteColourRole.PanelBorder, transform);
+            var text = SiteColours.Get(SiteColourRole.Text, transform);
+            m_ButtonFill.color = fill;
+            m_TrayFill.color = fill;
+            m_TrayBorder.color = border;
+            m_ButtonLabel.color = text;
+            m_Chevron.GetComponent<Image>().color = text;
+            foreach (var line in m_Separators) line.GetComponent<Image>().color = SiteColours.Get(SiteColourRole.Divider, transform);
+            foreach (var option in m_Options)
+            {
+                SetIcon(option.Icon, option.Filter, text);
+                option.Count.color = text;
+                option.Selected.color = SiteTheme.AccentSoft;
+            }
+            PaintButton();
+        }
+
+        void PaintButton()
+        {
+            if (!m_Built) return;
+            var text = SiteColours.Get(SiteColourRole.Text, transform);
+            // A filter in use: the button takes the site accent and names it.
+            m_ButtonBorder.color = Current.IsAll ? SiteColours.Get(SiteColourRole.PanelBorder, transform) : SiteTheme.Accent;
+            SetIcon(m_ButtonIcon, Current, text);
+            m_ButtonLabel.text = NameOf(Current);
+            m_ButtonTooltip.Text = TipText.Titled(Loc.Get("shop.filter_title"), Current.IsAll ? null : NameOf(Current)).Line(Loc.Get("shop.filter_tip"));
+        }
+
+        static void SetIcon(Image image, ShopFilter filter, Color textColour)
+        {
+            var skin = GameDatabase.Instance.skin;
+            switch (filter.Kind)
+            {
+                case ShopFilterKind.Community:
+                    image.sprite = GameIcons.Sprite(filter.Community);
+                    image.color = Color.white;
+                    break;
+                case ShopFilterKind.Risk:
+                    image.sprite = GameIcons.Sprite(ResourceIcon.Risk);
+                    image.color = GameIcons.Tint(ResourceIcon.Risk);
+                    break;
+                case ShopFilterKind.Trophies:
+                    image.sprite = GameIcons.Sprite(ResourceIcon.Plays);
+                    image.color = GameIcons.Tint(ResourceIcon.Plays);
+                    break;
+                case ShopFilterKind.Shield:
+                {
+                    var shield = skin != null ? skin.GetSprite(SkinSlot.IconCancel) : null;
+                    image.sprite = shield != null ? shield : RuntimeSprites.Circle;
+                    image.color = GameIcons.SlotTint(SkinSlot.IconCancel, UIPalette.Teal);
+                    break;
+                }
+                default:
+                {
+                    var funnel = skin != null ? skin.GetSprite(SkinSlot.IconFilter) : null;
+                    image.sprite = funnel != null ? funnel : RuntimeSprites.Funnel;
+                    image.color = funnel != null ? GameIcons.SlotTint(SkinSlot.IconFilter, textColour) : textColour;
+                    break;
+                }
+            }
+        }
+
+        public static string NameOf(ShopFilter filter)
+        {
+            switch (filter.Kind)
+            {
+                case ShopFilterKind.Community: return CommunityVisuals.Name(filter.Community);
+                case ShopFilterKind.Risk: return Loc.Get("shop.filter_risk");
+                case ShopFilterKind.Shield: return Loc.Get("shop.filter_shield");
+                case ShopFilterKind.Trophies: return Loc.Get("shop.filter_trophies");
+                default: return Loc.Get("shop.filter_all");
+            }
+        }
+
+        static string DescriptionOf(ShopFilter filter)
+        {
+            switch (filter.Kind)
+            {
+                case ShopFilterKind.Community: return Loc.Get("shop.filter_community_tip", "community", CommunityVisuals.Name(filter.Community));
+                case ShopFilterKind.Risk: return Loc.Get("shop.filter_risk_tip");
+                case ShopFilterKind.Shield: return Loc.Get("shop.filter_shield_tip");
+                case ShopFilterKind.Trophies: return Loc.Get("shop.filter_trophies_tip");
+                default: return Loc.Get("shop.filter_all_tip");
+            }
+        }
+    }
+}

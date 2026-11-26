@@ -55,6 +55,8 @@ namespace DeckParty.UI
         [SerializeField] internal VenueBackgroundView background;
         [Tooltip("Full-screen Deplatform / Server Down images (Game Database > Stream Endings).")]
         [SerializeField] internal OutcomeSplashView outcomeSplash;
+        [Tooltip("Server Down: the last viewers in, with the crash screen (scenes built before 2026-11-21 get one at runtime).")]
+        [SerializeField] internal ServerDownView serverDown;
         [Tooltip("Free For All: what every player did this round (opened from the bar above the board).")]
         [SerializeField] internal RoundSummaryView roundSummary;
 
@@ -253,7 +255,8 @@ namespace DeckParty.UI
         /// <summary>The side panel's Activity log is off unless switched on in the menu; the Chat tab only exists with text chat on.</summary>
         void UpdateFeedVisibility()
         {
-            bool activity = AppSettings.ShowActivityLog;
+            // The Activity log is a multiplayer panel (2026-11-21): never in single player or couch play.
+            bool activity = AppSettings.ShowActivityLog && m_Net != null;
             bool chatOn = TextChatOn;
             if (feed != null) feed.SetAvailable(activity, chatOn);
             else
@@ -507,6 +510,8 @@ namespace DeckParty.UI
                 if (viewerEmojis != null) viewerEmojis.Clear();
                 if (planning.power != null) planning.power.ResetPose();
                 if (outcomeSplash != null) outcomeSplash.Hide();
+                if (serverDown != null) serverDown.Hide();
+                m_ArrivalSource.Clear();
                 m_Net.ReportViewing(clientId);
                 Fx.Play(FxCue.BoardSwitch, partyRoot.transform);
                 ApplyVenue(true);
@@ -1162,7 +1167,10 @@ namespace DeckParty.UI
             PartyEngine.ProjectEarlyRetirement(s, out int cash, out int influence);
             string values = GuestVisuals.CashText(cash) + "  " + GuestVisuals.InfluenceText(influence);
             int chance = PartyEngine.EarlyRetirementChance(s);
-            string body = Loc.Get("confirm.early_retirement_body", ("values", values), ("viewer", GuestVisuals.NameTag(boomer.Kind)), ("chance", chance));
+            // Since 2026-11-19 every copy of the card in chat retires with it, each taking its seat.
+            int copies = PartyEngine.EarlyRetirementGroup(s, boomer).Count;
+            string body = Loc.Get(copies > 1 ? "confirm.early_retirement_body_many" : "confirm.early_retirement_body",
+                ("values", values), ("viewer", GuestVisuals.NameTag(boomer.Kind)), ("chance", chance), ("count", copies));
             ModalDialog.Show(title, body, submit, Loc.Get("confirm.early_retirement"), Loc.Get("common.cancel"));
         }
 
@@ -1361,7 +1369,7 @@ namespace DeckParty.UI
         void OpenPause()
         {
             if (gameOver.IsOpen) return;
-            pauseMenu.Open(m_VenueChoice, m_Net != null, PartyEngine.TrophiesToWin(State));
+            pauseMenu.Open(m_VenueChoice, m_Net != null, m_Local != null && m_Local.Persists);
         }
 
         void ChangeVenue(string choice)

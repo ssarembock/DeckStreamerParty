@@ -2,7 +2,8 @@
 
 Audience Capture's multiplayer can now run on more than one framework, chosen per project. Three are available:
 
-- **Default**: the original setup. Unity Relay join codes plus Direct IP / LAN. Nothing about it changed.
+- **Default**: the original setup: Unity Relay join codes. (The Direct IP / LAN card was removed from the Multiplayer
+  screen on 21 November.)
 - **Steam**: built with Steamworks (Steamworks.NET). It adds Steam lobbies, inviting Steam friends, Join Game from the
   Steam friends list, Find Games (a lobby browser), Quick Match, Steam names and avatars, and status in the friends list.
   Matches run peer to peer over Steam's relay network.
@@ -50,7 +51,7 @@ Everything is on **Project Settings > Deck Party > Online Platform**.
 | **Platform** | The framework builds of this project use. *Default* = Unity Relay join codes and Direct IP. |
 | **Fall Back to Default** | On (recommended): if the platform can't start (for example Steam isn't running), online play uses join codes and the Multiplayer screen says why. Off: online play is turned off until the platform starts. |
 | **Editor Uses Default** | Play Mode in the Editor ignores the platform. Turn this on to test several players on one PC with Multiplayer Play Mode. |
-| **Keep Direct IP / LAN** | Keeps the Direct IP card next to the Steam card. |
+| **Keep Direct IP / LAN** | Hidden since 21 November: the Multiplayer screen has no Direct IP card any more. |
 | **Steam > App ID** | Your Steam App ID. **480** is Valve's public test app (Spacewar), which every Steam account can use. Changing it rewrites `steam_appid.txt`. |
 | **Steam > Relaunch Through Steam** | Release builds started outside Steam (for example by double-clicking the .exe) relaunch through Steam, so the player is signed in and owns the game. Skipped in the Editor, in development builds, and with App ID 480. |
 | **Steam > steam_appid.txt in Dev Builds** | Development builds get a `steam_appid.txt` next to the .exe, so they start Steam without the Steam launcher. Release builds never get one; the build step removes a leftover copy. |
@@ -91,7 +92,7 @@ The **Play on Steam** card replaces the join-code card. The note says which Stea
 
   Join any of them. The box at the bottom joins a game by **lobby ID**.
 
-The Direct IP / LAN card is still there.
+There's no Direct IP / LAN card any more (removed on 21 November); the Steam card sits in the middle of the screen.
 
 If Steam was selected but isn't running, the join-code card shows the reason in orange, for example
 "Steam isn't running...". Steam is tried again each time the Multiplayer screen opens, so starting Steam doesn't need

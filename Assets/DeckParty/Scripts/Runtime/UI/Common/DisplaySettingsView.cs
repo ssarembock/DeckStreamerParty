@@ -95,6 +95,15 @@ namespace DeckParty.UI
             UpdateApplyLabel();
         }
 
+        /// <summary>
+        /// Shows or hides the Show Activity Log option. The log is a multiplayer panel (2026-11-21), so the in-game menu hides
+        /// the option in single player; the main menu's Settings always shows it.
+        /// </summary>
+        public void SetActivityLogShown(bool shown)
+        {
+            if (activityLogToggle != null) activityLogToggle.gameObject.SetActive(shown);
+        }
+
         void RefreshResolutions()
         {
             m_Resolutions = DisplaySettings.Available(m_Fullscreen);

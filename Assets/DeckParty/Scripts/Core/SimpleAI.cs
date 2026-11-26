@@ -103,14 +103,20 @@ namespace DeckParty.Core
         }
 
         /// <summary>
-        /// A Boomer's Early Retirement the AI leaves alone: on a Trophy viewer (it could lose the card for good), or while the
-        /// chat would bank little (under half the chat's seats in Cash).
+        /// A Boomer's Early Retirement the AI leaves alone: on a Trophy viewer (it could lose the card for good), while the
+        /// chat would bank little (under half the chat's seats in Cash), or when the seats it could lose would take its Sub Cap
+        /// below the starting size (since 2026-11-19 a retiring Boomer, and every copy of it in chat, takes its seat for good).
         /// </summary>
         static bool WastesEarlyRetirement(PlayerState s, int actorId)
         {
             var actor = s.Find(actorId);
             if (actor == null || actor.Info.Ability != AbilityKind.EarlyRetirement) return false;
             if (actor.Info.IsDiamond) return true;
+            int side = s.IsTeam ? actor.Owner : 0;
+            int seatsAtRisk = 0;
+            foreach (var g in PartyEngine.EarlyRetirementGroup(s, actor))
+                if (!s.IsTeam || g.Owner == side) seatsAtRisk++;
+            if (s.CapacityOf(side) - s.PartySeats - seatsAtRisk < GameRules.StartingCapacity) return true;
             PartyEngine.ProjectEarlyRetirement(s, out int cash, out _);
             return cash < Math.Max(4, s.Capacity / 2);
         }

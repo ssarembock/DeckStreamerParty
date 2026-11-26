@@ -41,6 +41,8 @@ namespace DeckParty.EditorTools
         public const string MuteName = "icon_mute";
         public const string RemoveViewerName = "icon_remove_viewer";
         public const string RingName = "ui_ring";
+        /// <summary>A funnel: the shop filter (2026-11-21).</summary>
+        public const string FilterName = "icon_filter";
 
         public static string PathOf(string name) => $"{Folder}/{name}.png";
 
@@ -190,6 +192,11 @@ namespace DeckParty.EditorTools
             }, Vector4.zero, overwrite);
             // A ring: the round chat avatars' border.
             Write(RingName, 128, 128, p => Mathf.Abs(p.magnitude - 58f) - 4.5f, Vector4.zero, overwrite);
+            // A funnel: the shop filter (a wide rim tapering to a short spout).
+            Write(FilterName, 128, 128, p => SdPolygon(p, new[]
+            {
+                new Vector2(-54, 46), new Vector2(54, 46), new Vector2(12, -4), new Vector2(12, -50), new Vector2(-12, -38), new Vector2(-12, -4),
+            }) - 3f, Vector4.zero, overwrite);
         }
 
         // ------------------------------------------------------------------ rasterising

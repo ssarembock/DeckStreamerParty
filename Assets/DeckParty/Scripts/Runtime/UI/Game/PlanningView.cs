@@ -82,6 +82,8 @@ namespace DeckParty.UI
         [SerializeField] internal StreamerPowerView power;
         [Tooltip("Free For All: covers the shop until it opens for everyone (Go to the Shop, then the 3-2-1).")]
         [SerializeField] internal ShopGateView gate;
+        [Tooltip("The filter above the viewer cards (All, a community, Risk, Shield, Trophies). Scenes built before 2026-11-21 get one at runtime.")]
+        [SerializeField] internal ShopFilterView filter;
 
         [Header("Endless (2026-11-16)")]
         [Tooltip("Endless only: buy one more stream with Trophies (hidden in the other modes).")]
@@ -176,8 +178,49 @@ namespace DeckParty.UI
                 m_DefaultSpacing = shopGrid.spacing;
                 m_DefaultTopPadding = shopGrid.padding.top;
             }
+            EnsureFilter();
+            if (filter != null) filter.Changed += _ => OnSkinChanged();
             UISkin.SkinChanged += OnSkinChanged;
             Loc.Changed += OnLanguageChanged;
+        }
+
+        /// <summary>
+        /// Scenes built before the shop filter (2026-11-21): makes its band between the toolbar and the grid, moving the grid
+        /// down to make room. Rebuilt scenes have it already.
+        /// </summary>
+        void EnsureFilter()
+        {
+            if (filter != null || shopViewport == null) return;
+            var scroll = shopViewport.GetComponentInParent<ScrollRect>();
+            var grid = scroll != null ? (RectTransform)scroll.transform : shopViewport;
+            // Only for the layout the builder makes: the grid stretched to the panel's top, under the toolbar.
+            if (grid.parent == null || !Mathf.Approximately(grid.anchorMax.y, 1f)) return;
+            float top = grid.offsetMax.y;
+            var band = UiFactory.Rect("Filter", grid.parent);
+            band.anchorMin = new Vector2(0f, 1f);
+            band.anchorMax = new Vector2(1f, 1f);
+            band.pivot = new Vector2(0.5f, 1f);
+            band.offsetMin = new Vector2(24f, top - ShopFilterView.BandHeight);
+            band.offsetMax = new Vector2(-24f, top);
+            grid.offsetMax = new Vector2(grid.offsetMax.x, top - ShopFilterView.BandHeight);
+            filter = band.gameObject.AddComponent<ShopFilterView>();
+        }
+
+        TMPro.TMP_Text m_EmptyLabel;
+
+        /// <summary>"No viewers match this filter", in the middle of the grid while the filter hides every card.</summary>
+        void ShowEmpty(bool show)
+        {
+            if (m_EmptyLabel == null)
+            {
+                if (!show || shopViewport == null) return;
+                m_EmptyLabel = UiFactory.Text("FilterEmpty", shopViewport, 26f, SitePalette.TextDim);
+                UiFactory.Stretch(m_EmptyLabel.rectTransform, 40f);
+            }
+            m_EmptyLabel.gameObject.SetActive(show);
+            if (!show) return;
+            m_EmptyLabel.color = SiteColours.Get(SiteColourRole.SecondaryText, m_EmptyLabel.transform);
+            m_EmptyLabel.text = Loc.Get("shop.filter_empty", "filter", ShopFilterView.NameOf(filter.Current));
         }
 
         void OnDestroy()
@@ -299,16 +342,23 @@ namespace DeckParty.UI
             // Your own card prefab (UI Skin > Shop) replaces the built-in tiles; changing it while playing rebuilds them.
             var source = CardSource();
             if (source != m_ItemSource) ClearItems(source);
+            // The filter above the cards (2026-11-21) keeps only the viewers it matches; the rest wait, hidden, in their places.
+            if (filter != null) filter.Refresh(s);
+            int shown = 0;
             for (int i = 0; i < s.Shop.Count; i++)
             {
                 if (i >= m_Items.Count) AddItem(source);
                 var tile = m_Items[i];
-                m_Holders[i].SetActive(true);
                 var type = s.Shop[i];
+                bool match = filter == null || filter.Matches(type);
+                m_Holders[i].SetActive(match);
+                if (!match) continue;
+                shown++;
                 var blocker = PartyEngine.GetBuyBlocker(s, type, member);
                 tile.Bind(type, s, locked ? lockReason : blocker != null ? Loc.Error(blocker) : null, member);
             }
             for (int i = s.Shop.Count; i < m_Holders.Count; i++) m_Holders[i].SetActive(false);
+            ShowEmpty(shown == 0 && s.Shop.Count > 0 && filter != null && !filter.Current.IsAll);
             LayoutGrid();
         }
 

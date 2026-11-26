@@ -120,6 +120,57 @@ namespace DeckParty
             return ring * dash;
         }));
 
+        static Sprite s_Funnel;
+        static readonly Vector2[] s_FunnelOutline =
+        {
+            new Vector2(-54, 46), new Vector2(54, 46), new Vector2(12, -4), new Vector2(12, -50), new Vector2(-12, -38), new Vector2(-12, -4),
+        };
+
+        /// <summary>
+        /// A funnel: the shop filter's icon while the UI Skin's Shop Filter slot has no art (the same shape as the generated
+        /// icon_filter placeholder).
+        /// </summary>
+        public static Sprite Funnel => s_Funnel != null ? s_Funnel : (s_Funnel = Build("dp_funnel", 128, Vector4.zero, (x, y) =>
+            Mathf.Clamp01(0.5f - (SdPolygon(new Vector2(x, y) * 64f, s_FunnelOutline) - 3f))));
+
+        static Sprite s_Chevron;
+
+        /// <summary>A small right-pointing chevron (the shop filter button's "opens to the right" cue).</summary>
+        public static Sprite Chevron => s_Chevron != null ? s_Chevron : (s_Chevron = Build("dp_chevron", 64, Vector4.zero, (x, y) =>
+        {
+            var p = new Vector2(x, y) * 32f;
+            float a = Segment(p, new Vector2(-8, 16), new Vector2(8, 0));
+            float b = Segment(p, new Vector2(8, 0), new Vector2(-8, -16));
+            return Mathf.Clamp01(0.5f - (Mathf.Min(a, b) - 4.5f));
+        }));
+
+        /// <summary>Signed distance to a simple polygon (any winding, convex or not), in the polygon's units.</summary>
+        static float SdPolygon(Vector2 p, Vector2[] v)
+        {
+            float d = Vector2.Dot(p - v[0], p - v[0]);
+            float s = 1f;
+            for (int i = 0, j = v.Length - 1; i < v.Length; j = i, i++)
+            {
+                var e = v[j] - v[i];
+                var w = p - v[i];
+                var b = w - e * Mathf.Clamp01(Vector2.Dot(w, e) / Vector2.Dot(e, e));
+                d = Mathf.Min(d, Vector2.Dot(b, b));
+                bool c1 = p.y >= v[i].y;
+                bool c2 = p.y < v[j].y;
+                bool c3 = e.x * w.y > e.y * w.x;
+                if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) s = -s;
+            }
+            return s * Mathf.Sqrt(d);
+        }
+
+        static float Segment(Vector2 p, Vector2 a, Vector2 b)
+        {
+            var pa = p - a;
+            var ba = b - a;
+            float h = Mathf.Clamp01(Vector2.Dot(pa, ba) / Vector2.Dot(ba, ba));
+            return (pa - ba * h).magnitude;
+        }
+
         static Sprite Build(string name, int size, Vector4 border, Func<float, float, float> alpha)
         {
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)

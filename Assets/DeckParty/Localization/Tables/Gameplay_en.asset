@@ -1537,8 +1537,9 @@ MonoBehaviour:
   - m_Id: 675190142091286
     m_Localized: 'Old money, old opinions. Every Boomer has the action <b>Early Retirement</b>:
       the whole chat scores right now and the stream goes on, then the Boomer logs
-      off for good. Alone it always retires; with {first} different Boomers in chat
-      only {r1}% of the time, with {maxv} only {top}%.'
+      off for good and takes its seat with it (Sub Cap -1), and so does every copy
+      of the same card in chat. Alone it always retires; with {first} different Boomers
+      in chat only {r1}% of the time, with {maxv} only {top}%.'
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091287
@@ -1662,7 +1663,8 @@ MonoBehaviour:
       twice.\n{icon:Staff} <b>Staff</b>: +1 {icon:influence} and +1 {icon:cash} per
       point (up to 3) when the stream is scored.\n{icon:Boomer} <b>Boomers</b>: each
       Boomer has the action <b>Early Retirement</b>: the whole chat scores right
-      now and the stream goes on, then the Boomer leaves your Audience for good.
+      now and the stream goes on, then the Boomer and every copy of the same card
+      in chat leave your Audience for good, each taking its seat (Sub Cap -1 each).
       Alone it always retires; at 1 point only 50% of the time, at 2 points 25%.\n{icon:Millennial}
       <b>Millennials</b>: when a Boomer retires, a random Millennial you own earns
       +1 {icon:cash} for good, +1 more per point (up to +3).\n{icon:GenZ} <b>Gen-Z</b>:
@@ -2179,8 +2181,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526835720019968
     m_Localized: 'The whole chat scores right now and the stream goes on. Then this
-      Boomer retires (leaves your Audience for good): always alone, {r1}% of the
-      time with {m1} different Boomers in chat, {r2}% with {m2}.'
+      Boomer and every copy of it in chat retire (they leave your Audience for good
+      and each takes its seat: Sub Cap -1 each): always alone, {r1}% of the time
+      with {m1} different Boomers in chat, {r2}% with {m2}.'
     m_Metadata:
       m_Items: []
   - m_Id: 6526835761963008
@@ -2190,6 +2193,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526835761963009
     m_Localized: '{viewer} changed their mind and stays ({chance}% chance to retire).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6901320981766144
+    m_Localized: '{viewer} logged off for good and took their seat with them: Sub
+      Cap -1.'
     m_Metadata:
       m_Items: []
   references:

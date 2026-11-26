@@ -154,7 +154,8 @@ namespace DeckParty.Core
         /// Isolationists, Forever Alone, Risky Orbiter and two of the risky variants); each risky variant has its original's
         /// communities. 2026-11-18 community updates: Boomers with an action of their own left the Boomers
         /// (<see cref="WithoutActionBoomers"/>: Billionaire Benefactor joined the Core Fanbase, Platform Owner is only a Mod),
-        /// and the Legacy Media Mogul is a new Boomer.
+        /// and the Legacy Media Mogul is a new Boomer. 2026-11-19: Clippo The Clanker joined the Boomers (it keeps Staff), and
+        /// every Boomer costs 4 more Cash (Clippo keeps its 25).
         /// </summary>
         static readonly Dictionary<GuestType, CommunityMask> s_RosterCommunities = new Dictionary<GuestType, CommunityMask>
         {
@@ -194,7 +195,7 @@ namespace DeckParty.Core
             { GuestType.ExecutivePr, Staff | Boomer },
             { GuestType.GenZWithJob, GenZ },
             { GuestType.BigBoomer, Boomer },
-            { GuestType.ClippoTheClanker, Staff },
+            { GuestType.ClippoTheClanker, Staff | Boomer },
             { GuestType.BiggerStar, HypeMen },
             { GuestType.PrecociousYouth, GenZ },
             { GuestType.PlatformOwner, Mods },
@@ -369,7 +370,7 @@ namespace DeckParty.Core
                     "Action: remove one viewer from chat for the rest of the stream (even the Chat Admin).", cash: 1, influence: -1, ability: AbilityKind.Boot, abilityName: "Remove From Chat"),
                 new GuestInfo(GuestType.Normie, "Normie", 4, Tbd,
                     "Cancels 1 Deplatform Risk while in chat.", cash: 1, cancels: true),
-                new GuestInfo(GuestType.MildlyRiskyCollaborator, "Mildly Risky Collaborator", 5, Tbd,
+                new GuestInfo(GuestType.MildlyRiskyCollaborator, "Mildly Risky Collaborator", 9, Tbd,
                     "Big numbers, a little risk.", cash: 3, influence: 2, trouble: true),
                 new GuestInfo(GuestType.JuniorPrManager, "Junior PR Manager", 5, Tbd,
                     "Action: send 1 random viewer in chat back to the queue; every use sends one more (2, 3...). Used actions stay used.",
@@ -487,7 +488,7 @@ namespace DeckParty.Core
                     "Looping Animation: whenever two actions in a row are the same type, gains +3 Cash (max +9 per party).", cash: 1),
 
                 // --- Diamonds ---
-                new GuestInfo(GuestType.BigBoomer, "Big Boomer", 25, Tbd,
+                new GuestInfo(GuestType.BigBoomer, "Big Boomer", 29, Tbd,
                     "DIAMOND. Opinion Express: adds 1 Deplatform Risk.", influence: 1, trouble: true, diamond: true),
                 new GuestInfo(GuestType.ClippoTheClanker, "Clippo The Clanker", 25, Tbd,
                     "DIAMOND. Market Collapse: costs 1 Influence and 2 Cash when scored.", cash: -2, influence: -1, diamond: true),
@@ -499,7 +500,7 @@ namespace DeckParty.Core
                     "DIAMOND. Can Do No Wrong: cancels 1 Deplatform Risk while in chat.", diamond: true, cancels: true),
                 new GuestInfo(GuestType.PlatformOwner, "Platform Owner", 45, Tbd,
                     "DIAMOND. Action: remove one viewer for the rest of the stream (even itself).", influence: 3, diamond: true, ability: AbilityKind.Boot, abilityName: "Free The Speech!"),
-                new GuestInfo(GuestType.MainstreamCelebrity, "Mainstream Celebrity", 50, Tbd,
+                new GuestInfo(GuestType.MainstreamCelebrity, "Mainstream Celebrity", 54, Tbd,
                     "DIAMOND. Mass Appeal.", cash: 4, influence: 1, diamond: true),
                 new GuestInfo(GuestType.SeniorMarketingManager, "Senior Marketing Manager", 50, Tbd,
                     "DIAMOND. Product Placement.", cash: 5, influence: -1, diamond: true),
@@ -512,7 +513,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.CybersecurityEngineer, "Cybersecurity Engineer", 4, Tbd,
                     "Action: look at the next viewer in the queue, then let them in or deny them for the rest of the stream.",
                     cash: 3, influence: -1, ability: AbilityKind.Peek, abilityName: "Read Access"),
-                new GuestInfo(GuestType.PaidSponsorship, "Paid Sponsorship", 10, Tbd,
+                new GuestInfo(GuestType.PaidSponsorship, "Paid Sponsorship", 14, Tbd,
                     "Pays very well, but the sponsor brings risk.", cash: 4, trouble: true),
                 new GuestInfo(GuestType.PromoCodeUser, "Promo Code User", 5, Tbd,
                     "+3 Influence, but only if chat is full when scored.", cash: 1),
@@ -556,9 +557,9 @@ namespace DeckParty.Core
                     "Switches mood every time they join chat: hate-watching (+1 Deplatform Risk) on their first entrance, harmless on the next, and so on.", cash: 4),
                 new GuestInfo(GuestType.Affiliate, "Affiliate", 8, Tbd,
                     "Checkout Code: when the stream is scored, a random viewer in chat permanently earns +1 Influence more (up to 9 Influence).", cash: 1),
-                new GuestInfo(GuestType.MasterOfCurrency, "Master of Currency", 8, Tbd,
+                new GuestInfo(GuestType.MasterOfCurrency, "Master of Currency", 12, Tbd,
                     "Chaos Ladder: +2 Influence for every viewer in chat who still has Deplatform Risk (cancelled risk still counts).", influence: 1),
-                new GuestInfo(GuestType.ExecutivePr, "Executive PR", 11, Tbd,
+                new GuestInfo(GuestType.ExecutivePr, "Executive PR", 15, Tbd,
                     "No Bad Press: +2 Cash for every viewer in chat who still has Deplatform Risk (cancelled risk still counts).", cash: 1, influence: -1),
                 new GuestInfo(GuestType.GenZWithJob, "Gen Z with Job", 12, Tbd,
                     "Secure The Bag: permanently gains +1 Influence every time they join chat (up to 9 Influence), even if the stream ends badly."),
@@ -577,14 +578,14 @@ namespace DeckParty.Core
                     "No frills: scores a lot of Influence.", influence: 4),
 
                 // --- Card edits (2026-11-16) ---
-                new GuestInfo(GuestType.BoomerTroll, "Boomer Troll", 9, Tbd,
+                new GuestInfo(GuestType.BoomerTroll, "Boomer Troll", 13, Tbd,
                     "Lots of Cash, but trouble follows.", cash: 3, influence: 2, trouble: true),
-                new GuestInfo(GuestType.BillionaireIsolationist, "Billionaire Isolationist", 6, Tbd,
+                new GuestInfo(GuestType.BillionaireIsolationist, "Billionaire Isolationist", 10, Tbd,
                     "You Shall Not Watch!: +1 Cash for every empty space in chat when scored.", cash: 1),
 
                 // --- Risky variants (2026-11-18): the original's stats, rules and communities, +1 Risk and 3 cheaper
                 //     (s_VariantOf). Keep them in step with the original when it changes. ---
-                new GuestInfo(GuestType.BunkerBillionaire, "Bunker Billionaire", 6 - VariantDiscount, Tbd,
+                new GuestInfo(GuestType.BunkerBillionaire, "Bunker Billionaire", 10 - VariantDiscount, Tbd,
                     "Doomsday Bunker: +1 Cash for every empty space in chat when scored.", cash: 1, trouble: true),
                 new GuestInfo(GuestType.TerminallyOnline, "Terminally Online", 8 - VariantDiscount, Tbd,
                     "Never Logs Off: +10 Cash if they're the only viewer in chat when scored. Otherwise +1 Cash per empty seat.", cash: 1, trouble: true),
@@ -598,7 +599,7 @@ namespace DeckParty.Core
                     "Exclusive Scoop: brings two random viewers along when joining. Can push chat over the Sub Cap.", cash: 2, influence: 3, trouble: true, brings: 2),
 
                 // --- Community updates (2026-11-18): a strong Boomer (its action, Early Retirement, comes from the Boomers) ---
-                new GuestInfo(GuestType.LegacyMediaMogul, "Legacy Media Mogul", 12, Tbd,
+                new GuestInfo(GuestType.LegacyMediaMogul, "Legacy Media Mogul", 16, Tbd,
                     "Bought a streaming channel to stay relevant. Big numbers; its Early Retirement cashes out a whole stream.", cash: 4, influence: 3),
             };
 

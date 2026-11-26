@@ -101,7 +101,7 @@ namespace DeckParty.Core
             new StreamerInfo(StreamerType.BroJogan, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.Shinobi, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.IRunFast, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
-            new StreamerInfo(StreamerType.MrShark, PowerKind.NextStream, influence: 3, influenceStep: 1, cooldown: 2),
+            new StreamerInfo(StreamerType.MrShark, PowerKind.NextStream, influence: 5, influenceStep: 5, cooldown: 2), // 5, 10, 15, 20... since 2026-11-19 (was 3, +1)
             new StreamerInfo(StreamerType.EthicalFboi, PowerKind.Rival, influence: 1, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.SoftHardBodyMan, PowerKind.NextStream, influence: 1, influenceStep: 1),
             new StreamerInfo(StreamerType.StrategicAbomination, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),

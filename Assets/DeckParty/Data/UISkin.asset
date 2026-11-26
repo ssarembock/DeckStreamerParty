@@ -512,6 +512,13 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+  - name: IconFilter
+    slot: 71
+    sprite: {fileID: 21300000, guid: 0e5c4beaec076ce46ad0f3dcf1c5c2a1, type: 3}
+    imageType: 0
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
   siteColours:
     page: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
     panelFill: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
@@ -1571,7 +1578,15 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/Settings/MasterRow/Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Header
+    label: Panel > Audio Card > Header
+    group: 'Pop-ups: Pause Menu'
+    sample: Audio
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 1, g: 0.7882353, b: 0.2901961, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/MasterRow/Label
     label: Settings > Master Row > Label
     group: 'Pop-ups: Pause Menu'
     sample: Master Volume
@@ -1579,7 +1594,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/Settings/MusicRow/Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/MusicRow/Label
     label: Settings > Music Row > Label
     group: 'Pop-ups: Pause Menu'
     sample: Music
@@ -1587,7 +1602,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/Settings/SfxRow/Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/SfxRow/Label
     label: Settings > Sfx Row > Label
     group: 'Pop-ups: Pause Menu'
     sample: Sound Effects
@@ -1595,7 +1610,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/Settings/FastAnimations/Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/FastAnimations/Label
     label: Settings > Fast Animations > Label
     group: 'Pop-ups: Pause Menu'
     sample: Fast Animations
@@ -1603,7 +1618,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/Settings/FastAnimations/Switch/Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/FastAnimations/Switch/Label
     label: Fast Animations > Switch > Label
     group: 'Pop-ups: Pause Menu'
     sample: OFF
@@ -1611,135 +1626,23 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/Language/Title
-    label: Display > Language > Title
-    group: 'Pop-ups: Pause Menu'
-    sample: Language
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/Language/Row/Prev/Label
-    label: Row > Prev > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: <
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/Language/Row/Value/Label
-    label: Row > Value > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: '-'
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/Language/Row/Next/Label
-    label: Row > Next > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: '>'
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/WindowMode/Title
-    label: Display > Window Mode > Title
-    group: 'Pop-ups: Pause Menu'
-    sample: Window Mode
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/WindowMode/Row/Prev/Label
-    label: Row > Prev > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: <
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/WindowMode/Row/Value/Label
-    label: Row > Value > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: '-'
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/WindowMode/Row/Next/Label
-    label: Row > Next > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: '>'
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ResolutionRow/Resolution/Title
-    label: Resolution Row > Resolution > Title
-    group: 'Pop-ups: Pause Menu'
-    sample: Resolution
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ResolutionRow/Resolution/Row/Prev/Label
-    label: Row > Prev > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: <
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ResolutionRow/Resolution/Row/Value/Label
-    label: Row > Value > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: '-'
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ResolutionRow/Resolution/Row/Next/Label
-    label: Row > Next > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: '>'
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ResolutionRow/Apply/Label
-    label: Resolution Row > Apply > Label
-    group: 'Pop-ups: Pause Menu'
-    sample: Apply
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/Hint
-    label: Display Column > Display > Hint
-    group: 'Pop-ups: Pause Menu'
-    sample: F11 or Alt+Enter toggles fullscreen.
-    source: Game scene
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ShakeRow/Label
-    label: Display > Shake Row > Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/ShakeRow/Label
+    label: Settings > Shake Row > Label
     group: 'Pop-ups: Pause Menu'
     sample: Screen Shake
     source: Game scene
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ReduceFlashing/Label
-    label: Display > Reduce Flashing > Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/ReduceFlashing/Label
+    label: Settings > Reduce Flashing > Label
     group: 'Pop-ups: Pause Menu'
     sample: Reduce Flashing
     source: Game scene
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ReduceFlashing/Switch/Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/ReduceFlashing/Switch/Label
     label: Reduce Flashing > Switch > Label
     group: 'Pop-ups: Pause Menu'
     sample: OFF
@@ -1747,15 +1650,15 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ActivityLog/Label
-    label: Display > Activity Log > Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/ActivityLog/Label
+    label: Settings > Activity Log > Label
     group: 'Pop-ups: Pause Menu'
-    sample: Show Activity Log
+    sample: Show Activity Log (online games)
     source: Game scene
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayColumn/Display/ActivityLog/Switch/Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/AudioCard/Settings/ActivityLog/Switch/Label
     label: Activity Log > Switch > Label
     group: 'Pop-ups: Pause Menu'
     sample: OFF
@@ -1763,18 +1666,122 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/Rules/Header
-    label: Panel > Rules > Header
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Header
+    label: Panel > Display Card > Header
     group: 'Pop-ups: Pause Menu'
-    sample: Quick Rules
+    sample: Display & Language
     source: Game scene
     missing: 0
     overrideColor: 0
     color: {r: 1, g: 0.7882353, b: 0.2901961, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/Rules/Text
-    label: Panel > Rules > Text
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Language/Title
+    label: Display > Language > Title
     group: 'Pop-ups: Pause Menu'
-    sample: 
+    sample: Language
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Language/Row/Prev/Label
+    label: Row > Prev > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: <
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Language/Row/Value/Label
+    label: Row > Value > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: '-'
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Language/Row/Next/Label
+    label: Row > Next > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: '>'
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/WindowMode/Title
+    label: Display > Window Mode > Title
+    group: 'Pop-ups: Pause Menu'
+    sample: Window Mode
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/WindowMode/Row/Prev/Label
+    label: Row > Prev > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: <
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/WindowMode/Row/Value/Label
+    label: Row > Value > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: '-'
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/WindowMode/Row/Next/Label
+    label: Row > Next > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: '>'
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Resolution/Title
+    label: Display > Resolution > Title
+    group: 'Pop-ups: Pause Menu'
+    sample: Resolution
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Resolution/Row/Prev/Label
+    label: Row > Prev > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: <
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Resolution/Row/Value/Label
+    label: Row > Value > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: '-'
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Resolution/Row/Next/Label
+    label: Row > Next > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: '>'
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/Display/Hint
+    label: Settings > Display > Hint
+    group: 'Pop-ups: Pause Menu'
+    sample: F11 or Alt+Enter toggles fullscreen.
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Apply/Label
+    label: Display Card > Apply > Label
+    group: 'Pop-ups: Pause Menu'
+    sample: Apply
     source: Game scene
     missing: 0
     overrideColor: 0

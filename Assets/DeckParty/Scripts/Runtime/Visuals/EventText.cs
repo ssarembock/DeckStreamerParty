@@ -307,7 +307,8 @@ namespace DeckParty
                     return GameIcons.Tag(community) + " " + Loc.Get(key, "value", e.B);
                 }
                 case GameEventType.BoomerRetired:
-                    return GameIcons.Tag(Community.Boomer) + " " + GuestVisuals.Colored(Loc.Get("log.boomer_retired", "viewer", GuestVisuals.NameTag(e.Guest)), UIPalette.Orange);
+                    return GameIcons.Tag(Community.Boomer) + " " + GuestVisuals.Colored(Loc.Get(e.A > 0 ? "log.boomer_retired_seat" : "log.boomer_retired",
+                        "viewer", GuestVisuals.NameTag(e.Guest)), UIPalette.Orange);
                 case GameEventType.Inheritance:
                     return GameIcons.Tag(Community.Millennial) + " " + Loc.Get("log.inheritance", "viewer", GuestVisuals.NameTag(e.Guest), "amount", GuestVisuals.CashText(e.A));
                 case GameEventType.EarlyRetirement:

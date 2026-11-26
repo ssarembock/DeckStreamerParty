@@ -1527,7 +1527,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416593483087872
-    m_Localized: Show Activity Log
+    m_Localized: Show Activity Log (online games)
     m_Metadata:
       m_Items: []
   - m_Id: 416593483087873
@@ -2948,12 +2948,108 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526837347409922
     m_Localized: 'The whole chat scores right now (about {values}) and the stream
-      goes on. Then {viewer} retires and leaves your Audience for good: {chance}%
-      chance.'
+      goes on. Then {viewer} retires and leaves your Audience for good, taking their
+      seat with them (Sub Cap -1 for good): {chance}% chance.'
     m_Metadata:
       m_Items: []
   - m_Id: 6526837347409923
     m_Localized: Retire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6901322449772544
+    m_Localized: '{viewer} logged off for good and took their seat with them: Sub
+      Cap -1.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6901322604961792
+    m_Localized: '{viewer} left for good (Sub Cap -1)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6908314027384832
+    m_Localized: 'The whole chat scores right now (about {values}) and the stream
+      goes on. Then {viewer} and every copy in chat ({count} in all) retire and leave
+      your Audience for good, each taking their seat (Sub Cap -{count} for good):
+      {chance}% chance.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884088733696
+    m_Localized: Filter the shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871040
+    m_Localized: Show only one kind of viewer. Click to choose.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871041
+    m_Localized: All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871042
+    m_Localized: Risk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871043
+    m_Localized: Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871044
+    m_Localized: Trophies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871045
+    m_Localized: '{count} in this shop'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871046
+    m_Localized: Every viewer in the shop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871047
+    m_Localized: Viewers that carry {icon:risk}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871048
+    m_Localized: Viewers that cancel {icon:risk}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871049
+    m_Localized: '{icon:plays} Trophy viewers.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871050
+    m_Localized: Viewers in the {community} community.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871051
+    m_Localized: No viewers in this shop match {filter}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884143259648
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453952
+    m_Localized: The last viewers in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453953
+    m_Localized: Crashed the server
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453954
+    m_Localized: Brought a viewer in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453955
+    m_Localized: Brought {count} viewers in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453956
+    m_Localized: Brought in by {viewer}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453957
+    m_Localized: From the queue
     m_Metadata:
       m_Items: []
   references:

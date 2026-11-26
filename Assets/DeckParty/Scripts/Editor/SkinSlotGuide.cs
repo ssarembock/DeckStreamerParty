@@ -147,6 +147,8 @@ namespace DeckParty.EditorTools
                 "Endless mode only: the Add a Stream button in the shop toolbar (it buys one more stream with Trophies). The rest of its look is in UI Skin > Shop > Add Stream."),
             new Info(SkinSlot.IconAddShopViewer, Area.Shop, "Add a Viewer to the Shop button icon (Endless)", Kind.Icon,
                 "Endless mode only: the Add a Viewer to the Shop button in the shop toolbar (it adds a viewer the shop doesn't sell yet, for Trophies). The rest of its look is in UI Skin > Shop > Add Shop Viewer."),
+            new Info(SkinSlot.IconFilter, Area.Shop, "Shop filter icon", Kind.Icon,
+                "The filter button above the shop's viewer cards (it opens the row of community, Risk, Shield and Trophy filters) and the tray's All option. Without art: a funnel."),
 
             // --- Game modes ---
             new Info(SkinSlot.TeamDivider, Area.Stream, "Team divider (2v2 and co-op)", Kind.Frame,

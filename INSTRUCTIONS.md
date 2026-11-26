@@ -328,7 +328,8 @@ The full rules and the viewer glossary are also in-game under **How to Play**. T
 - After the season, the host can press **Back to Lobby** to play again with the same group.
 - Everyone must run the **same build**. A version check (`ProtocolVersion` in `NetworkService.cs`, currently `deckparty-4`) rejects mismatches with a clear message.
 
-There are two ways to connect, both on the Multiplayer screen:
+There were two ways to connect. Since 21 November the Multiplayer screen only offers the first (the Direct IP / LAN
+card was removed; the networking code for it is still there):
 
 | | Online (join code, Unity Relay) | Direct IP / LAN |
 |---|---|---|
@@ -345,8 +346,9 @@ There are two ways to connect, both on the Multiplayer screen:
 1. Open **Window > Multiplayer > Multiplayer Play Mode** (installed by this project).
 2. Tick **Player 2** (and more if you like) and wait for the virtual player to boot.
 3. Open the **MainMenu** scene and press **Play**. A second window appears for Player 2.
-4. Main editor: **Multiplayer**, pick a streamer, then **Host** (under Direct IP / LAN).
-5. Player 2 window: **Multiplayer**, pick a streamer, enter IP `127.0.0.1` and port `7777`, then **Join by IP**. Press **Ready**.
+4. Main editor: **Multiplayer**, pick a streamer, then **Host Online Game** (join codes need 11d done and an internet
+   connection; the Direct IP / LAN card was removed on 21 November).
+5. Player 2 window: **Multiplayer**, pick a streamer, paste the join code, then **Join**. Press **Ready**.
 6. Main editor: **Start Season**.
 
 Relay works here too once 11d is done: **Host Online Game** in one window, paste the code in the other. Each window signs in with its own profile automatically.
@@ -377,7 +379,8 @@ If the project isn't linked, Deck Party shows "Online play isn't set up yet..." 
 
 For a step-by-step guide to building, sending the game to a friend and a test session together, see section 6 of `V1Instructions.md`. Then run the presence, timer and rival-power checks in section 6 of `V2Instructions.md`.
 
-### e) Friends over the internet: Direct IP (no Unity account)
+### e) Friends over the internet: Direct IP (removed from the screen on 21 November)
+The Multiplayer screen no longer has the Direct IP / LAN card. The steps below are kept for reference, in case it comes back.
 1. On the host's router, forward **UDP port 7777** to the host PC's LAN IP.
 2. Friends join using the host's **public** IP (search "what is my IP") and port 7777.
 3. The port can be changed on the Multiplayer screen (both sides must match).

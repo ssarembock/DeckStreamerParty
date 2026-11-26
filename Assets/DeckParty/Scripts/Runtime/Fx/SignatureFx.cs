@@ -6,8 +6,8 @@ using UnityEngine;
 namespace DeckParty
 {
     /// <summary>
-    /// Signature effects (nice-to-have N1) and comic stamps (N13): every viewer action and arrival special gets its own
-    /// shader pulse on the target, an optional shake and a localized stamp ("stamp.&lt;GuestType&gt;" keys).
+    /// Signature effects (nice-to-have N1): every viewer action and arrival special gets its own
+    /// shader pulse on the target and an optional shake. (The comic stamps, N13, were removed on 2026-11-21.)
     /// Edit the table below to retune a character; switch the features off in the FX Library.
     /// </summary>
     public static class SignatureFx
@@ -138,14 +138,8 @@ namespace DeckParty
                 if (sig.Shake > 0f) Fx.Shake(sig.Shake, 0.3f);
             }
 
-            if (fx.comicStamps && effects != null)
-            {
-                string key = $"stamp.{actorType.Value}";
-                if (!Loc.Has(key)) return;
-                var anchor = targets.Count > 0 ? house.FindCard(targets[0]) : actorCard;
-                Vector3 at = anchor != null ? anchor.AnimRoot.position : house.transform.position;
-                effects.Stamp(Loc.Get(key), at, sig.Color);
-            }
+            // The comic stamps ("BANNED!", "BOTS BEGONE!"...) were removed from viewer actions on 2026-11-21 (user request):
+            // the pulses and shakes above are the whole effect now. The stamp.* strings and the FX Library switch are kept.
         }
     }
 }

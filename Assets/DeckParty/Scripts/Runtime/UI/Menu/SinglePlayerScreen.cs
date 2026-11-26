@@ -82,8 +82,8 @@ namespace DeckParty.UI
             for (int i = 0; i < m_Items.Count; i++)
             {
                 var scenario = ScenarioCatalog.All[i];
-                string extra = scenario.IsRandom ? Loc.Get("single.streak_short", "count", ProgressStore.RandomStreak) : null;
-                m_Items[i].Bind(scenario, ProgressStore.IsCleared(scenario.Id), extra);
+                // The buttons show each set's name and tagline only (2026-11-21: no "streak" note); the streak is in the details.
+                m_Items[i].Bind(scenario, ProgressStore.IsCleared(scenario.Id), null);
             }
         }
 

@@ -710,6 +710,20 @@ namespace DeckParty.Core
         /// When a seat inside the Sub Cap frees up, a viewer in a spare seat moves into it (the earliest first), so spare seats
         /// only ever hold the overflow.
         /// </summary>
+        /// <summary>
+        /// The other way round from <see cref="SettleHypeSeats"/>: after a member's Sub Cap shrinks mid-stream (a retiring
+        /// Boomer takes its seat), viewers past it move into the Hype Men spare seats, the newest arrival first.
+        /// </summary>
+        static void OverflowToSpareSeats(PlayerState s, int member)
+        {
+            for (int i = s.House.Count - 1; i >= 0 && s.OccupancyOf(member) - HypeSeated(s, member) > s.CapacityOf(member); i--)
+            {
+                var g = s.Find(s.House[i]);
+                if (g == null || g.HypeSeat || !s.Owns(g, member)) continue;
+                g.HypeSeat = true;
+            }
+        }
+
         static void SettleHypeSeats(PlayerState s)
         {
             for (int member = 0; member < s.Members; member++)
@@ -2332,6 +2346,11 @@ namespace DeckParty.Core
         /// growth, streaks, a win) wait for the real end. Then the Boomer retires (leaves your Audience for good) with the
         /// Boomers' chance from before it acted (<see cref="Communities.BoomerRetireChance"/>: 100% / 50% / 25%), and a
         /// retiring Boomer leaves a Millennial an inheritance.
+        /// <para>
+        /// Since 2026-11-19 every copy of the same card in chat retires with it (<see cref="EarlyRetirementGroup"/>: the exact
+        /// viewer type, not other Boomers). The chat still scores once, and one roll decides for all of them. Each one takes
+        /// its seat and leaves an inheritance.
+        /// </para>
         /// </summary>
         static void EarlyRetirement(PlayerState s, GuestInstance boomer, List<GameEvent> ev)
         {
@@ -2348,9 +2367,28 @@ namespace DeckParty.Core
                 Emit(ev, GameEventType.BoomerStayed, boomer, retireChance);
                 return;
             }
-            RetireBoomer(s, boomer, millennialPoints, ev);
+            foreach (var retiring in EarlyRetirementGroup(s, boomer))
+                RetireBoomer(s, retiring, millennialPoints, ev);
             // A Boomer that cancelled Risk takes its cancel with it.
             CheckRaid(s, ev);
+        }
+
+        /// <summary>
+        /// The viewers a Boomer's Early Retirement retires (2026-11-19): the Boomer that used it, then every other copy of the
+        /// exact same card in chat (in a team, on both sides), in joining order. Other Boomers, and a risky variant of the card,
+        /// stay. Copies in the queue or not drawn this stream stay too.
+        /// </summary>
+        public static List<GuestInstance> EarlyRetirementGroup(PlayerState s, GuestInstance boomer)
+        {
+            var group = new List<GuestInstance>();
+            if (boomer == null) return group;
+            group.Add(boomer);
+            for (int i = 0; i < s.House.Count; i++)
+            {
+                var g = s.Find(s.House[i]);
+                if (g != null && g != boomer && g.Type == boomer.Type) group.Add(g);
+            }
+            return group;
         }
 
         /// <summary>
@@ -2358,17 +2396,32 @@ namespace DeckParty.Core
         /// just leaves). Then a random Millennial you own
         /// inherits +1 Cash for good, +1 more per Millennials point (<see cref="Communities.InheritanceAmount"/>, up to
         /// <see cref="GameRules.PermanentInfluenceCap"/> printed Cash). Without a Millennial nothing is inherited.
+        /// <para>
+        /// The Boomer's seat goes with it (2026-11-19, a penalty for using Early Retirement): its owner's Sub Cap drops by 1
+        /// for good (never below 1), so it leaves no empty seat behind for another viewer.
+        /// </para>
         /// </summary>
         static void RetireBoomer(PlayerState s, GuestInstance boomer, int millennialPoints, List<GameEvent> ev)
         {
             int id = boomer.Id;
-            if (s.House.Contains(id)) RemoveFromParty(s, id, LeaveReason.Gone, -1, false, ev);
+            int seatsLost = 0;
+            if (s.House.Contains(id))
+            {
+                // Shrink the Sub Cap first: leaving would otherwise hand the freed seat to a viewer in a Hype Men spare seat.
+                int side = s.IsTeam ? boomer.Owner : 0;
+                int before = s.CapacityOf(side);
+                AddSeats(s, side, -1);
+                seatsLost = before - s.CapacityOf(side);
+                RemoveFromParty(s, id, LeaveReason.Gone, -1, false, ev);
+                // A Boomer that sat in a spare seat leaves the Sub Cap one seat over: the newest viewer past it takes that spare seat.
+                OverflowToSpareSeats(s, side);
+            }
             s.UsedAbilities.Remove(id);
             s.Pool.Remove(id);
             s.Rolodex.Remove(boomer);
             MarkGoneForGood(s, boomer);
             if (s.BannedNextParty == id) s.BannedNextParty = -1;
-            Emit(ev, GameEventType.BoomerRetired, boomer);
+            Emit(ev, GameEventType.BoomerRetired, boomer, seatsLost);
 
             var heirs = new List<GuestInstance>();
             foreach (var g in s.Rolodex)

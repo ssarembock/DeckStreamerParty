@@ -2031,6 +2031,10 @@ MonoBehaviour:
     m_Key: log.boomer_stayed
     m_Metadata:
       m_Items: []
+  - m_Id: 6901320981766144
+    m_Key: log.boomer_retired_seat
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

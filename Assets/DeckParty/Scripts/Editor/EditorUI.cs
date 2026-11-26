@@ -48,6 +48,7 @@ namespace DeckParty.EditorTools
         public static Sprite Mute;
         public static Sprite RemoveViewer;
         public static Sprite Ring;
+        public static Sprite Filter;
 
         public static void LoadArt()
         {
@@ -85,6 +86,7 @@ namespace DeckParty.EditorTools
             Mute = PlaceholderArt.Load(PlaceholderArt.MuteName);
             RemoveViewer = PlaceholderArt.Load(PlaceholderArt.RemoveViewerName);
             Ring = PlaceholderArt.Load(PlaceholderArt.RingName);
+            Filter = PlaceholderArt.Load(PlaceholderArt.FilterName);
         }
 
         // ------------------------------------------------------------------ rects

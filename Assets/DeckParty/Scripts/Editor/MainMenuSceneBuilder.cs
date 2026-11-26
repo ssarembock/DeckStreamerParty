@@ -380,7 +380,8 @@ namespace DeckParty.EditorTools
 
             // Online card
             var online = EditorUI.Panel(screen, "OnlineCard");
-            online.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(-410, -40), new Vector2(780, 540));
+            // One card in the middle (2026-11-21: the Direct IP / LAN card that sat on the right is gone).
+            online.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0, -40), new Vector2(MultiplayerScreen.CardWidth, 540));
             EditorUI.VLayout(online, 16, EditorUI.Pad(36, 30), TextAnchor.UpperCenter, true, true, true, false);
             var onlineTitle = EditorUI.Text(online.transform, "Title", "mp.online_header", 38, UIPalette.Teal, TextAlignmentOptions.MidlineLeft, true, true, false);
             EditorUI.Layout(onlineTitle, -1, 52);
@@ -398,33 +399,10 @@ namespace DeckParty.EditorTools
             var joinOnline = EditorUI.Button(codeRow, "JoinOnline", "mp.join_online", ButtonStyle.Secondary, 30);
             EditorUI.Layout(joinOnline, 200, 76, 0);
 
-            // LAN card
-            var lan = EditorUI.Panel(screen, "LanCard");
-            lan.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(410, -40), new Vector2(780, 540));
-            EditorUI.VLayout(lan, 16, EditorUI.Pad(36, 30), TextAnchor.UpperCenter, true, true, true, false);
-            var lanTitle = EditorUI.Text(lan.transform, "Title", "mp.lan_header", 38, UIPalette.Orange, TextAlignmentOptions.MidlineLeft, true, true, false);
-            EditorUI.Layout(lanTitle, -1, 52);
-            var lanNote = EditorUI.Text(lan.transform, "Note", "-", 22, UIPalette.TextDim, TextAlignmentOptions.TopLeft);
-            EditorUI.Layout(lanNote, -1, 62);
-            var hostLan = EditorUI.Button(lan.transform, "HostLan", "mp.host_lan", ButtonStyle.Primary, 32);
-            EditorUI.Layout(hostLan, -1, 88);
-            var orLan = EditorUI.Text(lan.transform, "Or", "mp.or_address", 22, UIPalette.TextDim, TextAlignmentOptions.Center, false, false, false);
-            EditorUI.Layout(orLan, -1, 34);
-            var ipRow = EditorUI.Rect(lan.transform, "IpRow");
-            EditorUI.Layout(ipRow, -1, 76);
-            EditorUI.HLayout(ipRow, 12, EditorUI.Pad(0), TextAnchor.MiddleCenter, true, true, false, true);
-            var ipInput = EditorUI.Input(ipRow, "IpInput", "mp.ip_placeholder", 26, 64);
-            EditorUI.Layout(ipInput, -1, 76, 1);
-            var portInput = EditorUI.Input(ipRow, "PortInput", "mp.port_placeholder", 26, 5);
-            portInput.contentType = TMP_InputField.ContentType.IntegerNumber;
-            EditorUI.Layout(portInput, 130, 76, 0);
-            var joinLan = EditorUI.Button(ipRow, "JoinLan", "mp.join_online", ButtonStyle.Secondary, 30);
-            EditorUI.Layout(joinLan, 150, 76, 0);
-
             // Online platform card (Steam, Epic): sits where the join-code card is and replaces it while a platform runs
             // multiplayer. The last row joins any lobby by its code (every online lobby has one, whatever platform made it).
             var platform = EditorUI.Panel(screen, "PlatformCard");
-            platform.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(-410, -40), new Vector2(780, 540));
+            platform.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0, -40), new Vector2(MultiplayerScreen.CardWidth, 540));
             EditorUI.VLayout(platform, 12, EditorUI.Pad(36, 30), TextAnchor.UpperCenter, true, true, true, false);
             var platformTitle = EditorUI.Text(platform.transform, "Title", "-", 38, UIPalette.Teal, TextAlignmentOptions.MidlineLeft, true, true, false);
             EditorUI.Layout(platformTitle, -1, 48);
@@ -459,16 +437,11 @@ namespace DeckParty.EditorTools
             view.codeInput = codeInput;
             view.joinOnlineButton = joinOnline;
             view.onlineNote = onlineNote;
-            view.ipInput = ipInput;
-            view.portInput = portInput;
-            view.hostLanButton = hostLan;
-            view.joinLanButton = joinLan;
-            view.lanNote = lanNote;
             view.statusLabel = status;
             view.backButton = back;
             view.nameRow = nameRow.gameObject;
             view.onlineCard = online.gameObject;
-            view.lanCard = lan.gameObject;
+            view.lanCard = null;
             view.platformCard = platform.gameObject;
             view.platformTitle = platformTitle;
             view.platformNote = platformNote;
@@ -768,7 +741,8 @@ namespace DeckParty.EditorTools
             EditorUI.VLayout(displayPanel, 10, EditorUI.Pad(44, 30), TextAnchor.UpperCenter, true, true, true, false);
             var displayHeader = EditorUI.Text(displayPanel.transform, "Header", "settings.display", 30, UIPalette.Gold, TextAlignmentOptions.MidlineLeft, true, true, false);
             EditorUI.Layout(displayHeader, -1, 40);
-            var display = SceneCommon.DisplayBlock(displayPanel.transform);
+            // Apply sits in this panel's bottom-right corner (2026-11-21).
+            var display = SceneCommon.DisplayBlock(displayPanel.transform, displayPanel.rectTransform);
 
             var back = SceneCommon.BackButton(screen);
 

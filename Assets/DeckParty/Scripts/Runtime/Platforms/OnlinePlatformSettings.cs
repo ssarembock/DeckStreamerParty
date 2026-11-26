@@ -23,7 +23,7 @@ namespace DeckParty.Platforms
                  "always do: one PC runs one Steam account, so a second player on the same PC can't be a second Steam user.")]
         public bool editorUsesDefault;
 
-        [Tooltip("Keep the Direct IP / LAN card on the Multiplayer screen when a platform is active.")]
+        [Tooltip("Unused since 2026-11-21: the Multiplayer screen no longer has a Direct IP / LAN card. Kept so saved settings still load.")]
         public bool keepDirectIp = true;
 
         [Tooltip("Steam and Epic lobbies also get a short join code (a Unity Relay code) that anyone can type in to join, from any " +

@@ -1547,7 +1547,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416593483087872
-    m_Localized: Mostrar registro de actividad
+    m_Localized: "Mostrar registro de actividad (partidas en l\xEDnea)"
     m_Metadata:
       m_Items: []
   - m_Id: 416593483087873
@@ -2985,11 +2985,108 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526837347409922
     m_Localized: "Todo el chat punt\xFAa en el acto (unos {values}) y el stream sigue.
-      Luego {viewer} se jubila y deja tu audiencia para siempre: {chance}% de probabilidad."
+      Luego {viewer} se jubila, deja tu audiencia para siempre y se lleva su lugar
+      (cupo -1 para siempre): {chance}% de probabilidad."
     m_Metadata:
       m_Items: []
   - m_Id: 6526837347409923
     m_Localized: Jubilar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6901322449772544
+    m_Localized: "{viewer} se desconect\xF3 para siempre y se llev\xF3 su lugar:
+      cupo -1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6901322604961792
+    m_Localized: '{viewer} se fue para siempre (cupo -1)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6908314027384832
+    m_Localized: "Todo el chat punt\xFAa en el acto (unos {values}) y el stream sigue.
+      Luego {viewer} y todas sus copias en el chat ({count} en total) se jubilan,
+      dejan tu audiencia para siempre y se llevan sus lugares (cupo -{count} para
+      siempre): {chance}% de probabilidad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884088733696
+    m_Localized: Filtrar la tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871040
+    m_Localized: Muestra solo un tipo de espectador. Haz clic para elegir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871041
+    m_Localized: Todos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871042
+    m_Localized: Riesgo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871043
+    m_Localized: Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871044
+    m_Localized: Trofeos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871045
+    m_Localized: '{count} en esta tienda'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871046
+    m_Localized: Todos los espectadores de la tienda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871047
+    m_Localized: Espectadores que traen {icon:risk}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871048
+    m_Localized: Espectadores que anulan {icon:risk}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871049
+    m_Localized: Espectadores Trofeo {icon:plays}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871050
+    m_Localized: Espectadores de la comunidad {community}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871051
+    m_Localized: "Ning\xFAn espectador de esta tienda coincide con {filter}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884143259648
+    m_Localized: Salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453952
+    m_Localized: "Los \xFAltimos en entrar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453953
+    m_Localized: "Tumb\xF3 el servidor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453954
+    m_Localized: Trajo a un espectador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453955
+    m_Localized: Trajo a {count} espectadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453956
+    m_Localized: "Lleg\xF3 con {viewer}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453957
+    m_Localized: De la fila
     m_Metadata:
       m_Items: []
   references:

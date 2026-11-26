@@ -111,6 +111,8 @@ namespace DeckParty.UI
             public bool Restored;
             public int BotsSent;
             public readonly List<GuestType> Retired = new List<GuestType>();
+            /// <summary>Whether each retired Boomer took a Sub Cap seat with it (since 2026-11-19), in the order of <see cref="Retired"/>.</summary>
+            public readonly List<bool> RetiredSeats = new List<bool>();
             public readonly List<GuestType> Heirs = new List<GuestType>();
             /// <summary>The Cash each heir inherited (Millennials: +1 to +3 since 2026-11-18), in the order of <see cref="Heirs"/>.</summary>
             public readonly List<int> HeirAmounts = new List<int>();
@@ -219,7 +221,11 @@ namespace DeckParty.UI
                             if (r.Stream != null && !r.Stream.Done) r.Stream.BotsSent += e.A;
                             break;
                         case GameEventType.BoomerRetired:
-                            if (r.Stream != null && !r.Stream.Done) r.Stream.Retired.Add(e.Guest);
+                            if (r.Stream != null && !r.Stream.Done)
+                            {
+                                r.Stream.Retired.Add(e.Guest);
+                                r.Stream.RetiredSeats.Add(e.A > 0);
+                            }
                             break;
                         case GameEventType.Inheritance:
                             if (r.Stream != null && !r.Stream.Done)
@@ -368,6 +374,8 @@ namespace DeckParty.UI
             }
             if (RecapOpen || m_Scoring || ModalDialog.IsOpen || picker.IsOpen || pauseMenu.IsOpen || rolodex.IsOpen) return;
             if (outcomeSplash != null && outcomeSplash.IsShowing) return;
+            // Server Down: the card with the last viewers in comes first (it waits for the crash screen itself).
+            if (serverDown != null && serverDown.IsShowing) return;
             if (roundSummary != null && roundSummary.IsOpen) return;
             var next = m_PendingRecaps[0];
             if (Time.unscaledTime < next.OpenAt) return;
@@ -492,8 +500,13 @@ namespace DeckParty.UI
             if (stream.StreakBonus > 0) sb.Append(Loc.Get("recap.streak", "count", stream.StreakBonus)).Append('\n');
             if (stream.Restored) sb.Append(GameIcons.Tag(Community.HypeMen)).Append(' ').Append(Loc.Get("game.server_restored")).Append('\n');
             if (stream.BotsSent > 0) sb.Append(GameIcons.Tag(Community.Bots)).Append(' ').Append(Loc.Get("recap.bots_sent", "count", stream.BotsSent)).Append('\n');
-            foreach (var boomer in stream.Retired)
-                sb.Append(GameIcons.Tag(Community.Boomer)).Append(' ').Append(Loc.Get("recap.boomer_retired", "viewer", GuestVisuals.NameTag(boomer))).Append('\n');
+            for (int b = 0; b < stream.Retired.Count; b++)
+            {
+                // Since 2026-11-19 a retiring Boomer takes its seat (Sub Cap -1).
+                bool seat = b < stream.RetiredSeats.Count && stream.RetiredSeats[b];
+                sb.Append(GameIcons.Tag(Community.Boomer)).Append(' ')
+                    .Append(Loc.Get(seat ? "recap.boomer_retired_seat" : "recap.boomer_retired", "viewer", GuestVisuals.NameTag(stream.Retired[b]))).Append('\n');
+            }
             for (int h = 0; h < stream.Heirs.Count; h++)
             {
                 int amount = h < stream.HeirAmounts.Count ? stream.HeirAmounts[h] : Communities.InheritanceCash;

@@ -10,8 +10,9 @@ namespace DeckParty.UI
     /// <summary>
     /// Host or join a game. With an online platform running (Steam, Epic), the platform card replaces the join-code card:
     /// host a lobby (friends only, public or invite only), Quick Match, Find Games, or join any lobby by its code (every
-    /// online lobby has one, whatever platform made it). Otherwise online play uses Unity Relay join codes. Direct IP / LAN
-    /// is always there (unless the platform settings hide it). While Epic is still signing in, the platform card says so.
+    /// online lobby has one, whatever platform made it). Otherwise online play uses Unity Relay join codes. The one card sits
+    /// in the middle of the screen: the Direct IP / LAN card was removed on 2026-11-21. While Epic is still signing in, the
+    /// platform card says so.
     /// </summary>
     public sealed class MultiplayerScreen : UIScreen
     {
@@ -20,11 +21,6 @@ namespace DeckParty.UI
         [SerializeField] internal TMP_InputField codeInput;
         [SerializeField] internal Button joinOnlineButton;
         [SerializeField] internal TMP_Text onlineNote;
-        [SerializeField] internal TMP_InputField ipInput;
-        [SerializeField] internal TMP_InputField portInput;
-        [SerializeField] internal Button hostLanButton;
-        [SerializeField] internal Button joinLanButton;
-        [SerializeField] internal TMP_Text lanNote;
         [SerializeField] internal TMP_Text statusLabel;
         [SerializeField] internal Button backButton;
 
@@ -33,6 +29,7 @@ namespace DeckParty.UI
         [SerializeField] internal GameObject nameRow;
         [Tooltip("The Unity Relay join-code card (hidden while a platform runs multiplayer).")]
         [SerializeField] internal GameObject onlineCard;
+        [Tooltip("Scenes built before 2026-11-21 only: the Direct IP / LAN card (always hidden now; the join-code card takes the middle).")]
         [SerializeField] internal GameObject lanCard;
         [SerializeField] internal GameObject platformCard;
         [SerializeField] internal TMP_Text platformTitle;
@@ -51,20 +48,36 @@ namespace DeckParty.UI
 
         static readonly LobbyVisibility[] s_Visibilities = { LobbyVisibility.FriendsOnly, LobbyVisibility.Public, LobbyVisibility.InviteOnly };
 
+        /// <summary>Width of the one card on screen (the join-code card, or the Steam / Epic card in its place).</summary>
+        public const float CardWidth = 1100f;
+
         MainMenuController m_Menu;
         bool m_Busy;
-        Vector2 m_PlatformCardHome;
-        bool m_HomeKnown;
 
         public void Init(MainMenuController menu) => m_Menu = menu;
+
+        /// <summary>
+        /// The join-code card and the platform card share the middle of the screen (2026-11-21: the LAN card that sat on the
+        /// right is gone). Scenes built before had them on the left half: this centres and widens them.
+        /// </summary>
+        void CenterCards()
+        {
+            if (lanCard != null) lanCard.SetActive(false);
+            foreach (var card in new[] { onlineCard, platformCard })
+            {
+                if (card == null) continue;
+                var rect = (RectTransform)card.transform;
+                rect.anchoredPosition = new Vector2(0f, rect.anchoredPosition.y);
+                if (rect.sizeDelta.x < CardWidth) rect.sizeDelta = new Vector2(CardWidth, rect.sizeDelta.y);
+            }
+        }
 
         void Awake()
         {
             hostOnlineButton.onClick.AddListener(HostOnline);
             joinOnlineButton.onClick.AddListener(JoinOnline);
-            hostLanButton.onClick.AddListener(HostLan);
-            joinLanButton.onClick.AddListener(JoinLan);
             backButton.onClick.AddListener(Back);
+            CenterCards();
             nameInput.onEndEdit.AddListener(value => AppSettings.PlayerName = value);
             codeInput.onSubmit.AddListener(_ => JoinOnline());
 
@@ -94,13 +107,10 @@ namespace DeckParty.UI
             nameInput.text = AppSettings.PlayerName;
             codeInput.text = AppSettings.LastJoinCode;
             if (platformCodeInput != null) platformCodeInput.text = AppSettings.LastJoinCode;
-            ipInput.text = AppSettings.LastIp;
-            portInput.text = AppSettings.LastPort.ToString();
 
             // Steam may have been started since the game launched: try the platform again before drawing.
             OnlinePlatforms.RetryIfNeeded();
             ApplyPlatform();
-            lanNote.text = Loc.Get("mp.lan_note", "address", $"<color=#3DDBD9>{NetworkService.GetLocalIPv4()}</color>");
 
             DeckPartyNetSession.Spawned += OnSessionSpawned;
             NetworkService.Instance.SessionEnded += OnSessionEnded;
@@ -140,21 +150,9 @@ namespace DeckParty.UI
 
             if (platformCard != null) platformCard.SetActive(usePlatform || (blocked && platformCard != null));
             if (onlineCard != null) onlineCard.SetActive(!usePlatform && !blocked);
-            bool showLan = !usePlatform || settings.keepDirectIp;
-            if (lanCard != null) lanCard.SetActive(showLan);
+            // No Direct IP / LAN card any more (2026-11-21): scenes built before keep theirs hidden.
+            if (lanCard != null) lanCard.SetActive(false);
             if (nameRow != null) nameRow.SetActive(!(usePlatform && OnlinePlatforms.UsePlatformNames));
-
-            // Alone on the screen, the platform card moves to the middle.
-            if (platformCard != null)
-            {
-                var rect = (RectTransform)platformCard.transform;
-                if (!m_HomeKnown)
-                {
-                    m_PlatformCardHome = rect.anchoredPosition;
-                    m_HomeKnown = true;
-                }
-                rect.anchoredPosition = showLan ? m_PlatformCardHome : new Vector2(0f, m_PlatformCardHome.y);
-            }
 
             if (usePlatform && platform == null)
             {
@@ -243,8 +241,6 @@ namespace DeckParty.UI
             m_Busy = busy;
             hostOnlineButton.interactable = !busy && NetworkService.RelaySupported;
             joinOnlineButton.interactable = !busy && NetworkService.RelaySupported;
-            hostLanButton.interactable = !busy;
-            joinLanButton.interactable = !busy;
             bool platform = OnlinePlatforms.Active;
             if (hostPlatformButton != null) hostPlatformButton.interactable = !busy && platform;
             if (quickMatchButton != null) quickMatchButton.interactable = !busy && platform;
@@ -259,14 +255,6 @@ namespace DeckParty.UI
         {
             AppSettings.PlayerName = nameInput.text;
             return AppSettings.PlayerName;
-        }
-
-        ushort Port()
-        {
-            if (!ushort.TryParse(portInput.text, out var port) || port == 0) port = NetworkService.DefaultPort;
-            AppSettings.LastPort = port;
-            portInput.text = port.ToString();
-            return port;
         }
 
         // ------------------------------------------------------------------ online platform (Steam, Epic)
@@ -329,7 +317,7 @@ namespace DeckParty.UI
             SetStatus(Loc.Get("platform.connecting"), false);
         }
 
-        // ------------------------------------------------------------------ Unity Relay and Direct IP
+        // ------------------------------------------------------------------ Unity Relay
 
         async void HostOnline()
         {
@@ -368,27 +356,6 @@ namespace DeckParty.UI
                 return;
             }
             SetStatus(Loc.Get(NetworkService.Instance.Mode == ConnectionMode.Platform ? "platform.connecting" : "mp.connected_relay"), false);
-        }
-
-        void HostLan()
-        {
-            if (m_Busy) return;
-            var result = NetworkService.Instance.HostDirect(PlayerName(), Port());
-            if (!result.Ok) SetStatus(result.Error, true);
-        }
-
-        void JoinLan()
-        {
-            if (m_Busy) return;
-            AppSettings.LastIp = ipInput.text.Trim();
-            var port = Port();
-            var result = NetworkService.Instance.JoinDirect(AppSettings.LastIp, port, PlayerName());
-            if (!result.Ok)
-            {
-                SetStatus(result.Error, true);
-                return;
-            }
-            SetBusy(true, Loc.Get("mp.connecting", "address", $"{AppSettings.LastIp}:{port}"));
         }
 
         void OnSessionSpawned(DeckPartyNetSession session)

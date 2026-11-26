@@ -1,6 +1,6 @@
 # Audience Capture: Streamers, Viewers and Communities
 
-**Current rules (18 November 2026).** Everything below is what the game does today, including the card edits of 16
+**Current rules (19 November 2026).** Everything below is what the game does today, including the card edits of 16
 November (Mods and the new Gatekeepers, Hype Men spare seats, Boomer levels, the Boomer Troll and the two
 Isolationists, and Loyal Fan and Fish in every shop) and of 18 November (the **Lurkers** community and five **risky
 variants**, section 3.4), two new streamers that start **locked** (Kai Sonnet and Train Wrex, section 2), and the
@@ -10,7 +10,9 @@ seats a player in a team, Remove a Viewer now 5 Influence then 5 more each time)
 player in a team, Endless 20 streams) and the **community updates** (every Boomer has the action **Early Retirement**,
 Boomers and Millennials score up to 2 points, Core Fanbase up to 5, Boomers with an action of their own left the
 Boomers, and a new Boomer, the **Legacy Media Mogul**), and the later small changes (removed and retired
-viewers are out of the game and don't go back to the shop, and Staff also pays +1 Cash per point). The
+viewers are out of the game and don't go back to the shop, and Staff also pays +1 Cash per point). On 19 November every Boomer got 4 Cash dearer and Clippo The
+Clanker became a Boomer; a retiring Boomer now takes its seat with it (Sub Cap -1 for good), and so does every copy of
+the same card in chat; MrShark's active costs 5, 10, 15, 20... The
 communities are the built-in ones: the Game Database takes them once after the next
 Setup, and your edits there rule after that.
 
@@ -148,7 +150,8 @@ Kai Sonnet and Train Wrex start locked; every other streamer starts unlocked.
 
 ### MrShark · `MrShark`
 - **Title:** The Giveaway King · **Platform:** Cough
-- **Power: $10,000 Giveaway** (active, next stream). Costs 3 Influence (+1 per use), cooldown 2.
+- **Power: $10,000 Giveaway** (active, next stream). Costs 5 Influence, then 5 more per use (5, 10, 15, 20...; since 19
+  November, it was 3, +1), cooldown 2.
 - **Rule:** in your next stream, every viewer earns +1 Cash.
 - **Quote:** "Last viewer to leave chat wins!"
 
@@ -275,10 +278,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** Going Live, Clickbait Roulette
 
 #### Boomer Troll · `BoomerTroll`
-- **Cost** 9 · **Scores** +3 Cash, +2 Influence · **Risk** 1
+- **Cost** 13 (9 until 19 November) · **Scores** +3 Cash, +2 Influence · **Risk** 1
 - **Effect:** lots of Cash, but trouble follows. (New on 16 November.)
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Troll Army, Boomers
 - **Sets:** Clickbait Roulette, Brand Deal Wishlist
@@ -302,10 +305,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** Clickbait Roulette, Monetization Meeting
 
 #### Paid Sponsorship · `PaidSponsorship`
-- **Cost** 10 · **Scores** +4 Cash · **Risk** 1
+- **Cost** 14 (10 until 19 November) · **Scores** +4 Cash · **Risk** 1
 - **Effect:** pays very well, but the sponsor brings Risk.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Boomers
 - **Sets:** Going Live, Brand Deal Wishlist (since 18 November), Monetization Meeting
@@ -318,18 +321,18 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - Called **Gatekeeper** until 16 November (it keeps that card's art); the Gatekeepers are now a community.
 
 #### Billionaire Isolationist · `BillionaireIsolationist`
-- **Cost** 6 · **Scores** +1 Cash
+- **Cost** 10 (6 until 19 November) · **Scores** +1 Cash
 - **Effect · You Shall Not Watch!:** +1 Cash for every empty seat in chat when scored. (New on 16 November.)
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Core Fanbase, Boomers, Lurkers
 - **Sets:** Monetization Meeting, Algorithm Magic
 
 #### Mildly Risky Collaborator · `MildlyRiskyCollaborator`
-- **Cost** 5 · **Scores** +3 Cash, +2 Influence · **Risk** 1
+- **Cost** 9 (5 until 19 November) · **Scores** +3 Cash, +2 Influence · **Risk** 1
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Boomers
 - **Sets:** Going Live, Brand Deal Wishlist, Monetization Meeting (since 18 November)
@@ -466,10 +469,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** Clickbait Roulette, Monetization Meeting
 
 #### Master of Currency · `MasterOfCurrency`
-- **Cost** 8 · **Scores** +1 Influence
+- **Cost** 12 (8 until 19 November) · **Scores** +1 Influence
 - **Effect · Chaos Ladder:** +2 Influence for every viewer in chat who carries Risk (cancelled Risk still counts).
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Troll Army, Boomers
 - **Sets:** Clickbait Roulette
@@ -507,10 +510,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** Brand Deal Wishlist, Algorithm Magic
 
 #### Executive PR · `ExecutivePr`
-- **Cost** 11 · **Scores** +1 Cash, −1 Influence
+- **Cost** 15 (11 until 19 November) · **Scores** +1 Cash, −1 Influence
 - **Effect · No Bad Press:** +2 Cash for every viewer in chat who carries Risk (cancelled Risk still counts).
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Staff, Boomers
 - **Sets:** Brand Deal Wishlist
@@ -523,11 +526,11 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** Clickbait Roulette
 
 #### Legacy Media Mogul · `LegacyMediaMogul` (NEW 18 November)
-- **Cost** 12 · **Scores** +4 Cash, +3 Influence
+- **Cost** 16 (12 until 19 November) · **Scores** +4 Cash, +3 Influence
 - **Effect:** bought a channel to stay relevant. No extra effect: its numbers are the point, and its Early Retirement
   cashes them out twice.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Boomers
 - **Sets:** none yet (Open Lobby, Random Mix)
@@ -538,10 +541,10 @@ Four of these in one stream that gets scored wins the season. There's no copy li
 them.
 
 #### Big Boomer · `BigBoomer`
-- **Cost** 25 · **Scores** +1 Influence · **Risk** 1
+- **Cost** 29 (25 until 19 November) · **Scores** +1 Influence · **Risk** 1
 - **Effect · Opinion Express:** adds 1 Risk.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Boomers
 - **Sets:** Brand Deal Wishlist
@@ -549,7 +552,10 @@ them.
 #### Clippo The Clanker · `ClippoTheClanker`
 - **Cost** 25 · **Scores** −2 Cash, −1 Influence
 - **Effect · Market Collapse:** costs 1 Influence and 2 Cash when scored.
-- **Communities:** Staff
+- **Action · Early Retirement** (a Boomer since 19 November): the whole chat scores right now and the
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
+  Boomers point, 25% at 2.
+- **Communities:** Staff, Boomers (Boomers since 19 November)
 - **Sets:** Monetization Meeting
 
 #### Bigger Star · `BiggerStar`
@@ -577,10 +583,10 @@ them.
 - **Sets:** Algorithm Magic
 
 #### Mainstream Celebrity · `MainstreamCelebrity`
-- **Cost** 50 · **Scores** +4 Cash, +1 Influence
+- **Cost** 54 (50 until 19 November) · **Scores** +4 Cash, +1 Influence
 - **Effect · Mass Appeal:** no extra effect.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Boomers
 - **Sets:** Clickbait Roulette
@@ -607,10 +613,10 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 
 #### Bunker Billionaire · `BunkerBillionaire`
 - **Variant of** Billionaire Isolationist
-- **Cost** 3 · **Scores** +1 Cash · **Risk** 1
+- **Cost** 7 (3 until 19 November) · **Scores** +1 Cash · **Risk** 1
 - **Effect · Doomsday Bunker:** +1 Cash for every empty seat in chat when scored.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer retires (leaves your Audience for good), always alone, 50% of the time at 1
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
   Boomers point, 25% at 2.
 - **Communities:** Core Fanbase, Boomers, Lurkers
 - **Sets:** none (Open Lobby, Random Mix)
@@ -684,6 +690,14 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **Retirement:** then the Boomer **retires: it leaves your Audience for good**. The points lower the chance: **100%**
   at 0 points (one Boomer in chat), **50%** at 1 (two different Boomers), **25%** at 2. A Boomer that stays has used
   its action for this stream. The game asks before it happens, with the numbers.
+- **Its seat goes too (19 November):** a Boomer that retires takes its seat with it. Its owner's Sub Cap drops by 1 for
+  good (never below 1), so it leaves no empty seat for another viewer. A Boomer that stays keeps its seat. Buying the
+  seat back is a normal Sub Cap upgrade at the next price.
+- **Every copy goes (19 November):** when the Boomer retires, every other copy of the **exact same card** in chat retires
+  with it, each taking its seat (Sub Cap -1 each) and each leaving a Millennial an inheritance. Other Boomers stay, and
+  so does a risky variant of the card (it's a different card). The chat still scores only once, and one roll decides for
+  all of them. In a team, copies on both sides go, each seat from its own side. Copies in the queue or not drawn this
+  stream stay in your Audience.
 - **Cap:** 2 points (3 different Boomers in chat).
 - **Gone:** the levels (2 and 4 Boomers), the shop discount on Sub Cap upgrades and the streamer's active, and the 10%
   chance to retire after every scored stream.
@@ -691,8 +705,9 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   November: Billionaire Benefactor joined the Core Fanbase (it would have had no community), and Platform Owner stayed a
   Mod (a Trophy viewer left with no community wouldn't have joined the Core Fanbase). A card you make a Boomer in the
   Game Database gets Early Retirement if it has no action of its own.
-- **Members (10):** Paid Sponsorship, Mildly Risky Collaborator, Billionaire Isolationist, Master of Currency,
-  Executive PR, Boomer Troll, Legacy Media Mogul (new), Big Boomer, Mainstream Celebrity, Bunker Billionaire.
+- **Members (11):** Paid Sponsorship, Mildly Risky Collaborator, Billionaire Isolationist, Master of Currency,
+  Executive PR, Boomer Troll, Legacy Media Mogul (new), Big Boomer, Clippo The Clanker (since 19 November),
+  Mainstream Celebrity, Bunker Billionaire.
 
 ### Millennials · `Millennial`
 - **Rule:** each time a Boomer retires, a random Millennial you own **permanently earns +1 Cash**, **+1 more per point**

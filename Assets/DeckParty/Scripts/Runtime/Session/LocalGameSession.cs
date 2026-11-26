@@ -30,6 +30,8 @@ namespace DeckParty
         }
 
         public bool IsMultiplayer => false;
+        /// <summary>The season is autosaved (single player and Endless; not Versus the AI or Couch Competitive).</summary>
+        public bool Persists => m_Persist;
         /// <summary>The season being played: yours, or in couch play the season of whoever's turn it is.</summary>
         public PlayerState State => IsCouch ? m_Seats[ActiveSeat] : m_Solo;
 

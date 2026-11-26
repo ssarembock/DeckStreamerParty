@@ -114,6 +114,8 @@ namespace DeckParty
         IconModeOnlineCompetitive = 68,
         IconModeOnlineCoop = 69,
         IconModeCouch = 70,
+        /// <summary>The shop filter button (2026-11-21): the funnel on the button above the viewer cards and on its All option.</summary>
+        IconFilter = 71,
     }
 
     [Serializable]

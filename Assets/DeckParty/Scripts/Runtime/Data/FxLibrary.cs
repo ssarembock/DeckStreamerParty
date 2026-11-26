@@ -111,7 +111,7 @@ namespace DeckParty
         public bool audioJuice = true;
         [Tooltip("N12: hover ticks rise in pitch across a row of cards.")]
         public bool musicalHover = true;
-        [Tooltip("N13: comic stamps (BONK!, NOPE., U MAD?).")]
+        [Tooltip("N13: comic stamps (BONK!, NOPE., U MAD?). Unused since 2026-11-21: viewer actions no longer show text.")]
         public bool comicStamps = true;
         [Tooltip("N14: link lines between attached partners and along Nyan Cat chains.")]
         public bool linkLines = true;

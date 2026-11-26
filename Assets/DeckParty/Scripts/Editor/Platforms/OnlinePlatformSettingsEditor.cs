@@ -45,7 +45,7 @@ namespace DeckParty.EditorTools
             EditorGUILayout.Space(6);
             EditorGUILayout.PropertyField(serializedObject.FindProperty(nameof(OnlinePlatformSettings.fallbackToDefault)), new GUIContent("Fall Back to Default"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty(nameof(OnlinePlatformSettings.editorUsesDefault)), new GUIContent("Editor Uses Default"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty(nameof(OnlinePlatformSettings.keepDirectIp)), new GUIContent("Keep Direct IP / LAN"));
+            // Keep Direct IP / LAN: no longer shown (2026-11-21: the multiplayer screen has no LAN card).
             EditorGUILayout.PropertyField(serializedObject.FindProperty(nameof(OnlinePlatformSettings.crossPlatformCodes)), new GUIContent("Cross-Platform Join Codes"));
 
             EditorGUILayout.Space(8);

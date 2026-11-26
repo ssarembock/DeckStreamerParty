@@ -6,7 +6,11 @@ using UnityEngine.UI;
 
 namespace DeckParty.UI
 {
-    /// <summary>In-game menu: stream setup, display and language, volume, quick rules, quit / leave.</summary>
+    /// <summary>
+    /// In-game menu: audio and motion, display and language, Resume and Quit. Since 2026-11-21 there are no quick rules
+    /// (they're in How to Play), the Activity Log option only shows in online games (the log is multiplayer-only), and the
+    /// quit button only says "Save &amp; Quit" when the game is actually saved (single player and Endless).
+    /// </summary>
     public sealed class PauseMenuView : MonoBehaviour
     {
         [SerializeField] internal GameObject root;
@@ -18,6 +22,7 @@ namespace DeckParty.UI
         [SerializeField] internal Slider sfxSlider;
         [SerializeField] internal ToggleSwitch fastAnimationsToggle;
         [SerializeField] internal DisplaySettingsView display;
+        [Tooltip("Scenes built before 2026-11-21 only: the Quick Rules column (hidden now).")]
         [SerializeField] internal TMP_Text rulesText;
         [SerializeField] internal Button quitButton;
         [SerializeField] internal TMP_Text quitLabel;
@@ -28,8 +33,7 @@ namespace DeckParty.UI
 
         string m_VenueChoice;
         bool m_Multiplayer;
-        /// <summary>Trophies that win the season on screen (the quick rules say it): 4 in single player, 3 in competitive multiplayer.</summary>
-        int m_TrophiesToWin = Core.GameRules.DiamondsToWin;
+        bool m_Saved;
 
         public bool IsOpen => root.activeSelf;
 
@@ -44,6 +48,8 @@ namespace DeckParty.UI
             fastAnimationsToggle.Changed += v => AppSettings.FastAnimations = v;
             // Stream setups are no longer picked (2026-11-17): scenes built before still have the selector, hidden.
             if (venueSelector != null) venueSelector.gameObject.SetActive(false);
+            // The Quick Rules column is gone (2026-11-21): scenes built before hide it until the next Rebuild.
+            if (rulesText != null && rulesText.transform.parent != null) rulesText.transform.parent.gameObject.SetActive(false);
             Loc.Changed += OnLanguageChanged;
             root.SetActive(false);
         }
@@ -55,11 +61,13 @@ namespace DeckParty.UI
             if (IsOpen) Fill();
         }
 
-        public void Open(string venueChoice, bool multiplayer, int trophiesToWin = Core.GameRules.DiamondsToWin)
+        /// <param name="multiplayer">An online game (the menu says the game keeps running, and Quit leaves the match).</param>
+        /// <param name="saved">The game is autosaved (single player and Endless), so quitting keeps it to continue later.</param>
+        public void Open(string venueChoice, bool multiplayer, bool saved)
         {
-            m_TrophiesToWin = trophiesToWin;
             m_VenueChoice = venueChoice;
             m_Multiplayer = multiplayer;
+            m_Saved = saved && !multiplayer;
             Fill();
 
             masterSlider.SetValueWithoutNotify(AppSettings.MasterVolume);
@@ -69,16 +77,22 @@ namespace DeckParty.UI
 
             root.SetActive(true);
             root.transform.SetAsLastSibling();
-            if (display != null) display.Refresh();
+            if (display != null)
+            {
+                display.Refresh();
+                // The Activity log is a multiplayer panel: no option for it in single player.
+                display.SetActivityLogShown(multiplayer);
+            }
             UITween.PopIn(this, root.transform, 0.2f, 0f, 0.9f);
             OpenChanged?.Invoke(true);
         }
 
         void Fill()
         {
-            rulesText.text = RulesText.QuickFor(m_TrophiesToWin);
             titleLabel.text = m_Multiplayer ? Loc.Get("pause.title_mp") + $"  <size=60%><color=#B9AED6>{Loc.Get("pause.keeps_running")}</color></size>" : Loc.Get("pause.title");
-            quitLabel.text = Loc.Get(m_Multiplayer ? "pause.leave" : "pause.save_quit");
+            // Online: Leave Game. Saved games (single player, Endless): Save & Quit. Everything else (Couch Competitive,
+            // Versus the AI) isn't saved, so just Quit.
+            quitLabel.text = Loc.Get(m_Multiplayer ? "pause.leave" : m_Saved ? "pause.save_quit" : "pause.quit");
         }
 
         public void Close()

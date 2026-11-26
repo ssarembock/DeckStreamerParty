@@ -860,3 +860,277 @@ arrive. A seat may still pop or bump, but it should always end at the same size 
 - Applies to solo Endless and Co-op Endless. The price above the button, its tooltip and the Trophy tooltip all read the
   new price.
 - **Code:** `GameRules.EndlessStreamCost`, used by `PartyEngine.ExtraStreamCost`.
+
+## 15. Boomers cost 4 more Cash, and Clippo The Clanker is a Boomer (2026-11-19)
+
+### Do this first in Unity
+
+1. Let the scripts compile.
+2. Run **Deck Party > Setup > Build Everything** once. It saves Clippo's new community into the Game Database. (The game
+   already applies it when the database loads, so play works even before.) A Rebuild isn't needed.
+3. Multiplayer needs every player on this build (protocol `deckparty-29`; the state format is still 17).
+
+### What changed
+
+- **Every Boomer costs 4 more Cash.** These are the Boomers in your Game Database:
+
+  | Viewer | Was | Now |
+  |---|---|---|
+  | Mildly Risky Collaborator | 5 | 9 |
+  | Billionaire Isolationist | 6 | 10 |
+  | Bunker Billionaire (risky variant) | 3 | 7 |
+  | Master of Currency | 8 | 12 |
+  | Boomer Troll | 9 | 13 |
+  | Paid Sponsorship | 10 | 14 |
+  | Executive PR | 11 | 15 |
+  | Legacy Media Mogul | 12 | 16 |
+  | Big Boomer (Trophy) | 25 | 29 |
+  | Mainstream Celebrity (Trophy) | 50 | 54 |
+
+- **Clippo The Clanker is a Boomer and costs 20** (it was 25).
+  - It keeps Staff.
+  - As a Boomer with no action of its own, it gets **Early Retirement**, like Big Boomer and Mainstream Celebrity.
+  - Monetization Meeting, the set it's in, now has four Boomers. The Boomers still top out at 2 points.
+
+### Where it is in code
+
+- **Prices:** `GuestCatalog` (each card's `GuestInfo`). The Bunker Billionaire stays 3 cheaper than the Billionaire
+  Isolationist (`10 - VariantDiscount`).
+- **Clippo's community:**
+  - `GuestCatalog.s_RosterCommunities` (Staff | Boomer).
+  - `GameDatabase.CommunityDefaultsRevision` 10 adds the Boomers to Clippo in your database once. Your other edits are kept.
+
+### Decisions I made (please check)
+
+1. **Clippo costs exactly 20**, not 20 + 4. You named its price outright.
+2. **Clippo stays in Staff.** It joined the Boomers; you didn't say to take it out of Staff.
+3. **Hide the Pain Harold** is also marked a Boomer, but it's put aside (not in the game), so its price is unchanged.
+4. **The prices are printed card prices**, not a rule that follows the community. A card you make a Boomer later in the
+   Game Database keeps its own price.
+
+## 16. Clippo The Clanker back to 25, and a retiring Boomer takes its seat (2026-11-19)
+
+### Do this first in Unity
+
+1. Let the scripts compile.
+2. Run **Deck Party > Setup > Build Everything** once to import the new strings. A Rebuild isn't needed.
+3. Multiplayer needs every player on this build (protocol `deckparty-30`; the state format is still 17).
+
+### What changed
+
+- **Clippo The Clanker costs 25 again.** It stays a Boomer (with Staff), so it keeps Early Retirement.
+- **A retiring Boomer takes its seat with it.** This is an extra penalty for using Early Retirement:
+  - When the Boomer retires, its owner's **Sub Cap drops by 1 for good**. The chat doesn't keep an empty seat where the
+    Boomer was, so no other viewer can take it.
+  - In a team, the seat comes off the Boomer owner's side.
+  - Buying the seat back is a normal Sub Cap upgrade at the next price (the upgrade count doesn't go down).
+  - The Sub Cap never drops below 1. At 1, the Boomer leaves its seat empty as before.
+  - **A Boomer that stays** (the 50% / 25% chance with more Boomers in chat) keeps its seat. Nothing is lost.
+- **Text:** the confirm dialog, the action's tooltip, the Boomers' description and the rules now say the seat goes too.
+  When it does, the toast, the log and the stream summary say "Sub Cap -1".
+
+### Where it is in code
+
+- **The rule:** `PartyEngine.RetireBoomer`.
+  - It takes the seat with `AddSeats(s, side, -1)` *before* the Boomer leaves. Otherwise the freed seat would go to a
+    viewer waiting in a Hype Men spare seat.
+  - The `BoomerRetired` event's A is the seats lost (1, or 0 at the minimum).
+- **Spare seats:** a Boomer can sit in a Hype Men spare seat (a Hype Man brought it in). When it retires, the newest
+  viewer past the smaller Sub Cap moves into the freed spare seat (`PartyEngine.OverflowToSpareSeats`). The chat still
+  ends up one seat smaller.
+- **Three-Hour Episode:** its extra seat still comes off at the end of the stream. The lost seat stays lost.
+- **Versus the AI:** the AI no longer uses Early Retirement once its Sub Cap is down to the starting 6
+  (`SimpleAI.WastesEarlyRetirement`), so it doesn't shrink its own chat below where it started.
+- **Strings:**
+  - New: `game.boomer_retired_seat`, `log.boomer_retired_seat`, `recap.boomer_retired_seat`.
+  - Reworded: `ability.EarlyRetirement.desc`, `community.Boomer.desc`, `confirm.early_retirement_body`, and the Boomers
+    line in `rules.communities.body`.
+
+### Decisions I made (please check)
+
+1. **Only a Boomer that actually retires loses the seat.** One that stays (50% / 25%) is still sitting in it, so taking
+   the seat away would leave the chat over its Sub Cap. Say if every use should cost a seat anyway. That would have to
+   wait until the Boomer leaves, or shrink the Sub Cap with an empty seat elsewhere.
+2. **The Sub Cap's minimum is 1**, the same floor the game already uses for Sub Cap changes.
+3. **The AI's guard** (see "Versus the AI" above) is new. Remove it if you'd rather the AI play riskier.
+
+## 17. Early Retirement retires every copy of the card, MrShark's active costs 5, 10, 15... (2026-11-19)
+
+### Do this first in Unity
+
+1. Let the scripts compile.
+2. Run **Deck Party > Setup > Build Everything** once to import the new strings. A Rebuild isn't needed.
+3. Multiplayer needs every player on this build (protocol `deckparty-31`; the state format is still 17).
+
+### What changed
+
+- **Early Retirement retires every copy of that exact card in chat.**
+  - Example: Clippo The Clanker uses it. If it retires, every Clippo The Clanker in chat retires with it. Other
+    Boomers stay.
+  - **The chat scores only once**, for the one action, however many copies retire.
+  - **One roll decides for all of them**, at the usual chance (always alone, 50% / 25% with more different Boomers).
+    If the roll keeps the Boomer, nobody leaves.
+  - **Each copy that retires**:
+    - leaves your Audience and the game for good;
+    - takes its seat (Sub Cap -1 each);
+    - leaves a random Millennial an inheritance.
+  - **What stays:**
+    - a risky variant (Bunker Billionaire is a different card from Billionaire Isolationist);
+    - copies in the queue or not drawn this stream.
+  - **In a team:** copies on both sides of the chat retire, each seat coming off its own side.
+  - The confirm dialog says how many copies will go ("{count} in all", Sub Cap -{count}) when there's more than one.
+- **MrShark's $10,000 Giveaway costs 5 Influence, then 5 more per use** (5, 10, 15, 20...). It was 3, then +1.
+
+### Where it is in code
+
+- **The rule:**
+  - `PartyEngine.EarlyRetirement` scores once, rolls once, then runs `RetireBoomer` for each viewer in
+    `PartyEngine.EarlyRetirementGroup`.
+  - `EarlyRetirementGroup` = the acting Boomer, then the other copies of its exact type in chat, in joining order.
+- **The dialog:** `GameController.ConfirmEarlyRetirement` uses `confirm.early_retirement_body_many` when the group is
+  bigger than one.
+- **Versus the AI:** it counts every seat the group could cost on its side before using the action.
+- **MrShark:** `StreamerCatalog` (influence 5, influenceStep 5).
+- **Strings:**
+  - New: `confirm.early_retirement_body_many`.
+  - Reworded: `ability.EarlyRetirement.desc`, `community.Boomer.desc`, and the Boomers line in `rules.communities.body`.
+
+### Decisions I made (please check)
+
+1. **"In the stream" means in chat.** Copies in the queue or not drawn this stream stay in your Audience. Say if every
+   copy you own should go too.
+2. **The retire chance still applies**, with one roll for the whole group. Say if the copies should retire every time.
+3. **Scoring comes first, then the copies leave**, as before. So the retiring copies score in that one scoring.
+4. **Every retiring copy leaves an inheritance.** The Millennials' rule is "each time a Boomer retires". Say if it should
+   be one inheritance per action.
+5. **Teams:** your teammate's copies in chat retire too. They're the same card in the same stream.
+
+## 18. Bug fixes and minor changes: shop filter, menus, Server Down card (2026-11-21)
+
+### Do this first in Unity
+
+1. Let the scripts compile.
+2. Run **Deck Party > Setup > Rebuild Scenes and UI Prefabs**. It:
+   - builds the new in-game menu and moves **Apply** in both settings menus;
+   - takes the LAN card off the multiplayer screen;
+   - adds the shop filter's band and the Server Down card to the Game scene;
+   - creates the funnel placeholder (`icon_filter`) and fills the new UI Skin slot **Shop filter icon**;
+   - imports the strings.
+3. Without a Rebuild, most of it already works:
+   - the shop filter and the Server Down card make themselves at runtime;
+   - the multiplayer screen hides its LAN card and centres the other card;
+   - the old menu hides its Quick Rules column.
+
+   Only the new menu layout and Apply's new spot need the Rebuild.
+4. No protocol or save change: these are screen changes only.
+
+### Shop filter
+
+- **Where:** a button in a band above the viewer cards, under the toolbar.
+- **The button:** shows the filter in use (a funnel and **All** by default). Click it and a tray slides out to the right
+  with one button per filter:
+  - **All**;
+  - every community in the game (their icons);
+  - **Risk** (viewers that carry Risk), **Shield** (viewers that cancel Risk) and **Trophies**.
+- **Each filter button:**
+  - shows how many viewers in this shop it keeps;
+  - is greyed out when it keeps none;
+  - has a tooltip with its name and what it keeps.
+- **Picking one:** filters the cards at once, and the tray slides back into the button. The button then shows the
+  filter's icon and name, with an accent border.
+- **Closing without picking:** click the button again, or anywhere else. That click only closes the tray; it doesn't
+  buy a card underneath.
+- **If nothing matches:** the grid says "No viewers in this shop match {filter}."
+- **Skin:**
+  - The button's funnel is the new UI Skin slot **Shop filter icon** (`IconFilter`).
+  - Risk, Shield and Trophies use the same icons as the cards' badges.
+  - Colours follow the shop panel's Site Colours.
+- **Code:**
+  - `Runtime/UI/Game/ShopFilterView.cs` (the button and tray, built at runtime);
+  - `ShopFilter.cs` (what each filter keeps: the same facts as the card badges, and the communities from the Game Database);
+  - `PlanningView` (hides the tiles that don't match).
+
+### In-game menu: no Quick Rules, no Activity Log in single player
+
+- **The Quick Rules column is gone.** The menu is now two cards:
+  - **Audio**: the three volumes, Fast Animations, Screen Shake, Reduce Flashing and, in online games, Show Activity Log;
+  - **Display & Language**: language, window mode, resolution, and **Apply** in the card's bottom-right corner.
+- **The Activity log is online-only.**
+  - It never shows in single player or couch play, and the in-game menu shows its option only online.
+  - The main menu's Settings still has it, renamed **Show Activity Log (online games)**.
+- **Code:** `GameSceneBuilder.BuildPauseMenu` / `PauseCard`, `PauseMenuView`,
+  `DisplaySettingsView.SetActivityLogShown`, and `GameController.UpdateFeedVisibility`.
+- `RulesText.Quick` and the strings `rules.quick` and `pause.rules` were removed. The full rules are in How to Play.
+
+### Quit, not Save & Quit, when the game isn't saved
+
+- **What the quit button says now:**
+  - **Save & Quit to Menu** only for saved games: single player (the character sets) and Endless;
+  - **Quit** for Couch Competitive and Versus the AI, which were never saved;
+  - **Leave Game** online, as before.
+- **Code:**
+  - `LocalGameSession.Persists`, passed to `PauseMenuView.Open`;
+  - new string `pause.quit`.
+
+### Apply in the Settings menu
+
+- **Apply** sits in the bottom-right corner of the Display & Language panel, both in the main menu's Settings and in
+  the in-game menu. It used to sit beside Resolution, higher up.
+- **Size and gap:** `SceneCommon.ApplySize` and `ApplyMargin`.
+
+### No LAN on the multiplayer screen
+
+- The Direct IP / LAN card on the right is gone. The online card (join codes), or the Steam / Epic card in its place,
+  takes the middle of the screen, wider (`MultiplayerScreen.CardWidth`, 1100).
+- **What's kept:**
+  - The networking code for Direct IP stays (`NetworkService.HostDirect` / `JoinDirect`); only the screen changed.
+  - The Online Platform setting **Keep Direct IP / LAN** no longer shows (it has nothing left to keep).
+- The LAN strings (`mp.lan_*`, `mp.host_lan`, `mp.or_address`, `mp.ip_placeholder`, `mp.port_placeholder`,
+  `mp.connecting`) were removed.
+
+### Server Down: the last viewers in
+
+- When the server goes down, a card comes up once the crash screen has gone. It shows the **last four viewers who
+  came into chat**, as round chat avatars in joining order.
+- **The caption under each avatar** says how it got there:
+  - **From the queue**;
+  - **Brought in by** another viewer (a Hype Man);
+  - **Brought N viewers in**;
+  - **Crashed the server** for the one whose arrival did it, which also glows red.
+- **An arrow** joins a Hype Man to the viewer it brought in when they sit side by side.
+- **How long it stays:** about 5 seconds (click it to close it sooner). The stream summary waits for it.
+- **Code:**
+  - `Runtime/UI/Game/ServerDownView.cs`;
+  - `GameController.ShowLastViewersIn`, which rebuilds the chat's order from the last live snapshot plus the move's
+    arrivals. The server going down empties the chat in the same move.
+  - Who brought whom is recorded from each arrival during the stream (`m_ArrivalSource`).
+
+### No text when a viewer's action is used
+
+- The comic stamps are gone: words such as "BANNED!" or "BOTS BEGONE!" no longer pop up on a viewer when an action
+  hits it (usually a kick).
+- The pulse and shake effects stay.
+- **Code:** `SignatureFx`. The `stamp.*` strings and the FX Library switch are kept, unused.
+
+### Character set buttons
+
+- The set buttons show only each set's name and tagline.
+- Random Mix no longer adds "streak N"; the streak is still in the details on the right.
+- Open Lobby's tagline lost "(sandbox)" in all five languages.
+
+### Decisions I made (please check)
+
+1. **The filter shows every community in the game**, greyed out when no viewer in this shop belongs to it, rather
+   than hiding those. That way the row doesn't change from shop to shop.
+2. **The filter stays as you left it** between shops and when you watch another player's shop. It goes back to All
+   only with a new game.
+3. **The Activity log is gone from couch play too**, not only single player: it's a log of online play.
+4. **Online games keep "Leave Game"** (it leaves a match the others keep playing). You asked for "Quit" instead of
+   "Save and Quit"; Couch Competitive and Versus the AI now say Quit. Say if online should say Quit too.
+5. **The Server Down card waits for the crash screen** (they would cover each other), and the stream summary waits for
+   the card.
+6. **The LAN card is gone from the Co-Op screen as well**: Online Competitive and Online Co-Op share that screen.
+7. **Testing two players on one PC now uses join codes.** Multiplayer Play Mode used to connect over the LAN card
+   (`127.0.0.1`). It now needs **Host Online Game** and a join code, so an internet connection and the project linked
+   to Unity Cloud (INSTRUCTIONS.md, 11a and 11d). If you'd like LAN back for testing only, it can return in the Editor
+   and development builds, hidden from players.

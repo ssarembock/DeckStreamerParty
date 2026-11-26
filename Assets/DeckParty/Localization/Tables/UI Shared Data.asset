@@ -2867,6 +2867,98 @@ MonoBehaviour:
     m_Key: confirm.early_retirement
     m_Metadata:
       m_Items: []
+  - m_Id: 6901322449772544
+    m_Key: game.boomer_retired_seat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6901322604961792
+    m_Key: recap.boomer_retired_seat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6908314027384832
+    m_Key: confirm.early_retirement_body_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884088733696
+    m_Key: shop.filter_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871040
+    m_Key: shop.filter_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871041
+    m_Key: shop.filter_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871042
+    m_Key: shop.filter_risk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871043
+    m_Key: shop.filter_shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871044
+    m_Key: shop.filter_trophies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871045
+    m_Key: shop.filter_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871046
+    m_Key: shop.filter_all_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871047
+    m_Key: shop.filter_risk_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871048
+    m_Key: shop.filter_shield_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871049
+    m_Key: shop.filter_trophies_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871050
+    m_Key: shop.filter_community_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884134871051
+    m_Key: shop.filter_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884143259648
+    m_Key: pause.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453952
+    m_Key: server_down.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453953
+    m_Key: server_down.crashed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453954
+    m_Key: server_down.brought_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453955
+    m_Key: server_down.brought_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453956
+    m_Key: server_down.brought_by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7550884147453957
+    m_Key: server_down.from_queue
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
