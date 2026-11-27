@@ -633,14 +633,6 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.08627451, g: 0.05882353, b: 0.16078432, a: 1}
-  - id: GuestCard/Visual/Anim/Content/BonusBadge/Label
-    label: Anim > Bonus Badge > Label
-    group: Viewer cards
-    sample: +1
-    source: GuestCard prefab
-    missing: 0
-    overrideColor: 0
-    color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
   - id: GuestCard/Visual/Anim/Content/CountBadge/Label
     label: Anim > Count Badge > Label
     group: Viewer cards
@@ -721,14 +713,6 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.08627451, g: 0.05882353, b: 0.16078432, a: 1}
-  - id: ChatAvatar/Visual/Anim/Content/BonusBadge/Label
-    label: Anim > Bonus Badge > Label
-    group: Chat avatars
-    sample: +1
-    source: ChatAvatar prefab
-    missing: 0
-    overrideColor: 0
-    color: {r: 1, g: 1, b: 1, a: 1}
   - id: ChatAvatar/Visual/Anim/Content/Stats/Label
     label: Anim > Stats > Label
     group: Chat avatars
@@ -2149,7 +2133,7 @@ MonoBehaviour:
         use: 0
         colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
       pressedOpacity: 1
-    revision: 1
+    revision: 2
     costSize: 0
     costGap: -2
     costColour:
@@ -2188,9 +2172,16 @@ MonoBehaviour:
     soldOut:
       use: 0
       colour: {r: 0.86, g: 0.2, b: 0.24, a: 1}
+    cantBuyLook: 0
+    cantBuyTint:
+      use: 0
+      colour: {r: 0.58, g: 0.58, b: 0.62, a: 0.9}
     cantBuyVeil:
       use: 0
       colour: {r: 1, g: 1, b: 1, a: 0.62}
+    ownedCardTilt: 12
+    ownedCardPerspective: 2.4
+    ownedCardLift: 1.05
   pad:
     focusPadding: 10
     focusPulse: 0.04

@@ -122,7 +122,8 @@ namespace DeckParty.EditorTools
 
                 EditorGUILayout.LabelField("Shape", EditorStyles.boldLabel);
                 EditorGUILayout.PropertyField(look.FindPropertyRelative("shape"), new GUIContent("Background art",
-                    "A 9-slice sprite (set its borders in the Sprite Editor so the corners don't stretch). Empty: the built-in rounded rectangle."));
+                    "A 9-slice sprite (set its borders in the Sprite Editor so the corners don't stretch). Art with no 9-slice borders keeps its own " +
+                    "proportions: the button takes its shape at the button's height (unless you set a Width below). Empty: the built-in rounded rectangle."));
                 if (look.FindPropertyRelative("shape").objectReferenceValue != null)
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("shapeScale"), new GUIContent("Corner scale",
                         "Makes the 9-slice corners thinner (higher) or thicker (lower)."));
@@ -229,8 +230,31 @@ namespace DeckParty.EditorTools
                 EditorGUILayout.PropertyField(shop.FindPropertyRelative("copiesLeft"), new GUIContent("Copies left", "Unticked: the tiles' secondary text colour."));
                 EditorGUILayout.PropertyField(shop.FindPropertyRelative("lastCopy"), new GUIContent("Last copy", "Unticked: orange."));
                 EditorGUILayout.PropertyField(shop.FindPropertyRelative("soldOut"), new GUIContent("Sold out", "Unticked: red."));
-                EditorGUILayout.PropertyField(shop.FindPropertyRelative("cantBuyVeil"), new GUIContent("Can't-buy veil",
-                    "Laid over a card you can't buy right now. Unticked: white at 62%."));
+                EditorGUILayout.Space(4);
+                EditorGUILayout.LabelField("When a card can't be bought", EditorStyles.boldLabel);
+                var cantBuy = shop.FindPropertyRelative("cantBuyLook");
+                EditorGUILayout.PropertyField(cantBuy, new GUIContent("Look",
+                    "Grey Out: every picture and text of the card is tinted, following its own shape, so icons that stick out past the border " +
+                    "grey out too and nothing outside the card does. Veil: the card's Can't Buy Veil part is laid over it (the old look)."));
+                if (cantBuy.intValue == (int)CantBuyLook.GreyOut)
+                {
+                    EditorGUILayout.PropertyField(shop.FindPropertyRelative("cantBuyTint"), new GUIContent("Grey-out tint",
+                        "Every part of the card is multiplied by this (lower alpha fades it too). Unticked: a soft grey. Parts with a " +
+                        "Grey Out Ignore component keep their colours; the price, copies left and sold-out stamp always do."));
+                }
+                else
+                {
+                    EditorGUILayout.PropertyField(shop.FindPropertyRelative("cantBuyVeil"), new GUIContent("Can't-buy veil",
+                        "Laid over a card you can't buy right now. Unticked: white at 62%."));
+                }
+
+                EditorGUILayout.Space(4);
+                EditorGUILayout.LabelField("Owned cards (the Audience and the viewer pickers)", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("The same card without its price or pile. It tilts in 3D toward the pointer when hovered.", s_Faint);
+                EditorGUILayout.PropertyField(shop.FindPropertyRelative("ownedCardTilt"), new GUIContent("Tilt (degrees)", "0: no tilt."));
+                EditorGUILayout.PropertyField(shop.FindPropertyRelative("ownedCardPerspective"), new GUIContent("Perspective",
+                    "How far the viewer is, in card heights: lower is a stronger 3D look."));
+                EditorGUILayout.PropertyField(shop.FindPropertyRelative("ownedCardLift"), new GUIContent("Hover growth", "1: doesn't grow."));
             }
         }
 

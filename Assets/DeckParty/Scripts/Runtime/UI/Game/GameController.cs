@@ -111,6 +111,12 @@ namespace DeckParty.UI
 
         void Start()
         {
+            // The owned cards (Audience, pickers, waiting viewer, auction prize) are the shop's cards: hand them its built-in one.
+            if (planning != null && planning.shopItemPrefab != null)
+            {
+                OwnedCards.BuiltInPrefab = planning.shopItemPrefab;
+                OwnedCards.BuiltInAspect = planning.tileAspect;
+            }
             HookViews();
             SetupPad();
 

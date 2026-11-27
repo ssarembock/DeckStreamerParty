@@ -58,6 +58,7 @@ namespace DeckParty.UI
         RectTransform m_Reward;
         Image m_RewardImage;
         GuestCardView m_RewardAvatar;
+        CollectionCard m_RewardCard;
         GuestCardView m_AvatarPrefab;
         TMP_Text m_RewardName;
         TMP_Text m_RewardDescription;
@@ -233,6 +234,38 @@ namespace DeckParty.UI
             m_RewardName.text = AuctionVisuals.RewardName(reward);
             m_RewardDescription.text = AuctionVisuals.RewardDescription(reward);
             bool card = SpecialEvents.TryGetCard(reward, out var type);
+            // A card prize shows as the shop's card (2026-11-27), as tall as the picture box; the chat avatar is the fallback.
+            if (m_RewardCard != null && (!card || m_RewardCard.Source != OwnedCards.Source))
+            {
+                if (m_RewardCard.Source != OwnedCards.Source)
+                {
+                    Destroy(m_RewardCard.gameObject);
+                    m_RewardCard = null;
+                }
+                else m_RewardCard.gameObject.SetActive(false);
+            }
+            if (card && OwnedCards.Available)
+            {
+                if (m_RewardCard == null)
+                {
+                    m_RewardCard = CollectionCard.Create(m_Reward, "RewardCard");
+                    if (m_RewardCard != null)
+                    {
+                        var rect = m_RewardCard.Rect;
+                        rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
+                        rect.pivot = new Vector2(0.5f, 0.5f);
+                        rect.anchoredPosition = new Vector2(PictureSize * 0.5f, 0f);
+                        rect.sizeDelta = OwnedCards.Size(PictureSize / Mathf.Max(0.1f, OwnedCards.Aspect));
+                    }
+                }
+                if (m_RewardCard != null)
+                {
+                    m_RewardCard.Show(new GuestInstance { Id = -1, Type = type }, viewerState, false, false);
+                    if (m_RewardAvatar != null) m_RewardAvatar.gameObject.SetActive(false);
+                    m_RewardImage.gameObject.SetActive(false);
+                    return;
+                }
+            }
             if (m_RewardAvatar == null && m_AvatarPrefab != null)
             {
                 m_RewardAvatar = Instantiate(m_AvatarPrefab, m_Reward);

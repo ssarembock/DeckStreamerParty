@@ -120,7 +120,10 @@ namespace DeckParty
         /// printed values (Cash, Influence, Deplatform Risk). Conditional bonuses are in the description.
         /// </summary>
         /// <param name="bonus">Permanent Cash and Influence the copy comes with (the next Power User in the shop: +1 / +1 per copy bought before).</param>
-        public static string ScoringIcons(GuestInfo info, int bonus = 0)
+        public static string ScoringIcons(GuestInfo info, int bonus = 0) => ScoringIcons(info, bonus, bonus);
+
+        /// <summary>The scoring icons with separate permanent Cash and Influence bonuses (an owned card's own upgrades).</summary>
+        public static string ScoringIcons(GuestInfo info, int bonusCash, int bonusInfluence)
         {
             string Item(ResourceIcon icon, string value, bool zero, Color color) =>
                 GameIcons.Tag(icon) + " " + Colored(value, zero ? UIPalette.TextDim : color);
@@ -128,10 +131,10 @@ namespace DeckParty
             string risk = info.Trouble ? "+1" : info.CancelsTrouble ? "-1" : info.Type == GuestType.HateWatcher ? "0/+1" : "0";
             // Group-scoring cards: the group's total by how many are in chat (1 to 5).
             bool jen = info.Type == GuestType.DancingJen, crypto = info.Type == GuestType.CryptoEnthusiast;
-            string cash = jen ? GameRules.DancingJenSteps : Signed(info.Cash + bonus);
-            string influence = crypto ? GameRules.CryptoEnthusiastSteps : Signed(info.Influence + bonus);
-            return Item(ResourceIcon.Cash, cash, info.Cash + bonus == 0 && !jen, UIPalette.Gold) + "     " +
-                   Item(ResourceIcon.Influence, influence, info.Influence + bonus == 0 && !crypto, UIPalette.Green) + "     " +
+            string cash = jen ? GameRules.DancingJenSteps : Signed(info.Cash + bonusCash);
+            string influence = crypto ? GameRules.CryptoEnthusiastSteps : Signed(info.Influence + bonusInfluence);
+            return Item(ResourceIcon.Cash, cash, info.Cash + bonusCash == 0 && !jen, UIPalette.Gold) + "     " +
+                   Item(ResourceIcon.Influence, influence, info.Influence + bonusInfluence == 0 && !crypto, UIPalette.Green) + "     " +
                    Item(ResourceIcon.Risk, risk, risk == "0", info.CancelsTrouble ? UIPalette.Teal : UIPalette.Red);
         }
 
@@ -275,8 +278,14 @@ namespace DeckParty
             {
                 tip.Section();
                 if (instance.IsDisguised) tip.Line(Colored(Loc.Get("card.rickrolled", "viewer", DisplayName(instance.Type)), UIPalette.Pink));
-                if (instance.BonusCash != 0) tip.Line(Colored(Loc.Get("card.permanent", "value", CashText(instance.BonusCash)), UIPalette.Pink));
-                if (instance.BonusInfluence != 0) tip.Line(Colored(Loc.Get("card.permanent", "value", InfluenceText(instance.BonusInfluence)), UIPalette.Green));
+                // Permanent bonuses (Checkout Code, Gen Z with Job, the Power User...): only here since 2026-11-27, as one line
+                // (the viewer in chat shows just its total score).
+                if (instance.BonusCash != 0 || instance.BonusInfluence != 0)
+                {
+                    string values = TipText.Join(instance.BonusCash != 0 ? CashText(instance.BonusCash) : null,
+                        instance.BonusInfluence != 0 ? InfluenceText(instance.BonusInfluence) : null);
+                    tip.Line(Colored(Loc.Get("card.permanent", "value", values), UIPalette.Pink));
+                }
                 if (instance.Type == GuestType.HateWatcher)
                     tip.Line(Colored(Loc.Get(instance.Wolf ? "card.hate_watching" : "card.next_hate_watch"), UIPalette.Red));
                 if (instance.StrikeCount > 0) tip.Line(Colored(Loc.Get("card.strikes", "count", instance.StrikeCount), UIPalette.Orange));

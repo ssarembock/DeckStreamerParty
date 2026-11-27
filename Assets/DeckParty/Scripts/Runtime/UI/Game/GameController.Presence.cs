@@ -164,8 +164,8 @@ namespace DeckParty.UI
                 id =>
                 {
                     var card = house.FindCard(id);
-                    if (card == null && picker.IsOpen) card = picker.FindCard(id);
-                    return card != null ? card.AnimRoot : null;
+                    if (card != null) return card.AnimRoot;
+                    return picker.IsOpen ? picker.FindCard(id) : null;
                 },
                 type =>
                 {

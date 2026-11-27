@@ -52,7 +52,10 @@ namespace DeckParty.UI
             if (hasArt)
             {
                 image.sprite = entry.sprite;
-                image.type = entry.imageType;
+                // Icons always draw as one picture in their own proportions (2026-11-27): a Sliced or Tiled entry used to switch
+                // off "preserve aspect", so whichever script applied last decided whether the art got stretched.
+                image.type = IsIcon(image) ? Image.Type.Simple : entry.imageType;
+                if (IsIcon(image)) image.preserveAspect = true;
                 image.pixelsPerUnitMultiplier = Mathf.Max(0.01f, entry.pixelsPerUnitMultiplier);
             }
             else if (restoreDefaults)
@@ -68,6 +71,9 @@ namespace DeckParty.UI
             else if (ownColour) image.color = entry.color;
             else if (restoreDefaults) image.color = defaultColor;
         }
+
+        /// <summary>An icon (built as one, or keeping its proportions) rather than a frame or a base that stretches.</summary>
+        bool IsIcon(Image image) => tintPlaceholderOnly || image.preserveAspect;
 
         /// <summary>The colour for the built-in white placeholder shape.</summary>
         public Color PlaceholderTint => siteText ? SiteColours.Get(SiteColourRole.Text, transform) : placeholderTint;

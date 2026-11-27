@@ -117,6 +117,8 @@ namespace DeckParty.UI
             bool ownArt = look != null && look.pressedIcon != null;
             if (skinned != null) skinned.enabled = !ownArt;
             if (ownArt) pressedIcon.sprite = look.pressedIcon;
+            pressedIcon.type = Image.Type.Simple;
+            pressedIcon.preserveAspect = true;
             if (pressedIcon.TryGetComponent<SiteAccent>(out var iconAccent)) iconAccent.enabled = false;
             pressedIcon.color = look != null && look.pressedIconColour.use ? look.pressedIconColour.colour
                 : ownArt ? Color.white
@@ -161,12 +163,20 @@ namespace DeckParty.UI
             ApplyCost();
         }
 
-        /// <summary>The button's size: UI Skin > Shop's, or the built-in one.</summary>
+        /// <summary>
+        /// The button's size: UI Skin > Shop's, or the built-in one. Background art that isn't 9-sliced keeps its own
+        /// proportions (2026-11-27): the button takes the art's shape at that height instead of stretching it (unless you set
+        /// a width yourself).
+        /// </summary>
         Vector2 Size(ShopButtonLook look)
         {
             var size = defaultSize;
             if (look != null && look.size.x > 0f) size.x = look.size.x;
             if (look != null && look.size.y > 0f) size.y = look.size.y;
+            var shape = look != null ? look.shape : null;
+            bool widthSet = look != null && look.size.x > 0f;
+            if (shape != null && shape.border == Vector4.zero && !widthSet && shape.rect.height > 0f)
+                size.x = Mathf.Round(size.y * shape.rect.width / shape.rect.height);
             return size;
         }
 
@@ -237,6 +247,9 @@ namespace DeckParty.UI
             var accent = icon.GetComponent<SiteAccent>();
             if (skinned != null) skinned.enabled = !ownArt && !ownColour;
             if (accent != null) accent.enabled = !ownColour;
+            // Icons keep their own proportions (2026-11-27): one picture, never stretched to the square box.
+            icon.type = Image.Type.Simple;
+            icon.preserveAspect = true;
             if (ownArt || ownColour)
             {
                 var skin = GameDatabase.Instance.skin;

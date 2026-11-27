@@ -41,7 +41,14 @@ namespace DeckParty.Core
         /// <summary>Random Mix: regular viewers drawn (13 since 2026-11-18, it was 12), at least <see cref="RandomRiskyGuests"/> of them carrying Risk.</summary>
         const int RandomRegularGuests = 13;
         const int RandomRiskyGuests = 3;
+        /// <summary>Trophy viewers in a Random Mix shop (3, as since the first build).</summary>
         const int RandomDiamondGuests = 3;
+
+        /// <summary>
+        /// The fewest Trophy viewers a Random Mix shop may ever have (2026-11-27): with only one, the win is hard to reach and
+        /// the season goes stale. <see cref="BuildShop"/> guarantees it whatever <see cref="RandomDiamondGuests"/> is set to.
+        /// </summary>
+        public const int RandomMinTrophies = 2;
 
         // V5: five preset sets, one per Party House scenario (Alien Invitation, High or Low, Best Wishes, Money Management,
         // A Magical Night), each holding the new versions of that scenario's guests and stars. Guests this game doesn't have
@@ -168,7 +175,8 @@ namespace DeckParty.Core
                 PickInto(risky, RandomRiskyGuests, shop, ref rng);
                 for (int i = before; i < shop.Count; i++) regulars.Remove(shop[i]);
                 PickInto(regulars, RandomRegularGuests - (shop.Count - before), shop, ref rng);
-                PickInto(diamonds, RandomDiamondGuests, shop, ref rng);
+                // Never fewer than two Trophy viewers (fewer only if the roster itself has fewer).
+                PickInto(diamonds, System.Math.Max(RandomMinTrophies, RandomDiamondGuests), shop, ref rng);
             }
             else
             {

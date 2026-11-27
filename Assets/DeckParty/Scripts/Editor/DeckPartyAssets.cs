@@ -448,10 +448,7 @@ namespace DeckParty.EditorTools
             var communities = CommunityIcons(content, "Communities", 34, false);
             ((RectTransform)communities.transform).Place(new Vector2(0, 1), new Vector2(8, -54), new Vector2(34, 3 * 34 + 2 * 4), new Vector2(0, 1));
 
-            var bonus = EditorUI.Image(content, "BonusBadge", UIPalette.Pink, EditorUI.RoundedSmall, SkinSlot.Badge);
-            bonus.rectTransform.Place(new Vector2(1, 1), new Vector2(-8, -CardLayout.BadgeRowTop), new Vector2(64, 34), new Vector2(1, 1));
-            var bonusLabel = EditorUI.Text(bonus.transform, "Label", "+1", 21, UIPalette.Text, TextAlignmentOptions.Center, true, false, false);
-            bonusLabel.rectTransform.Stretch();
+            // No permanent-bonus badge (2026-11-27): the stats line already includes the bonus, and the hover pop-up lists it.
 
             var count = EditorUI.Image(content, "CountBadge", UIPalette.Purple, EditorUI.RoundedSmall, SkinSlot.Badge);
             count.rectTransform.Place(new Vector2(0, 1), new Vector2(8, -CardLayout.BadgeRowTop), new Vector2(60, 34), new Vector2(0, 1));
@@ -510,8 +507,8 @@ namespace DeckParty.EditorTools
             view.troubleBadge = trouble.gameObject;
             view.troubleIcon = trouble;
             view.cancelBadge = calm.gameObject;
-            view.bonusBadge = bonus.gameObject;
-            view.bonusLabel = bonusLabel;
+            view.bonusBadge = null;
+            view.bonusLabel = null;
             view.countBadge = count.gameObject;
             view.countLabel = countLabel;
             view.abilityButton = ability;
@@ -592,10 +589,8 @@ namespace DeckParty.EditorTools
             // centre when there's more than one. Drawn over the ring (and the dim), and they wiggle with the face.
             var communities = ArcCommunityIcons(face, circle);
 
-            var bonusLabel = EditorUI.Pill(content, "BonusBadge", 18, out var bonus);
-            bonus.color = UIPalette.Pink;
-            bonus.rectTransform.Place(new Vector2(0, 1), new Vector2(4, -(top + circle - 30)), new Vector2(64, 30), new Vector2(0, 1));
-            bonusLabel.text = "+1";
+            // No permanent-bonus badge on the avatar (2026-11-27): the score under it already includes the bonus, and the hover
+            // pop-up lists it (it was too much to read during a stream).
 
             var ability = EditorUI.IconButton(content, "Ability", EditorUI.Action, SkinSlot.IconAction, EditorUI.SiteButton.Accent, new Vector2(52, 52), 30, out _, null, true);
             ((RectTransform)ability.transform).Place(new Vector2(1, 1), new Vector2(-4, -(top + circle - 54)), new Vector2(52, 52), new Vector2(1, 1));
@@ -645,8 +640,8 @@ namespace DeckParty.EditorTools
             view.troubleBadge = trouble.gameObject;
             view.troubleIcon = trouble;
             view.cancelBadge = calm.gameObject;
-            view.bonusBadge = bonus.gameObject;
-            view.bonusLabel = bonusLabel;
+            view.bonusBadge = null;
+            view.bonusLabel = null;
             view.countBadge = null;
             view.countLabel = null;
             view.abilityButton = ability;

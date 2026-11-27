@@ -51,6 +51,15 @@ namespace DeckParty
     }
 
     /// <summary>One shop button's look (UI Skin > Shop). Empty or zero values keep the built-in look.</summary>
+    /// <summary>How a shop card you can't buy looks (UI Skin > Shop; saved in the skin: only append).</summary>
+    public enum CantBuyLook
+    {
+        /// <summary>Tint every picture and text of the card (2026-11-27, the default).</summary>
+        GreyOut = 0,
+        /// <summary>Lay the card's veil part over it (the look before 2026-11-27).</summary>
+        Veil = 1,
+    }
+
     [Serializable]
     public sealed class ShopButtonLook
     {
@@ -109,8 +118,8 @@ namespace DeckParty
         /// <summary>Which one-time changes to the defaults this skin has had (see <see cref="EnsureAll"/>).</summary>
         [SerializeField, HideInInspector] int revision;
 
-        /// <summary>1: the Use button no longer says "Use" by default (2026-11-15).</summary>
-        public const int Revision = 1;
+        /// <summary>1: the Use button no longer says "Use" by default (2026-11-15). 2: the owned-card tilt settings get their defaults (2026-11-27).</summary>
+        public const int Revision = 2;
 
         public int SavedRevision => revision;
 
@@ -166,8 +175,23 @@ namespace DeckParty
         public OptionalColour copiesLeft = new OptionalColour(new Color(0.4f, 0.4f, 0.45f));
         public OptionalColour lastCopy = new OptionalColour(new Color(0.9f, 0.55f, 0.1f));
         public OptionalColour soldOut = new OptionalColour(new Color(0.86f, 0.2f, 0.24f));
-        [Tooltip("The veil over a card you can't buy right now.")]
+        [Header("When a card can't be bought (2026-11-27)")]
+        [Tooltip("Grey Out: every picture and text of the card is tinted, following its own shape (icons that stick out past " +
+                 "the border grey out too, nothing outside the card does). Veil: the card's Can't Buy Veil part is laid over it " +
+                 "(the old look; a rectangle unless you give the veil the card's shape).")]
+        public CantBuyLook cantBuyLook = CantBuyLook.GreyOut;
+        [Tooltip("Grey Out: the colour every part of the card is multiplied by (lower alpha fades it too). Unticked: a soft grey.")]
+        public OptionalColour cantBuyTint = new OptionalColour(new Color(0.58f, 0.58f, 0.62f, 0.9f));
+        [Tooltip("Veil: the veil over a card you can't buy right now.")]
         public OptionalColour cantBuyVeil = new OptionalColour(new Color(1f, 1f, 1f, 0.62f));
+
+        [Header("Owned cards: the Audience and the viewer pickers (2026-11-27)")]
+        [Tooltip("How far an owned card tilts toward the pointer when you hover it (degrees; 0 = no tilt).")]
+        [Range(0f, 25f)] public float ownedCardTilt = 12f;
+        [Tooltip("How strong the 3D perspective of the tilt is (higher = flatter). In card heights from the viewer.")]
+        [Range(1f, 6f)] public float ownedCardPerspective = 2.4f;
+        [Tooltip("How much an owned card grows while hovered (1 = not at all).")]
+        [Range(1f, 1.2f)] public float ownedCardLift = 1.05f;
 
         /// <summary>The look of one button (always present after <see cref="EnsureAll"/>).</summary>
         public ShopButtonLook Get(ShopButton button)
@@ -198,6 +222,13 @@ namespace DeckParty
                 // The old default was Words ("Use"); your own Custom text or None stays as you set it.
                 var power = Get(ShopButton.Power);
                 if (power != null && power.text == ShopButtonText.Words) power.text = ShopButtonText.BuiltIn;
+            }
+            if (revision < 2)
+            {
+                // Skins saved before the owned cards: their tilt settings start at the defaults, not at zero.
+                if (ownedCardTilt <= 0f) ownedCardTilt = 12f;
+                if (ownedCardPerspective < 1f) ownedCardPerspective = 2.4f;
+                if (ownedCardLift < 1f) ownedCardLift = 1.05f;
             }
             revision = Revision;
         }

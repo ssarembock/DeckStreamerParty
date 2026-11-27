@@ -178,11 +178,52 @@ namespace DeckParty.UI
             if (peeking)
             {
                 var g = s.Find(s.PeekedId);
-                if (g != null) peekCard.ShowGuest(g, s, false);
+                if (g != null) ShowPeeked(g, s);
                 if (peekTitle != null) peekTitle.text = Loc.Get("controls.waiting_viewer");
                 admitButton.interactable = (g == null || !s.SideFull(g.Owner)) && interactive;
                 rejectButton.interactable = interactive;
             }
+        }
+
+        CollectionCard m_PeekOwned;
+
+        /// <summary>Space between the waiting viewer's card and the panel's edges.</summary>
+        const float PeekCardInset = 14f;
+
+        /// <summary>
+        /// The waiting viewer (2026-11-27): the shop's card (no price or pile, it tilts under the pointer) where the chat avatar
+        /// was, on the panel's left, as tall as the panel allows. The avatar stays as the fallback.
+        /// </summary>
+        void ShowPeeked(GuestInstance g, PlayerState s)
+        {
+            if (!OwnedCards.Available || peekCard == null)
+            {
+                if (peekCard != null) peekCard.ShowGuest(g, s, false);
+                return;
+            }
+            if (m_PeekOwned != null && m_PeekOwned.Source != OwnedCards.Source)
+            {
+                Destroy(m_PeekOwned.gameObject);
+                m_PeekOwned = null;
+            }
+            if (m_PeekOwned == null)
+            {
+                var parent = (RectTransform)peekCard.transform.parent;
+                m_PeekOwned = CollectionCard.Create(parent, "WaitingViewerCard");
+                if (m_PeekOwned == null)
+                {
+                    peekCard.ShowGuest(g, s, false);
+                    return;
+                }
+                var rect = m_PeekOwned.Rect;
+                float height = Mathf.Max(60f, parent.rect.height - 2f * PeekCardInset);
+                rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
+                rect.pivot = new Vector2(0f, 0.5f);
+                rect.anchoredPosition = new Vector2(((RectTransform)peekCard.transform).anchoredPosition.x, 0f);
+                rect.sizeDelta = OwnedCards.Size(height / Mathf.Max(0.1f, OwnedCards.Aspect));
+            }
+            peekCard.gameObject.SetActive(false);
+            m_PeekOwned.Show(g, s, false, false);
         }
 
         /// <summary>The faces of the viewers an effect has revealed as next in the queue (names on hover).</summary>

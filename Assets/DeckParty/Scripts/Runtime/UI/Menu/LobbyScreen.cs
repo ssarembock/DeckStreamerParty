@@ -35,6 +35,7 @@ namespace DeckParty.UI
         [SerializeField] internal Button startButton;
         [SerializeField] internal Button leaveButton;
         [SerializeField] internal TMP_Text statusLabel;
+        [Tooltip("No longer used (2026-11-27): the Lobby News panel was removed. Scenes built before hide it at runtime.")]
         [SerializeField] internal ChatView chat;
 
         [Header("Teams (2v2)")]
@@ -65,6 +66,7 @@ namespace DeckParty.UI
 
         void Awake()
         {
+            HideLobbyNews();
             copyCodeButton.onClick.AddListener(CopyCode);
             if (inviteButton != null) inviteButton.onClick.AddListener(() => friendsPanel?.Open());
             readyButton.onClick.AddListener(ToggleReady);
@@ -99,9 +101,6 @@ namespace DeckParty.UI
             m_Session.SettingsChanged += Refresh;
             m_Session.PhaseChanged += OnPhaseChanged;
             DeckPartyNetSession.Despawned += OnSessionDespawned;
-            chat.Bind(m_Session);
-            // Text chat is off: the box shows lobby news only (players talk with emotes in game).
-            chat.SetTextInput(FxLibrary.Current.textChat);
             m_AvatarPlatform = OnlinePlatforms.Current;
             if (m_AvatarPlatform != null) m_AvatarPlatform.AvatarLoaded += OnAvatarLoaded;
             // A host's new lobby starts in the section picked on the multiplayer mode screen (Competitive or Co-Op).
@@ -184,7 +183,6 @@ namespace DeckParty.UI
                 m_Session.PhaseChanged -= OnPhaseChanged;
             }
             DeckPartyNetSession.Despawned -= OnSessionDespawned;
-            chat.Unbind();
             m_Session = null;
             if (m_AvatarPlatform != null) m_AvatarPlatform.AvatarLoaded -= OnAvatarLoaded;
             m_AvatarPlatform = null;
@@ -419,6 +417,18 @@ namespace DeckParty.UI
             if (m_Session == null) return;
             m_Session.TryGetLocalPlayer(out var local);
             m_Session.SetLobbyReady(!local.LobbyReady);
+        }
+
+        /// <summary>
+        /// The Lobby News panel (joins, leaves, settings changes) is gone (2026-11-27): the players list already shows who's in.
+        /// Scenes built before still have it: it's switched off here (Rebuild removes it and widens the other panels).
+        /// </summary>
+        void HideLobbyNews()
+        {
+            if (chat == null) return;
+            var panel = chat.transform;
+            while (panel.parent != null && panel.parent != transform) panel = panel.parent;
+            panel.gameObject.SetActive(false);
         }
 
         void StartMatch()

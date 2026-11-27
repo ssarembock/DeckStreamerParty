@@ -8,8 +8,10 @@ using UnityEngine.UI;
 namespace DeckParty.UI
 {
     /// <summary>
-    /// Modal grid for choosing a viewer who isn't in chat (Shoutout, Grumpy Cat, Distracted Boyfriend...).
-    /// Identical viewers are stacked unless grouping is turned off.
+    /// Modal grid for choosing a viewer who isn't in chat (Shoutout, Grumpy Cat, Distracted Boyfriend...), or one of your
+    /// cards (Remove a Viewer), or a viewer to add to the shop (Endless). Identical viewers are grouped ("x2") unless grouping
+    /// is turned off. Since 2026-11-27 they show as the shop's cards with no price or pile, tilting in 3D under the pointer
+    /// (<see cref="OwnedCards"/>).
     /// </summary>
     public sealed class GuestPickerView : MonoBehaviour
     {
@@ -21,8 +23,11 @@ namespace DeckParty.UI
         [SerializeField] internal Button cancelButton;
 
         const float CardScale = 0.72f;
+        /// <summary>The owned cards' width (their height follows the shop card's proportions).</summary>
+        const float OwnedCardWidth = 190f;
 
         readonly List<GuestCardView> m_Cards = new List<GuestCardView>();
+        readonly List<CollectionCard> m_Owned = new List<CollectionCard>();
         Action<int> m_OnPick;
         Action m_OnCancel;
         TMP_Text m_CancelLabel;
@@ -37,10 +42,13 @@ namespace DeckParty.UI
         /// <summary>A card in the picker was hovered (viewer id) or left (-1). Used for multiplayer presence.</summary>
         public event Action<int> CardHovered;
 
-        public GuestCardView FindCard(int guestId)
+        /// <summary>The card showing this viewer (for presence highlights), or null.</summary>
+        public RectTransform FindCard(int guestId)
         {
+            foreach (var card in m_Owned)
+                if (card != null && card.gameObject.activeSelf && card.GuestId == guestId) return card.AnimRoot;
             foreach (var card in m_Cards)
-                if (card.gameObject.activeSelf && card.GuestId == guestId) return card;
+                if (card.gameObject.activeSelf && card.GuestId == guestId) return card.AnimRoot;
             return null;
         }
 
@@ -64,7 +72,6 @@ namespace DeckParty.UI
             titleLabel.text = title;
             hintLabel.text = hint;
             if (m_CancelLabel != null) m_CancelLabel.text = string.IsNullOrEmpty(cancelLabel) ? Loc.Get("common.cancel_esc") : cancelLabel;
-            GuestCardView.FitGrid(grid, CardScale);
 
             var groups = new List<(GuestInstance guest, int count)>();
             foreach (var id in ids)
@@ -75,7 +82,7 @@ namespace DeckParty.UI
                 for (int i = 0; !keepOrder && i < groups.Count; i++)
                 {
                     var other = groups[i].guest;
-                    if (other.Type == g.Type && other.BonusCash == g.BonusCash && other.StrikeCount == g.StrikeCount && other.Temporary == g.Temporary)
+                    if (other.Type == g.Type && other.BonusCash == g.BonusCash && other.BonusInfluence == g.BonusInfluence && other.StrikeCount == g.StrikeCount && other.Temporary == g.Temporary)
                     {
                         found = i;
                         break;
@@ -94,6 +101,42 @@ namespace DeckParty.UI
                 });
             }
 
+            if (OwnedCards.Available) FillOwned(s, groups);
+            else FillSmall(s, groups);
+
+            root.SetActive(true);
+            root.transform.SetAsLastSibling();
+            UITween.PopIn(this, root.transform, 0.2f, 0f, 0.9f);
+        }
+
+        /// <summary>The shop's cards (2026-11-27).</summary>
+        void FillOwned(PlayerState s, List<(GuestInstance guest, int count)> groups)
+        {
+            foreach (var old in m_Cards) old.gameObject.SetActive(false);
+            OwnedCards.DropStale(m_Owned);
+            OwnedCards.FitGrid(grid, OwnedCardWidth);
+            for (int i = 0; i < groups.Count; i++)
+            {
+                if (i >= m_Owned.Count)
+                {
+                    var made = CollectionCard.Create(grid);
+                    if (made == null) break;
+                    made.Clicked += card => PickId(card.GuestId);
+                    made.Hovered += (card, on) => CardHovered?.Invoke(on ? card.GuestId : -1);
+                    m_Owned.Add(made);
+                }
+                var owned = m_Owned[i];
+                owned.transform.SetSiblingIndex(i);
+                owned.Show(groups[i].guest, s, false, true, groups[i].count);
+                owned.SetUnavailable(false);
+            }
+            for (int i = groups.Count; i < m_Owned.Count; i++) m_Owned[i].gameObject.SetActive(false);
+        }
+
+        /// <summary>The older small cards (only while no shop card is known).</summary>
+        void FillSmall(PlayerState s, List<(GuestInstance guest, int count)> groups)
+        {
+            GuestCardView.FitGrid(grid, CardScale);
             for (int i = 0; i < groups.Count; i++)
             {
                 if (i >= m_Cards.Count)
@@ -112,16 +155,13 @@ namespace DeckParty.UI
                 card.SetScale(CardScale);
             }
             for (int i = groups.Count; i < m_Cards.Count; i++) m_Cards[i].gameObject.SetActive(false);
-
-            root.SetActive(true);
-            root.transform.SetAsLastSibling();
-            UITween.PopIn(this, root.transform, 0.2f, 0f, 0.9f);
         }
 
-        void Pick(GuestCardView card)
+        void Pick(GuestCardView card) => PickId(card.GuestId);
+
+        void PickId(int id)
         {
             var callback = m_OnPick;
-            int id = card.GuestId;
             Close();
             callback?.Invoke(id);
         }

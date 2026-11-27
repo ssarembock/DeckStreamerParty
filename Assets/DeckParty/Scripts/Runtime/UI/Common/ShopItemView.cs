@@ -173,7 +173,18 @@ namespace DeckParty.UI
             var info = GuestCatalog.Get(type);
             var look = ShopLook.Current;
             ApplyShape(look);
+            InCollection = false;
+            Instance = null;
+            ShowPurchaseParts(true);
+            // A growing card (the Power User) shows what the next copy comes with.
+            int bonus = state != null ? PartyEngine.NextCopyBonus(state, type) : 0;
+            ShowFace(type, info, bonus, bonus, look);
+            BindShopParts(type, info, state, blocker, member, look);
+        }
 
+        /// <summary>The card's face: picture, name, texts, what it scores (with <paramref name="bonusCash"/> / <paramref name="bonusInfluence"/> on top), badges, communities, frame.</summary>
+        void ShowFace(GuestType type, GuestInfo info, int bonusCash, int bonusInfluence, ShopLook look)
+        {
             var sprite = GuestVisuals.Portrait(type);
             var art = GameDatabase.Instance.GetGuestArt(type);
             if (m_Character != null) m_Character.ShowViewer(type, info.HasAbility ? CharacterState.IdlePreActive : CharacterState.Idle);
@@ -185,11 +196,9 @@ namespace DeckParty.UI
             if (initialsLabel != null) initialsLabel.text = GuestVisuals.Initials(type);
             if (nameLabel != null) nameLabel.text = GuestVisuals.DisplayName(type);
             if (descriptionLabel != null) descriptionLabel.text = GuestVisuals.Description(type);
-            // A growing card (the Power User) shows what the next copy comes with.
-            int bonus = state != null ? PartyEngine.NextCopyBonus(state, type) : 0;
-            if (statsLabel != null) statsLabel.text = GuestVisuals.ScoringIcons(info, bonus);
-            if (cashLabel != null) cashLabel.text = GuestVisuals.CashValue(info, bonus);
-            if (influenceLabel != null) influenceLabel.text = GuestVisuals.InfluenceValue(info, bonus);
+            if (statsLabel != null) statsLabel.text = GuestVisuals.ScoringIcons(info, bonusCash, bonusInfluence);
+            if (cashLabel != null) cashLabel.text = GuestVisuals.CashValue(info, bonusCash);
+            if (influenceLabel != null) influenceLabel.text = GuestVisuals.InfluenceValue(info, bonusInfluence);
             if (actionLabel != null) actionLabel.text = info.HasAbility ? GuestVisuals.ActionName(type) : string.Empty;
             if (riskBadge != null) riskBadge.SetActive(info.Trouble);
             if (shieldBadge != null) shieldBadge.SetActive(info.CancelsTrouble);
@@ -205,7 +214,11 @@ namespace DeckParty.UI
                 var trophy = Color.Lerp(border, siteStyle ? SitePalette.Gold : UIPalette.Gold, 0.75f);
                 frame.color = info.IsDiamond ? (look != null ? look.trophyBorder.Or(trophy) : trophy) : border;
             }
+        }
 
+        /// <summary>The shop's parts: price, copies left, pile, sold out, can't-buy look and the shop tooltip.</summary>
+        void BindShopParts(GuestType type, GuestInfo info, PlayerState state, string blocker, int member, ShopLook look)
+        {
             // Shop Control's discount / rival Saboteurs' surcharge on the next recruit: the old price struck through.
             int cost = PartyEngine.RecruitCost(state, type);
             bool affordable = state.Cash >= cost;
@@ -238,11 +251,7 @@ namespace DeckParty.UI
 
             bool canBuy = blocker == null;
             if (button != null) button.interactable = canBuy;
-            if (dim != null)
-            {
-                dim.enabled = !canBuy;
-                dim.color = look != null ? look.cantBuyVeil.Or(m_Veil) : m_Veil;
-            }
+            SetUnavailable(!canBuy, look);
             if (soldOutLabel != null)
             {
                 soldOutLabel.gameObject.SetActive(soldOut);
@@ -262,6 +271,100 @@ namespace DeckParty.UI
                 };
             }
         }
+
+        // ------------------------------------------------------------------ owned cards (2026-11-27)
+
+        /// <summary>The card shows a viewer someone owns (the Audience, a viewer picker...), not one for sale.</summary>
+        public bool InCollection { get; private set; }
+
+        /// <summary>The owned card shown (null in the shop).</summary>
+        public GuestInstance Instance { get; private set; }
+
+        /// <summary>
+        /// Shows a viewer card someone owns (2026-11-27): the same card as in the shop, with what this copy scores (its
+        /// permanent bonuses included), but no price, pile, copies left or sold-out stamp. <paramref name="count"/> above 1
+        /// shows "x2" where the copies-left number goes (a picker grouping identical copies).
+        /// </summary>
+        /// <param name="live">The copy is in chat now: its hover pop-up shows what it scores this stream.</param>
+        public void BindOwned(GuestInstance guest, PlayerState state, bool live, bool clickable, int count = 1)
+        {
+            if (guest == null) return;
+            Hook();
+            InCollection = true;
+            Instance = guest;
+            Type = guest.Type;
+            var info = guest.BaseInfo;
+            var look = ShopLook.Current;
+            ApplyShape(look);
+            ShowFace(guest.Type, info, guest.BonusCash, guest.BonusInfluence, look);
+            ShowPurchaseParts(false);
+            // The holder grows and tilts it (CardTilt3D): the card's own hover growth would double it.
+            if (m_Feedback != null) m_Feedback.hoverScale = 1f;
+            if (leftLabel != null)
+            {
+                bool many = count > 1;
+                leftLabel.gameObject.SetActive(many);
+                if (many)
+                {
+                    leftLabel.text = "×" + count;
+                    var normal = siteStyle ? SiteColours.Get(SiteColourRole.SecondaryText, transform) : UIPalette.TextDim;
+                    leftLabel.color = look != null ? look.copiesLeft.Or(normal) : normal;
+                }
+            }
+            if (button != null) button.interactable = clickable;
+            SetUnavailable(false, look);
+
+            if (tooltip != null)
+            {
+                // With the season: what it scores now while it's in chat, and whether it's banned.
+                var owned = guest;
+                var season = state;
+                tooltip.Provider = () => GuestVisuals.Tooltip(owned.Type, owned, season);
+            }
+        }
+
+        /// <summary>
+        /// Shows or hides the parts that only make sense in the shop: the price, the pile of card backs and the sold-out
+        /// stamp (the copies-left number is handled by the binding itself).
+        /// </summary>
+        void ShowPurchaseParts(bool show)
+        {
+            // Only undo what an owned card hid: parts your prefab keeps switched off stay off in the shop.
+            if (show && !m_PurchaseHidden) return;
+            m_PurchaseHidden = !show;
+            if (priceLabel != null && priceLabel.gameObject.activeSelf != show) priceLabel.gameObject.SetActive(show);
+            if (leftLabel != null && show && !leftLabel.gameObject.activeSelf) leftLabel.gameObject.SetActive(true);
+            if (show) return;
+            if (stack != null)
+                foreach (var pile in stack)
+                    if (pile != null) pile.SetActive(false);
+            if (soldOutLabel != null) soldOutLabel.gameObject.SetActive(false);
+            if (soldOutBadge != null) soldOutBadge.SetActive(false);
+        }
+
+        /// <summary>
+        /// The can't-buy look (or, on an owned card, "not available": banned, already gone this stream). UI Skin > Shop >
+        /// When It Can't Be Bought: <see cref="CantBuyLook.GreyOut"/> (2026-11-27, the default) tints every picture and text
+        /// of the card, following their own shapes, so icons sticking out past the border grey out too and nothing outside the
+        /// card does; <see cref="CantBuyLook.Veil"/> lays the card's veil part over it (the old look).
+        /// </summary>
+        public void SetUnavailable(bool unavailable, ShopLook look = null)
+        {
+            if (look == null) look = ShopLook.Current;
+            bool greyOut = look == null || look.cantBuyLook == CantBuyLook.GreyOut;
+            if (dim != null)
+            {
+                dim.enabled = unavailable && !greyOut;
+                dim.color = look != null ? look.cantBuyVeil.Or(m_Veil) : m_Veil;
+            }
+            if (!greyOut && m_GreyOut == null) return;
+            if (m_GreyOut == null) m_GreyOut = CardGreyOut.On(gameObject, priceLabel, leftLabel, soldOutLabel, soldOutBadge, dim);
+            var tint = look != null ? look.cantBuyTint.Or(CardGreyOut.DefaultTint) : CardGreyOut.DefaultTint;
+            m_GreyOut.Set(unavailable && greyOut, tint);
+        }
+
+        CardGreyOut m_GreyOut;
+        bool m_PurchaseHidden;
 
         /// <summary>
         /// Tells the card's action effects (<see cref="IActionEffect"/>: Inner Outline, Colour Swipe, Action Colour) whether

@@ -420,14 +420,9 @@ namespace DeckParty.UI
                 troubleIcon.color = trouble && live && !PartyEngine.HasTroubleProperty(state, guest) ? UIPalette.TextDim.WithAlpha(0.6f) : GameIcons.Tint(ResourceIcon.Risk);
             if (cancelBadge != null) cancelBadge.SetActive(live ? PartyEngine.CancelsTroubleNow(state, guest) : info.CancelsTrouble);
 
-            // Permanent upgrades: Cash (pink badge) first, otherwise Influence (Checkout Code, Gen Z with Job). Icons, not words.
-            int bonus = guest.BonusCash;
-            int bonusInfluence = guest.BonusInfluence;
-            if (bonusBadge != null) bonusBadge.SetActive(bonus != 0 || bonusInfluence != 0);
-            if (bonusLabel != null)
-                bonusLabel.text = bonus != 0
-                    ? (bonus > 0 ? "+" : "") + bonus + GameIcons.Tag(ResourceIcon.Cash)
-                    : (bonusInfluence > 0 ? "+" : "") + bonusInfluence + GameIcons.Tag(ResourceIcon.Influence);
+            // Permanent upgrades (Checkout Code, Gen Z with Job, the Power User...) have no tag of their own any more (2026-11-27):
+            // the score under the viewer already includes them, and the hover pop-up lists them. Older prefabs keep the badge, hidden.
+            if (bonusBadge != null) bonusBadge.SetActive(false);
 
             if (frame != null && avatarMode)
             {

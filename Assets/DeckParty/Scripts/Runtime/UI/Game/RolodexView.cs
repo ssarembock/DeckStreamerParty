@@ -7,7 +7,11 @@ using UnityEngine.UI;
 
 namespace DeckParty.UI
 {
-    /// <summary>The Audience: every viewer you own, with permanent upgrades and tonight's availability.</summary>
+    /// <summary>
+    /// The Audience: every viewer you own, with permanent upgrades and tonight's availability. Since 2026-11-27 they show as the
+    /// shop's cards (yours from UI Skin > Shop, or the built-in one) with no price or pile, tilting in 3D under the pointer
+    /// (<see cref="OwnedCards"/>); viewers not available this stream are greyed out.
+    /// </summary>
     public sealed class RolodexView : MonoBehaviour
     {
         [SerializeField] internal GameObject root;
@@ -20,8 +24,12 @@ namespace DeckParty.UI
         [SerializeField] internal TMP_Text communitiesLabel;
 
         const float CardScale = 0.62f;
+        /// <summary>The owned cards' width (their height follows the shop card's proportions).</summary>
+        const float OwnedCardWidth = 168f;
 
         readonly List<GuestCardView> m_Cards = new List<GuestCardView>();
+        readonly List<CollectionCard> m_Owned = new List<CollectionCard>();
+        readonly List<CollectionCard> m_Owned2 = new List<CollectionCard>();
 
         public bool IsOpen => root.activeSelf;
 
@@ -66,8 +74,8 @@ namespace DeckParty.UI
             {
                 var left = guests.FindAll(g => g.Owner == 0);
                 var right = guests.FindAll(g => g.Owner != 0);
-                FillGrid(grid, m_Cards, left, s, party);
-                FillGrid(m_Grid2, m_Cards2, right, s, party);
+                FillGrid(grid, m_Cards, m_Owned, left, s, party);
+                FillGrid(m_Grid2, m_Cards2, m_Owned2, right, s, party);
                 for (int member = 0; member < 2; member++)
                 {
                     string name = MemberName != null ? MemberName(member) : null;
@@ -76,7 +84,7 @@ namespace DeckParty.UI
                     m_Heads[member].text = LightText.AdaptOn(m_Heads[member].transform, $"<b>{name}</b>  {owned}");
                 }
             }
-            else FillGrid(grid, m_Cards, guests, s, party);
+            else FillGrid(grid, m_Cards, m_Owned, guests, s, party);
 
             string count = $"<size=70%><color=#B9AED6>{Loc.Get("audience.count", "count", s.PermanentCount)}</color></size>";
             titleLabel.text = (owner == null ? Loc.Get("audience.title_you") : Loc.Get("audience.title_other", "player", owner)) + "  " + count;
@@ -133,8 +141,14 @@ namespace DeckParty.UI
 
         public void Close() => root.SetActive(false);
 
-        static void FillGrid(RectTransform target, List<GuestCardView> cards, List<GuestInstance> guests, PlayerState s, bool party)
+        static void FillGrid(RectTransform target, List<GuestCardView> cards, List<CollectionCard> owned, List<GuestInstance> guests, PlayerState s, bool party)
         {
+            if (OwnedCards.Available)
+            {
+                foreach (var old in cards) if (old != null) old.gameObject.SetActive(false);
+                FillOwned(target, owned, guests, s, party);
+                return;
+            }
             GuestCardView.FitGrid(target, CardScale);
             for (int i = 0; i < guests.Count; i++)
             {
@@ -150,6 +164,29 @@ namespace DeckParty.UI
                 card.SetHighlight(unavailable ? CardHighlight.Dimmed : CardHighlight.None);
             }
             for (int i = guests.Count; i < cards.Count; i++) cards[i].gameObject.SetActive(false);
+        }
+
+        /// <summary>The shop's cards, one per copy: greyed out when not available this stream (banned, or gone from it).</summary>
+        static void FillOwned(RectTransform target, List<CollectionCard> owned, List<GuestInstance> guests, PlayerState s, bool party)
+        {
+            OwnedCards.DropStale(owned);
+            OwnedCards.FitGrid(target, OwnedCardWidth);
+            for (int i = 0; i < guests.Count; i++)
+            {
+                if (i >= owned.Count)
+                {
+                    var made = CollectionCard.Create(target);
+                    if (made == null) return;
+                    owned.Add(made);
+                }
+                var card = owned[i];
+                var g = guests[i];
+                card.transform.SetSiblingIndex(i);
+                card.Show(g, s, party && s.House.Contains(g.Id), false);
+                bool unavailable = g.Id == s.BannedThisParty || (party && !s.Pool.Contains(g.Id) && !s.House.Contains(g.Id));
+                card.SetUnavailable(unavailable);
+            }
+            for (int i = guests.Count; i < owned.Count; i++) owned[i].gameObject.SetActive(false);
         }
 
         // ------------------------------------------------------------------ teams: one column per player (2026-11-18)

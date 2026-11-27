@@ -276,3 +276,12 @@ action. New templates don't have one, because the template's name sits on a whit
 - **Text Colours:** texts inside your own prefab aren't listed in UI Skin > Text Colours. Colour them in the prefab
   itself, except Price and Copies Left, which the game colours (use the skin's card colours for those).
 - **Multiplayer:** nothing to do. Every player sees their own UI Skin.
+
+## 6. Since 27 November: owned cards and the grey-out
+
+Your card prefab is now also the **owned card**: the Audience, the viewer pickers, the Temporary Ban picker, the waiting
+viewer and the auction prize show it with the price, pile, copies left and sold-out stamp hidden, and it tilts in 3D
+under the pointer. A card you can't buy **greys out as a whole** (every part follows its own shape, icons past the
+border included) instead of using the rectangular veil: UI Skin > Shop > When a card can't be bought. Add **Grey Out
+Ignore** to parts that must keep their colours. The checklist for the prefab is in **CardsAndUI_Updates.md** (sections
+5 and 7).

@@ -553,7 +553,8 @@ namespace DeckParty.EditorTools
 
             // Players
             var players = EditorUI.Panel(screen, "Players");
-            players.rectTransform.Box(new Vector2(0, 0), new Vector2(0, 1), new Vector2(60, 150), new Vector2(620, -200));
+            // The players and the match settings share the screen half and half (2026-11-27: the Lobby News panel on the right is gone).
+            players.rectTransform.Box(new Vector2(0, 0), new Vector2(0.5f, 1), new Vector2(60, 150), new Vector2(-20, -200));
             var playerCount = EditorUI.Text(players.transform, "Header", "-", 30, UIPalette.Text, TextAlignmentOptions.MidlineLeft, true, true, false);
             playerCount.rectTransform.TopBand(18, 40, 24, 24);
             var list = EditorUI.Rect(players.transform, "List").Box(Vector2.zero, Vector2.one, new Vector2(16, 16), new Vector2(-16, -70));
@@ -569,7 +570,7 @@ namespace DeckParty.EditorTools
 
             // Settings
             var settings = EditorUI.Panel(screen, "Settings");
-            settings.rectTransform.Box(new Vector2(0, 0), new Vector2(0, 1), new Vector2(660, 150), new Vector2(1260, -200));
+            settings.rectTransform.Box(new Vector2(0.5f, 0), new Vector2(1, 1), new Vector2(20, 150), new Vector2(-60, -200));
             EditorUI.VLayout(settings, 12, EditorUI.Pad(28, 22), TextAnchor.UpperCenter, true, true, true, false);
             var settingsTitle = EditorUI.Text(settings.transform, "Header", "lobby.match_settings", 30, UIPalette.Text, TextAlignmentOptions.MidlineLeft, true, true, false);
             EditorUI.Layout(settingsTitle, -1, 40);
@@ -597,12 +598,7 @@ namespace DeckParty.EditorTools
             summary.fontSizeMin = 13;
             summary.fontSizeMax = 19;
 
-            // Lobby news (joins, leaves, settings); the chat input only shows while text chat is on (FX Library).
-            var chatPanel = EditorUI.Panel(screen, "Chat");
-            chatPanel.rectTransform.Box(Vector2.zero, Vector2.one, new Vector2(1300, 150), new Vector2(-60, -200));
-            var chatTitle = EditorUI.Text(chatPanel.transform, "Header", "lobby.activity_title", 30, UIPalette.Text, TextAlignmentOptions.MidlineLeft, true, true, false);
-            chatTitle.rectTransform.TopBand(18, 40, 24, 24);
-            var chat = SceneCommon.Chat(chatPanel.rectTransform, 70, prefabs.TextLine);
+            // No Lobby News panel (2026-11-27): players don't need it (the players list shows who's in).
 
             // Bottom bar
             var leave = EditorUI.Button(screen, "Leave", "lobby.leave_button", ButtonStyle.Ghost, 28);
@@ -640,7 +636,7 @@ namespace DeckParty.EditorTools
             view.startButton = start;
             view.leaveButton = leave;
             view.statusLabel = status;
-            view.chat = chat;
+            view.chat = null;
             return view;
         }
 
