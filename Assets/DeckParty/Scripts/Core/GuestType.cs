@@ -137,6 +137,17 @@ namespace DeckParty.Core
         // --- Community updates (2026-11-18) ---
         /// <summary>A strong Boomer: old media buying its way into streaming (+4 Cash, +3 Influence). Its action is Early Retirement.</summary>
         LegacyMediaMogul = 92,
+
+        // --- 2026-11-26 (change_guidelines.md) ---
+        /// <summary>
+        /// The never-ending stack: +3 Cash +3 Influence, one per player each shop, and every copy anyone buys makes the next
+        /// one +1 Cash +1 Influence better (GuestInfo.GrowthPerPurchase).
+        /// </summary>
+        PowerUser = 93,
+        /// <summary>Special event card (the hidden auction only, never in a shop): +6 Cash, +1 Influence, cancels 1 Risk.</summary>
+        AngelInvestor = 94,
+        /// <summary>Special event card (the hidden auction only, never in a shop): +1 Cash, +8 Influence.</summary>
+        InternetDarling = 95,
     }
 
     /// <summary>

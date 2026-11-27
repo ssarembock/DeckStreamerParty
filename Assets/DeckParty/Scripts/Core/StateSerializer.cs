@@ -22,9 +22,10 @@ namespace DeckParty.Core
         /// v14: Subathon and Double or Nothing armed for this stream (the two streamers added 2026-11-18).
         /// v15: the season's Trophy goal (3 in competitive multiplayer). v16: each team member's own streamer, active uses,
         /// cooldown and armed power (2026-11-18). v17: cards gone for good per type (removed or retired viewers don't go
-        /// back to the shop, 2026-11-18).
+        /// back to the shop, 2026-11-18). v18: the hidden auction's Risk and Shield (streams to come and this
+        /// stream's), and the one-per-shop cards bought in this shop (the Power User, 2026-11-26).
         /// </summary>
-        const byte FormatVersion = 17;
+        const byte FormatVersion = 18;
         const byte OldestReadableVersion = 2;
         const int MaxListLength = 4096;
 
@@ -167,6 +168,14 @@ namespace DeckParty.Core
                 // v17: cards gone for good per type (they stay taken from the shop)
                 w.Write((ushort)s.GoneForGood.Length);
                 for (int i = 0; i < s.GoneForGood.Length; i++) w.Write((byte)Math.Min(255, Math.Max(0, s.GoneForGood[i])));
+
+                // v18: the hidden auction (Risk and Shield) and the one-per-shop cards bought in this shop
+                w.Write((byte)Math.Min(255, Math.Max(0, s.AuctionRiskStreams)));
+                w.Write((byte)Math.Min(255, Math.Max(0, s.AuctionShieldStreams)));
+                w.Write((byte)Math.Min(255, Math.Max(0, s.PartyAuctionRisk)));
+                w.Write((byte)Math.Min(255, Math.Max(0, s.PartyAuctionShield)));
+                w.Write((ushort)s.BoughtThisShop.Count);
+                for (int i = 0; i < s.BoughtThisShop.Count; i++) w.Write((ushort)Math.Min(ushort.MaxValue, Math.Max(0, s.BoughtThisShop[i])));
 
                 int eventCount = events != null ? events.Count : 0;
                 w.Write((ushort)eventCount);
@@ -379,6 +388,17 @@ namespace DeckParty.Core
                         int gone = r.ReadByte();
                         if (i < s.GoneForGood.Length) s.GoneForGood[i] = gone;
                     }
+                }
+
+                // v17 and older: no auction effects waiting, no one-per-shop card bought in this shop.
+                if (version >= 18)
+                {
+                    s.AuctionRiskStreams = r.ReadByte();
+                    s.AuctionShieldStreams = r.ReadByte();
+                    s.PartyAuctionRisk = r.ReadByte();
+                    s.PartyAuctionShield = r.ReadByte();
+                    int bought = ReadCount(r);
+                    for (int i = 0; i < bought; i++) s.BoughtThisShop.Add(r.ReadUInt16());
                 }
 
                 int eventCount = ReadCount(r);

@@ -2035,6 +2035,38 @@ MonoBehaviour:
     m_Key: log.boomer_retired_seat
     m_Metadata:
       m_Items: []
+  - m_Id: 9439570447392768
+    m_Key: err.one_per_shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975680
+    m_Key: err.bid_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975681
+    m_Key: err.auction_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975682
+    m_Key: log.auction_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975683
+    m_Key: log.auction_won_other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975684
+    m_Key: log.auction_risk_received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975685
+    m_Key: log.auction_risk_applied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975686
+    m_Key: log.auction_shield_applied
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

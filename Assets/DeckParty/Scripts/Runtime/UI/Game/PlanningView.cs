@@ -539,8 +539,10 @@ namespace DeckParty.UI
             }
             else if (ctx.Multiplayer && ctx.SyncNights)
             {
+                // Ready can't be taken back (2026-11-26): once pressed the button shows its pressed look and stays locked.
                 ready = ctx.LocalReady;
-                words = ctx.LocalReady ? Loc.Get("shop.cancel_ready") : Loc.Get("shop.ready_for", "night", s.Night + 1);
+                if (ready) nextInteractable = false;
+                words = ctx.LocalReady ? Loc.Get("shop.ready_locked") : Loc.Get("shop.ready_for", "night", s.Night + 1);
                 waiting = ctx.LocalReady
                     ? (string.IsNullOrEmpty(ctx.WaitingFor) ? Loc.Get("shop.starting") : Loc.Get("shop.waiting_for", "players", ctx.WaitingFor))
                     : Loc.Get("shop.everyone_ready_hint");
@@ -551,15 +553,18 @@ namespace DeckParty.UI
                 waiting = string.Empty;
             }
 
-            // Icon button: the words go to the tooltip, the icon shows Go Live (or a tick while you're ready).
+            // Icon button: the words go to the tooltip, the icon shows Go Live (or the Ready icon while you're ready).
             if (nextNightTooltip != null) nextNightTooltip.Text = words;
-            if (nextNightButton.TryGetComponent<ShopButtonSkin>(out var goLiveSkin)) goLiveSkin.SetCaption(string.Empty);
+            bool skinned = nextNightButton.TryGetComponent<ShopButtonSkin>(out var goLiveSkin);
+            if (skinned) goLiveSkin.SetCaption(string.Empty);
             if (nextNightLabel != null) nextNightLabel.text = nextNightTooltip != null ? (s.Night + 1).ToString() : words;
             if (nextNightIcon != null) nextNightIcon.SetActive(!ready);
             if (nextReadyIcon != null) nextReadyIcon.SetActive(ready);
             // In single player the waiting line has nothing to say; in multiplayer it names who you're waiting for.
             if (waitingLabel != null) waitingLabel.text = nextNightTooltip != null && !ctx.Multiplayer ? string.Empty : waiting;
             nextNightButton.interactable = nextInteractable;
+            // The pressed (Ready) look from UI Skin > Shop > Go Live (the Ready icon, fill and icon colours), locked but solid.
+            if (skinned) goLiveSkin.SetPressed(ready, nextReadyIcon != null ? nextReadyIcon.GetComponent<Image>() : null);
         }
 
         /// <summary>As many columns as fit, tiles between the minimum and maximum width.</summary>

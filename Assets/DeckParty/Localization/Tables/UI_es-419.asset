@@ -3089,6 +3089,186 @@ MonoBehaviour:
     m_Localized: De la fila
     m_Metadata:
       m_Items: []
+  - m_Id: 9439571923787776
+    m_Localized: "\xA1Listo! No se puede deshacer: el pr\xF3ximo stream empieza cuando
+      todos est\xE9n listos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645376
+    m_Localized: 'Comprados hasta ahora: {count}. Cada compra hace que el siguiente
+      tenga +{step} {icon:cash} +{step} {icon:influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645377
+    m_Localized: Uno por jugador en cada tienda. Nunca se agota.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645378
+    m_Localized: 'Subasta ganada por un rival: +{count}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645379
+    m_Localized: 'Tu Escudo de la subasta: -{count}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645380
+    m_Localized: Comunidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645381
+    m_Localized: <b>Comunidades</b>\nLo que cada comunidad del chat da en este stream.
+      Pasa el cursor por una para ver su regla.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645382
+    m_Localized: 'Evento especial: subasta secreta'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645383
+    m_Localized: 'Subasta secreta: puja de {player}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645384
+    m_Localized: "Tu puja est\xE1 hecha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645385
+    m_Localized: Subasta secreta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645386
+    m_Localized: 'Subasta secreta: resultados'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645387
+    m_Localized: "Todos pujan {icon:cash} en secreto. La puja m\xE1s alta gana y
+      paga; los dem\xE1s conservan su {icon:cash}. Un empate se decide a cara o cruz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645388
+    m_Localized: Tienes {cash}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645389
+    m_Localized: "M\xE1x"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645390
+    m_Localized: Paso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645391
+    m_Localized: Pujar {cash} {icon:cash}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645392
+    m_Localized: Pujar 0 (paso)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645393
+    m_Localized: '{seconds} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645394
+    m_Localized: 'Tu puja: {cash} (oculta).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645395
+    m_Localized: 'Esperando a: {players}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645396
+    m_Localized: Todos pujaron.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645397
+    m_Localized: "\xA1Que sea secreto! Arriba y abajo cambian la puja, Enter la confirma."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645398
+    m_Localized: '{player}, tu puja'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645399
+    m_Localized: "\xA1{other}, no mires! {player}, toma el control y puja en secreto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645400
+    m_Localized: "Soy {player}: mu\xE9strame"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839680
+    m_Localized: "Nadie puj\xF3. El premio queda sin due\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839681
+    m_Localized: "\xA1Ganaste {reward} por {cash}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839682
+    m_Localized: "\xA1{player} gan\xF3 {reward} por {cash}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839683
+    m_Localized: "pas\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839684
+    m_Localized: sin puja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839685
+    m_Localized: GANADOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839686
+    m_Localized: "Los dem\xE1s conservan su {icon:cash}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839687
+    m_Localized: Cerrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839688
+    m_Localized: "+{count} {icon:risk} para los dem\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839689
+    m_Localized: +{count} de Escudo para ti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839690
+    m_Localized: 'Una carta especial que solo se gana en una subasta secreta. Se
+      une a tu audiencia para siempre. Al puntuar: {stats}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839691
+    m_Localized: "Los pr\xF3ximos {streams} streams de cada otro jugador empiezan
+      con +{count} {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839692
+    m_Localized: "Tus pr\xF3ximos {streams} streams empiezan con un Escudo que anula
+      {count} {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839693
+    m_Localized: "\xA1RIESGO DE SUBASTA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839694
+    m_Localized: "Un rival gan\xF3 la subasta: este stream empieza con +{count} {icon:risk}
+      (quedan: {left})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839695
+    m_Localized: ESCUDO DE SUBASTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839696
+    m_Localized: 'Este stream anula {count} {icon:risk} (quedan: {left}).'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

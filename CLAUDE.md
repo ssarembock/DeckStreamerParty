@@ -28,4 +28,5 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   (5 languages). Never name the real streaming sites the platforms parody.
 - Guides for the user live in the repo root (`INSTRUCTIONS.md`, `UIGuide.md`, `ShopCardPrefab_Guidelines.md`, `GameModesGuide.md`, `BugFixReport.md`, `ControllerAndMultiplayerGuide.md`, `V1`-`V4Instructions.md`,
   `NewUIGuidelines.md`, `Streamworks_Guidelines.md` (Steam), `EpicOnlineServices_Guidelines.md` (Epic and cross-platform join codes), `AchievementsAndUnlocks_Guide.md`
-  (achievements, unlock conditions, the tester window)).
+  (achievements, unlock conditions, the tester window), `change_guidelines.md` (26 November: shop Ready lock and
+  its pressed look, Community Beats title, the hidden auction special event, Power User, Hype Men fix, shared shop)).

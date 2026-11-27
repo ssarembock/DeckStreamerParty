@@ -616,6 +616,38 @@ MonoBehaviour:
     m_Localized: "Ese emote est\xE1 bloqueado. {requirement}"
     m_Metadata:
       m_Items: []
+  - m_Id: 9439568522207232
+    m_Localized: "\xA1Evento especial! Empez\xF3 una subasta secreta: puja en secreto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955968
+    m_Localized: 'Hay una subasta secreta: la tienda vuelve a abrir cuando todos
+      hayan pujado.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955969
+    m_Localized: "Tu equipo ya puj\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955970
+    m_Localized: "\xA1{0} gan\xF3 la subasta secreta con {1} {icon:cash}: {2} se
+      une a su audiencia!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955971
+    m_Localized: "\xA1{0} gan\xF3 la subasta secreta con {1} {icon:cash}: los pr\xF3ximos
+      {3} streams de los dem\xE1s empiezan con +{2} {icon:risk}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955972
+    m_Localized: "\xA1{0} gan\xF3 la subasta secreta con {1} {icon:cash}: un Escudo
+      anula {2} {icon:risk} en sus pr\xF3ximos {3} streams!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955973
+    m_Localized: "Nadie puj\xF3: la subasta secreta termina sin ganador."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

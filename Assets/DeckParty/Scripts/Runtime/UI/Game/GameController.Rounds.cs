@@ -211,6 +211,10 @@ namespace DeckParty.UI
                 case GameEventType.DoubleDownReady:
                 case GameEventType.DoubleDownPaid:
                 case GameEventType.DoubleDownLost:
+                case GameEventType.AuctionWon:
+                case GameEventType.AuctionRiskReceived:
+                case GameEventType.AuctionRiskApplied:
+                case GameEventType.AuctionShieldApplied:
                 case GameEventType.Victory:
                 case GameEventType.Defeat:
                     return true;

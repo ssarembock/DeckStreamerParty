@@ -121,6 +121,11 @@ namespace DeckParty.Core
         // --- Community updates (2026-11-18) ---
         EarlyRetirement = 90,  // A Boomer's Early Retirement scored the whole chat right now (banked; the GuestScored events before it are that scoring). Guest = the Boomer, A = Cash, B = Influence
         BoomerStayed = 91,     // Early Retirement: the Boomer didn't retire this time (the Boomers' points saved it). Guest = the Boomer, A = the chance it had to retire (%)
+        // --- Special event: the hidden auction (2026-11-26) ---
+        AuctionWon = 92,           // This season won the hidden auction. Guest = the card won (card rewards), A = Cash paid, B = (int)AuctionReward, C = the team member who bid
+        AuctionRiskReceived = 93,  // A rival won "+2 Risk for everyone else": this season's next streams start riskier. A = Risk a stream, B = streams
+        AuctionRiskApplied = 94,   // This stream starts with the auction's Deplatform Risk. A = Risk, B = streams still to come after this one
+        AuctionShieldApplied = 95, // This stream starts with the auction's Shield. A = Risk cancelled, B = streams still to come after this one
     }
 
     public struct GameEvent

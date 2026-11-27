@@ -1151,6 +1151,30 @@ MonoBehaviour:
     m_Key: char.LegacyMediaMogul.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 9439570006990848
+    m_Key: char.PowerUser.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962368
+    m_Key: char.PowerUser.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962369
+    m_Key: char.AngelInvestor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962370
+    m_Key: char.AngelInvestor.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962371
+    m_Key: char.InternetDarling.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962372
+    m_Key: char.InternetDarling.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

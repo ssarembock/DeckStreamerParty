@@ -185,9 +185,11 @@ namespace DeckParty.UI
             if (initialsLabel != null) initialsLabel.text = GuestVisuals.Initials(type);
             if (nameLabel != null) nameLabel.text = GuestVisuals.DisplayName(type);
             if (descriptionLabel != null) descriptionLabel.text = GuestVisuals.Description(type);
-            if (statsLabel != null) statsLabel.text = GuestVisuals.ScoringIcons(info);
-            if (cashLabel != null) cashLabel.text = GuestVisuals.CashValue(info);
-            if (influenceLabel != null) influenceLabel.text = GuestVisuals.InfluenceValue(info);
+            // A growing card (the Power User) shows what the next copy comes with.
+            int bonus = state != null ? PartyEngine.NextCopyBonus(state, type) : 0;
+            if (statsLabel != null) statsLabel.text = GuestVisuals.ScoringIcons(info, bonus);
+            if (cashLabel != null) cashLabel.text = GuestVisuals.CashValue(info, bonus);
+            if (influenceLabel != null) influenceLabel.text = GuestVisuals.InfluenceValue(info, bonus);
             if (actionLabel != null) actionLabel.text = info.HasAbility ? GuestVisuals.ActionName(type) : string.Empty;
             if (riskBadge != null) riskBadge.SetActive(info.Trouble);
             if (shieldBadge != null) shieldBadge.SetActive(info.CancelsTrouble);

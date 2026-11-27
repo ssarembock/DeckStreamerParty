@@ -2959,6 +2959,178 @@ MonoBehaviour:
     m_Key: server_down.from_queue
     m_Metadata:
       m_Items: []
+  - m_Id: 9439571923787776
+    m_Key: shop.ready_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645376
+    m_Key: shop.tip_growth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645377
+    m_Key: shop.tip_one_per_shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645378
+    m_Key: hud.tip.risk_auction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645379
+    m_Key: hud.tip.risk_auction_shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645380
+    m_Key: beats.communities_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645381
+    m_Key: beats.title_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645382
+    m_Key: auction.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645383
+    m_Key: auction.title_couch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645384
+    m_Key: auction.title_bid_in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645385
+    m_Key: auction.title_watching
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645386
+    m_Key: auction.result_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645387
+    m_Key: auction.rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645388
+    m_Key: auction.wallet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645389
+    m_Key: auction.max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645390
+    m_Key: auction.pass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645391
+    m_Key: auction.place_bid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645392
+    m_Key: auction.place_bid_zero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645393
+    m_Key: auction.seconds_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645394
+    m_Key: auction.your_bid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645395
+    m_Key: auction.waiting_for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645396
+    m_Key: auction.all_in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645397
+    m_Key: auction.couch_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645398
+    m_Key: auction.handover_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645399
+    m_Key: auction.handover_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645400
+    m_Key: auction.handover_go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839680
+    m_Key: auction.nobody_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839681
+    m_Key: auction.you_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839682
+    m_Key: auction.they_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839683
+    m_Key: auction.passed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839684
+    m_Key: auction.no_bid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839685
+    m_Key: auction.winner_tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839686
+    m_Key: auction.cash_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839687
+    m_Key: auction.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839688
+    m_Key: auction.reward.risk_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839689
+    m_Key: auction.reward.shield_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839690
+    m_Key: auction.reward.card_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839691
+    m_Key: auction.reward.risk_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839692
+    m_Key: auction.reward.shield_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839693
+    m_Key: auction.risk_banner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839694
+    m_Key: auction.risk_banner_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839695
+    m_Key: auction.shield_banner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839696
+    m_Key: auction.shield_banner_sub
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

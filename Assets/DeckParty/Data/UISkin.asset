@@ -519,6 +519,13 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+  - name: IconGoLiveReady
+    slot: 72
+    sprite: {fileID: 21300000, guid: 2eb217c9ea014ce4687a855c80057d9f, type: 3}
+    imageType: 0
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
   siteColours:
     page: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
     panelFill: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
@@ -902,6 +909,14 @@ MonoBehaviour:
     label: House Area > Scroll > Right Side Name
     group: Stream
     sample: '-'
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - id: Game/GameCanvas/Root/MainArea/Party/Channel/CommunityPanel/Fill/Header/Title/Label
+    label: Header > Title > Label
+    group: Stream
+    sample: Communities
     source: Game scene
     missing: 0
     overrideColor: 0
@@ -1940,6 +1955,14 @@ MonoBehaviour:
         use: 1
         colour: {r: 1, g: 1, b: 1, a: 1}
       textSize: 0
+      pressedIcon: {fileID: 0}
+      pressedIconColour:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedFill:
+        use: 0
+        colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
+      pressedOpacity: 1
     - name: RaiseSubCap
       button: 1
       icon: {fileID: -1770117687462734149, guid: 19bfd8f95cda1424b8608f6147b38b95, type: 3}
@@ -1963,6 +1986,14 @@ MonoBehaviour:
         use: 1
         colour: {r: 1, g: 1, b: 1, a: 1}
       textSize: 36
+      pressedIcon: {fileID: 0}
+      pressedIconColour:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedFill:
+        use: 0
+        colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
+      pressedOpacity: 1
     - name: RemoveViewer
       button: 2
       icon: {fileID: -6106086786318128695, guid: a5591b91a4b7e754fb9d91c14b967801, type: 3}
@@ -1986,6 +2017,14 @@ MonoBehaviour:
         use: 1
         colour: {r: 1, g: 1, b: 1, a: 1}
       textSize: 36
+      pressedIcon: {fileID: 0}
+      pressedIconColour:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedFill:
+        use: 0
+        colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
+      pressedOpacity: 1
     - name: Audience
       button: 3
       icon: {fileID: 0}
@@ -2009,6 +2048,14 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
+      pressedIcon: {fileID: 0}
+      pressedIconColour:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedFill:
+        use: 0
+        colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
+      pressedOpacity: 1
     - name: GoLive
       button: 4
       icon: {fileID: 21300000, guid: 5954b06d154cfd64b9adacb73c1b2ab8, type: 3}
@@ -2032,6 +2079,14 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
+      pressedIcon: {fileID: 0}
+      pressedIconColour:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedFill:
+        use: 0
+        colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
+      pressedOpacity: 1
     - name: AddStream
       button: 5
       icon: {fileID: 0}
@@ -2055,6 +2110,14 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
+      pressedIcon: {fileID: 0}
+      pressedIconColour:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedFill:
+        use: 0
+        colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
+      pressedOpacity: 1
     - name: AddShopViewer
       button: 6
       icon: {fileID: 0}
@@ -2078,6 +2141,14 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
+      pressedIcon: {fileID: 0}
+      pressedIconColour:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedFill:
+        use: 0
+        colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
+      pressedOpacity: 1
     revision: 1
     costSize: 0
     costGap: -2

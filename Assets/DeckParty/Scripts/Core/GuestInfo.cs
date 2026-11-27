@@ -53,7 +53,10 @@ namespace DeckParty.Core
             AbilityKind ability = AbilityKind.None,
             string abilityName = null,
             bool purchasable = true,
-            int maxCopies = 0)
+            int maxCopies = 0,
+            bool unlimitedStock = false,
+            bool onePerShop = false,
+            int growthPerPurchase = 0)
         {
             Type = type;
             Name = name;
@@ -71,19 +74,46 @@ namespace DeckParty.Core
             m_OwnAbilityName = abilityName ?? ability.ToString();
             Purchasable = purchasable;
             m_MaxCopies = maxCopies;
+            UnlimitedStock = unlimitedStock;
+            OnePerShop = onePerShop;
+            GrowthPerPurchase = growthPerPurchase;
         }
 
-        // 0 = the standard limit (GameRules.MaxCopiesPerGuest). Group-scoring cards (Dancing Jen, Crypto Enthusiast)
-        // allow 5, so the top step of their table (25) can be reached.
+        // 0 = the standard stack (GameRules.MaxCopiesPerGuest). Group-scoring cards (Dancing Jen, Crypto Enthusiast)
+        // have 5, so the top step of their table (25) can be reached; Loyal Fan and Fish count their starting copies too.
         readonly int m_MaxCopies;
+
+        /// <summary>The shop never runs out of this card (Trophy viewers, the Power User).</summary>
+        public readonly bool UnlimitedStock;
+
+        /// <summary>Each player may buy one copy per visit to the shop (the Power User).</summary>
+        public readonly bool OnePerShop;
+
+        /// <summary>
+        /// Every copy bought before (by anyone in the match) adds this much Cash and Influence to the next copy, for good
+        /// (the Power User: +1 / +1). Stored on the copy as its permanent bonus.
+        /// </summary>
+        public readonly int GrowthPerPurchase;
 
         public bool HasAbility => Ability != AbilityKind.None;
 
-        /// <summary>Most copies one player may own (Trophies have no limit).</summary>
-        public int MaxCopies => IsDiamond ? int.MaxValue : m_MaxCopies > 0 ? m_MaxCopies : GameRules.MaxCopiesPerGuest;
+        /// <summary>
+        /// The size of a single player's stack, counting the starting copies (Trophies and unlimited cards: no limit). Since
+        /// 2026-11-26 nobody has a copy limit of their own: this only sizes the shared stack (<see cref="ShopStockFor"/>).
+        /// </summary>
+        public int MaxCopies => IsDiamond || UnlimitedStock ? int.MaxValue : m_MaxCopies > 0 ? m_MaxCopies : GameRules.MaxCopiesPerGuest;
 
-        /// <summary>Copies of this card in the shared shop of a match with this many players (at least the per-player limit).</summary>
-        public int ShopStockFor(int players) => IsDiamond ? int.MaxValue : System.Math.Max(GameRules.SharedStock(players), MaxCopies);
+        /// <summary>
+        /// Copies of this card in the shop for the whole match, shared by every player: <see cref="GameRules.SharedStock"/> for
+        /// the match's players, or a single player's stack when that is bigger (<paramref name="startingCopies"/> are the
+        /// copies each player starts with, which don't come out of the shop). Whoever buys first gets them: a stack that runs
+        /// out for one player has run out for everyone (2026-11-26).
+        /// </summary>
+        public int ShopStockFor(int players, int startingCopies = 0)
+        {
+            if (IsDiamond || UnlimitedStock) return int.MaxValue;
+            return System.Math.Max(GameRules.SharedStock(players), System.Math.Max(0, MaxCopies - startingCopies));
+        }
 
         public TargetMode Target => TargetFor(Ability);
 

@@ -315,6 +315,16 @@ namespace DeckParty
                     return GameIcons.Tag(Community.Boomer) + " " + Loc.Get("log.early_retirement", "viewer", GuestVisuals.NameTag(e.Guest), "values", Values(e.A, e.B));
                 case GameEventType.BoomerStayed:
                     return GameIcons.Tag(Community.Boomer) + " " + Loc.Get("log.boomer_stayed", "viewer", GuestVisuals.NameTag(e.Guest), "chance", e.A);
+                // --- Special event: the hidden auction (2026-11-26) ---
+                case GameEventType.AuctionWon:
+                    return GuestVisuals.Colored(Loc.Get(mine ? "log.auction_won" : "log.auction_won_other", ("player", owner),
+                        ("reward", AuctionVisuals.RewardName((AuctionReward)e.B)), ("cash", GameIcons.Amount(ResourceIcon.Cash, e.A))), UIPalette.Gold);
+                case GameEventType.AuctionRiskReceived:
+                    return GuestVisuals.Colored(Loc.Get("log.auction_risk_received", "risk", GuestVisuals.RiskText(e.A), "count", e.B), UIPalette.Red);
+                case GameEventType.AuctionRiskApplied:
+                    return GuestVisuals.Colored(Loc.Get("log.auction_risk_applied", "risk", GuestVisuals.RiskText(e.A), "left", e.B), UIPalette.Red);
+                case GameEventType.AuctionShieldApplied:
+                    return GuestVisuals.Colored(Loc.Get("log.auction_shield_applied", "count", e.A, "left", e.B), UIPalette.Teal);
                 case GameEventType.TrollsPaid:
                     return GameIcons.Tag(Community.Trolls) + " " + GuestVisuals.Colored(Loc.Get("log.trolls_paid", "values", Amounts(e.A, e.B)), UIPalette.Orange);
                 case GameEventType.DoomApplied:

@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace DeckParty.Core
 {
     /// <summary>
-    /// Every guest type: the 92 viewer cards (the 56 of the current roster plus the ones put aside, see <see cref="IsPutAside"/>)
-    /// and the Bot token. The English names and descriptions here are fallbacks: players see the localized text from the
+    /// Every guest type: the viewer cards (the 57 of the current roster, the ones put aside, see <see cref="IsPutAside"/>, and
+    /// the two special event cards, see <see cref="IsSpecial"/>) and the Bot token. The English names and descriptions here are fallbacks: players see the localized text from the
     /// strings CSV (keys char.&lt;GuestType&gt;.name / .desc / .action).
     /// </summary>
     public static class GuestCatalog
@@ -105,8 +105,30 @@ namespace DeckParty.Core
         /// </summary>
         public static bool IsToken(GuestType type) => type == GuestType.Bot;
 
-        /// <summary>A viewer card in the current build (not put aside, not a token).</summary>
-        public static bool InRoster(GuestType type) => IsValid(type) && !IsPutAside(type) && !IsToken(type);
+        /// <summary>
+        /// Special event cards (2026-11-26): only the multiplayer hidden auction gives them out (<see cref="SpecialEvents"/>).
+        /// They're out of the roster, so no shop, character set, Random Mix, Open Lobby or Endless offer sells them; once won
+        /// they're ordinary viewers in the winner's Audience. The Game Database lists them in their own section.
+        /// </summary>
+        public static bool IsSpecial(GuestType type) => type == GuestType.AngelInvestor || type == GuestType.InternetDarling;
+
+        /// <summary>The special event cards, in id order.</summary>
+        public static readonly GuestType[] SpecialCards = { GuestType.AngelInvestor, GuestType.InternetDarling };
+
+        /// <summary>A viewer card in the current build (not put aside, not a token, not a special event card).</summary>
+        public static bool InRoster(GuestType type) => IsValid(type) && !IsPutAside(type) && !IsToken(type) && !IsSpecial(type);
+
+        /// <summary>
+        /// Brings other viewers into chat as it joins (Marketing Manager, Online Journalist, Bigger Star, Generous Donator...).
+        /// Since 2026-11-26 every one of them is a Hype Man (GameDatabase.CommunityDefaultsRevision 11 adds it to your edits).
+        /// Risky variants follow their original.
+        /// </summary>
+        public static bool BringsOnJoin(GuestType type)
+        {
+            if (!IsValid(type)) return false;
+            var rules = BehavesAs(type);
+            return Get(rules).Brings > 0 || rules == GuestType.GenerousDonator;
+        }
 
         /// <summary>The viewer cards in the current build, in id order (what the shop, the tools and the guides list).</summary>
         public static IReadOnlyList<GuestInfo> Roster
@@ -174,7 +196,8 @@ namespace DeckParty.Core
             { GuestType.BillionaireIsolationist, Core | Boomer | Lurkers },
             { GuestType.MildlyRiskyCollaborator, Boomer },
             { GuestType.JuniorPrManager, Staff | GenZ },
-            { GuestType.MarketingManager, Staff },
+            // 2026-11-26: brings a viewer in as it joins, so it's a Hype Man too (every bringer is).
+            { GuestType.MarketingManager, Staff | HypeMen },
             { GuestType.PromoCodeUser, Core },
             { GuestType.AccountManager, Staff },
             { GuestType.CryptoEnthusiast, Millennial },
@@ -214,6 +237,8 @@ namespace DeckParty.Core
             { GuestType.TabloidReporter, HypeMen },
             // Community updates (2026-11-18): the new strong Boomer.
             { GuestType.LegacyMediaMogul, Boomer },
+            // 2026-11-26: the Power User. The special event cards (Angel Investor, Internet Darling) have no community.
+            { GuestType.PowerUser, Core },
         };
 
         /// <summary>The communities the put-aside cards had when they left the roster, ready for when they come back.</summary>
@@ -601,6 +626,21 @@ namespace DeckParty.Core
                 // --- Community updates (2026-11-18): a strong Boomer (its action, Early Retirement, comes from the Boomers) ---
                 new GuestInfo(GuestType.LegacyMediaMogul, "Legacy Media Mogul", 16, Tbd,
                     "Bought a streaming channel to stay relevant. Big numbers; its Early Retirement cashes out a whole stream.", cash: 4, influence: 3),
+
+                // --- 2026-11-26 (change_guidelines.md) ---
+                // Sold in Clickbait Roulette and Brand Deal Wishlist (2026-11-27), and Random Mix / Open Lobby. The stack never runs
+                // out, each player can buy one per shop, and every copy anyone buys makes the next one +1 Cash +1 Influence (for
+                // good, on that copy).
+                new GuestInfo(GuestType.PowerUser, "Power User", 6, Tbd,
+                    "Levels Up: one per player each shop, and the stack never runs out. Every Power User anyone buys makes the next one +1 Cash and +1 Influence.",
+                    cash: 3, influence: 3, unlimitedStock: true, onePerShop: true, growthPerPurchase: 1),
+                // Special event cards: only the hidden auction gives them out (SpecialEvents); no shop or set sells them.
+                new GuestInfo(GuestType.AngelInvestor, "Angel Investor", 0, Tbd,
+                    "Special event: won at a hidden auction. Big Cash, a little Influence, and cancels 1 Deplatform Risk while in chat.",
+                    cash: 6, influence: 1, cancels: true, purchasable: false),
+                new GuestInfo(GuestType.InternetDarling, "Internet Darling", 0, Tbd,
+                    "Special event: won at a hidden auction. Everyone's favourite: a little Cash and a lot of Influence.",
+                    cash: 1, influence: 8, purchasable: false),
             };
 
             // Guard against an entry being out of order relative to the enum.

@@ -197,6 +197,22 @@ namespace DeckParty.Core
         /// </summary>
         public int MatchPlayers = 1;
 
+        /// <summary>
+        /// One-per-shop cards (the Power User) bought in this visit to the shop, as <c>(int)type * 2 + member</c>. Cleared when
+        /// the next stream starts (2026-11-26; state format v18).
+        /// </summary>
+        public readonly List<int> BoughtThisShop = new List<int>();
+
+        // Special event: the hidden auction (multiplayer, 2026-11-26; state format v18)
+        /// <summary>Streams still to start with the auction's extra Deplatform Risk (a rival won "+2 Risk for everyone else").</summary>
+        public int AuctionRiskStreams;
+        /// <summary>Streams still to start with the auction's Shield (this season won "+2 Shield").</summary>
+        public int AuctionShieldStreams;
+        /// <summary>This stream's Deplatform Risk from the auction (counts like any other Risk).</summary>
+        public int PartyAuctionRisk;
+        /// <summary>This stream's Deplatform Risk cancelled by the auction's Shield.</summary>
+        public int PartyAuctionShield;
+
         // Last party summary
         public PartyOutcome LastOutcome;
         public int LastCash;

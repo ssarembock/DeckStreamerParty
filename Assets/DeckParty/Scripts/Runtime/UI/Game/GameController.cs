@@ -120,6 +120,8 @@ namespace DeckParty.UI
 
             // Multiplayer listens to every player's snapshots instead (see StartNetwork).
             if (m_Net == null) m_Session.StateChanged += OnStateChanged;
+            // Special event: the hidden auction (online and couch play).
+            HookAuction();
             m_Session.CommandRejected += OnCommandRejected;
             Loc.Changed += OnLanguageChanged;
             AppSettings.Changed += UpdateFeedVisibility;
@@ -281,6 +283,7 @@ namespace DeckParty.UI
 
         void OnDestroy()
         {
+            UnhookAuction();
             Loc.Changed -= OnLanguageChanged;
             AppSettings.Changed -= UpdateFeedVisibility;
             EventText.PlayerName = null;
@@ -934,9 +937,9 @@ namespace DeckParty.UI
 
             if (m_Net != null && MatchModes.UsesRounds(m_Net.Settings.Mode))
             {
+                // Ready can't be taken back (2026-11-26): once pressed, the button shows its Ready look and stays locked.
                 m_Net.TryGetLocalPlayer(out var me);
-                if (me.ReadyNextNight) m_Net.CancelNextNightReady();
-                else Submit(GameCommand.StartNextNight());
+                if (!me.ReadyNextNight) Submit(GameCommand.StartNextNight());
                 return;
             }
             // Take Turns: this ends your turn.
@@ -1409,6 +1412,14 @@ namespace DeckParty.UI
             UpdateShopGate();
             UpdateRecap();
             if (State == null || InputHelper.IsTyping) return;
+
+            // The hidden auction (special event): its pop-up takes the keyboard and the pad while it's up.
+            UpdateAuction();
+            if (AuctionViewOpen)
+            {
+                PadNavigator.Paused = false;
+                return;
+            }
 
             if (m_Scoring)
             {

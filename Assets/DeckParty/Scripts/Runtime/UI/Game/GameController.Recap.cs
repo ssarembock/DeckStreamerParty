@@ -373,6 +373,8 @@ namespace DeckParty.UI
                 return;
             }
             if (RecapOpen || m_Scoring || ModalDialog.IsOpen || picker.IsOpen || pauseMenu.IsOpen || rolodex.IsOpen) return;
+            // The hidden auction goes first (online it has a clock).
+            if (AuctionViewOpen) return;
             if (outcomeSplash != null && outcomeSplash.IsShowing) return;
             // Server Down: the card with the last viewers in comes first (it waits for the crash screen itself).
             if (serverDown != null && serverDown.IsShowing) return;

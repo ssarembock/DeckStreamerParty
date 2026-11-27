@@ -388,9 +388,12 @@ namespace DeckParty.UI
                 return TipText.Titled(Loc.Get("hud.tip.risk_title")).Line(Loc.Get("hud.tip.risk_rule", "max", max));
             int net = PartyEngine.NetTrouble(m_State);
             var tip = TipText.Titled(Loc.Get("hud.tip.risk_title"), $"{net}/{max}");
-            tip.Line(Loc.Get("hud.tip.risk_added", "count", PartyEngine.TroubleTotal(m_State) - m_State.PartyHeat));
+            tip.Line(Loc.Get("hud.tip.risk_added", "count", PartyEngine.TroubleTotal(m_State) - m_State.PartyHeat - m_State.PartyAuctionRisk));
             if (m_State.PartyHeat > 0) tip.Line(Loc.Get("hud.tip.risk_heat", "count", m_State.PartyHeat));
-            int cancelled = PartyEngine.CancelCount(m_State) - m_State.PartyShield;
+            // The hidden auction (special event): a rival's "+2 Risk for everyone else", or your own Shield.
+            if (m_State.PartyAuctionRisk > 0) tip.Line(Loc.Get("hud.tip.risk_auction", "count", m_State.PartyAuctionRisk));
+            if (m_State.PartyAuctionShield > 0) tip.Line(Loc.Get("hud.tip.risk_auction_shield", "count", m_State.PartyAuctionShield));
+            int cancelled = PartyEngine.CancelCount(m_State) - m_State.PartyShield - m_State.PartyAuctionShield;
             if (cancelled > 0) tip.Line(Loc.Get("hud.tip.risk_cancelled", "count", cancelled));
             int fanbase = PartyEngine.FanbaseCancels(m_State);
             if (fanbase > 0) tip.Line(Loc.Get("hud.tip.risk_fanbase", "count", fanbase));

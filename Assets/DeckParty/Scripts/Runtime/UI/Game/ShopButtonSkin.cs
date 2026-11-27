@@ -24,6 +24,9 @@ namespace DeckParty.UI
         [SerializeField] internal TMP_Text label;
         [Tooltip("The price above the button (optional).")]
         [SerializeField] internal TMP_Text cost;
+        [Tooltip("Go Live only: the icon shown instead while the button is pressed (you're Ready). Set by the scene builder; older " +
+                 "scenes hand it over at runtime.")]
+        [SerializeField] internal Image pressedIcon;
 
         [Header("Built-in look (set by the scene builder)")]
         [SerializeField] internal Sprite defaultShape;
@@ -46,6 +49,9 @@ namespace DeckParty.UI
 
         string m_BuiltIn;
         bool m_HasBuiltIn;
+        bool m_Pressed;
+        bool m_HasNormalColours;
+        ColorBlock m_NormalColours;
 
         public ShopButton Button => button;
 
@@ -65,6 +71,78 @@ namespace DeckParty.UI
             ApplyText(Look());
         }
 
+        /// <summary>Whether the button shows its pressed (Ready) look.</summary>
+        public bool Pressed => m_Pressed;
+
+        /// <summary>
+        /// The Go Live button's pressed (Ready) state (2026-11-26): the icon swaps to the Ready icon, the fill takes the Ready
+        /// colour, and the button is locked (Ready can't be taken back) without the faded disabled look. Off restores
+        /// everything. <paramref name="readyIcon"/> hands older scenes' Ready icon over (rebuilt scenes have it already).
+        /// </summary>
+        public void SetPressed(bool pressed, Image readyIcon = null)
+        {
+            if (pressedIcon == null && readyIcon != null) pressedIcon = readyIcon;
+            if (m_Pressed == pressed && Application.isPlaying) return;
+            m_Pressed = pressed;
+            var button = GetComponent<Button>();
+            if (button != null)
+            {
+                if (!m_HasNormalColours)
+                {
+                    m_NormalColours = button.colors;
+                    m_HasNormalColours = true;
+                }
+                // Locked, but solid: the disabled tint would make it look broken rather than pressed.
+                var colours = m_NormalColours;
+                if (pressed) colours.disabledColor = Color.white;
+                button.colors = colours;
+                if (pressed) button.interactable = false;
+            }
+            Apply();
+        }
+
+        /// <summary>The site's green: the built-in fill of a pressed (Ready) button.</summary>
+        static Color DefaultPressedFill => SitePalette.Go;
+
+        void ApplyPressed(ShopButtonLook look)
+        {
+            if (pressedIcon == null) return;
+            // The Ready icon has its own UI Skin entry (IconGoLiveReady); with no art there it keeps the built-in tick.
+            if (pressedIcon.TryGetComponent<SkinnedImage>(out var skinned) && skinned.Slot != SkinSlot.IconGoLiveReady && Application.isPlaying)
+                skinned.Slot = SkinSlot.IconGoLiveReady;
+            if (!m_Pressed) return;
+
+            if (icon != null) icon.gameObject.SetActive(false);
+            pressedIcon.gameObject.SetActive(true);
+            bool ownArt = look != null && look.pressedIcon != null;
+            if (skinned != null) skinned.enabled = !ownArt;
+            if (ownArt) pressedIcon.sprite = look.pressedIcon;
+            if (pressedIcon.TryGetComponent<SiteAccent>(out var iconAccent)) iconAccent.enabled = false;
+            pressedIcon.color = look != null && look.pressedIconColour.use ? look.pressedIconColour.colour
+                : ownArt ? Color.white
+                : skinned != null ? GameIcons.SlotTint(SkinSlot.IconGoLiveReady, Color.white) : Color.white;
+            var size = icon != null ? icon.rectTransform.sizeDelta : pressedIcon.rectTransform.sizeDelta;
+            pressedIcon.rectTransform.sizeDelta = size;
+            if (icon != null)
+            {
+                var iconRect = icon.rectTransform;
+                var rect = pressedIcon.rectTransform;
+                rect.anchorMin = iconRect.anchorMin;
+                rect.anchorMax = iconRect.anchorMax;
+                rect.pivot = iconRect.pivot;
+                rect.anchoredPosition = iconRect.anchoredPosition;
+            }
+
+            if (fill != null)
+            {
+                if (fill.TryGetComponent<SiteAccent>(out var fillAccent)) fillAccent.enabled = false;
+                var colour = look != null && look.pressedFill.use ? look.pressedFill.colour : DefaultPressedFill;
+                float opacity = look != null && look.pressedOpacity > 0f ? look.pressedOpacity : 1f;
+                colour.a *= opacity;
+                fill.color = colour;
+            }
+        }
+
         ShopButtonLook Look()
         {
             var shop = ShopLook.Current;
@@ -78,6 +156,7 @@ namespace DeckParty.UI
             ApplySize(look);
             ApplyShape(look);
             ApplyIcon(look);
+            ApplyPressed(look);
             ApplyText(look);
             ApplyCost();
         }

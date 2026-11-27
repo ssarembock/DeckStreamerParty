@@ -16,7 +16,7 @@ namespace DeckParty.Networking
     /// public summary of everyone in the player list.
     /// </summary>
     [DisallowMultipleComponent]
-    public class DeckPartyNetSession : NetworkBehaviour
+    public partial class DeckPartyNetSession : NetworkBehaviour
     {
         public const ulong NoPlayer = ulong.MaxValue;
 
@@ -227,6 +227,7 @@ namespace DeckParty.Networking
             m_Phase.OnValueChanged += OnPhaseValueChanged;
             m_ActivePlayer.OnValueChanged += OnActivePlayerValueChanged;
             m_RoundStage.OnValueChanged += OnRoundStageValueChanged;
+            HookAuction();
 
             if (IsServer)
             {
@@ -245,6 +246,7 @@ namespace DeckParty.Networking
             m_Phase.OnValueChanged -= OnPhaseValueChanged;
             m_ActivePlayer.OnValueChanged -= OnActivePlayerValueChanged;
             m_RoundStage.OnValueChanged -= OnRoundStageValueChanged;
+            UnhookAuction();
             StopTurnTimer();
 
             if (IsServer && NetworkManager != null)
@@ -436,7 +438,6 @@ namespace DeckParty.Networking
         }
         public void SubmitCommand(GameCommand command) => SubmitCommandRpc(NetCommand.From(command));
         public void RequestState() => RequestStateRpc();
-        public void CancelNextNightReady() => CancelNextNightRpc();
         /// <summary>Free For All: after your stream, say you're ready for the shop (or take it back while others still stream).</summary>
         public void SetReadyForShop(bool ready) => ReadyForShopRpc(ready);
         /// <summary>2v2 lobby: move to the other team (if it has room).</summary>
@@ -626,6 +627,7 @@ namespace DeckParty.Networking
             m_ReadyForShop.Clear();
             m_RoundStage.Value = (byte)RoundStage.Streaming;
             m_ShopOpensAt.Value = 0;
+            ServerResetAuction();
 
             var random = new System.Random((int)seed);
             if (MatchModes.IsTeam(settings.Mode))
@@ -739,6 +741,7 @@ namespace DeckParty.Networking
             m_ReadyForShop.Clear();
             m_RoundStage.Value = (byte)RoundStage.Streaming;
             m_ShopOpensAt.Value = 0;
+            ServerResetAuction();
             m_ActivePlayer.Value = NoPlayer;
             for (int i = m_Players.Count - 1; i >= 0; i--)
             {
@@ -848,6 +851,13 @@ namespace DeckParty.Networking
             // Teams: the sender's place in their team's season decides whose queue, Sub Cap and Audience it uses.
             cmd.Member = MemberOf(sender);
 
+            // The hidden auction: the shop waits until everyone has bid.
+            if (AuctionBidding && IsShopCommand(cmd.Type))
+            {
+                ServerReject(sender, "mp.auction_wait");
+                return;
+            }
+
             if (Settings.Mode == MatchMode.Turns)
             {
                 if (sender != ActivePlayer || m_TurnEnding)
@@ -950,14 +960,6 @@ namespace DeckParty.Networking
             if (!changed) return;
             ServerUpdateSummary(sender);
             ServerEvaluateProgress();
-        }
-
-        [Rpc(SendTo.Server)]
-        void CancelNextNightRpc(RpcParams rpcParams = default)
-        {
-            if (!MatchModes.UsesRounds(Settings.Mode)) return;
-            ulong sender = rpcParams.Receive.SenderClientId;
-            if (m_ReadyNextNight.Remove(sender)) ServerUpdateSummary(sender);
         }
 
         [Rpc(SendTo.Server)]
@@ -1094,6 +1096,8 @@ namespace DeckParty.Networking
             ServerHeadline(Core.Err.Of("mp.left", name));
             ServerUpdateWatchers();
             ServerEvaluateProgress();
+            // A bidder left: the auction may only have been waiting for them.
+            ServerCheckBidsIn();
         }
 
         string UniqueName(string name)
@@ -1144,43 +1148,20 @@ namespace DeckParty.Networking
         /// <summary>
         /// The shop's stock is the one thing players share: every season is simulated separately, so after anything that can
         /// change a collection the host tells each player how many copies of each viewer the others have taken
-        /// (<see cref="PlayerState.RivalTaken"/>). Only snapshots that changed are sent again.
+        /// (<see cref="PlayerState.RivalTaken"/>), so a stack that runs out for one runs out for everyone. The host runs every
+        /// command one at a time, so its numbers are always current when it checks a purchase. Only snapshots that changed
+        /// are sent again.
         /// </summary>
         void ServerSyncSharedShop()
         {
             // Teammates share a season: count each season once.
             var games = DistinctGames();
             if (games.Count < 2) return;
-            int types = GuestCatalog.Count;
-            var taken = new Dictionary<ulong, int[]>(games.Count);
-            var total = new int[types];
+            var seasons = new List<PlayerState>(games.Count);
+            foreach (var kv in games) seasons.Add(kv.Value);
+            var changed = PartyEngine.SyncSharedShop(seasons);
             foreach (var kv in games)
-            {
-                var counts = new int[types];
-                for (int t = 0; t < types; t++)
-                {
-                    counts[t] = PartyEngine.TakenFromShop(kv.Value, (GuestType)t);
-                    total[t] += counts[t];
-                }
-                taken[kv.Key] = counts;
-            }
-
-            var changed = new List<ulong>();
-            foreach (var kv in games)
-            {
-                var own = taken[kv.Key];
-                var rivals = kv.Value.RivalTaken;
-                bool dirty = false;
-                for (int t = 0; t < types && t < rivals.Length; t++)
-                {
-                    int value = total[t] - own[t];
-                    if (rivals[t] == value) continue;
-                    rivals[t] = value;
-                    dirty = true;
-                }
-                if (dirty) changed.Add(kv.Key);
-            }
-            foreach (var id in changed) ServerBroadcastState(id, null);
+                if (changed.Contains(kv.Value)) ServerBroadcastState(kv.Key, null);
         }
 
         /// <summary>Each season once (teammates share one), with one of its players' ids.</summary>
@@ -1467,6 +1448,8 @@ namespace DeckParty.Networking
             m_ShopOpensAt.Value = 0;
             ServerHeadline("mp.shop_open");
             ServerStartTimer(MatchTimer.Shop);
+            // Special event: the hidden auction may open with the shop (it pauses the shop timer while everyone bids).
+            ServerMaybeOpenAuction();
             ServerEvaluateProgress();
         }
 
@@ -1542,6 +1525,7 @@ namespace DeckParty.Networking
             if (IsServer && PickingStreamers && NetworkManager.ServerTime.Time >= m_PickDeadline.Value) ServerPickTimedOut();
             if (!IsServer || Phase != MatchPhase.InGame) return;
             if (FreeForAll && Stage == RoundStage.Countdown && NetworkManager.ServerTime.Time >= m_ShopOpensAt.Value) ServerOpenShop();
+            ServerUpdateAuction();
             if (m_TurnEnding) return;
             double deadline = m_TurnDeadline.Value;
             if (deadline <= 0 || NetworkManager.ServerTime.Time < deadline) return;
@@ -1619,6 +1603,7 @@ namespace DeckParty.Networking
             {
                 // The stream is over: now the shop has its own timer.
                 ServerStartTimer(MatchTimer.Shop);
+                ServerMaybeOpenAuction();
                 ServerEvaluateProgress();
                 return;
             }
@@ -1633,7 +1618,12 @@ namespace DeckParty.Networking
         void ServerCheckTurnStage(ulong clientId, PlayerState state)
         {
             if (!TakingTurns || clientId != ActivePlayer || m_TurnEnding) return;
-            if (m_TimerStage == MatchTimer.Stream && state.Phase == GamePhase.Planning) ServerStartTimer(MatchTimer.Shop);
+            if (m_TimerStage == MatchTimer.Stream && state.Phase == GamePhase.Planning)
+            {
+                ServerStartTimer(MatchTimer.Shop);
+                // Special event: the hidden auction may open with this shop.
+                ServerMaybeOpenAuction();
+            }
         }
 
         /// <summary>

@@ -1258,6 +1258,35 @@ MonoBehaviour:
       y su Jubilaci\xF3n anticipada cobra un stream entero."
     m_Metadata:
       m_Items: []
+  - m_Id: 9439570006990848
+    m_Localized: Usuario avanzado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962368
+    m_Localized: 'Sube de nivel: uno por jugador en cada tienda y nunca se agota.
+      Cada Usuario avanzado que alguien compra hace que el siguiente tenga +1 {icon:cash}
+      y +1 {icon:influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962369
+    m_Localized: "Inversionista \xE1ngel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962370
+    m_Localized: "Carta de evento especial, solo se gana en una subasta secreta.
+      Mucha {icon:cash}, algo de {icon:influence} y anula 1 {icon:risk} mientras
+      est\xE1 en el chat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962371
+    m_Localized: Consentido de internet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962372
+    m_Localized: 'Carta de evento especial, solo se gana en una subasta secreta.
+      El favorito de todos: algo de {icon:cash} y mucha {icon:influence}.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

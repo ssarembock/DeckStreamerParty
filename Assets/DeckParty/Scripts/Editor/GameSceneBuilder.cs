@@ -84,10 +84,13 @@ namespace DeckParty.EditorTools
         /// scrolls, so a full chat's last row needs a little room above the warning and the Next Up faces.
         /// </summary>
         const float HouseBottomGap = 32f;
-        /// <summary>The Community Beats panel's title band (just the icon, then a grey line).</summary>
-        const float BeatsHeaderHeight = 136f;
-        /// <summary>The Community Beats title icon (no words).</summary>
-        const float BeatsTitleIcon = 120f;
+        /// <summary>The Community Beats panel's title band (the icon and "Communities", then a grey line; 136 before 2026-11-26).</summary>
+        const float BeatsHeaderHeight = 84f;
+        /// <summary>The Community Beats title icon, left of the word "Communities" (2026-11-26: half its old 120 px).</summary>
+        const float BeatsTitleIcon = 60f;
+        /// <summary>The title's font size and the space between the icon and the word.</summary>
+        const float BeatsTitleSize = 34f;
+        const float BeatsTitleGap = 12f;
         /// <summary>Community Beats chips (two columns in the channel column).</summary>
         const float BeatChipWidth = 167f;
         const float BeatChipHeight = 70f;
@@ -161,6 +164,8 @@ namespace DeckParty.EditorTools
             var rolodex = BuildRolodex(overlay, prefabs);
             var roundSummary = BuildRoundSummary(overlay);
             var recap = BuildRecap(overlay);
+            // The hidden auction (special event, 2026-11-26): above the stream summary, below the menus and dialogs. It builds itself at runtime.
+            var auction = EditorUI.Rect(overlay, "Auction").Stretch().gameObject.AddComponent<AuctionView>();
             var pause = BuildPauseMenu(overlay);
             var gameOver = BuildGameOver(overlay, prefabs);
             SceneCommon.CreateOverlays(overlay);
@@ -187,6 +192,7 @@ namespace DeckParty.EditorTools
             controller.serverDown = serverDown;
             controller.roundSummary = roundSummary;
             controller.recap = recap;
+            controller.auction = auction;
             controller.shopRecapPanel = shopRecap;
             controller.picker = picker;
             controller.rolodex = rolodex;
@@ -659,14 +665,30 @@ namespace DeckParty.EditorTools
             var fill = EditorUI.SitePanel(column, "CommunityPanel", SitePalette.Surface, SitePalette.Outline, PanelBorder, true, SiteArea.CommunityBeats);
             ((RectTransform)fill.transform.parent).Box(Vector2.zero, Vector2.one, new Vector2(0, ChannelWidth + Gap), Vector2.zero);
 
-            // Title band: the community icon and "Community Beats", then a light grey line across the panel.
-            // The title is just the icon, centred (its own UI Skin slot, IconCommunityBeats, separate from the Audience
-            // button's icon); hovering it says "Community Beats" in the current language.
+            // Title band: the community icon on the left of the word "Communities" (2026-11-26: the icon is half the size it
+            // was, 60 px), centred together, then a light grey line across the panel. The icon has its own UI Skin slot
+            // (IconCommunityBeats, separate from the Audience button's icon); hovering the title explains the panel.
             var header = EditorUI.Rect(fill.transform, "Header").TopBand(0, BeatsHeaderHeight, 16, 16);
-            var headerIcon = EditorUI.Icon(header, "Icon", EditorUI.Audience, SitePalette.Text, SkinSlot.IconCommunityBeats, BeatsTitleIcon);
-            headerIcon.rectTransform.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(BeatsTitleIcon, BeatsTitleIcon));
-            headerIcon.raycastTarget = true;
-            EditorUI.Tooltip(headerIcon).textKey = "beats.title";
+            var titleGroup = EditorUI.Rect(header, "Title");
+            titleGroup.Stretch();
+            var titleLayout = titleGroup.gameObject.AddComponent<HorizontalLayoutGroup>();
+            titleLayout.childAlignment = TextAnchor.MiddleCenter;
+            titleLayout.spacing = BeatsTitleGap;
+            titleLayout.childControlWidth = true;
+            titleLayout.childControlHeight = true;
+            titleLayout.childForceExpandWidth = false;
+            titleLayout.childForceExpandHeight = false;
+            var headerIcon = EditorUI.Icon(titleGroup, "Icon", EditorUI.Audience, SitePalette.Text, SkinSlot.IconCommunityBeats, BeatsTitleIcon);
+            headerIcon.preserveAspect = true;
+            EditorUI.Layout(headerIcon, BeatsTitleIcon, BeatsTitleIcon, 0);
+            var headerText = EditorUI.Text(titleGroup, "Label", "beats.communities_title", BeatsTitleSize, SitePalette.Text, TextAlignmentOptions.MidlineLeft, true, true, false);
+            headerText.enableAutoSizing = false;
+            var headerTextFit = headerText.gameObject.AddComponent<LayoutElement>();
+            headerTextFit.minHeight = BeatsTitleIcon;
+            // The whole title takes the hover (icon and word).
+            var titleHit = titleGroup.gameObject.AddComponent<HitArea>();
+            titleHit.raycastTarget = true;
+            EditorUI.Tooltip(titleHit).textKey = "beats.title_tip";
             var headerLine = EditorUI.Line(fill.transform, "HeaderLine", SitePalette.Divider);
             headerLine.rectTransform.TopBand(BeatsHeaderHeight, HDivider, DividerInset, DividerInset);
 
@@ -856,7 +878,8 @@ namespace DeckParty.EditorTools
             waiting.rectTransform.sizeDelta = new Vector2(300, buttonHeight);
             var next = EditorUI.IconButton(toolbar, "NextNight", EditorUI.GoLive, SkinSlot.IconGoLive, EditorUI.SiteButton.Accent, new Vector2(240, buttonHeight + 8), 62, out var goLiveIcon);
             EditorUI.Layout(next, 240, buttonHeight + 8, 0);
-            var readyIcon = EditorUI.Icon(next.transform, "ReadyIcon", EditorUI.Check, SitePalette.Surface, SkinSlot.IconCheck, 58);
+            // The pressed (Ready) icon has its own UI Skin entry (2026-11-26); Ready can't be taken back, so the button then locks.
+            var readyIcon = EditorUI.Icon(next.transform, "ReadyIcon", EditorUI.Check, SitePalette.Surface, SkinSlot.IconGoLiveReady, 58);
             readyIcon.rectTransform.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(58, 58));
             readyIcon.gameObject.AddComponent<SiteAccent>().role = SiteAccent.Role.Content;
             readyIcon.gameObject.SetActive(false);
@@ -867,6 +890,7 @@ namespace DeckParty.EditorTools
             goLiveLabel.rectTransform.Stretch(12, 4, 12, 4);
             goLiveLabel.gameObject.AddComponent<SiteAccent>().role = SiteAccent.Role.Content;
             SkinShopButton(next, ShopButton.GoLive, goLiveIcon, goLiveLabel, null, 24f, ShopButtonText.BuiltIn, string.Empty);
+            next.GetComponent<ShopButtonSkin>().pressedIcon = readyIcon;
 
             var titleLine = EditorUI.Line(shop.transform, "TitleLine", SitePalette.Divider);
             titleLine.rectTransform.TopBand(toolbarTop + toolbarHeight + 10, HDivider, DividerInset, DividerInset);

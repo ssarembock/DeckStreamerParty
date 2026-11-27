@@ -83,6 +83,19 @@ namespace DeckParty
         public OptionalColour textColour = new OptionalColour(Color.black);
         [Tooltip("Font size. 0: the built-in size.")]
         public float textSize;
+
+        // The pressed (Ready) state (2026-11-26). Only the Go Live button has one: in Free For All, 2v2 and co-op, once you
+        // press Ready for the next stream the button switches to this look and stays locked (Ready can't be taken back).
+        [Header("Pressed (Ready) look: Go Live only")]
+        [Tooltip("The icon while you're ready. Empty: the UI Skin's 'Go Live button: Ready (pressed) icon' entry " +
+                 "(IconGoLiveReady), and with that empty too, the built-in tick.")]
+        public Sprite pressedIcon;
+        [Tooltip("The icon's colour while you're ready. Unticked: white (or your art's own colours).")]
+        public OptionalColour pressedIconColour = new OptionalColour(Color.white);
+        [Tooltip("The button's fill while you're ready. Unticked: the site's green (SitePalette.Go).")]
+        public OptionalColour pressedFill = new OptionalColour(new Color(0.118f, 0.62f, 0.31f));
+        [Tooltip("The pressed button is locked: how see-through it gets (1 = fully solid, the default).")]
+        [Range(0.2f, 1f)] public float pressedOpacity = 1f;
     }
 
     /// <summary>

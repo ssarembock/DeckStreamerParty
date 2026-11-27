@@ -1259,6 +1259,35 @@ MonoBehaviour:
       Aposentadoria antecipada dele embolsa uma live inteira."
     m_Metadata:
       m_Items: []
+  - m_Id: 9439570006990848
+    m_Localized: "Usu\xE1rio avan\xE7ado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962368
+    m_Localized: "Sobe de n\xEDvel: um por jogador a cada loja e nunca esgota. Cada
+      Usu\xE1rio avan\xE7ado que algu\xE9m compra faz o pr\xF3ximo ter +1 {icon:cash}
+      e +1 {icon:influence}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962369
+    m_Localized: Investidor-anjo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962370
+    m_Localized: "Carta de evento especial, s\xF3 se ganha num leil\xE3o secreto.
+      Muita {icon:cash}, um pouco de {icon:influence} e anula 1 {icon:risk} enquanto
+      est\xE1 no chat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962371
+    m_Localized: Queridinho da internet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962372
+    m_Localized: "Carta de evento especial, s\xF3 se ganha num leil\xE3o secreto.
+      O favorito de todos: um pouco de {icon:cash} e muita {icon:influence}."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -575,6 +575,34 @@ MonoBehaviour:
     m_Key: emote.locked
     m_Metadata:
       m_Items: []
+  - m_Id: 9439568522207232
+    m_Key: mp.auction_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955968
+    m_Key: mp.auction_wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955969
+    m_Key: mp.auction_already_bid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955970
+    m_Key: mp.auction_won_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955971
+    m_Key: mp.auction_won_risk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955972
+    m_Key: mp.auction_won_shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955973
+    m_Key: mp.auction_no_bids
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

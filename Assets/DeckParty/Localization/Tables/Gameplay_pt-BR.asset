@@ -2218,6 +2218,40 @@ MonoBehaviour:
     m_Localized: '{viewer} saiu de vez e levou o lugar junto: limite -1.'
     m_Metadata:
       m_Items: []
+  - m_Id: 9439570447392768
+    m_Localized: "{0}: um por jogador a cada loja. Compre outro na pr\xF3xima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975680
+    m_Localized: "Esse lance n\xE3o \xE9 v\xE1lido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975681
+    m_Localized: "Termine o leil\xE3o secreto primeiro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975682
+    m_Localized: "Voc\xEA venceu o leil\xE3o secreto: {reward} por {cash}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975683
+    m_Localized: "{player} venceu o leil\xE3o secreto: {reward} por {cash}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975684
+    m_Localized: "Um rival venceu o leil\xE3o secreto: suas pr\xF3ximas {count} lives
+      come\xE7am com {risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975685
+    m_Localized: "O leil\xE3o soma {risk} a esta live (ainda restam: {left})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975686
+    m_Localized: "Seu Escudo do leil\xE3o anula {count} {icon:risk} nesta live (ainda
+      restam: {left})."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

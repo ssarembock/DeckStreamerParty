@@ -147,7 +147,8 @@ namespace DeckParty.Core
         /// <summary>Deplatform Risk from everyone in chat, plus heat from rivals' raids.</summary>
         public static int TroubleTotal(PlayerState s)
         {
-            int total = s.PartyHeat;
+            // Rivals' raids, and the hidden auction's "+2 Risk for everyone else" (2026-11-26).
+            int total = s.PartyHeat + s.PartyAuctionRisk;
             for (int i = 0; i < s.House.Count; i++) total += GuestTrouble(s, s.Find(s.House[i]));
             return total;
         }
@@ -171,7 +172,8 @@ namespace DeckParty.Core
         /// <summary>Deplatform Risk cancelled by viewers, the Core Fanbase (1 per 3 points) and Shinobi's Smoke Bomb.</summary>
         public static int CancelCount(PlayerState s)
         {
-            int count = s.PartyShield + FanbaseCancels(s);
+            // Smoke Bomb, the Core Fanbase and the hidden auction's Shield (2026-11-26).
+            int count = s.PartyShield + s.PartyAuctionShield + FanbaseCancels(s);
             for (int i = 0; i < s.House.Count; i++)
                 if (CancelsTroubleNow(s, s.Find(s.House[i]))) count++;
             return count;
@@ -1022,14 +1024,17 @@ namespace DeckParty.Core
             return result;
         }
 
-        /// <summary>Why this member can't recruit the viewer (null when they can). Teams: copy limits are per member's Audience.</summary>
+        /// <summary>
+        /// Why this member can't recruit the viewer (null when they can). Nobody has a copy limit of their own (2026-11-26): only
+        /// the shared stack can run out. One-per-shop cards (the Power User) allow one copy per player per visit to the shop.
+        /// </summary>
         public static string GetBuyBlocker(PlayerState s, GuestType type, int member = 0)
         {
             if (s.Phase != GamePhase.Planning) return Err.Of("err.recruit_between");
             if (!s.Shop.Contains(type)) return Err.Of("err.not_in_set");
             var info = GuestCatalog.Get(type);
             if (!info.Purchasable) return Err.Of("err.cant_buy", Err.Guest(type));
-            if (s.CountOwned(type, member) >= info.MaxCopies) return Err.Of("err.max_copies", info.MaxCopies, Err.Guest(type));
+            if (info.OnePerShop && BoughtThisShop(s, type, member)) return Err.Of("err.one_per_shop", Err.Guest(type));
             if (SharedLeft(s, type) <= 0) return Err.Of("err.sold_out", Err.Guest(type));
             int cost = RecruitCost(s, type);
             if (s.Cash < cost) return Err.Of("err.needs_cash_banked", cost);
@@ -1057,26 +1062,49 @@ namespace DeckParty.Core
         }
 
         /// <summary>
-        /// Copies still in the shop for every player (the shop's stock is shared by the whole match). Diamonds are
-        /// unlimited (<see cref="int.MaxValue"/>).
+        /// Copies still in the shop for every player (the shop's stock is shared by the whole match: what one player buys is
+        /// gone for everyone). Diamonds and unlimited cards never run out (<see cref="int.MaxValue"/>).
         /// </summary>
         public static int SharedLeft(PlayerState s, GuestType type)
         {
-            if (GuestCatalog.Get(type).IsDiamond) return int.MaxValue;
-            int rivals = (int)type < s.RivalTaken.Length ? s.RivalTaken[(int)type] : 0;
-            return Math.Max(0, GuestCatalog.Get(type).ShopStockFor(s.MatchPlayers) - TakenFromShop(s, type) - rivals);
+            var info = GuestCatalog.Get(type);
+            if (info.IsDiamond || info.UnlimitedStock) return int.MaxValue;
+            return Math.Max(0, info.ShopStockFor(s.MatchPlayers, StartingCopies(type)) - TakenFromShop(s, type) - RivalTaken(s, type));
         }
 
+        /// <summary>Copies of a type the other seasons in the match have taken from the shared shop (the host keeps it up to date).</summary>
+        public static int RivalTaken(PlayerState s, GuestType type) => (int)type < s.RivalTaken.Length ? s.RivalTaken[(int)type] : 0;
+
         /// <summary>
-        /// How many more copies this player can buy: the smaller of their own copy limit and the shared stock.
-        /// <see cref="int.MaxValue"/> means unlimited (Diamonds).
+        /// How many more copies this player can buy: whatever is left in the shared stack (since 2026-11-26 nobody has a
+        /// limit of their own). <see cref="int.MaxValue"/> means unlimited (Diamonds, the Power User).
         /// </summary>
         public static int ShopLeft(PlayerState s, GuestType type, int member = 0)
         {
-            var info = GuestCatalog.Get(type);
-            if (!info.Purchasable) return 0;
-            if (info.IsDiamond) return int.MaxValue;
-            return Math.Max(0, Math.Min(info.MaxCopies - s.CountOwned(type, member), SharedLeft(s, type)));
+            if (!GuestCatalog.Get(type).Purchasable) return 0;
+            return SharedLeft(s, type);
+        }
+
+        // ------------------------------------------------------------------ one-per-shop and growing cards (the Power User)
+
+        /// <summary>This member already bought their one copy of a one-per-shop card in this visit to the shop.</summary>
+        public static bool BoughtThisShop(PlayerState s, GuestType type, int member = 0) =>
+            s.BoughtThisShop.Contains(ShopPurchaseKey(s, type, member));
+
+        static int ShopPurchaseKey(PlayerState s, GuestType type, int member) => (int)type * 2 + (s.IsTeam ? Math.Max(0, Math.Min(1, member)) : 0);
+
+        /// <summary>
+        /// Copies of a type bought in the whole match so far, by every player (this season's and its rivals'). The next copy of
+        /// a growing card (the Power User) gets this many steps of <see cref="GuestInfo.GrowthPerPurchase"/>.
+        /// </summary>
+        public static int BoughtInMatch(PlayerState s, GuestType type) => TakenFromShop(s, type) + RivalTaken(s, type);
+
+        /// <summary>The permanent Cash and Influence the next copy bought from the shop comes with (0 for most cards).</summary>
+        public static int NextCopyBonus(PlayerState s, GuestType type)
+        {
+            if (s == null || !GuestCatalog.IsValid(type)) return 0;
+            int step = GuestCatalog.Get(type).GrowthPerPurchase;
+            return step > 0 ? step * BoughtInMatch(s, type) : 0;
         }
 
         /// <summary>What Remove a Viewer costs right now (Influence): 5 for the first, 5 more for each one since. Teams: per player.</summary>
@@ -1150,9 +1178,13 @@ namespace DeckParty.Core
             Shuffle(s, s.Pool);
 
             s.Phase = GamePhase.Party;
+            // The shop visit is over: one-per-shop cards (the Power User) can be bought again in the next one.
+            s.BoughtThisShop.Clear();
             Emit(ev, GameEventType.NightStarted, null, s.Night);
             if (bots > 0) Emit(ev, GameEventType.BotsArrived, null, bots);
             ApplyStreamerEffects(s, ev);
+            // The hidden auction's Risk (a rival won it) and Shield (this season won it), for their two streams.
+            ApplyAuctionEffects(s, ev);
 
             // Mods from the last stream: this one starts with 1 Deplatform Risk cancelled.
             if (s.ModsShieldNext)
@@ -1181,6 +1213,8 @@ namespace DeckParty.Core
             s.BannedThisParty = -1;
             s.PartyHeat = 0;
             s.PartyShield = 0;
+            s.PartyAuctionRisk = 0;
+            s.PartyAuctionShield = 0;
             s.PartyViewerBonus = 0;
             s.PartyFreeActions = 0;
             s.PartyXRay = false;
@@ -2685,10 +2719,19 @@ namespace DeckParty.Core
 
             // Shop Control's discount and rival Saboteurs' surcharge only touch this one recruit.
             int cost = RecruitCost(s, type);
+            // A growing card (the Power User) is as strong as the copies bought before it, in the whole match.
+            int bonus = NextCopyBonus(s, type);
             s.Cash -= cost;
             s.RecruitDiscount = 0;
             s.IncomingSabotage = 0;
             var g = AddGuest(s, type, false, member);
+            if (bonus > 0)
+            {
+                g.BonusCash += bonus;
+                g.BonusInfluence += bonus;
+            }
+            var info = GuestCatalog.Get(type);
+            if (info.OnePerShop) s.BoughtThisShop.Add(ShopPurchaseKey(s, type, member));
             Emit(ev, GameEventType.GuestPurchased, g, cost, member);
             return CommandResult.Success;
         }
@@ -2803,7 +2846,11 @@ namespace DeckParty.Core
             {
                 var choices = PalSphereChoices(s);
                 var type = choices[DeterministicRandom.Range(ref s.RngState, choices.Count)];
+                // A caught Power User comes out of the stack like a bought one: as strong as the copies before it.
+                int bonus = NextCopyBonus(s, type);
                 var g = AddGuest(s, type, false, member);
+                g.BonusCash += bonus;
+                g.BonusInfluence += bonus;
                 Emit(ev, GameEventType.PalCaught, g);
             }
             else if (streamer == StreamerType.ManimMakethMan)

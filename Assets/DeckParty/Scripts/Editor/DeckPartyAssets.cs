@@ -266,6 +266,7 @@ namespace DeckParty.EditorTools
                     case SkinSlot.IconMute: Set(entry, EditorUI.Mute, Image.Type.Simple); break;
                     case SkinSlot.IconRemoveViewer: Set(entry, EditorUI.RemoveViewer, Image.Type.Simple); break;
                     case SkinSlot.IconFilter: Set(entry, EditorUI.Filter, Image.Type.Simple); break;
+                    case SkinSlot.IconGoLiveReady: Set(entry, EditorUI.Check, Image.Type.Simple); break;
                     // The menu bar's icon frames: the hollow rounded outline, drawn thinner.
                     case SkinSlot.FrameNight:
                     case SkinSlot.FrameCash:

@@ -116,6 +116,11 @@ namespace DeckParty
         IconModeCouch = 70,
         /// <summary>The shop filter button (2026-11-21): the funnel on the button above the viewer cards and on its All option.</summary>
         IconFilter = 71,
+        /// <summary>
+        /// The Go Live button's pressed (Ready) icon (2026-11-26): shown once you press Ready for the next stream in Free For
+        /// All, 2v2 and co-op, while the button stays locked. Empty: the built-in tick.
+        /// </summary>
+        IconGoLiveReady = 72,
     }
 
     [Serializable]

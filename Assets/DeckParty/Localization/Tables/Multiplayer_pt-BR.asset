@@ -612,6 +612,39 @@ MonoBehaviour:
     m_Localized: "Esse emote est\xE1 bloqueado. {requirement}"
     m_Metadata:
       m_Items: []
+  - m_Id: 9439568522207232
+    m_Localized: "Evento especial! Come\xE7ou um leil\xE3o secreto: d\xEA seu lance
+      em segredo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955968
+    m_Localized: "Tem um leil\xE3o secreto rolando: a loja reabre quando todos derem
+      lance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955969
+    m_Localized: "Sua equipe j\xE1 deu lance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955970
+    m_Localized: "{0} venceu o leil\xE3o secreto com {1} {icon:cash}: {2} entra na
+      audi\xEAncia!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955971
+    m_Localized: "{0} venceu o leil\xE3o secreto com {1} {icon:cash}: as pr\xF3ximas
+      {3} lives dos outros come\xE7am com +{2} {icon:risk}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955972
+    m_Localized: "{0} venceu o leil\xE3o secreto com {1} {icon:cash}: um Escudo anula
+      {2} {icon:risk} nas pr\xF3ximas {3} lives!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955973
+    m_Localized: "Ningu\xE9m deu lance: o leil\xE3o secreto termina sem vencedor."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

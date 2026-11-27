@@ -3052,6 +3052,187 @@ MonoBehaviour:
     m_Localized: From the queue
     m_Metadata:
       m_Items: []
+  - m_Id: 9439571923787776
+    m_Localized: 'Ready! It can''t be taken back: the next stream starts once everyone
+      is ready.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645376
+    m_Localized: '{count} bought so far. Every one bought makes the next +{step}
+      {icon:cash} +{step} {icon:influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645377
+    m_Localized: One per player each shop. The stack never runs out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645378
+    m_Localized: 'From a rival''s auction win: +{count}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645379
+    m_Localized: 'Your auction Shield: -{count}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645380
+    m_Localized: Communities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645381
+    m_Localized: <b>Communities</b>\nWhat each community in chat gives this stream.
+      Hover one for its rule.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645382
+    m_Localized: 'Special Event: Hidden Auction'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645383
+    m_Localized: 'Hidden Auction: {player}''s bid'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645384
+    m_Localized: Your bid is in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645385
+    m_Localized: Hidden Auction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645386
+    m_Localized: 'Hidden Auction: Results'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645387
+    m_Localized: Everyone bids {icon:cash} in secret. The highest bid wins and pays;
+      everyone else keeps their {icon:cash}. A tie is a coin toss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645388
+    m_Localized: You have {cash}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645389
+    m_Localized: Max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645390
+    m_Localized: Pass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645391
+    m_Localized: Bid {cash} {icon:cash}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645392
+    m_Localized: Bid 0 (pass)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645393
+    m_Localized: '{seconds} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645394
+    m_Localized: 'Your bid: {cash} (hidden).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645395
+    m_Localized: 'Waiting for: {players}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645396
+    m_Localized: Everyone has bid.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645397
+    m_Localized: Keep it secret! Up and Down change the bid, Enter places it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645398
+    m_Localized: '{player}, your bid'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645399
+    m_Localized: '{other}, look away! {player}, take the controls and bid in secret.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645400
+    m_Localized: 'I''m {player}: show me'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839680
+    m_Localized: Nobody bid. The reward goes unclaimed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839681
+    m_Localized: You won {reward} for {cash}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839682
+    m_Localized: '{player} won {reward} for {cash}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839683
+    m_Localized: passed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839684
+    m_Localized: no bid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839685
+    m_Localized: WINNER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839686
+    m_Localized: Everyone else keeps their {icon:cash}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839687
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839688
+    m_Localized: +{count} {icon:risk} for everyone else
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839689
+    m_Localized: +{count} Shield for you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839690
+    m_Localized: 'A special card, only won at a hidden auction. It joins your Audience
+      for good. When scored: {stats}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839691
+    m_Localized: Every other player's next {streams} streams start with +{count}
+      {icon:risk}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839692
+    m_Localized: Your next {streams} streams start with a Shield that cancels {count}
+      {icon:risk}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839693
+    m_Localized: AUCTION RISK!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839694
+    m_Localized: 'A rival''s auction win: this stream starts with +{count} {icon:risk}
+      (streams still to come: {left}).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839695
+    m_Localized: AUCTION SHIELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839696
+    m_Localized: 'This stream cancels {count} {icon:risk} (streams still to come:
+      {left}).'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

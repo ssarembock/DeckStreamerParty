@@ -56,6 +56,9 @@ namespace DeckParty.Core
         // in a set are left out (they share its art for now): Going Live gets the Data Broker (cheap staff), Clickbait Roulette
         // the Tabloid Reporter, Brand Deal Wishlist a Paid Sponsorship, Monetization Meeting a Mildly Risky Collaborator (a
         // Boomer whose log-off feeds the Millennials) and Algorithm Magic, which had no Risk at all, the Risky Orbiter (Lurkers).
+        // 2026-11-27: the Power User (a stack that never runs out and grows with every copy bought) joins the two sets built
+        // on permanent growth: Clickbait Roulette (Gen Z with Job grows every time it joins) and Brand Deal Wishlist (the
+        // Affiliate's Checkout Codes, and a strong Core Fanbase). Random Mix can draw it like any regular viewer.
         // Ids are kept (progress is stored per id); the old sets 7-9 are gone.
         static readonly ScenarioDefinition[] s_All =
         {
@@ -77,6 +80,7 @@ namespace DeckParty.Core
                     GuestType.MasterOfCurrency, GuestType.GenZWithJob, GuestType.BoomerTroll, GuestType.HighlyRiskyCollaborator,
                     GuestType.HateWatcher, GuestType.InfluentialTroll, GuestType.Doomer,
                     GuestType.TabloidReporter,
+                    GuestType.PowerUser,
                     GuestType.MainstreamCelebrity, GuestType.BiggerStar,
                 }),
             new ScenarioDefinition(2, "Brand Deal Wishlist", "Be careful what you wish for",
@@ -87,6 +91,7 @@ namespace DeckParty.Core
                     GuestType.BingeBunny, GuestType.OnlineJournalist, GuestType.ExecutivePr, GuestType.Normie,
                     GuestType.GenerousDonator, GuestType.BoomerTroll, GuestType.DegenDog,
                     GuestType.PaidSponsorship,
+                    GuestType.PowerUser,
                     GuestType.Evangelist, GuestType.BigBoomer,
                 }),
             new ScenarioDefinition(3, "Monetization Meeting", "Every cent accounted for",

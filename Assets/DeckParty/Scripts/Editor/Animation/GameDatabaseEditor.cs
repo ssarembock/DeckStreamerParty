@@ -37,6 +37,8 @@ namespace DeckParty.EditorTools
             "chatFooterImage",
             // Drawn next to each emote in Stream Art.
             "emoteUnlocks",
+            // Drawn in the Special Event section (2026-11-26).
+            "auctionRiskImage", "auctionShieldImage", "auctionBanner",
         };
 
         string m_Search = string.Empty;
@@ -67,6 +69,7 @@ namespace DeckParty.EditorTools
             SkinSlot.IconCheck,
             SkinSlot.IconClose,
             SkinSlot.IconGoLive,
+            SkinSlot.IconGoLiveReady,
             SkinSlot.IconRemoveViewer,
             SkinSlot.IconCrown,
             SkinSlot.IconMute,
@@ -87,6 +90,7 @@ namespace DeckParty.EditorTools
         bool m_ShowPlatforms = true;
         bool m_ShowViewers = true;
         bool m_ShowStreamers = true;
+        bool m_ShowSpecialEvent = true;
         int m_Expanded = -1;
         int m_ExpandedStreamer = -1;
         int m_ExpandedPlatform = -1;
@@ -121,8 +125,12 @@ namespace DeckParty.EditorTools
             if (m_ShowStreamers) DrawStreamers(db);
 
             EditorGUILayout.Space(8);
-            m_ShowViewers = EditorGUILayout.Foldout(m_ShowViewers, $"Viewers ({GuestCatalog.Roster.Count} in the roster)", true, EditorStyles.foldoutHeader);
+            m_ShowViewers = EditorGUILayout.Foldout(m_ShowViewers, $"Viewers ({GuestCatalog.Roster.Count} in the roster; the 2 special event cards are in their own section below)", true, EditorStyles.foldoutHeader);
             if (m_ShowViewers) DrawViewers(db);
+
+            EditorGUILayout.Space(8);
+            m_ShowSpecialEvent = EditorGUILayout.Foldout(m_ShowSpecialEvent, "Special Event: Hidden Auction (multiplayer; its 2 cards and reward pictures)", true, EditorStyles.foldoutHeader);
+            if (m_ShowSpecialEvent) DrawSpecialEvent(db);
 
             EditorGUILayout.Space(8);
             var excluded = new System.Collections.Generic.List<string> { "m_Script", "guests", "streamers" };
@@ -479,6 +487,38 @@ namespace DeckParty.EditorTools
         }
 
         /// <summary>
+        /// The hidden auction (2026-11-26): its two special cards (never sold in a shop or set; art and communities like any
+        /// viewer) and the pictures of its two other rewards, "+2 Risk for everyone else" and "+2 Shield for you".
+        /// </summary>
+        void DrawSpecialEvent(GameDatabase db)
+        {
+            EditorGUILayout.HelpBox(
+                "Competitive multiplayer only (online Take Turns, Free For All, 2v2 and Couch Competitive), once a match, after the first Trophy viewer " +
+                "has been bought: each shop has a 10% chance to open a hidden auction for one of four rewards. Everyone bids Cash in secret; the highest " +
+                "bid pays and wins, the others keep their Cash. Rules: Core/SpecialEvents.cs. Two rewards are the cards below (they only come from the " +
+                "auction); the other two are timed effects whose pictures you set here (square art, shown up to 220 px). Empty pictures fall back to the " +
+                "Deplatform Risk and Shield icons.", MessageType.None);
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("auctionRiskImage"), new GUIContent("+2 Risk For Everyone Else (picture)"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("auctionShieldImage"), new GUIContent("+2 Shield For You (picture)"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("auctionBanner"), new GUIContent("Pop-up Banner (optional)"));
+            }
+
+            var guests = serializedObject.FindProperty("guests");
+            bool any = false;
+            for (int i = 0; i < guests.arraySize && i < db.guests.Count; i++)
+            {
+                var art = db.guests[i];
+                if (art == null || !GuestCatalog.IsSpecial(art.type)) continue;
+                any = true;
+                DrawRow(art, guests.GetArrayElementAtIndex(i), i);
+            }
+            if (!any)
+                EditorGUILayout.HelpBox("The special cards have no entries yet: run Deck Party > Setup > Build Everything (or Rebuild) once.", MessageType.Warning);
+        }
+
+        /// <summary>
         /// A multi-select of the communities in the game only. Ticks of retired communities stay saved in the mask (hidden),
         /// so nothing is lost if they come back; the rules ignore them.
         /// </summary>
@@ -530,7 +570,7 @@ namespace DeckParty.EditorTools
                         bool borrowsArt = GuestCatalog.TryGetVariantOf(art.type, out var original) && art.portrait == null && art.avatar == null && !art.IsAnimated;
                         string badge = art.IsAnimated ? "  [animated]" : art.portrait != null ? "  [sprite]"
                             : borrowsArt ? "  [shows " + GuestCatalog.Get(original).Name + "'s art]" : "  [placeholder]";
-                        string kind = GuestCatalog.IsToken(art.type) ? "Bots token (never bought)" : info.HasAbility ? "action: " + info.AbilityName : "no action";
+                        string kind = GuestCatalog.IsToken(art.type) ? "Bots token (never bought)" : GuestCatalog.IsSpecial(art.type) ? "special event card (auction only)" : info.HasAbility ? "action: " + info.AbilityName : "no action";
                         EditorGUILayout.LabelField(art.name + badge, kind, EditorStyles.boldLabel);
                         EditorGUILayout.PropertyField(element.FindPropertyRelative("portrait"), new GUIContent("Portrait (fallback)"));
                         EditorGUILayout.PropertyField(element.FindPropertyRelative("avatar"), new GUIContent("Avatar (head, chat circle)"));

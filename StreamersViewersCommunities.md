@@ -1,6 +1,6 @@
 # Audience Capture: Streamers, Viewers and Communities
 
-**Current rules (19 November 2026).** Everything below is what the game does today, including the card edits of 16
+**Current rules (27 November 2026).** Everything below is what the game does today, including the card edits of 16
 November (Mods and the new Gatekeepers, Hype Men spare seats, Boomer levels, the Boomer Troll and the two
 Isolationists, and Loyal Fan and Fish in every shop) and of 18 November (the **Lurkers** community and five **risky
 variants**, section 3.4), two new streamers that start **locked** (Kai Sonnet and Train Wrex, section 2), and the
@@ -12,7 +12,11 @@ Boomers and Millennials score up to 2 points, Core Fanbase up to 5, Boomers with
 Boomers, and a new Boomer, the **Legacy Media Mogul**), and the later small changes (removed and retired
 viewers are out of the game and don't go back to the shop, and Staff also pays +1 Cash per point). On 19 November every Boomer got 4 Cash dearer and Clippo The
 Clanker became a Boomer; a retiring Boomer now takes its seat with it (Sub Cap -1 for good), and so does every copy of
-the same card in chat; MrShark's active costs 5, 10, 15, 20... The
+the same card in chat; MrShark's active costs 5, 10, 15, 20... On 26 November: the **Power User** (a never-ending stack
+that grows with every copy bought, one per player each shop; in Clickbait Roulette and Brand Deal Wishlist since 27
+November), the two **special event cards** won at the multiplayer
+**hidden auction** (section 3.5), every viewer that brings others in is a **Hype Man** (the Marketing Manager joined),
+and the shop's stacks are shared with **no copy limit per player** (online, Couch Competitive and Versus the AI). The
 communities are the built-in ones: the Game Database takes them once after the next
 Setup, and your edits there rule after that.
 
@@ -70,14 +74,18 @@ When you hand the file back, I compare it with this version to see exactly what 
 
 - **Starting Audience:** 4 Loyal Fan, 2 Fish, 5 Ineffective Troll.
 - **Always in the shop:** Loyal Fan and Fish are sold in every shop, whatever the set (Random Mix included).
-- **Recruiting.**
-  - Viewers cost Cash.
-  - You can own up to 4 copies of each regular viewer; Dancing Jen and Crypto Enthusiast allow 5.
-  - Loyal Fan and Fish: you can buy 4 more on top of your starting copies (8 Loyal Fans and 6 Fish in all).
-  - Trophy viewers have no limit.
-- **Shared stock (multiplayer).** The shop's stock is shared by every player. Each regular viewer's stack holds
-  **2 copies per player**: 4 for two players, 6 for three, 8 for four, and so on. Group cards always have at least 5.
-  Trophy viewers are unlimited. The number of different viewers in the shop doesn't change.
+- **Recruiting.** Viewers cost Cash.
+- **One stack per viewer, shared (since 26 November).** Every viewer in the shop has one stack for the whole match, and
+  every player buys from it: whoever buys first gets the copy, and a stack that runs out for one player has run out for
+  everyone. **Nobody has a copy limit of their own** any more (there used to be one, so a player could hit their limit
+  while the others could still buy). This applies online, in **Couch Competitive** and **Versus the AI** (couch play and
+  the AI never shared the shop before).
+  - **Stack size:** 4 copies of each regular viewer for one or two players, then 2 per player (6 for three, 8 for four,
+    12 for six). Dancing Jen and Crypto Enthusiast always have at least 5; Loyal Fan and Fish at least 4 on top of the
+    starting copies.
+  - **Unlimited:** Trophy viewers and the Power User never run out.
+  - In single player the stack is simply how many you can buy (4 of a regular viewer, 5 of the group cards, 4 more
+    Loyal Fans and Fish), as before.
 - **Gone for good.** A card that leaves your Audience for good (Remove a Viewer, a retired Boomer, the This Is Fine
   Dog) is out of the game for the rest of the season: its copy doesn't go back to the shop's stock (since the
   small changes; it used to). Solo seasons too.
@@ -226,7 +234,7 @@ Kai Sonnet and Train Wrex start locked; every other streamer starts unlocked.
 
 ---
 
-## 3. Viewers (56 cards in the game)
+## 3. Viewers (57 cards in the game, plus 2 special event cards)
 
 Each block lists:
 
@@ -348,7 +356,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 5 · **Scores** +4 Cash, −1 Influence
 - **Effect · Viral Moment:** brings the next viewer from the queue along when joining. This can push chat over the
   Sub Cap.
-- **Communities:** Staff
+- **Communities:** Staff, Hype Men (since 26 November: every viewer that brings others in is a Hype Man; the viewer it
+  brings can take a spare seat)
 - **Sets:** Going Live
 
 #### Promo Code User · `PromoCodeUser`
@@ -388,6 +397,15 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   1 / 2 / 3 / 4 / 5 of them. The total is split between the copies, with the remainder on the first one in chat.
 - **Communities:** Millennials
 - **Sets:** Brand Deal Wishlist, Monetization Meeting
+
+#### Power User · `PowerUser` (NEW 26 November)
+- **Cost** 6 · **Scores** +3 Cash, +3 Influence, **plus 1 Cash and 1 Influence for every Power User bought before it** in
+  the match (by anyone). The first one scores +3/+3, the next +4/+4, then +5/+5... The bonus is stamped on the copy for
+  good when it's bought (the shop card shows what the next one gets).
+- **Effect · Levels Up:** the stack never runs out, and each player can buy **one per shop** (per turn). Other players
+  can still buy theirs in the same round; in a team each player can buy one.
+- **Communities:** Core Fanbase
+- **Sets:** Clickbait Roulette, Brand Deal Wishlist (since 27 November; it was in every shop for a day)
 
 #### PR Manager · `PrManager`
 - **Cost** 6 · **Scores** +3 Cash, −1 Influence
@@ -653,6 +671,34 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 - **Communities:** Hype Men
 - **Sets:** Clickbait Roulette (since 18 November); also Open Lobby and Random Mix
 
+### 3.5 Special event cards (NEW 26 November)
+
+These two are never sold: no shop, set, Random Mix, Open Lobby or Endless offer has them. The only way to get one is
+to win it at the **hidden auction**, a special event of competitive multiplayer (online Take Turns, Free For All and
+2v2, and Couch Competitive; never single player or co-op):
+
+- **When:** once a match, and only after someone has bought a Trophy viewer. From then on each shop has a **10%**
+  chance to open it (Take Turns and Couch: the shop of the player whose stream just ended; Free For All and 2v2: the
+  shop everyone opens together).
+- **The reward** (one of four, at random): the **Angel Investor**, the **Internet Darling**, **+2 Risk for everyone
+  else** (every other player's next 2 streams start with +2 Risk, never enough to start deplatformed), or **+2 Shield
+  for you** (your next 2 streams start with 2 Risk cancelled).
+- **Bidding:** everyone sees the reward and bids Cash in secret (online 45 seconds; a team bids once; Couch passes
+  the controls between the two bids). The shop and its timer wait until everyone has bid.
+- **Result:** the highest bid wins and pays; everyone else keeps their Cash. A tie is a coin toss. A bid of 0 is a
+  pass: if nobody bids, nobody wins. The bids are shown to everyone afterwards.
+- Rules in code: `Core/SpecialEvents.cs` (chance, amounts, streams) and `PartyEngine.AwardAuction`.
+
+#### Angel Investor · `AngelInvestor`
+- **Cost** won at the auction · **Scores** +6 Cash, +1 Influence · **Risk** cancels 1 (a Shield badge, like Normie)
+- **Communities:** none
+- **Sets:** none (the hidden auction only)
+
+#### Internet Darling · `InternetDarling`
+- **Cost** won at the auction · **Scores** +1 Cash, +8 Influence
+- **Communities:** none
+- **Sets:** none (the hidden auction only)
+
 ---
 
 ## 4. Communities (11 in the game)
@@ -669,9 +715,9 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **Rule:** each point gives every Core Fanbase viewer a **10% chance to score twice** when the stream ends. A viewer
   who scores twice plays its scoring animation twice. It also applies to a Boomer's Early Retirement scoring.
 - **Cap:** 5 points (50%; 6 different Core Fanbase viewers in chat). It was 3 points (30%) until 18 November.
-- **Members (12):** Loyal Fan, Fish, Whale, Ineffective Troll, Normie, Influential Isolationist, Billionaire
+- **Members (13):** Loyal Fan, Fish, Whale, Ineffective Troll, Normie, Influential Isolationist, Billionaire
   Isolationist, Promo Code User, Binge Bunny, Die Hard Fan, Billionaire Benefactor (since 18 November), Bunker
-  Billionaire.
+  Billionaire, Power User (since 26 November).
 
 ### Staff · `Staff`
 - **Rule:** each point adds **+1 Influence** and **+1 Cash** when the stream is scored (the Cash since the small changes). It's
@@ -742,17 +788,20 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 ### Hype Men · `HypeMen`
 - **Rule:** each point gives **1 spare seat past the Sub Cap** for this stream. Only a viewer **a Hype Man brings in**
   can take one, so the Hype Men's guests don't crash the server.
-- **What counts as "brought in by a Hype Man":** the viewers Online Journalist, Tabloid Reporter and Bigger Star bring
-  along, the viewer Generous Donator brings in, and the viewer the Evangelist's 2-for-1! fetches (it still works in a
+- **What counts as "brought in by a Hype Man":** the viewers Marketing Manager (since 26 November), Online Journalist,
+  Tabloid Reporter and Bigger Star bring along, the viewer Generous Donator brings in, and the viewer the Evangelist's 2-for-1! fetches (it still works in a
   full chat while a spare seat is free).
 - **What it doesn't change:** once the Sub Cap is full you can't Add Viewer yourself, even with spare seats free, and
-  anyone else pushing chat over the Sub Cap (a Marketing Manager's guest, say) still crashes the server.
+  a viewer pushing chat over the Sub Cap that no Hype Man brought in still crashes the server. Every viewer that
+  brings others in as it joins is a Hype Man (26 November; `GuestCatalog.BringsOnJoin`, Game Database communities
+  revision 11 adds it to your edits once).
 - **How they look:** a free spare seat is a grey dotted circle after the normal seats, and a viewer sitting in one has a
   grey dotted ring. When a normal seat frees up, a viewer in a spare seat moves into it.
 - **Cap:** 2 points (2 spare seats). The spare seats always come on top of the Sub Cap, even at its limit of 40 (50 a
   player in a team): past the full rows they get one extra row of their own (since the 18 November UI updates; before,
   a Sub Cap at the limit left no spare seats).
-- **Members (5):** Generous Donator, Online Journalist, Bigger Star, Evangelist, Tabloid Reporter.
+- **Members (6):** Marketing Manager (since 26 November), Generous Donator, Online Journalist, Bigger Star, Evangelist,
+  Tabloid Reporter.
 
 ### Lurkers · `Lurkers` (new on 18 November)
 - **Rule:** when the stream is scored, each point earns **+1 Cash for every empty seat** in chat (the same empty seats
@@ -878,10 +927,14 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 | Set | Viewers in the shop (plus Loyal Fan and Fish) | Trophy viewers |
 |---|---|---|
 | **Going Live** (0) | Producer, Chat Admin, Normie, Junior PR Manager, Paid Sponsorship, Mildly Risky Collaborator, Marketing Manager, Promo Code User, Dancing Jen, Billionaire Benefactor, Influential Troll, Whale, **Data Broker** | Precocious Youth |
-| **Clickbait Roulette** (1) | Risky Orbiter, Die Hard Fan, Social Media Manager, Junior PR Manager, Cybersecurity Engineer, Master of Currency, Gen Z with Job, Boomer Troll, Highly Risky Collaborator, Hate-Watcher, Influential Troll, Doomer, **Tabloid Reporter** | Mainstream Celebrity, Bigger Star |
-| **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Enthusiast, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship** | Evangelist, Big Boomer |
+| **Clickbait Roulette** (1) | Risky Orbiter, Die Hard Fan, Social Media Manager, Junior PR Manager, Cybersecurity Engineer, Master of Currency, Gen Z with Job, Boomer Troll, Highly Risky Collaborator, Hate-Watcher, Influential Troll, Doomer, **Tabloid Reporter**, **Power User** | Mainstream Celebrity, Bigger Star |
+| **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Enthusiast, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User** | Evangelist, Big Boomer |
 | **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Enthusiast, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator** | Clippo The Clanker, Senior Marketing Manager |
 | **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter** | Platform Owner, Internet Starpower |
+
+**What changed on 27 November:** the **Power User** joined the two sets built on permanent growth. In **Clickbait
+Roulette** it grows alongside Gen Z with Job and gives a risky set a safe, steady engine; in **Brand Deal Wishlist** it
+sits with the Affiliate's Checkout Codes (permanent bonuses again) and the set's strong Core Fanbase.
 
 **What changed on 18 November, and why** (one viewer carrying Risk added to each set, in bold above). A risky variant
 whose original is already in a set was left out of it: it shows the original's art until it has its own, so the two
@@ -953,6 +1006,11 @@ These are how the game behaves today. They look unintended or unfinished:
     viewer for good. The rule only took Boomers with an action of their own out of the Boomers.
 16. **Algorithm Magic** has only one Boomer left (Billionaire Isolationist), since Billionaire Benefactor and Platform
     Owner left the Boomers, so its Early Retirement always retires it there.
+17. **The Power User** is in Clickbait Roulette and Brand Deal Wishlist (27 November). It gets strong in a long season
+    (the 10th copy scores +12/+12), and in a set with Core Fanbase points its double scores grow with it.
+18. **Hidden auction: a bid of 0 is a pass**, so if nobody bids the reward goes to nobody (the rule said only that the
+    highest bid wins). Say if you'd rather a 0-0 tie went to a coin toss for free.
+19. **The special event cards have no community.** Give them one in Game Database > Special Event if you like.
 
 ---
 

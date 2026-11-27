@@ -119,7 +119,8 @@ namespace DeckParty
         /// The key section of the shop tooltip: what the viewer changes when scored, as the three resource icons with their
         /// printed values (Cash, Influence, Deplatform Risk). Conditional bonuses are in the description.
         /// </summary>
-        public static string ScoringIcons(GuestInfo info)
+        /// <param name="bonus">Permanent Cash and Influence the copy comes with (the next Power User in the shop: +1 / +1 per copy bought before).</param>
+        public static string ScoringIcons(GuestInfo info, int bonus = 0)
         {
             string Item(ResourceIcon icon, string value, bool zero, Color color) =>
                 GameIcons.Tag(icon) + " " + Colored(value, zero ? UIPalette.TextDim : color);
@@ -127,10 +128,10 @@ namespace DeckParty
             string risk = info.Trouble ? "+1" : info.CancelsTrouble ? "-1" : info.Type == GuestType.HateWatcher ? "0/+1" : "0";
             // Group-scoring cards: the group's total by how many are in chat (1 to 5).
             bool jen = info.Type == GuestType.DancingJen, crypto = info.Type == GuestType.CryptoEnthusiast;
-            string cash = jen ? GameRules.DancingJenSteps : Signed(info.Cash);
-            string influence = crypto ? GameRules.CryptoEnthusiastSteps : Signed(info.Influence);
-            return Item(ResourceIcon.Cash, cash, info.Cash == 0 && !jen, UIPalette.Gold) + "     " +
-                   Item(ResourceIcon.Influence, influence, info.Influence == 0 && !crypto, UIPalette.Green) + "     " +
+            string cash = jen ? GameRules.DancingJenSteps : Signed(info.Cash + bonus);
+            string influence = crypto ? GameRules.CryptoEnthusiastSteps : Signed(info.Influence + bonus);
+            return Item(ResourceIcon.Cash, cash, info.Cash + bonus == 0 && !jen, UIPalette.Gold) + "     " +
+                   Item(ResourceIcon.Influence, influence, info.Influence + bonus == 0 && !crypto, UIPalette.Green) + "     " +
                    Item(ResourceIcon.Risk, risk, risk == "0", info.CancelsTrouble ? UIPalette.Teal : UIPalette.Red);
         }
 
@@ -138,12 +139,12 @@ namespace DeckParty
         /// The Cash a viewer scores, as a plain number for a card ("+2", "0"). Dancing Jen shows the group's steps by how
         /// many are in chat (1/4/9/16/25).
         /// </summary>
-        public static string CashValue(GuestInfo info) =>
-            info.Type == GuestType.DancingJen ? GameRules.DancingJenSteps : PlainSigned(info.Cash);
+        public static string CashValue(GuestInfo info, int bonus = 0) =>
+            info.Type == GuestType.DancingJen ? GameRules.DancingJenSteps : PlainSigned(info.Cash + bonus);
 
         /// <summary>The Influence a viewer scores, as a plain number for a card. Crypto Enthusiast shows the group's steps.</summary>
-        public static string InfluenceValue(GuestInfo info) =>
-            info.Type == GuestType.CryptoEnthusiast ? GameRules.CryptoEnthusiastSteps : PlainSigned(info.Influence);
+        public static string InfluenceValue(GuestInfo info, int bonus = 0) =>
+            info.Type == GuestType.CryptoEnthusiast ? GameRules.CryptoEnthusiastSteps : PlainSigned(info.Influence + bonus);
 
         static string PlainSigned(int value) => (value > 0 ? "+" : string.Empty) + value;
 
@@ -258,7 +259,12 @@ namespace DeckParty
             // In the shop: how it scores (the three resource icons), how many you own and how many are left (the tile's "x3").
             if (shopState != null && info.Purchasable)
             {
-                tip.Section().Line(TipText.Faint(Loc.Get("card.when_scored")) + "  " + ScoringIcons(info));
+                // A growing card (the Power User) scores what the next copy comes with.
+                int bonus = PartyEngine.NextCopyBonus(shopState, type);
+                tip.Section().Line(TipText.Faint(Loc.Get("card.when_scored")) + "  " + ScoringIcons(info, bonus));
+                if (info.GrowthPerPurchase > 0)
+                    tip.Line(TipText.Small(Colored(Loc.Get("shop.tip_growth", "count", PartyEngine.BoughtInMatch(shopState, type), "step", info.GrowthPerPurchase), UIPalette.Green)));
+                if (info.OnePerShop) tip.Line(TipText.Small(Loc.Get("shop.tip_one_per_shop")));
                 int owned = shopState.CountOwned(type, shopMember);
                 int left = PartyEngine.ShopLeft(shopState, type, shopMember);
                 tip.Detail(TipText.Join(Loc.Get("shop.tip_owned", "count", owned),

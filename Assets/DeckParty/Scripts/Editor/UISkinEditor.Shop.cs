@@ -135,6 +135,23 @@ namespace DeckParty.EditorTools
                         "Pixels. -1: the built-in border (2.5); 0: no border (use this with art that has its own outline)."));
                 }
                 EditorGUILayout.PropertyField(look.FindPropertyRelative("size"), new GUIContent("Size", "Width and height in pixels. 0: the built-in size."));
+
+                // The pressed (Ready) state (2026-11-26): Free For All, 2v2 and co-op. Ready can't be taken back, so the
+                // button keeps this look, locked, until the next stream starts.
+                if (button == ShopButton.GoLive)
+                {
+                    EditorGUILayout.LabelField("Pressed (Ready) look", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField("Free For All, 2v2 and co-op: once a player presses Ready for the next stream the button switches to this " +
+                                               "look and locks (Ready can't be undone) until the stream starts.", s_Faint);
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedIcon"), new GUIContent("Ready icon art",
+                        $"Empty: the \"{SkinSlotGuide.Get(SkinSlot.IconGoLiveReady).Name}\" entry further down the UI Skin (with that empty too, the built-in tick)."));
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedIconColour"), new GUIContent("Ready icon colour",
+                        "Unticked: white on the built-in tick, your art's own colours otherwise."));
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedFill"), new GUIContent("Ready inside colour",
+                        "Unticked: the site's green."));
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedOpacity"), new GUIContent("Ready opacity",
+                        "1: fully solid (the button is locked but doesn't fade)."));
+                }
             }
         }
 

@@ -147,7 +147,7 @@ MonoBehaviour:
     avatarZoom: 1.8
     avatarOffset: {x: 0, y: -0.32}
     tint: {r: 1, g: 1, b: 1, a: 0}
-    communities: 2
+    communities: 65538
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
     framingZoom: 1
@@ -1315,6 +1315,48 @@ MonoBehaviour:
     framingZoom: 1
     framingOffset: {x: 0, y: 0}
     displayNameOverride: 
+  - name: Power User
+    key: PowerUser
+    type: 93
+    portrait: {fileID: -5706057841505838389, guid: 2b0797f4769ffec468e0479e1026a964, type: 3}
+    avatar: {fileID: 0}
+    avatarZoom: 1.8
+    avatarOffset: {x: 0, y: -0.32}
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    communities: 1
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    framingZoom: 1
+    framingOffset: {x: 0, y: 0}
+    displayNameOverride: 
+  - name: Angel Investor
+    key: AngelInvestor
+    type: 94
+    portrait: {fileID: 128944875, guid: 2b0797f4769ffec468e0479e1026a964, type: 3}
+    avatar: {fileID: 0}
+    avatarZoom: 1.8
+    avatarOffset: {x: 0, y: -0.32}
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    communities: 0
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    framingZoom: 1
+    framingOffset: {x: 0, y: 0}
+    displayNameOverride: 
+  - name: Internet Darling
+    key: InternetDarling
+    type: 95
+    portrait: {fileID: -35132609, guid: 2b0797f4769ffec468e0479e1026a964, type: 3}
+    avatar: {fileID: 0}
+    avatarZoom: 1.8
+    avatarOffset: {x: 0, y: -0.32}
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    communities: 0
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    framingZoom: 1
+    framingOffset: {x: 0, y: 0}
+    displayNameOverride: 
   streamers:
   - name: Fate
     type: 1
@@ -1589,6 +1631,9 @@ MonoBehaviour:
   - 
   deplatformImage: {fileID: 21300000, guid: f558a3637bc663e4a8ea3135008f9b9f, type: 3}
   serverDownImage: {fileID: 21300000, guid: f558a3637bc663e4a8ea3135008f9b9f, type: 3}
+  auctionRiskImage: {fileID: -2033547507, guid: 2b0797f4769ffec468e0479e1026a964, type: 3}
+  auctionShieldImage: {fileID: 1703536411, guid: 2b0797f4769ffec468e0479e1026a964, type: 3}
+  auctionBanner: {fileID: 0}
   chatFooterImage: {fileID: 0}
   communityIcons:
   - name: CoreFanbase
@@ -1781,4 +1826,4 @@ MonoBehaviour:
     group: 7
     icon: {fileID: 0}
   communitiesSeeded: 1
-  communitiesRevision: 10
+  communitiesRevision: 11

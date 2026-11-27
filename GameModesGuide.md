@@ -58,8 +58,13 @@ Each button then goes to the character set screen as before. **Start** opens the
 - Rival powers (Raid, Wealth Tax) work both ways against it.
 - The AI shows in the Players panel with a one-line summary of its last stream.
 - Versus the AI is **not saved**, so an unfinished single-player season stays where it was.
+- **One shared shop (since 26 November):** you and the AI buy from the same stacks, so a viewer either of you empties is
+  gone for both (Couch Competitive works the same way). See change_guidelines.md section 6.
 
 ## 5. Multiplayer: 2v2 and Co-op Endless
+
+> **Since 26 November:** the competitive modes (Take Turns, Free For All, 2v2 and Couch Competitive) can have one
+> **hidden auction** a match, a special event in the shop; co-op never does. See change_guidelines.md section 3.
 
 Pick the mode in the lobby.
 

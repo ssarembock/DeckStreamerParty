@@ -147,6 +147,98 @@ namespace DeckParty.Networking
                 default: return Loc.Get("mode.sync_short");
             }
         }
+
+        /// <summary>
+        /// The competitive modes, where players play against each other (Take Turns, Free For All, 2v2): the special events
+        /// (the hidden auction) happen in these only, never in co-op.
+        /// </summary>
+        public static bool IsCompetitive(MatchMode mode) => Array.IndexOf(Competitive, Valid(mode)) >= 0;
+    }
+
+    /// <summary>Where the hidden auction is (special event, 2026-11-26).</summary>
+    public enum AuctionStage : byte
+    {
+        None = 0,
+        /// <summary>Everyone is bidding (shop orders wait until it's over).</summary>
+        Bidding = 1,
+        /// <summary>Resolved: the winner, the winning bid and everyone's bids are public for a few seconds.</summary>
+        Result = 2,
+    }
+
+    /// <summary>
+    /// The hidden auction as everyone sees it (host-written). While bidding only who has bid is known, never how much; the
+    /// bids are revealed with the result. Bids are stored by the bidder's place in the player list (up to
+    /// <see cref="MaxBidders"/>; teammates share their team's one bid).
+    /// </summary>
+    public struct AuctionNet : INetworkSerializable, IEquatable<AuctionNet>
+    {
+        public const int MaxBidders = 6;
+
+        public AuctionStage Stage;
+        public AuctionReward Reward;
+        /// <summary>Server time when bidding closes (Bidding) or the result goes away (Result).</summary>
+        public double Deadline;
+        /// <summary>One bit per player (by player-list index) whose season has bid.</summary>
+        public ulong BidMask;
+        /// <summary>The winner (a client id; <see cref="DeckPartyNetSession.NoPlayer"/> when nobody bid).</summary>
+        public ulong Winner;
+        public int WinningBid;
+        public int Bid0, Bid1, Bid2, Bid3, Bid4, Bid5;
+
+        public bool HasBid(int playerIndex) => playerIndex >= 0 && playerIndex < 64 && (BidMask & (1UL << playerIndex)) != 0;
+
+        /// <summary>The bid of the player at this index (Result only; -1 = no bid from their season).</summary>
+        public int BidAt(int index)
+        {
+            switch (index)
+            {
+                case 0: return Bid0;
+                case 1: return Bid1;
+                case 2: return Bid2;
+                case 3: return Bid3;
+                case 4: return Bid4;
+                case 5: return Bid5;
+                default: return -1;
+            }
+        }
+
+        public void SetBid(int index, int bid)
+        {
+            switch (index)
+            {
+                case 0: Bid0 = bid; break;
+                case 1: Bid1 = bid; break;
+                case 2: Bid2 = bid; break;
+                case 3: Bid3 = bid; break;
+                case 4: Bid4 = bid; break;
+                case 5: Bid5 = bid; break;
+            }
+        }
+
+        public static AuctionNet Empty => new AuctionNet { Winner = ulong.MaxValue, Bid0 = -1, Bid1 = -1, Bid2 = -1, Bid3 = -1, Bid4 = -1, Bid5 = -1 };
+
+        public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+        {
+            serializer.SerializeValue(ref Stage);
+            serializer.SerializeValue(ref Reward);
+            serializer.SerializeValue(ref Deadline);
+            serializer.SerializeValue(ref BidMask);
+            serializer.SerializeValue(ref Winner);
+            serializer.SerializeValue(ref WinningBid);
+            serializer.SerializeValue(ref Bid0);
+            serializer.SerializeValue(ref Bid1);
+            serializer.SerializeValue(ref Bid2);
+            serializer.SerializeValue(ref Bid3);
+            serializer.SerializeValue(ref Bid4);
+            serializer.SerializeValue(ref Bid5);
+        }
+
+        public bool Equals(AuctionNet o) =>
+            Stage == o.Stage && Reward == o.Reward && Deadline.Equals(o.Deadline) && BidMask == o.BidMask && Winner == o.Winner &&
+            WinningBid == o.WinningBid && Bid0 == o.Bid0 && Bid1 == o.Bid1 && Bid2 == o.Bid2 && Bid3 == o.Bid3 && Bid4 == o.Bid4 && Bid5 == o.Bid5;
+
+        public override bool Equals(object obj) => obj is AuctionNet other && Equals(other);
+        public override int GetHashCode() => ((int)Stage * 397) ^ ((int)Reward * 31) ^ BidMask.GetHashCode() ^ Winner.GetHashCode() ^ WinningBid;
     }
 
     /// <summary>Lobby choices for the Take Turns timer: Off, Hard (30 s), Medium (60 s), Easy (120 s) and Custom.</summary>

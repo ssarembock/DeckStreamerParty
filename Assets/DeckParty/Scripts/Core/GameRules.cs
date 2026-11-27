@@ -55,15 +55,16 @@ namespace DeckParty.Core
         public const int CompetitiveStreams = 20;
 
         /// <summary>
-        /// Copy limit per player for non-Diamond guest types (Diamonds are unlimited). Starting viewers count, except for
-        /// Loyal Fan and Fish (in every shop since 2026-11-16): you can buy this many more of them on top of the starting copies.
+        /// A single player's stack of each non-Diamond viewer (Diamonds are unlimited): what the shop holds in single player.
+        /// Loyal Fan and Fish (in every shop since 2026-11-16) hold this many on top of the starting copies. Since 2026-11-26
+        /// it is no longer a limit per player: in multiplayer every stack is shared and whoever buys first gets it.
         /// </summary>
         public const int MaxCopiesPerGuest = 4;
 
         /// <summary>
         /// The smallest stack of each non-Diamond viewer the shop holds for the whole match, shared by every player: a copy
-        /// one player buys is gone for everyone. Starting viewers don't come from the shop. In single player this never
-        /// limits more than <see cref="MaxCopiesPerGuest"/> already does.
+        /// one player buys is gone for everyone, and nobody has a limit of their own (2026-11-26). Starting viewers don't come
+        /// from the shop.
         /// </summary>
         public const int SharedStockPerGuest = 4;
 

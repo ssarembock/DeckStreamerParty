@@ -46,11 +46,19 @@ namespace DeckParty
             m_Seats[1] = second ?? throw new ArgumentNullException(nameof(second));
             IsCouch = true;
             ActiveSeat = 0;
+            // Both players buy from one shop: a stack either of you empties is empty for both (2026-11-26).
+            PartyEngine.ShareShop(m_Seats);
         }
 
         void SubmitCouch(GameCommand command)
         {
             if (CouchOver || TurnPending) return;
+            // The hidden auction is on: nothing else until both players have bid.
+            if (AuctionOpen)
+            {
+                CommandRejected?.Invoke(Err.Of("err.auction_open"));
+                return;
+            }
             var s = State;
             int seat = ActiveSeat;
             var other = m_Seats[1 - seat];
@@ -70,6 +78,7 @@ namespace DeckParty
                 return;
             }
 
+            bool wasStreaming = s.Phase == GamePhase.Party || s.Phase == GamePhase.RaidBlame;
             // Rival powers (Raid, Wealth Tax) hit the other player.
             var result = command.Type == CommandType.UseStreamerPower && s.StreamerInfo.NeedsRival
                 ? PartyEngine.UseRivalPower(s, seat, other, 1 - seat, m_Events, m_RivalEvents)
@@ -82,6 +91,9 @@ namespace DeckParty
 
             // A season that ended this turn (4 Trophies, or the last stream) hands over straight after its summary.
             if (s.IsGameOver) TurnPending = true;
+            SyncSharedShop();
+            // This player's stream is over and their shop is open: the hidden auction may open (once a match).
+            if (wasStreaming && s.Phase == GamePhase.Planning && !s.IsGameOver) TryOpenAuction();
             StateChanged?.Invoke(s, m_Events);
             if (m_RivalEvents.Count > 0) RivalChanged?.Invoke(other, m_RivalEvents);
         }

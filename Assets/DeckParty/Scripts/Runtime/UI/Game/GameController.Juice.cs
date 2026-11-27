@@ -319,6 +319,20 @@ namespace DeckParty.UI
                         PlayRiskPip(1.5f);
                         Consider(Sfx.Raid, 6);
                         break;
+                    // --- Special event: the hidden auction (2026-11-26) ---
+                    case GameEventType.AuctionRiskApplied:
+                        banner.Show(Loc.Get("auction.risk_banner"), Loc.Get("auction.risk_banner_sub", "count", e.A, "left", e.B), UIPalette.Red, 1.4f);
+                        PlayRiskPip(1.5f);
+                        Consider(Sfx.Raid, 6);
+                        break;
+                    case GameEventType.AuctionShieldApplied:
+                        banner.Show(Loc.Get("auction.shield_banner"), Loc.Get("auction.shield_banner_sub", "count", e.A, "left", e.B), UIPalette.Teal, 1.4f);
+                        Consider(Sfx.Notify, 5);
+                        break;
+                    case GameEventType.AuctionWon:
+                    case GameEventType.AuctionRiskReceived:
+                        Consider(Sfx.Notify, 5);
+                        break;
                     case GameEventType.ShieldApplied:
                     case GameEventType.GiveawayActive:
                     case GameEventType.DoubleMoveActive:

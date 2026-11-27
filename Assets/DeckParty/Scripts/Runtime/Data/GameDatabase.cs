@@ -195,6 +195,15 @@ namespace DeckParty
         [Tooltip("Shown full-screen when chat goes over the Sub Cap and the stream ends.")]
         public Sprite serverDownImage;
 
+        [Header("Special event: the hidden auction (multiplayer)")]
+        [Tooltip("The hidden auction's \"+2 Risk for everyone else\" reward: the picture on the auction card (and on the winner's notice). " +
+                 "Empty: the Deplatform Risk icon. Square art works best (it's shown up to 220 px).")]
+        public Sprite auctionRiskImage;
+        [Tooltip("The hidden auction's \"+2 Shield for you\" reward: the picture on the auction card. Empty: the Shield icon. Square art works best.")]
+        public Sprite auctionShieldImage;
+        [Tooltip("Optional: a picture at the top of the hidden auction pop-up (a gavel, a banner...). Empty: just the title.")]
+        public Sprite auctionBanner;
+
         [Tooltip("No longer used: the Stream Chat window has no footer picture (its footer band only holds the near-deplatform " +
                  "warning). Kept so a picture you set isn't lost.")]
         [HideInInspector]
@@ -236,9 +245,10 @@ namespace DeckParty
         /// edits are kept. 9: the community updates of 2026-11-18 (Boomers get Early Retirement): every card with an action of
         /// its own leaves the Boomers, and one left in no community joins the Core Fanbase unless it's a Trophy viewer
         /// (<see cref="GuestCatalog.WithoutActionBoomers"/>, run on your edits; nothing else changes). 10: Clippo The Clanker
-        /// joins the Boomers (2026-11-19; added to its communities, nothing else changes).
+        /// joins the Boomers (2026-11-19; added to its communities, nothing else changes). 11: every viewer that brings others
+        /// into chat as it joins is a Hype Man (2026-11-26: the Marketing Manager was the one missing; added, nothing else changes).
         /// </summary>
-        public const int CommunityDefaultsRevision = 10;
+        public const int CommunityDefaultsRevision = 11;
 
         /// <summary>Whether a revision's built-in communities replace a roster card's (instead of merging into them).</summary>
         static bool IsRosterTableRevision(int revision) => revision == 3 || revision == 4 || revision == 6 || revision == 7;
@@ -279,6 +289,11 @@ namespace DeckParty
                 if (revision == 10)
                 {
                     if (art.type == GuestType.ClippoTheClanker) mask |= CommunityMask.Boomer;
+                    continue;
+                }
+                if (revision == 11)
+                {
+                    if (GuestCatalog.BringsOnJoin(art.type)) mask |= CommunityMask.HypeMen;
                     continue;
                 }
                 if (IsRosterTableRevision(revision))

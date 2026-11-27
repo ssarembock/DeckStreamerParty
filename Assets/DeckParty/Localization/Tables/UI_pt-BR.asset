@@ -3076,6 +3076,187 @@ MonoBehaviour:
     m_Localized: Da fila
     m_Metadata:
       m_Items: []
+  - m_Id: 9439571923787776
+    m_Localized: "Pronto! N\xE3o d\xE1 para desfazer: a pr\xF3xima live come\xE7a
+      quando todos estiverem prontos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645376
+    m_Localized: "Comprados at\xE9 agora: {count}. Cada compra faz o pr\xF3ximo ter
+      +{step} {icon:cash} +{step} {icon:influence}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645377
+    m_Localized: Um por jogador a cada loja. Nunca esgota.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645378
+    m_Localized: "Leil\xE3o vencido por um rival: +{count}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645379
+    m_Localized: "Seu Escudo do leil\xE3o: -{count}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645380
+    m_Localized: Comunidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645381
+    m_Localized: "<b>Comunidades</b>\\nO que cada comunidade do chat d\xE1 nesta
+      live. Passe o mouse em uma para ver a regra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645382
+    m_Localized: "Evento especial: leil\xE3o secreto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645383
+    m_Localized: "Leil\xE3o secreto: lance de {player}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645384
+    m_Localized: Seu lance foi dado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645385
+    m_Localized: "Leil\xE3o secreto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645386
+    m_Localized: "Leil\xE3o secreto: resultado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645387
+    m_Localized: "Todo mundo d\xE1 lances de {icon:cash} em segredo. O maior lance
+      vence e paga; os outros ficam com sua {icon:cash}. Empate \xE9 no cara ou coroa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645388
+    m_Localized: "Voc\xEA tem {cash}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645389
+    m_Localized: "M\xE1x"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645390
+    m_Localized: Passo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645391
+    m_Localized: Dar lance de {cash} {icon:cash}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645392
+    m_Localized: Lance 0 (passo)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645393
+    m_Localized: '{seconds} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645394
+    m_Localized: 'Seu lance: {cash} (oculto).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645395
+    m_Localized: 'Esperando: {players}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645396
+    m_Localized: Todos deram lance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645397
+    m_Localized: Segredo! Cima e baixo mudam o lance, Enter confirma.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645398
+    m_Localized: '{player}, seu lance'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645399
+    m_Localized: "{other}, n\xE3o olhe! {player}, pegue o controle e d\xEA seu lance
+      em segredo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572028645400
+    m_Localized: 'Sou {player}: mostrar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839680
+    m_Localized: "Ningu\xE9m deu lance. O pr\xEAmio fica sem dono."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839681
+    m_Localized: "Voc\xEA ganhou {reward} por {cash}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839682
+    m_Localized: '{player} ganhou {reward} por {cash}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839683
+    m_Localized: passou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839684
+    m_Localized: sem lance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839685
+    m_Localized: VENCEDOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839686
+    m_Localized: Os outros ficam com sua {icon:cash}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839687
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839688
+    m_Localized: +{count} {icon:risk} para os outros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839689
+    m_Localized: "+{count} de Escudo para voc\xEA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839690
+    m_Localized: "Uma carta especial que s\xF3 se ganha num leil\xE3o secreto. Entra
+      na sua audi\xEAncia de vez. Ao pontuar: {stats}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839691
+    m_Localized: "As pr\xF3ximas {streams} lives de cada outro jogador come\xE7am
+      com +{count} {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839692
+    m_Localized: "Suas pr\xF3ximas {streams} lives come\xE7am com um Escudo que anula
+      {count} {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839693
+    m_Localized: "RISCO DO LEIL\xC3O!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839694
+    m_Localized: "Um rival venceu o leil\xE3o: esta live come\xE7a com +{count} {icon:risk}
+      (ainda restam: {left})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839695
+    m_Localized: "ESCUDO DO LEIL\xC3O"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439572032839696
+    m_Localized: 'Esta live anula {count} {icon:risk} (ainda restam: {left}).'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

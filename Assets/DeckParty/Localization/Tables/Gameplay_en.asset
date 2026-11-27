@@ -2200,6 +2200,41 @@ MonoBehaviour:
       Cap -1.'
     m_Metadata:
       m_Items: []
+  - m_Id: 9439570447392768
+    m_Localized: '{0}: one per player each shop. Buy another in the next shop.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975680
+    m_Localized: That bid isn't valid.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975681
+    m_Localized: Finish the hidden auction first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975682
+    m_Localized: 'You won the hidden auction: {reward} for {cash}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975683
+    m_Localized: '{player} won the hidden auction: {reward} for {cash}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975684
+    m_Localized: 'A rival won the hidden auction: your next {count} streams start
+      with {risk}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975685
+    m_Localized: 'The auction adds {risk} to this stream (streams still to come:
+      {left}).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975686
+    m_Localized: 'Your auction Shield cancels {count} {icon:risk} this stream (streams
+      still to come: {left}).'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

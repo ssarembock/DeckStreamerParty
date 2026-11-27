@@ -116,8 +116,11 @@ namespace DeckParty.Networking
         /// deckparty-29: every Boomer costs 4 more Cash, and Clippo The Clanker is a Boomer that costs 20 (2026-11-19).
         /// deckparty-30: Clippo The Clanker back to 25, and a retiring Boomer takes its seat (Sub Cap -1 for good; 2026-11-19).
         /// deckparty-31: Early Retirement retires every copy of the card in chat (one scoring), MrShark's active 5 then +5 (2026-11-19).
+        /// deckparty-32: the hidden auction (special event: AuctionNet, a bid RPC; GuestType 93-95 Power User, Angel Investor,
+        /// Internet Darling; events 92-95), one shared shop with no copy limit per player, Ready in the shop can't be taken
+        /// back, the Marketing Manager is a Hype Man; state format v18 (2026-11-26).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-31";
+        public const string ProtocolVersion = "deckparty-32";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

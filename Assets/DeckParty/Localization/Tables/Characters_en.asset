@@ -1251,6 +1251,33 @@ MonoBehaviour:
       cashes out a whole stream.
     m_Metadata:
       m_Items: []
+  - m_Id: 9439570006990848
+    m_Localized: Power User
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962368
+    m_Localized: 'Levels Up: one per player each shop, and the stack never runs out.
+      Every Power User anyone buys makes the next one +1 {icon:cash} and +1 {icon:influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962369
+    m_Localized: Angel Investor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962370
+    m_Localized: Special event card, only won at a hidden auction. Big {icon:cash},
+      a little {icon:influence}, and cancels 1 {icon:risk} while in chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962371
+    m_Localized: Internet Darling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570027962372
+    m_Localized: 'Special event card, only won at a hidden auction. Everyone''s favourite:
+      a little {icon:cash} and a lot of {icon:influence}.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

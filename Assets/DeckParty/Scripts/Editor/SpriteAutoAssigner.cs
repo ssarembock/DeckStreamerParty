@@ -247,6 +247,8 @@ namespace DeckParty.EditorTools
             for (int i = 0; i < roster.Count; i++)
                 sb.AppendLine($"  {i + 1,2}. {roster[i].Name}  ->  {FileName(roster[i].Name)}.png");
             sb.AppendLine($"  Bot (the Bots community's token)  ->  {FileName(GuestCatalog.Get(GuestType.Bot).Name)}.png");
+            foreach (var special in GuestCatalog.SpecialCards)
+                sb.AppendLine($"  {GuestCatalog.Get(special).Name} (special event card: the hidden auction)  ->  {FileName(GuestCatalog.Get(special).Name)}.png");
             sb.AppendLine("\nStreamers (Assets/DeckParty/Art/Characters or Art/Streamers):");
             foreach (var type in StreamerCatalog.Roster) sb.AppendLine($"  {type}  ->  streamer_{FileName(SplitWords(type.ToString()))}.png");
             sb.AppendLine("\nBackgrounds (Assets/DeckParty/Art/Backgrounds):");

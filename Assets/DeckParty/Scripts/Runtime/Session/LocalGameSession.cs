@@ -55,6 +55,8 @@ namespace DeckParty
         {
             m_Rival = rival;
             m_Ai = new SimpleAI(aiSeed);
+            // You and the AI buy from one shop: a stack either of you empties is empty for both (2026-11-26).
+            PartyEngine.ShareShop(new[] { m_Solo, m_Rival });
         }
 
         /// <summary>The AI won before you did.</summary>
@@ -99,6 +101,7 @@ namespace DeckParty
 
             // Versus the AI: once your stream is over (scored, deplatformed or down), the AI plays the same stream.
             if (HasRival && wasStreaming && State.Phase != GamePhase.Party) PlayRivalTurn();
+            SyncSharedShop();
 
             if (State.IsGameOver)
             {
@@ -112,6 +115,13 @@ namespace DeckParty
 
             StateChanged?.Invoke(State, m_Events);
             if (HasRival && m_RivalEvents.Count > 0) RivalChanged?.Invoke(Rival, m_RivalEvents);
+        }
+
+        /// <summary>Versus the AI and couch play: both seasons buy from one shop, so each learns what the other took.</summary>
+        void SyncSharedShop()
+        {
+            if (IsCouch) PartyEngine.SyncSharedShop(m_Seats);
+            else if (m_Rival != null) PartyEngine.SyncSharedShop(new[] { m_Solo, m_Rival });
         }
 
         void RecordResult()
@@ -180,6 +190,7 @@ namespace DeckParty
             CommandRejected = null;
             RivalChanged = null;
             TurnChanged = null;
+            AuctionChanged = null;
         }
     }
 }

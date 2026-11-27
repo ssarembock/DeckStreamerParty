@@ -2228,6 +2228,40 @@ MonoBehaviour:
       cupo -1."
     m_Metadata:
       m_Items: []
+  - m_Id: 9439570447392768
+    m_Localized: "{0}: uno por jugador en cada tienda. Compra otro en la pr\xF3xima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975680
+    m_Localized: "Esa puja no es v\xE1lida."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975681
+    m_Localized: Primero termina la subasta secreta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975682
+    m_Localized: 'Ganaste la subasta secreta: {reward} por {cash}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975683
+    m_Localized: "{player} gan\xF3 la subasta secreta: {reward} por {cash}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975684
+    m_Localized: "Un rival gan\xF3 la subasta secreta: tus pr\xF3ximos {count} streams
+      empiezan con {risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975685
+    m_Localized: 'La subasta suma {risk} a este stream (quedan: {left}).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439570459975686
+    m_Localized: 'Tu Escudo de la subasta anula {count} {icon:risk} en este stream
+      (quedan: {left}).'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

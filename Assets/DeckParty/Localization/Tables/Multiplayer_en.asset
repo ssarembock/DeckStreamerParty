@@ -594,6 +594,38 @@ MonoBehaviour:
     m_Localized: That emote is locked. {requirement}
     m_Metadata:
       m_Items: []
+  - m_Id: 9439568522207232
+    m_Localized: 'Special event! A hidden auction has started: bid in secret.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955968
+    m_Localized: 'The hidden auction is on: the shop opens again once everyone has
+      bid.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955969
+    m_Localized: Your team has already bid.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955970
+    m_Localized: '{0} won the hidden auction with {1} {icon:cash}: {2} joins their
+      Audience!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955971
+    m_Localized: '{0} won the hidden auction with {1} {icon:cash}: everyone else''s
+      next {3} streams start with +{2} {icon:risk}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955972
+    m_Localized: '{0} won the hidden auction with {1} {icon:cash}: a Shield cancels
+      {2} {icon:risk} in their next {3} streams.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9439568559955973
+    m_Localized: 'Nobody bid: the hidden auction ends with no winner.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
