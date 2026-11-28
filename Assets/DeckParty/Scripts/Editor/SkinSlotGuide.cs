@@ -99,7 +99,7 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.IconMenu, Area.MenuBar, "Menu button icon", Kind.Icon,
                 "The Menu button at the right end of the menu bar (it opens the pause menu)."),
             new Info(SkinSlot.IconTimer, Area.MenuBar, "Countdown timer icon", Kind.Icon,
-                "The hourglass beside the stream and shop countdowns. It only shows in matches that use timers."),
+                "The hourglass beside the stream countdown (on the facecam, next to LIVE) and the shop countdown (just above Go Live / Ready). It only shows in matches that use timers."),
             new Info(SkinSlot.FrameNight, Area.MenuBar, "Stream counter frame", Kind.Frame,
                 "The rounded frame around the stream counter (its icon and number), next to the platform logo at the left of the menu bar. Built-in: a thin black outline. " + FrameNote),
             new Info(SkinSlot.FrameCash, Area.MenuBar, "Cash frame", Kind.Frame,

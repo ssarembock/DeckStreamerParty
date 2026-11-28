@@ -36,6 +36,10 @@ namespace DeckParty.UI
         readonly List<RecapColumnView> m_Columns = new List<RecapColumnView>();
         readonly List<GameObject> m_Dividers = new List<GameObject>();
         Coroutine m_Intro;
+        /// <summary>The card's built height (a Server Down strip makes it taller for that summary only).</summary>
+        float m_BaseHeight = -1f;
+        /// <summary>A column's padding on both sides (the built column template's).</summary>
+        const float ColumnPadding = 28f;
 
         public bool IsOpen => root != null && root.activeSelf;
 
@@ -63,10 +67,27 @@ namespace DeckParty.UI
             }
 
             int count = entries.Count;
+            // Server Down (2026-11-28): the last viewers in sit under the summary. One stream gets a wide column (full captions).
+            bool lastIn = false;
+            for (int i = 0; i < count; i++)
+            {
+                entries[i].wide = count == 1 && entries[i].HasLastIn;
+                lastIn |= entries[i].HasLastIn;
+            }
             if (panel != null)
             {
-                float width = Mathf.Clamp(count * columnWidth + panelPadding, minPanelWidth, maxPanelWidth);
-                panel.sizeDelta = new Vector2(width, panel.sizeDelta.y);
+                if (m_BaseHeight < 0f) m_BaseHeight = panel.sizeDelta.y;
+                float columns = entries[0].wide ? Mathf.Max(RecapColumnView.WideWidth, columnWidth) : count * columnWidth;
+                float width = Mathf.Clamp(columns + panelPadding, minPanelWidth, maxPanelWidth);
+                // The strip adds its height under the summary lines (the widest column's, for a row of narrow ones).
+                float extra = 0f;
+                if (lastIn)
+                {
+                    float inner = (entries[0].wide ? RecapColumnView.WideWidth : columnWidth) - ColumnPadding;
+                    foreach (var entry in entries)
+                        if (entry.HasLastIn) extra = Mathf.Max(extra, ServerDownStrip.HeightFor(inner, entry.lastIn.Count));
+                }
+                panel.sizeDelta = new Vector2(width, m_BaseHeight + extra);
             }
             RecapColumns.Fill(columnsRoot, columnTemplate, dividerTemplate, m_Columns, m_Dividers, entries);
 

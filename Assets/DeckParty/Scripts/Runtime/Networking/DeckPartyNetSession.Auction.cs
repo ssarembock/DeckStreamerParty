@@ -75,7 +75,7 @@ namespace DeckParty.Networking
             var seasons = new List<PlayerState>();
             foreach (var kv in DistinctGames())
                 if (IsConnectedPlayer(kv.Key)) seasons.Add(kv.Value);
-            if (seasons.Count < 2) return;
+            if (seasons.Count < SpecialEvents.AuctionMinPlayers) return;
             // Testing (Deck Party > Testing > Hidden Auction): opens now, whatever the chance and the conditions.
             bool forced = SpecialEvents.TakeForced();
             if (!forced && (!SpecialEvents.CanOpen(m_AuctionHappened, seasons) || !SpecialEvents.RollOpens(UnityEngine.Random.Range(0, 100)))) return;

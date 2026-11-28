@@ -63,21 +63,36 @@ namespace DeckParty.UI
             if (!FreeForAll) return;
             ctx.Stage = m_Net.Stage;
             ctx.ShopGated = m_Net.Stage != RoundStage.Shopping;
-            if (m_Net.TryGetLocalPlayer(out var me)) ctx.LocalReadyForShop = me.ReadyForShop;
+            // The gate as its player sees it: yours, or (2026-11-28) that of the player you're watching once their stream is
+            // over: you see their waiting panel, not their shop.
+            ulong viewer = ViewingOwn ? m_Net.LocalClientId : m_ViewId;
+            if (m_Net.TryGetPlayer(viewer, out var me)) ctx.LocalReadyForShop = me.ReadyForShop;
 
             var streaming = new List<string>();
             var notReady = new List<string>();
             foreach (var p in m_Net.PlayersSnapshot())
             {
-                if (p.ClientId == m_Net.LocalClientId || !p.Connected || p.Finished) continue;
+                if (p.ClientId == viewer || !p.Connected || p.Finished) continue;
                 if (p.GamePhase != GamePhase.Planning) streaming.Add(p.DisplayName);
                 else if (!p.ReadyForShop) notReady.Add(p.DisplayName);
             }
             ctx.StillStreaming = string.Join(", ", streaming);
             ctx.NotReadyForShop = string.Join(", ", notReady);
             ctx.AllStreamsOver = streaming.Count == 0;
-            // The round's stream summary goes on the gate (it replaces the summary pop-up in Free For All).
-            ctx.StreamRecap = ctx.AllStreamsOver ? RoundStreamEntries() : null;
+            // The round's stream summary goes on the gate (it replaces the summary pop-up in Free For All). While others still
+            // stream, the gate already shows this player's own stream (2026-11-28: a Server Down shows its last viewers in there).
+            ctx.StreamRecap = ctx.AllStreamsOver ? RoundStreamEntries() : OwnStreamEntry(viewer);
+        }
+
+        /// <summary>Free For All: the summary of one player's (or team's) stream this round, once it's over; null before.</summary>
+        List<RecapEntry> OwnStreamEntry(ulong player)
+        {
+            var season = m_Net != null ? m_Net.GetState(player) : null;
+            if (season == null) season = State;
+            ulong key = RecapKey(player);
+            if (season == null || !m_Recaps.TryGetValue(key, out var r) || r.Stream == null || !r.Stream.Done || r.Stream.Night != season.Night) return null;
+            var entry = StreamEntry(key, r.Stream);
+            return entry != null ? new List<RecapEntry> { entry } : null;
         }
 
         /// <summary>Free For All: whether every stream of this round is over (nobody still connected is streaming).</summary>

@@ -117,6 +117,75 @@ namespace DeckParty.UI
             /// <summary>The Cash each heir inherited (Millennials: +1 to +3 since 2026-11-18), in the order of <see cref="Heirs"/>.</summary>
             public readonly List<int> HeirAmounts = new List<int>();
             public bool ModsReady;
+
+            // Server Down (2026-11-28): who is in chat, in joining order, and who brought whom, so the summary can show the last
+            // viewers in (for every player, watched or not).
+            public readonly List<int> ChatOrder = new List<int>();
+            /// <summary>Who brought each viewer in (a viewer's id, -1 = the queue).</summary>
+            public readonly Dictionary<int, int> Sources = new Dictionary<int, int>();
+            /// <summary>Every viewer seen in chat this stream (temporary ones are gone from the season after a crash).</summary>
+            public readonly Dictionary<int, GuestInstance> Seen = new Dictionary<int, GuestInstance>();
+            /// <summary>The last viewers in when the server went down (null for any other stream).</summary>
+            public List<ServerDownStrip.Entry> LastIn;
+
+            /// <summary>Starts from the chat as it is (viewers already in when the record began).</summary>
+            public void SeedChat(PlayerState s)
+            {
+                foreach (int id in s.House)
+                {
+                    ChatOrder.Add(id);
+                    var g = s.Find(id);
+                    if (g != null) Seen[id] = g;
+                }
+            }
+
+            /// <summary>Follows arrivals and departures up to a crash, then keeps the last viewers in.</summary>
+            public void Follow(PlayerState s, GameEvent e)
+            {
+                if (LastIn != null) return;
+                switch (e.Type)
+                {
+                    case GameEventType.GuestArrived:
+                        ChatOrder.Remove(e.GuestId);
+                        ChatOrder.Add(e.GuestId);
+                        Sources[e.GuestId] = e.A;
+                        Seen[e.GuestId] = s.Find(e.GuestId) ?? new GuestInstance { Id = e.GuestId, Type = e.Guest };
+                        m_LastArrival = e.GuestId;
+                        break;
+                    case GameEventType.GuestRemoved:
+                        ChatOrder.Remove(e.GuestId);
+                        break;
+                    case GameEventType.FireMarshal:
+                        LastIn = LastViewersIn();
+                        break;
+                }
+            }
+
+            int m_LastArrival = -1;
+
+            List<ServerDownStrip.Entry> LastViewersIn()
+            {
+                var entries = new List<ServerDownStrip.Entry>(ServerDownStrip.MaxShown);
+                for (int i = Mathf.Max(0, ChatOrder.Count - ServerDownStrip.MaxShown); i < ChatOrder.Count; i++)
+                {
+                    int id = ChatOrder[i];
+                    if (!Seen.TryGetValue(id, out var guest) || guest == null) continue;
+                    GuestInstance bringer = null;
+                    if (Sources.TryGetValue(id, out int source) && source >= 0) Seen.TryGetValue(source, out bringer);
+                    int brought = 0;
+                    foreach (var pair in Sources)
+                        if (pair.Value == id && ChatOrder.Contains(pair.Key)) brought++;
+                    entries.Add(new ServerDownStrip.Entry
+                    {
+                        Guest = guest,
+                        BroughtBy = bringer != null ? bringer.Id : -1,
+                        BroughtByType = bringer != null ? bringer.Type : default,
+                        Brought = brought,
+                        CrashedIt = id == m_LastArrival,
+                    });
+                }
+                return entries;
+            }
         }
 
         sealed class ShopRecord
@@ -180,7 +249,11 @@ namespace DeckParty.UI
             {
                 r = new PlayerRecap { Last = now };
                 m_Recaps[owner] = r;
-                if (now.Phase == GamePhase.Party) r.Stream = new StreamRecord { Night = now.Night, Start = now };
+                if (now.Phase == GamePhase.Party)
+                {
+                    r.Stream = new StreamRecord { Night = now.Night, Start = now };
+                    r.Stream.SeedChat(s);
+                }
                 else if (now.Phase == GamePhase.Planning) r.Shop = new ShopRecord { Night = now.Night, Start = now };
                 return;
             }
@@ -193,12 +266,15 @@ namespace DeckParty.UI
             {
                 if (r.Shop != null && !r.Shop.Done) FinishShop(owner, r, r.Last);
                 r.Stream = new StreamRecord { Night = now.Night, Start = r.Last };
+                r.Stream.SeedChat(s);
             }
 
             if (events != null)
             {
                 foreach (var e in events)
                 {
+                    // Who came into chat and who brought them (Server Down's last viewers in).
+                    if (r.Stream != null && !r.Stream.Done) r.Stream.Follow(s, e);
                     switch (e.Type)
                     {
                         case GameEventType.GuestPurchased:
@@ -376,8 +452,6 @@ namespace DeckParty.UI
             // The hidden auction goes first (online it has a clock).
             if (AuctionViewOpen) return;
             if (outcomeSplash != null && outcomeSplash.IsShowing) return;
-            // Server Down: the card with the last viewers in comes first (it waits for the crash screen itself).
-            if (serverDown != null && serverDown.IsShowing) return;
             if (roundSummary != null && roundSummary.IsOpen) return;
             var next = m_PendingRecaps[0];
             if (Time.unscaledTime < next.OpenAt) return;
@@ -517,6 +591,12 @@ namespace DeckParty.UI
             }
             if (stream.ModsReady) sb.Append(GameIcons.Tag(Community.Mods)).Append(' ').Append(Loc.Get("game.mods_ready")).Append('\n');
             entry.body = sb.ToString().TrimEnd('\n');
+            // Server Down (2026-11-28): the last viewers in, right in this summary (they used to be a card of their own).
+            if (stream.Outcome == PartyOutcome.FireMarshal && stream.LastIn != null && stream.LastIn.Count > 0)
+            {
+                entry.lastIn = stream.LastIn;
+                entry.lastInState = m_Net != null ? m_Net.GetState(owner) ?? View : View;
+            }
             return entry;
         }
 

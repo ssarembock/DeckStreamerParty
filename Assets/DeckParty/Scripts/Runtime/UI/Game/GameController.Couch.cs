@@ -83,7 +83,6 @@ namespace DeckParty.UI
             if (picker.IsOpen) picker.Close();
             if (rolodex.IsOpen) rolodex.Close();
             m_LastLive = null;
-            m_ArrivalSource.Clear();
             m_Arrivals.Clear();
             m_Pulses.Clear();
             if (presence != null) presence.Clear();

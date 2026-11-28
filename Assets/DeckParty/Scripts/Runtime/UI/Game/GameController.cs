@@ -55,8 +55,6 @@ namespace DeckParty.UI
         [SerializeField] internal VenueBackgroundView background;
         [Tooltip("Full-screen Deplatform / Server Down images (Game Database > Stream Endings).")]
         [SerializeField] internal OutcomeSplashView outcomeSplash;
-        [Tooltip("Server Down: the last viewers in, with the crash screen (scenes built before 2026-11-21 get one at runtime).")]
-        [SerializeField] internal ServerDownView serverDown;
         [Tooltip("Free For All: what every player did this round (opened from the bar above the board).")]
         [SerializeField] internal RoundSummaryView roundSummary;
 
@@ -65,6 +63,7 @@ namespace DeckParty.UI
         [SerializeField] internal PresenceView presence;
         [SerializeField] internal EmoteView emotes;
         [SerializeField] internal StreamOverlayView overlay;
+        [Tooltip("The shop timer (scenes built since 2026-11-28 have it in the shop, just above Go Live; older ones are moved there at start).")]
         [SerializeField] internal TurnTimerView turnTimer;
         [SerializeField] internal LinkLinesView links;
 
@@ -117,6 +116,10 @@ namespace DeckParty.UI
                 OwnedCards.BuiltInPrefab = planning.shopItemPrefab;
                 OwnedCards.BuiltInAspect = planning.tileAspect;
             }
+            // Server Down's last viewers in (in the stream summary) look as they did in chat.
+            if (house != null) ServerDownStrip.AvatarPrefab = house.cardPrefab;
+            // The shop timer sits just above Go Live / Ready (2026-11-28); older scenes had it over the Stream Chat.
+            if (planning != null) turnTimer = planning.shopTimer != null ? planning.shopTimer : planning.AdoptShopTimer(turnTimer);
             HookViews();
             SetupPad();
 
@@ -507,6 +510,9 @@ namespace DeckParty.UI
 
             if (clientId != m_ViewId)
             {
+                // The previous board's scoring sequence and your own confirm dialogs belong to that board (2026-11-28).
+                StopScoring();
+                CloseStaleActionDialog(true);
                 CancelTargeting(false);
                 if (picker.IsOpen) picker.Close();
                 m_ViewId = clientId;
@@ -519,8 +525,6 @@ namespace DeckParty.UI
                 if (viewerEmojis != null) viewerEmojis.Clear();
                 if (planning.power != null) planning.power.ResetPose();
                 if (outcomeSplash != null) outcomeSplash.Hide();
-                if (serverDown != null) serverDown.Hide();
-                m_ArrivalSource.Clear();
                 m_Net.ReportViewing(clientId);
                 Fx.Play(FxCue.BoardSwitch, partyRoot.transform);
                 ApplyVenue(true);
@@ -908,6 +912,42 @@ namespace DeckParty.UI
 
         // ================================================================== player actions
 
+        // ------------------------------------------------------------------ your confirm dialogs (2026-11-28)
+
+        /// <summary>The confirm / choice dialog you opened for one of your own moves (0 = none), and what it was opened for.</summary>
+        int m_ActionDialog;
+        GamePhase m_ActionDialogPhase;
+        int m_ActionDialogNight;
+
+        /// <summary>Call right after opening a dialog for one of your moves (End an empty stream, a removal, an action...).</summary>
+        void TrackActionDialog()
+        {
+            m_ActionDialog = ModalDialog.CurrentSerial;
+            var s = State;
+            m_ActionDialogPhase = s != null ? s.Phase : GamePhase.Planning;
+            m_ActionDialogNight = s != null ? s.Night : 0;
+        }
+
+        /// <summary>
+        /// Closes your move's dialog once it no longer applies: another board came on screen, your stream ended or the next
+        /// one began (a timer, a crash), or (Take Turns) your turn passed. Confirming it then would send a move for a moment
+        /// that's gone. Other dialogs (Leave Game, the couch hand-over) are never touched.
+        /// </summary>
+        void CloseStaleActionDialog(bool boardChanging = false)
+        {
+            if (m_ActionDialog == 0) return;
+            if (ModalDialog.CurrentSerial != m_ActionDialog)
+            {
+                m_ActionDialog = 0;
+                return;
+            }
+            var s = State;
+            bool stale = boardChanging || s == null || s.Phase != m_ActionDialogPhase || s.Night != m_ActionDialogNight || !CanAct;
+            if (!stale) return;
+            m_ActionDialog = 0;
+            ModalDialog.CloseActive();
+        }
+
         void Submit(GameCommand command)
         {
             if (State == null || !CanAct || m_Scoring) return;
@@ -924,6 +964,7 @@ namespace DeckParty.UI
             {
                 ModalDialog.Show(Loc.Get("game.end_empty_title"), Loc.Get("game.end_empty_body"), () => Submit(GameCommand.EndParty()),
                     Loc.Get("game.end_it"), Loc.Get("game.keep_streaming"));
+                TrackActionDialog();
                 return;
             }
             Submit(GameCommand.EndParty());
@@ -1000,6 +1041,7 @@ namespace DeckParty.UI
                     Submit(GameCommand.UsePower(indexes[Mathf.Clamp(pick, 0, indexes.Count - 1)]));
                 },
                 () => m_ChoosingRival = false);
+            TrackActionDialog();
         }
 
         // ------------------------------------------------------------------ shop: Remove a Viewer
@@ -1032,6 +1074,7 @@ namespace DeckParty.UI
                 ModalDialog.Show(Loc.Get("pick.remove_confirm_title"),
                     Loc.Get("pick.remove_confirm_body", "viewer", GuestVisuals.NameTag(chosen.Type), "cost", price),
                     () => Submit(GameCommand.RemoveGuest(pick)), Loc.Get("pick.remove_confirm"), Loc.Get("common.cancel"));
+                TrackActionDialog();
             });
         }
 
@@ -1068,6 +1111,7 @@ namespace DeckParty.UI
                     ContinueAbility(actorId, option);
                 },
                 () => m_ChoosingActor = -1, OptionsEnabled(s, info.Ability, options.Length));
+            TrackActionDialog();
         }
 
         static string OptionHelp(PlayerState s, AbilityKind kind)
@@ -1181,6 +1225,7 @@ namespace DeckParty.UI
             string body = Loc.Get(copies > 1 ? "confirm.early_retirement_body_many" : "confirm.early_retirement_body",
                 ("values", values), ("viewer", GuestVisuals.NameTag(boomer.Kind)), ("chance", chance), ("count", copies));
             ModalDialog.Show(title, body, submit, Loc.Get("confirm.early_retirement"), Loc.Get("common.cancel"));
+            TrackActionDialog();
         }
 
         /// <summary>Grumpy Cat: deny one of the next viewers, then choose who comes next.</summary>
@@ -1415,6 +1460,7 @@ namespace DeckParty.UI
             ClearButtonSelection();
             UpdatePresence();
             UpdateTurnTimer();
+            CloseStaleActionDialog();
             UpdateShopGate();
             UpdateRecap();
             if (State == null || InputHelper.IsTyping) return;

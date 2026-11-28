@@ -267,26 +267,36 @@ namespace DeckParty.UI
             }
         }
 
+        /// <summary>
+        /// The match timers (2026-11-28): the stream timer counts down on the facecam of the stream it belongs to, beside the
+        /// LIVE badge; the shop timer sits just above Go Live / Ready in the shop it belongs to. Take Turns: only the active
+        /// player's board shows them (yours, or theirs while you watch). Free For All: one timer for everyone, on every board.
+        /// No timer set: neither shows.
+        /// </summary>
         void UpdateTurnTimer()
         {
-            if (turnTimer == null) return;
-            if (m_Net == null || !m_Net.IsSpawned || !m_Net.Settings.TimersApply || m_Net.Phase != MatchPhase.InGame || m_Net.Timer == MatchTimer.None)
+            float streamSeconds = -1f, shopSeconds = -1f;
+            string tip = null;
+            bool mine = false;
+            if (m_Net != null && m_Net.IsSpawned && m_Net.Settings.TimersApply && m_Net.Phase == MatchPhase.InGame && m_Net.Timer != MatchTimer.None)
             {
-                turnTimer.Render(-1f, null, false);
-                return;
+                bool shop = m_Net.Timer == MatchTimer.Shop;
+                ulong active = m_Net.ActivePlayer;
+                ulong board = ViewingOwn ? LocalId : m_ViewId;
+                bool onBoard = !TakingTurns || (active != DeckPartyNetSession.NoPlayer && (board == active || m_Net.SameTeam(board, active)));
+                if (onBoard)
+                {
+                    mine = !TakingTurns || active == LocalId || m_Net.SameTeam(active, LocalId);
+                    var text = TipText.Titled(Loc.Get(shop ? "timer.shop_title" : "timer.stream_title")).Line(Loc.Get(shop ? "timer.shop_tip" : "timer.stream_tip"));
+                    if (TakingTurns) text.Line(mine ? Loc.Get("timer.yours_tip") : Loc.Get("timer.theirs_tip", "player", NameOf(active)));
+                    tip = text;
+                    if (shop) shopSeconds = m_Net.TurnSecondsLeft;
+                    else streamSeconds = m_Net.TurnSecondsLeft;
+                }
             }
-            // Just the hourglass and the number; the hover says which timer and (Take Turns) whose turn it is.
-            bool shop = m_Net.Timer == MatchTimer.Shop;
-            ulong active = m_Net.ActivePlayer;
-            bool mine = !TakingTurns || active == LocalId;
-            if (TakingTurns && active == DeckPartyNetSession.NoPlayer)
-            {
-                turnTimer.Render(-1f, null, false);
-                return;
-            }
-            var tip = TipText.Titled(Loc.Get(shop ? "timer.shop_title" : "timer.stream_title")).Line(Loc.Get(shop ? "timer.shop_tip" : "timer.stream_tip"));
-            if (TakingTurns) tip.Line(mine ? Loc.Get("timer.yours_tip") : Loc.Get("timer.theirs_tip", "player", NameOf(active)));
-            turnTimer.Render(m_Net.TurnSecondsLeft, tip, mine);
+            if (overlay != null) overlay.SetCountdown(streamSeconds, tip, mine);
+            if (turnTimer != null) turnTimer.Render(shopSeconds, tip, mine);
         }
     }
 }
+

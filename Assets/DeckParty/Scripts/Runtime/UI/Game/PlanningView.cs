@@ -104,6 +104,8 @@ namespace DeckParty.UI
         [SerializeField] internal GameObject nextNightIcon;
         [Tooltip("Shown instead while you're marked ready (press again to cancel).")]
         [SerializeField] internal GameObject nextReadyIcon;
+        [Tooltip("The shop timer (multiplayer, when the host set one): just above the Go Live / Ready button (2026-11-28).")]
+        [SerializeField] internal TurnTimerView shopTimer;
 
         [Header("Shop grid")]
         [Tooltip("Tiles never get narrower than this (more columns fit on wider screens).")]
@@ -155,6 +157,30 @@ namespace DeckParty.UI
         /// <summary>The shop's own Audience button, or null (scenes built since 2026-11-15 use the menu bar's).</summary>
         public RectTransform RolodexButtonRect => rolodexButton != null ? (RectTransform)rolodexButton.transform : null;
         public RectTransform PowerButtonRect => power != null ? power.UseButtonRect : null;
+
+        /// <summary>Height of the shop timer above Go Live (it fits the price band over the toolbar's buttons).</summary>
+        public const float ShopTimerHeight = 42f;
+        public const float ShopTimerWidth = 128f;
+        /// <summary>Space between Go Live's top edge and the timer.</summary>
+        public const float ShopTimerGap = 2f;
+
+        /// <summary>
+        /// Scenes built before 2026-11-28 have the timer over the Stream Chat: it moves into the shop's toolbar, just above
+        /// the Go Live / Ready button (a Rebuild builds it there).
+        /// </summary>
+        public TurnTimerView AdoptShopTimer(TurnTimerView timer)
+        {
+            if (shopTimer != null || timer == null || nextNightButton == null) return shopTimer;
+            var rect = (RectTransform)timer.transform;
+            var buttonRect = (RectTransform)nextNightButton.transform;
+            rect.SetParent(buttonRect.parent, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.localScale = Vector3.one;
+            rect.sizeDelta = new Vector2(ShopTimerWidth, ShopTimerHeight);
+            PinAbove.Attach(rect, buttonRect, ShopTimerGap);
+            shopTimer = timer;
+            return shopTimer;
+        }
 
         void Awake()
         {
@@ -260,7 +286,9 @@ namespace DeckParty.UI
             bool watching = ctx.Owner != null;
             bool waitingForTurn = ctx.Turns && !ctx.MyTurn && !watching;
 
-            bool gated = ctx.ShopGated && !watching;
+            // Free For All: the gate covers the shop until it opens, on a board you're watching too (2026-11-28): a player whose
+            // stream is over sees their waiting panel, so that's what you see of them, not their shop.
+            bool gated = ctx.ShopGated;
             // The shop's rules (shared stock, everyone shopping at once in Free For All) are in the rules, not on screen.
             if (headerLabel != null)
                 headerLabel.text = watching ? Loc.Get("shop.header_other", "player", ctx.Owner) : Loc.Get("shop.header");
@@ -485,17 +513,24 @@ namespace DeckParty.UI
                 return;
             }
 
+            // Watching another player (2026-11-28): their gate as they see it, read-only (no button; it's theirs to press).
+            bool watching = ctx.Owner != null;
+            string watchingLine = watching ? "\n" + Loc.Get("gate.watching", "player", ctx.Owner) : string.Empty;
+
             // Others still streaming: just "Waiting for other streamers" (no summary yet, no button).
             if (!ctx.AllStreamsOver)
             {
-                gate.Show(Loc.Get("gate.waiting_streamers_title"), Loc.Get("gate.still_streaming", "players", ctx.StillStreaming), notice, null);
+                gate.Show(Loc.Get("gate.waiting_streamers_title"), Loc.Get("gate.still_streaming", "players", ctx.StillStreaming) + watchingLine, notice, null,
+                    ctx.StreamRecap);
                 return;
             }
 
             // Every stream is over: the round's stream summary (a column per player) and Ready for the Shop.
             string waiting = !string.IsNullOrEmpty(ctx.NotReadyForShop) ? Loc.Get("gate.not_ready_yet", "players", ctx.NotReadyForShop)
                 : Loc.Get("gate.everyone_ready");
-            if (ctx.LocalReadyForShop)
+            if (watching)
+                gate.Show(Loc.Get(ctx.LocalReadyForShop ? "gate.waiting_title" : "gate.streams_over_title"), waiting + watchingLine, notice, null, ctx.StreamRecap);
+            else if (ctx.LocalReadyForShop)
                 gate.Show(Loc.Get("gate.waiting_title"), waiting, notice, Loc.Get("gate.cancel_ready"), ctx.StreamRecap);
             else
                 gate.Show(Loc.Get("gate.streams_over_title"), Loc.Get("gate.ready_body") + "  " + waiting, notice,

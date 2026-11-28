@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,6 +25,18 @@ namespace DeckParty.UI
         public Sprite portrait2;
         public Color color2 = Color.white;
         public string initials2;
+
+        /// <summary>
+        /// Server Down (2026-11-28): the last viewers who came into chat before the crash, shown under the summary lines (the
+        /// card that used to pop up after the crash screen). Null for any other stream.
+        /// </summary>
+        public IReadOnlyList<ServerDownStrip.Entry> lastIn;
+        /// <summary>The season those viewers belong to (their avatars' badges).</summary>
+        public Core.PlayerState lastInState;
+        /// <summary>Set by the summary pop-up: the only column, widened so the last viewers in get their captions.</summary>
+        public bool wide;
+
+        public bool HasLastIn => lastIn != null && lastIn.Count > 0;
     }
 
     /// <summary>One player's column in the stream / shop summary pop-up: the streamer avatar, name, streamer and summary.</summary>
@@ -63,6 +76,45 @@ namespace DeckParty.UI
                 headlineLabel.gameObject.SetActive(!string.IsNullOrEmpty(entry.headline));
             }
             if (bodyLabel != null) bodyLabel.text = LightText.AdaptOn(bodyLabel.transform, entry.body ?? string.Empty);
+            FitWidth(entry.wide);
+            ShowLastIn(entry);
+        }
+
+        /// <summary>The column's built width, or <see cref="WideWidth"/> for the summary pop-up's only Server Down column.</summary>
+        public const float WideWidth = 640f;
+
+        LayoutElement m_Element;
+        float m_BuiltWidth = -1f;
+
+        void FitWidth(bool wide)
+        {
+            if (m_Element == null && !TryGetComponent(out m_Element)) return;
+            if (m_BuiltWidth < 0f) m_BuiltWidth = m_Element.preferredWidth;
+            float width = wide ? Mathf.Max(WideWidth, m_BuiltWidth) : m_BuiltWidth;
+            if (!Mathf.Approximately(m_Element.preferredWidth, width)) m_Element.preferredWidth = width;
+        }
+
+        /// <summary>The column's width inside its padding (what the Server Down strip has to fit in).</summary>
+        public float InnerWidth
+        {
+            get
+            {
+                float width = m_Element != null && m_Element.preferredWidth > 0f ? m_Element.preferredWidth : ((RectTransform)transform).rect.width;
+                var layout = GetComponent<HorizontalOrVerticalLayoutGroup>();
+                return Mathf.Max(40f, width - (layout != null ? layout.padding.horizontal : 0));
+            }
+        }
+
+        void ShowLastIn(RecapEntry entry)
+        {
+            if (!entry.HasLastIn)
+            {
+                var existing = transform.Find("LastViewersIn");
+                if (existing != null) existing.gameObject.SetActive(false);
+                return;
+            }
+            var strip = ServerDownStrip.Ensure(transform);
+            if (strip != null) strip.Show(entry.lastIn, entry.lastInState, InnerWidth);
         }
 
         static void ShowAvatar(Image art, Image fallback, TMP_Text initials, Sprite sprite, Color color, string letters)

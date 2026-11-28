@@ -6,9 +6,10 @@ using UnityEngine.UI;
 namespace DeckParty.UI
 {
     /// <summary>
-    /// The countdown (the stream timer or the shop timer, when the host set them): an hourglass icon (UI Skin > IconTimer)
-    /// and the seconds left, on a white pill with a black border. It turns red and ticks for the last few seconds. Hovering
-    /// says which timer it is and whose. Fills this RectTransform.
+    /// The shop timer (when the host set one): an hourglass icon (UI Skin > IconTimer) and the seconds left, on a white pill
+    /// with a black border, just above the Go Live / Ready button (2026-11-28; the stream timer is on the facecam, see
+    /// <see cref="StreamOverlayView"/>). It turns red and ticks for the last few seconds. Hovering says which timer it is and
+    /// whose. Fills this RectTransform.
     /// </summary>
     public sealed class TurnTimerView : MonoBehaviour
     {
@@ -46,12 +47,33 @@ namespace DeckParty.UI
             labelRect.offsetMin = new Vector2(50f, 2f);
             labelRect.offsetMax = new Vector2(-10f, -2f);
 
+            m_Label.enableAutoSizing = true;
+            m_Label.fontSizeMin = 16f;
+            m_Label.fontSizeMax = 30f;
             m_Tooltip = m_Border.gameObject.AddComponent<TooltipTrigger>();
+            Fit();
             ApplyIcon();
             UISkin.SkinChanged += ApplyIcon;
         }
 
         void Awake() => Build();
+
+        /// <summary>The hourglass and the number follow the pill's height (the shop timer is shorter since 2026-11-28).</summary>
+        void Fit()
+        {
+            if (m_Icon == null || m_Label == null) return;
+            float height = ((RectTransform)transform).rect.height;
+            float icon = Mathf.Clamp(height - 12f, 18f, 34f);
+            var iconRect = m_Icon.rectTransform;
+            iconRect.sizeDelta = new Vector2(icon, icon);
+            iconRect.anchoredPosition = new Vector2(Mathf.Clamp(height * 0.22f, 8f, 12f), 0f);
+            m_Label.rectTransform.offsetMin = new Vector2(iconRect.anchoredPosition.x + icon + 4f, 2f);
+        }
+
+        void OnRectTransformDimensionsChange()
+        {
+            if (m_Built) Fit();
+        }
 
         void OnDestroy() => UISkin.SkinChanged -= ApplyIcon;
 

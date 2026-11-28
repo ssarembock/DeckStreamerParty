@@ -153,13 +153,11 @@ namespace DeckParty.EditorTools
 
             var overlay = SceneCommon.CreateCanvas("OverlayCanvas", 100);
             var presence = BuildPresence(overlay);
-            var turnTimer = BuildTurnTimer(overlay);
             var effects = BuildEffects(overlay, root);
             emotes.floatArea = effects.particleRoot;
             var banner = BuildBanner(overlay);
             var splash = BuildOutcomeSplash(overlay);
-            // Server Down (2026-11-21): the last four viewers in, shown with the crash screen. It builds its card at runtime.
-            var serverDown = EditorUI.Rect(overlay, "ServerDown").Stretch().gameObject.AddComponent<ServerDownView>();
+            // Server Down's last viewers in are part of the stream summary since 2026-11-28 (no card of their own).
             var picker = BuildPicker(overlay, prefabs);
             var rolodex = BuildRolodex(overlay, prefabs);
             var roundSummary = BuildRoundSummary(overlay);
@@ -189,7 +187,6 @@ namespace DeckParty.EditorTools
             controller.viewerEmojis = viewerEmojis;
             controller.communityBeats = beats;
             controller.outcomeSplash = splash;
-            controller.serverDown = serverDown;
             controller.roundSummary = roundSummary;
             controller.recap = recap;
             controller.auction = auction;
@@ -205,7 +202,7 @@ namespace DeckParty.EditorTools
             controller.presence = presence;
             controller.emotes = emotes;
             controller.overlay = streamOverlay;
-            controller.turnTimer = turnTimer;
+            controller.turnTimer = planning.shopTimer;
             controller.links = links;
 
             // Every text gets an id and an entry in UI Skin > Text Colours (colours you set there are kept).
@@ -782,10 +779,14 @@ namespace DeckParty.EditorTools
             return rect.gameObject.AddComponent<PresenceView>();
         }
 
-        static TurnTimerView BuildTurnTimer(RectTransform overlay)
+        /// <summary>
+        /// The shop timer (2026-11-28): a small pill in the price band just above Go Live / Ready, kept there by PinAbove
+        /// (the stream timer is on the facecam, beside the LIVE badge).
+        /// </summary>
+        static TurnTimerView BuildShopTimer(RectTransform toolbar, Button next)
         {
-            // Top-right of the Stream Chat window, in its title band (left of the channel column).
-            var rect = EditorUI.Rect(overlay, "TurnTimer").Place(new Vector2(1, 1), new Vector2(-(ChannelWidth + Gap * 3), -(ContentTop + 4)), new Vector2(150, 54), new Vector2(1, 1));
+            var rect = EditorUI.Rect(toolbar, "ShopTimer").Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(PlanningView.ShopTimerWidth, PlanningView.ShopTimerHeight));
+            PinAbove.Attach(rect, (RectTransform)next.transform, PlanningView.ShopTimerGap);
             return rect.gameObject.AddComponent<TurnTimerView>();
         }
 
@@ -891,6 +892,8 @@ namespace DeckParty.EditorTools
             goLiveLabel.gameObject.AddComponent<SiteAccent>().role = SiteAccent.Role.Content;
             SkinShopButton(next, ShopButton.GoLive, goLiveIcon, goLiveLabel, null, 24f, ShopButtonText.BuiltIn, string.Empty);
             next.GetComponent<ShopButtonSkin>().pressedIcon = readyIcon;
+            // The shop timer, just above Go Live / Ready (outside the row's layout).
+            var shopTimer = BuildShopTimer(toolbar, next);
 
             var titleLine = EditorUI.Line(shop.transform, "TitleLine", SitePalette.Divider);
             titleLine.rectTransform.TopBand(toolbarTop + toolbarHeight + 10, HDivider, DividerInset, DividerInset);
@@ -931,6 +934,7 @@ namespace DeckParty.EditorTools
             view.nextNightTooltip = next.GetComponent<TooltipTrigger>();
             view.nextNightIcon = goLiveIcon.gameObject;
             view.nextReadyIcon = readyIcon.gameObject;
+            view.shopTimer = shopTimer;
             view.waitingLabel = waiting;
             view.shopViewport = scroll.viewport != null ? scroll.viewport : (RectTransform)shopContent.parent;
             view.shopGrid = grid;

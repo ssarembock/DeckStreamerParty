@@ -55,7 +55,7 @@ namespace DeckParty.UI
         {
             if (auction != null) return;
             // Just above the stream summary (and the crash screens), below the pause menu and the dialogs.
-            Transform anchor = recap != null ? recap.transform : serverDown != null ? serverDown.transform : outcomeSplash != null ? outcomeSplash.transform : null;
+            Transform anchor = recap != null ? recap.transform : outcomeSplash != null ? outcomeSplash.transform : null;
             if (anchor == null || anchor.parent == null) return;
             var rect = UiFactory.Rect("Auction", anchor.parent);
             UiFactory.Stretch(rect);
@@ -65,7 +65,7 @@ namespace DeckParty.UI
 
         /// <summary>Not before the stream's scoring and crash screens are over (the auction opens as the shop does).</summary>
         bool AuctionMustWait =>
-            m_Scoring || (outcomeSplash != null && outcomeSplash.IsShowing) || (serverDown != null && serverDown.IsShowing) || m_GameOverShown;
+            m_Scoring || (outcomeSplash != null && outcomeSplash.IsShowing) || m_GameOverShown;
 
         /// <summary>Each frame: opens, updates or closes the pop-up to match the auction.</summary>
         void UpdateAuction()

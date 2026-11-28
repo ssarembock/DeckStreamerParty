@@ -17,9 +17,9 @@ namespace DeckParty
         {
             (AnxietyTitle, "Near-deplatform warning: title", "Stream", "ONE MORE AND WE'RE DEPLATFORMED!"),
             (AnxietySubtitle, "Near-deplatform warning: line under the title", "Stream", "{streamer} is sweating..."),
-            (TimerSeconds, "Countdown timer: seconds", "Stream", "30"),
+            (TimerSeconds, "Shop timer: seconds (above Go Live)", "Shop", "30"),
             (FacecamLive, "Facecam: LIVE badge", "Stream", "LIVE"),
-            (FacecamTime, "Facecam: stream time beside LIVE", "Stream", "00:42"),
+            (FacecamTime, "Facecam: stream timer beside LIVE (time left)", "Stream", "0:42"),
         };
     }
 }

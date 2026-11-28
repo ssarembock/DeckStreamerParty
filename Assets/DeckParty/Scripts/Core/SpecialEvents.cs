@@ -27,7 +27,14 @@ namespace DeckParty.Core
     public static class SpecialEvents
     {
         /// <summary>Chance (in %) that a shop opens the hidden auction, once it can happen.</summary>
-        public const int AuctionChancePercent = 10;
+        // TESTING (2026-11-27, user request): 100 so the first shop after someone owns a Trophy viewer always opens it.
+        // Put back to 10 once the auction has been tested.
+        public const int AuctionChancePercent = 100;
+
+        /// <summary>Players (seasons) an online match needs for the hidden auction to open.</summary>
+        // TESTING (2026-11-27, user request): 1 so a host alone in an online competitive match gets it. Put back to 2 once a
+        // single player can no longer start an online match by themselves.
+        public const int AuctionMinPlayers = 1;
 
         /// <summary>
         /// Seconds every player has to bid online (a player who hasn't bid by then passes). The clock starts as the shop opens,

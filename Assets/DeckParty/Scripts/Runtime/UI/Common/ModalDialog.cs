@@ -18,6 +18,9 @@ namespace DeckParty.UI
         [SerializeField] internal TMP_Text cancelLabel;
 
         static ModalDialog s_Active;
+        static int s_Serial;
+        /// <summary>This opening's number (each Show / ShowChoice gets a new one).</summary>
+        int m_Serial;
         Action m_OnConfirm;
         Action m_OnCancel;
         Action<int> m_OnChoice;
@@ -26,6 +29,12 @@ namespace DeckParty.UI
         readonly List<Button> m_ChoiceButtons = new List<Button>();
 
         public static bool IsOpen => s_Active != null && s_Active.root.activeSelf;
+
+        /// <summary>
+        /// The number of the dialog on screen (0 when none): Show and ShowChoice return it, so a caller can later tell its own
+        /// dialog from one opened since (and close only its own, e.g. a confirm that no longer applies).
+        /// </summary>
+        public static int CurrentSerial => IsOpen ? s_Active.m_Serial : 0;
 
         void Awake()
         {
@@ -47,31 +56,33 @@ namespace DeckParty.UI
         public const string DefaultCancel = "\u0001cancel";
 
         /// <summary>Shows a dialog. Pass a null <paramref name="cancel"/> label for a single-button message.</summary>
-        public static void Show(string title, string message, Action onConfirm, string confirm = DefaultConfirm, string cancel = DefaultCancel, Action onCancel = null)
+        public static int Show(string title, string message, Action onConfirm, string confirm = DefaultConfirm, string cancel = DefaultCancel, Action onCancel = null)
         {
             if (s_Active == null)
             {
                 Debug.LogWarning($"[DeckParty] No ModalDialog in scene; auto-confirming '{title}'.");
                 onConfirm?.Invoke();
-                return;
+                return 0;
             }
             s_Active.Open(title, message, onConfirm, confirm, cancel, onCancel);
+            return s_Active.m_Serial;
         }
 
         /// <summary>
         /// Shows one button per option. <paramref name="enabled"/> (optional) greys out options that can't be picked.
         /// <paramref name="onCancel"/> runs if the player backs out.
         /// </summary>
-        public static void ShowChoice(string title, string message, IReadOnlyList<string> options, Action<int> onChoice,
+        public static int ShowChoice(string title, string message, IReadOnlyList<string> options, Action<int> onChoice,
             Action onCancel = null, IReadOnlyList<bool> enabled = null)
         {
             if (s_Active == null || options == null || options.Count == 0)
             {
                 Debug.LogWarning($"[DeckParty] No ModalDialog in scene; picking the first option for '{title}'.");
                 onChoice?.Invoke(0);
-                return;
+                return 0;
             }
             s_Active.OpenChoice(title, message, options, onChoice, onCancel, enabled);
+            return s_Active.m_Serial;
         }
 
         public static void CloseActive()
@@ -146,6 +157,7 @@ namespace DeckParty.UI
 
         void Present()
         {
+            m_Serial = ++s_Serial;
             root.SetActive(true);
             root.transform.SetAsLastSibling();
             UITween.PopIn(this, root.transform, 0.22f, 0f, 0.85f);

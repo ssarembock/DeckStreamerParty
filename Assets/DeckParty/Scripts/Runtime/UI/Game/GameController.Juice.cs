@@ -13,6 +13,9 @@ namespace DeckParty.UI
     {
         bool m_Scoring;
         bool m_SkipScoring;
+        /// <summary>The running scoring sequence, and the board it belongs to (multiplayer: yours or the one you were watching).</summary>
+        Coroutine m_ScoringRoutine;
+        ulong m_ScoringBoard;
         /// <summary>True while the events of a stream whose scoring sequence just played are processed (its chips already flew).</summary>
         bool m_AfterSequence;
         PlayerState m_LastLive;
@@ -59,9 +62,6 @@ namespace DeckParty.UI
                 {
                     case GameEventType.NightStarted:
                     {
-                        // A new stream: nobody has been brought in yet, and the last crash's card goes.
-                        m_ArrivalSource.Clear();
-                        if (serverDown != null) serverDown.Hide();
                         string left = s.NightsRemaining > 0 ? Loc.Get("game.nights_left", "count", s.NightsRemaining) : Loc.Get("game.final_night");
                         string whose = who ?? CouchWho;
                         banner.Show(Loc.Get("game.night_banner", "night", e.A), whose == null ? left : Loc.Get("game.whose_stream", "player", whose) + "  -  " + left, UIPalette.Purple, 1.0f);
@@ -70,8 +70,6 @@ namespace DeckParty.UI
                     }
                     case GameEventType.GuestArrived:
                         m_Arrivals.Add(e.GuestId);
-                        // Who brought them in (for the Server Down card): another viewer's id, or -1 from the queue.
-                        m_ArrivalSource[e.GuestId] = e.A;
                         if (GuestCatalog.Get(e.Guest).IsDiamond)
                         {
                             Consider(Sfx.StarArrive, 5);
@@ -163,7 +161,6 @@ namespace DeckParty.UI
                         if (outcomeSplash == null || !outcomeSplash.Show(GameDatabase.Instance.serverDownImage, Terms.Overload + "\n<size=55%>" + sub + "</size>", UIPalette.Orange))
                             banner.Show(Terms.Overload, sub, UIPalette.Orange, 1.6f);
                         ServerDown();
-                        ShowLastViewersIn(s, events);
                         if (facecam != null) facecam.React(CharacterState.Hit);
                         Consider(Sfx.FireMarshal, 9);
                         break;
@@ -431,73 +428,7 @@ namespace DeckParty.UI
                 if (card.gameObject.activeSelf && card.Fx != null) card.Fx.Pulse(CardPulse.Glitch);
         }
 
-        /// <summary>Who brought each viewer of the stream on screen into chat: its id to the bringer's id (-1 = from the queue).</summary>
-        readonly Dictionary<int, int> m_ArrivalSource = new Dictionary<int, int>();
-
-        /// <summary>
-        /// Server Down (2026-11-21): the card with the last viewers who came into chat before it crashed. The chat is already
-        /// cleared in the snapshot, so its joining order is rebuilt from the last live snapshot plus this move's arrivals and
-        /// departures up to the crash. The last arrival is the one that crashed it.
-        /// </summary>
-        void ShowLastViewersIn(PlayerState s, IReadOnlyList<GameEvent> events)
-        {
-            EnsureServerDownView();
-            if (serverDown == null || house == null || house.cardPrefab == null || events == null) return;
-
-            var order = new List<int>();
-            if (m_LastLive != null) order.AddRange(m_LastLive.House);
-            var types = new Dictionary<int, GuestType>();
-            int crasher = -1;
-            foreach (var e in events)
-            {
-                if (e.Type == GameEventType.FireMarshal) break;
-                if (e.Type == GameEventType.GuestArrived)
-                {
-                    order.Remove(e.GuestId);
-                    order.Add(e.GuestId);
-                    types[e.GuestId] = e.Guest;
-                    crasher = e.GuestId;
-                }
-                else if (e.Type == GameEventType.GuestRemoved) order.Remove(e.GuestId);
-            }
-            if (order.Count == 0) return;
-
-            GuestInstance Find(int id) => s.Find(id) ?? (m_LastLive != null ? m_LastLive.Find(id) : null);
-            var entries = new List<ServerDownView.Entry>(ServerDownView.MaxShown);
-            for (int i = Mathf.Max(0, order.Count - ServerDownView.MaxShown); i < order.Count; i++)
-            {
-                int id = order[i];
-                // A temporary viewer (a Bot, a copy) is gone from the season after the crash: show it from its type.
-                var guest = Find(id);
-                if (guest == null && types.TryGetValue(id, out var type)) guest = new GuestInstance { Id = id, Type = type };
-                if (guest == null) continue;
-                var bringer = m_ArrivalSource.TryGetValue(id, out int source) && source >= 0 ? Find(source) : null;
-                int brought = 0;
-                foreach (var pair in m_ArrivalSource)
-                    if (pair.Value == id && order.Contains(pair.Key)) brought++;
-                entries.Add(new ServerDownView.Entry
-                {
-                    Guest = guest,
-                    BroughtBy = bringer != null ? bringer.Id : -1,
-                    BroughtByType = bringer != null ? bringer.Type : default,
-                    Brought = brought,
-                    CrashedIt = id == crasher,
-                });
-            }
-            serverDown.Show(entries, house.cardPrefab, s, outcomeSplash);
-        }
-
-        /// <summary>Scenes built before 2026-11-21: makes the Server Down card's host just above the crash screen.</summary>
-        void EnsureServerDownView()
-        {
-            if (serverDown != null) return;
-            var anchor = outcomeSplash != null ? outcomeSplash.transform : banner != null ? banner.transform : null;
-            if (anchor == null || anchor.parent == null) return;
-            var rect = UiFactory.Rect("ServerDown", anchor.parent);
-            UiFactory.Stretch(rect);
-            rect.SetSiblingIndex(anchor.GetSiblingIndex() + 1);
-            serverDown = rect.gameObject.AddComponent<ServerDownView>();
-        }
+        // Server Down's last viewers in are in the stream summary since 2026-11-28 (GameController.Recap, ServerDownStrip).
 
         /// <summary>C12: Server Down (chat over the Sub Cap): cards vibrate and pixelate.</summary>
         void ServerDown()
@@ -611,7 +542,8 @@ namespace DeckParty.UI
             if ((!ended && !retirement.HasValue) || scored.Count == 0) return false;
             // Techspertise saved a downed server: say so before the chat scores.
             if (restored) banner.Show(Loc.Get("game.server_restored"), Loc.Get("game.server_restored_sub", "value", restoreChance), UIPalette.Teal, 1.4f);
-            StartCoroutine(ScoringSequence(m_LastLive, s, events, scored, ended ? null : retirement));
+            m_ScoringBoard = m_ViewId;
+            m_ScoringRoutine = StartCoroutine(ScoringSequence(m_LastLive, s, events, scored, ended ? null : retirement));
             m_LastLive = null;
             return true;
         }
@@ -712,7 +644,9 @@ namespace DeckParty.UI
             hud.EndTally();
             ApplyVenue(false);
             m_AfterSequence = true;
-            try { ProcessEvents(after, events, ViewingOwn ? null : NameOf(m_ViewId)); }
+            m_ScoringRoutine = null;
+            // Named after the board the sequence belongs to (a board switch stops the sequence first, see StopScoring).
+            try { ProcessEvents(after, events, m_Net == null || m_ScoringBoard == LocalId ? null : NameOf(m_ScoringBoard)); }
             finally { m_AfterSequence = false; }
             if (retirement.HasValue)
             {
@@ -824,6 +758,24 @@ namespace DeckParty.UI
         }
 
         void SkipScoring() => m_SkipScoring = true;
+
+        /// <summary>
+        /// Multiplayer (2026-11-28): another board comes on screen in the middle of a scoring sequence. The sequence belongs to
+        /// the board it started on, so it stops here: it would otherwise keep drawing that chat, count its chips into the menu
+        /// bar over the new board, and finish by playing that player's results as if they were the new board's. The log, the
+        /// summaries and the real totals are unaffected (they never waited for the sequence).
+        /// </summary>
+        void StopScoring()
+        {
+            if (!m_Scoring) return;
+            if (m_ScoringRoutine != null) StopCoroutine(m_ScoringRoutine);
+            m_ScoringRoutine = null;
+            m_Scoring = false;
+            m_SkipScoring = false;
+            m_AfterSequence = false;
+            m_ChipsInFlight = 0;
+            hud.EndTally();
+        }
 
         // ------------------------------------------------------------------ N14: link lines
 
