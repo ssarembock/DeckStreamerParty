@@ -151,7 +151,7 @@ aren't parts (decorations, extra labels, backgrounds) are left as you made them.
 | **Name** | Text | The viewer's name. | ViewerName |
 | **Description** | Text | What the viewer does (the card description; it can be long). | |
 | **Stats** | Text | What the viewer scores on one line, with icons: Cash, Influence and Risk. The template doesn't use it (see Cash and Influence below). | |
-| **Cash** / **Influence** | Text | Just the number the viewer scores, no icon (+2, +1, 0). Group cards show their steps instead (Dancing Jen's Cash 1/4/9/16/25, Crypto Enthusiast's Influence 0/1/4/9/16), so let these texts shrink to fit (Auto Size). In the template they sit in a group named **Stats**: Cash on the left, Influence on the right. The group itself is just a holder. | |
+| **Cash** / **Influence** | Text | Just the number the viewer scores, no icon (+2, +1, 0). Group cards (Dancing Jen's Cash, Crypto Bro's Influence) show **+X** since 2026-11-28; their steps are in the hover pop-up. Auto Size still helps for big numbers. In the template they sit in a group named **Stats**: Cash on the left, Influence on the right. The group itself is just a holder. | |
 | **Action** | Text | The name of the viewer's action; empty when it has none. | |
 | **Price** | Text | The Cash icon and the price. The game colours it: your text colour if you can afford it, red if you can't. **Recommended.** | Cost |
 | **Copies Left** | Text | How many are left to buy ("×3"); empty for Trophy viewers, which never run out. Turns orange on the last copy and red when sold out. | Left, Copies |

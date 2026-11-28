@@ -529,6 +529,22 @@ namespace DeckParty.Core
         }
 
         /// <summary>
+        /// How many viewers of this kind are in chat (as the group-scoring cards count them: Dancing Jen, Crypto Bro).
+        /// A disguised viewer counts as what it shows.
+        /// </summary>
+        public static int CopiesInChat(PlayerState s, GuestType kind)
+        {
+            if (s == null) return 0;
+            int count = 0;
+            foreach (int id in s.House)
+            {
+                var g = s.Find(id);
+                if (g != null && g.Kind == kind) count++;
+            }
+            return count;
+        }
+
+        /// <summary>
         /// Total Cash/Influence the party would bank if it ended successfully right now (before fee shortfalls), including the
         /// fixed community rewards (Staff's Influence, Troll Army's Cash) and the Affiliates' Checkout Codes. Random community
         /// rolls (Core Fanbase scoring twice) aren't included.
@@ -1054,6 +1070,22 @@ namespace DeckParty.Core
             return Math.Max(0, s.CountOwned(type) + gone - StartingCopies(type) * Math.Max(1, s.Members));
         }
 
+        /// <summary>
+        /// A card leaves the Audience for good: Remove a Viewer, a Boomer's retirement, This Is Fine Dog (2026-11-28: every
+        /// permanent removal goes through here). It leaves the queue too, its used action and any Temporary Ban are
+        /// forgotten, and its copy counts as gone (<see cref="TakenFromShop"/>), so it never goes back to the shop: the stack
+        /// keeps only the copies nobody has taken yet. A temporary copy (a Bot token) just leaves.
+        /// </summary>
+        static void LeaveForGood(PlayerState s, GuestInstance g)
+        {
+            if (s == null || g == null) return;
+            s.UsedAbilities.Remove(g.Id);
+            s.Pool.Remove(g.Id);
+            s.Rolodex.Remove(g);
+            MarkGoneForGood(s, g);
+            if (s.BannedNextParty == g.Id) s.BannedNextParty = -1;
+        }
+
         /// <summary>A permanent card leaves the Audience for good: it's out of the game, so its copy stays taken from the shop.</summary>
         static void MarkGoneForGood(PlayerState s, GuestInstance g)
         {
@@ -1136,9 +1168,7 @@ namespace DeckParty.Core
             s.Influence -= cost;
             if (s.IsTeam && member == 1) s.PartnerRemovals++;
             else s.Removals++;
-            s.Rolodex.Remove(g);
-            MarkGoneForGood(s, g);
-            if (s.BannedNextParty == guestId) s.BannedNextParty = -1;
+            LeaveForGood(s, g);
             Emit(ev, GameEventType.GuestDismissed, g, cost);
             return CommandResult.Success;
         }
@@ -1739,9 +1769,7 @@ namespace DeckParty.Core
                 }
                 Emit(ev, GameEventType.ThisIsFine, dog, cleared);
                 RemoveFromParty(s, dog.Id, LeaveReason.Gone, -1, false, ev);
-                s.UsedAbilities.Remove(dog.Id);
-                s.Rolodex.Remove(dog);
-                MarkGoneForGood(s, dog);
+                LeaveForGood(s, dog);
                 if (NetTrouble(s) < RiskLimit(s)) return false;
             }
 
@@ -2450,11 +2478,7 @@ namespace DeckParty.Core
                 // A Boomer that sat in a spare seat leaves the Sub Cap one seat over: the newest viewer past it takes that spare seat.
                 OverflowToSpareSeats(s, side);
             }
-            s.UsedAbilities.Remove(id);
-            s.Pool.Remove(id);
-            s.Rolodex.Remove(boomer);
-            MarkGoneForGood(s, boomer);
-            if (s.BannedNextParty == id) s.BannedNextParty = -1;
+            LeaveForGood(s, boomer);
             Emit(ev, GameEventType.BoomerRetired, boomer, seatsLost);
 
             var heirs = new List<GuestInstance>();

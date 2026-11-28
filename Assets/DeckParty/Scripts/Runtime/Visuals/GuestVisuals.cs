@@ -129,27 +129,56 @@ namespace DeckParty
                 GameIcons.Tag(icon) + " " + Colored(value, zero ? UIPalette.TextDim : color);
 
             string risk = info.Trouble ? "+1" : info.CancelsTrouble ? "-1" : info.Type == GuestType.HateWatcher ? "0/+1" : "0";
-            // Group-scoring cards: the group's total by how many are in chat (1 to 5).
+            // Group-scoring cards: +X (the hover pop-up has X's table, GroupSteps).
             bool jen = info.Type == GuestType.DancingJen, crypto = info.Type == GuestType.CryptoEnthusiast;
-            string cash = jen ? GameRules.DancingJenSteps : Signed(info.Cash + bonusCash);
-            string influence = crypto ? GameRules.CryptoEnthusiastSteps : Signed(info.Influence + bonusInfluence);
+            string cash = jen ? GroupX : Signed(info.Cash + bonusCash);
+            string influence = crypto ? GroupX : Signed(info.Influence + bonusInfluence);
             return Item(ResourceIcon.Cash, cash, info.Cash + bonusCash == 0 && !jen, UIPalette.Gold) + "     " +
                    Item(ResourceIcon.Influence, influence, info.Influence + bonusInfluence == 0 && !crypto, UIPalette.Green) + "     " +
                    Item(ResourceIcon.Risk, risk, risk == "0", info.CancelsTrouble ? UIPalette.Teal : UIPalette.Red);
         }
 
         /// <summary>
-        /// The Cash a viewer scores, as a plain number for a card ("+2", "0"). Dancing Jen shows the group's steps by how
-        /// many are in chat (1/4/9/16/25).
+        /// The Cash a viewer scores, as a plain number for a card ("+2", "0"). Dancing Jen shows +X (2026-11-28: its steps by
+        /// how many are in chat are in the hover pop-up, not on the card).
         /// </summary>
         public static string CashValue(GuestInfo info, int bonus = 0) =>
-            info.Type == GuestType.DancingJen ? GameRules.DancingJenSteps : PlainSigned(info.Cash + bonus);
+            info.Type == GuestType.DancingJen ? GroupX : PlainSigned(info.Cash + bonus);
 
-        /// <summary>The Influence a viewer scores, as a plain number for a card. Crypto Enthusiast shows the group's steps.</summary>
+        /// <summary>The Influence a viewer scores, as a plain number for a card. Crypto Bro shows +X (its steps are in the hover pop-up).</summary>
         public static string InfluenceValue(GuestInfo info, int bonus = 0) =>
-            info.Type == GuestType.CryptoEnthusiast ? GameRules.CryptoEnthusiastSteps : PlainSigned(info.Influence + bonus);
+            info.Type == GuestType.CryptoEnthusiast ? GroupX : PlainSigned(info.Influence + bonus);
 
         static string PlainSigned(int value) => (value > 0 ? "+" : string.Empty) + value;
+
+        // ------------------------------------------------------------------ group-scoring cards (Dancing Jen, Crypto Bro)
+
+        /// <summary>The cards whose copies in chat score one total together, by how many there are (Dancing Jen, Crypto Bro).</summary>
+        public static bool IsGroupCard(GuestType type) => type == GuestType.DancingJen || type == GuestType.CryptoEnthusiast;
+
+        /// <summary>What a group card shows for its varying score: "+X" (2026-11-28; the steps used to be printed on the card).</summary>
+        static string GroupX => Loc.Get("card.x_value");
+
+        /// <summary>
+        /// The hover pop-up's table of X for a group card: what the whole group scores with 1 to 5 of them in chat
+        /// ("1: +1 · 2: +4 · 3: +9..."), the step matching <paramref name="inChat"/> highlighted. Null for other cards.
+        /// </summary>
+        public static string GroupSteps(GuestType type, int inChat = 0)
+        {
+            if (!IsGroupCard(type)) return null;
+            bool jen = type == GuestType.DancingJen;
+            var color = jen ? UIPalette.Gold : UIPalette.Green;
+            var steps = new StringBuilder();
+            for (int n = 1; n <= GameRules.GroupCardMaxCopies; n++)
+            {
+                int total = jen ? GameRules.DancingJenCash(n) : GameRules.CryptoEnthusiastInfluence(n);
+                string step = Loc.Get("card.group_step", "count", n, "value", PlainSigned(total));
+                if (steps.Length > 0) steps.Append(TipText.Faint("  ·  "));
+                steps.Append(n == Mathf.Min(inChat, GameRules.GroupCardMaxCopies) ? Colored("<b>" + step + "</b>", color) : step);
+            }
+            string title = Loc.Get("card.group_steps", "icon", GameIcons.Tag(jen ? ResourceIcon.Cash : ResourceIcon.Influence));
+            return title + "\n" + steps;
+        }
 
         /// <summary>The always-true summary of what a viewer scores, ignoring live conditions.</summary>
         public static string BaseStats(GuestInfo info)
@@ -175,14 +204,12 @@ namespace DeckParty
                 case GuestType.GenZWithJob:
                     sb.Append(Colored(Loc.Get("card.grows_influence"), UIPalette.Green));
                     break;
-                // Group-scoring cards: one total for all the copies in chat (1 to 5 of them).
+                // Group-scoring cards: +X (one total for all the copies in chat; X's steps are in the hover pop-up).
                 case GuestType.DancingJen:
-                    sb.Append(Colored(Loc.Get("card.together", "value",
-                        Loc.Get("fmt.cash", "value", GameRules.DancingJenSteps, "n", 25)), UIPalette.Gold));
+                    sb.Append(Colored(Loc.Get("fmt.cash", "value", GroupX, "n", 2), UIPalette.Gold));
                     break;
                 case GuestType.CryptoEnthusiast:
-                    sb.Append(Colored(Loc.Get("card.together", "value",
-                        Loc.Get("fmt.influence", "value", GameRules.CryptoEnthusiastSteps, "n", 25)), UIPalette.Green));
+                    sb.Append(Colored(Loc.Get("fmt.influence", "value", GroupX, "n", 2), UIPalette.Green));
                     break;
                 default:
                     if (info.Cash != 0) sb.Append(CashText(info.Cash));
@@ -259,6 +286,13 @@ namespace DeckParty
                 if (communityAction != null) tip.Line(TipText.Small(communityAction));
             }
 
+            // Group cards (2026-11-28): what X is by how many are in chat (the card itself only says +X); in chat, the step now.
+            if (IsGroupCard(type))
+            {
+                int inChat = instance != null && state != null && state.House.Contains(instance.Id) ? PartyEngine.CopiesInChat(state, type) : 0;
+                tip.Section().Line(TipText.Small(GroupSteps(type, inChat)));
+            }
+
             // In the shop: how it scores (the three resource icons), how many you own and how many are left (the tile's "x3").
             if (shopState != null && info.Purchasable)
             {
@@ -272,6 +306,10 @@ namespace DeckParty
                 int left = PartyEngine.ShopLeft(shopState, type, shopMember);
                 tip.Detail(TipText.Join(Loc.Get("shop.tip_owned", "count", owned),
                     left == int.MaxValue ? Loc.Get("shop.left_unlimited") : Loc.Get("shop.tip_left", "count", left)));
+                // Copies you removed or retired are out of the game: they never come back to the stack (2026-11-28, said here
+                // so the copies still on sale aren't mistaken for them).
+                int gone = (int)type < shopState.GoneForGood.Length ? shopState.GoneForGood[(int)type] : 0;
+                if (gone > 0 && left != int.MaxValue) tip.Detail(Loc.Get("shop.tip_gone", "count", gone));
             }
 
             if (instance != null)

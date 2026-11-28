@@ -31,4 +31,6 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   (achievements, unlock conditions, the tester window), `change_guidelines.md` (26 November: shop Ready lock and
   its pressed look, Community Beats title, the hidden auction special event, Power User, Hype Men fix, shared shop),
   `CardsAndUI_Updates.md` (27 November: owned cards with the 3D tilt, the card grey-out, no bonus tag, no Lobby News,
-  Random Mix Trophies, icon proportions)).
+  Random Mix Trophies, icon proportions), `changes_summary.md` (28 November: stream countdown on the facecam, shop
+  timer above Go Live, 4-character join codes, +X on Dancing Jen / Crypto Bro, removals, multiplayer independence,
+  Server Down in the stream summary, watching a finished player shows their gate)).

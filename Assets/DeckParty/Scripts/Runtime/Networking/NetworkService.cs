@@ -75,7 +75,7 @@ namespace DeckParty.Networking
     /// has a short code, whoever made it.
     /// </para>
     /// </summary>
-    public sealed class NetworkService : MonoBehaviour
+    public sealed partial class NetworkService : MonoBehaviour
     {
         /// <summary>
         /// Bump on any breaking network change. deckparty-4: streamers, localized message keys, presence, emotes, turn timer.
@@ -418,7 +418,8 @@ namespace DeckParty.Networking
                 if (!Manager.StartHost()) return NetResult.Fail("net.relay_host_failed");
 
                 Mode = ConnectionMode.Relay;
-                JoinCode = code;
+                // The 4-character code players type (2026-11-28); the 6-character Relay code if Unity Lobby isn't available.
+                JoinCode = await TryRegisterShortCodeAsync(code) ?? code;
                 HasCrossPlatformCode = true;
                 m_WasConnected = true;
                 SpawnSession();
@@ -447,6 +448,19 @@ namespace DeckParty.Networking
         {
             string raw = (code ?? string.Empty).Trim();
             if (raw.Length == 0) return NetResult.Fail("net.enter_code");
+            // A 4-character code (2026-11-28) points at the host's Relay code: look it up, then join with that.
+            if (LooksLikeShortCode(raw))
+            {
+#if DECKPARTY_RELAY
+                string shortCode = raw.ToUpperInvariant();
+                var (relayCode, lookupError) = await ResolveShortCodeAsync(shortCode);
+                if (relayCode == null) return NetResult.Fail(lookupError);
+                return await JoinRelayAsync(relayCode, playerName, shortCode);
+#else
+                await Task.CompletedTask;
+                return NetResult.Fail("net.no_services");
+#endif
+            }
             if (LooksLikeJoinCode(raw)) return await JoinRelayAsync(raw, playerName);
 
             var platform = OnlinePlatforms.Current;
@@ -455,8 +469,9 @@ namespace DeckParty.Networking
         }
 
         /// <summary>
-        /// A Unity Relay join code: a short run of letters and digits (6 today; a little slack either way). Steam lobby ids
-        /// (17+ digits) and EOS lobby ids (32 hex characters) are far longer, so they never look like one.
+        /// A join code: a short run of letters and digits (a 4-character short code since 2026-11-28, or a 6-character Unity
+        /// Relay code; a little slack either way). Steam lobby ids (17+ digits) and EOS lobby ids (32 hex characters) are far
+        /// longer, so they never look like one.
         /// </summary>
         public static bool LooksLikeJoinCode(string text)
         {
@@ -468,7 +483,8 @@ namespace DeckParty.Networking
             return true;
         }
 
-        public async Task<NetResult> JoinRelayAsync(string joinCode, string playerName)
+        /// <param name="shownCode">The 4-character code the player typed (the lobby shows it instead of the Relay code).</param>
+        public async Task<NetResult> JoinRelayAsync(string joinCode, string playerName, string shownCode = null)
         {
             EnsureManager();
             if (!CanStart(out var error)) return NetResult.Fail(error);
@@ -490,7 +506,7 @@ namespace DeckParty.Networking
                 if (!Manager.StartClient()) return NetResult.Fail("net.client_failed");
 
                 Mode = ConnectionMode.Relay;
-                JoinCode = joinCode;
+                JoinCode = string.IsNullOrEmpty(shownCode) ? joinCode : shownCode;
                 HasCrossPlatformCode = true;
                 return NetResult.Success;
             }
@@ -640,6 +656,18 @@ namespace DeckParty.Networking
 
                 bool codeWorks = code != null && m_Bridge != null && m_Bridge.RelayRunning;
                 if (code != null && !codeWorks) platform.SetLobbyData(LobbyKeys.Code, string.Empty);
+#if DECKPARTY_RELAY
+                // The 4-character code (2026-11-28): invited members read it from the lobby data, so they pass on the short one too.
+                if (codeWorks)
+                {
+                    string shortCode = await TryRegisterShortCodeAsync(code);
+                    if (shortCode != null)
+                    {
+                        code = shortCode;
+                        platform.SetLobbyData(LobbyKeys.Code, code);
+                    }
+                }
+#endif
                 Mode = ConnectionMode.Platform;
                 PlatformLobbyId = lobby.Value.Id;
                 PlatformVisibility = visibility;
@@ -1037,6 +1065,8 @@ namespace DeckParty.Networking
                 OnlinePlatforms.SetPresence(PresenceState.Menu);
             }
             Mode = ConnectionMode.None;
+            // The host's 4-character code goes with the session.
+            ReleaseShortCode();
             JoinCode = null;
             HasCrossPlatformCode = false;
             PlatformLobbyId = null;

@@ -545,8 +545,8 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.AccountManager, "Account Manager", 5, Tbd,
                     "Action: a viewer in chat permanently earns +1 Influence more (up to 9 Influence). Costs 1 Influence when scored.",
                     cash: 3, influence: -1, ability: AbilityKind.Style, abilityName: "Upsell"),
-                new GuestInfo(GuestType.CryptoEnthusiast, "Crypto Enthusiast", 6, Tbd,
-                    "To the Moon: Crypto Enthusiasts score together, 0 / 1 / 4 / 9 / 16 Influence in total for 1 to 5 of them in chat.",
+                new GuestInfo(GuestType.CryptoEnthusiast, "Crypto Bro", 6, Tbd,
+                    "To the Moon: all Crypto Bros in chat score X Influence together, and X grows with every Bro (nothing alone; split between them).",
                     maxCopies: GameRules.GroupCardMaxCopies),
                 new GuestInfo(GuestType.GenerousDonator, "Generous Donator", 5, Tbd,
                     "Give to the Rich!: when joining, brings in the next viewer from the queue and scores them once right away (banked).", cash: 1, influence: 1),
@@ -595,7 +595,7 @@ namespace DeckParty.Core
 
                 // --- Viewer card edits (2026-11-08): the original game's Dancer, scored as a group ---
                 new GuestInfo(GuestType.DancingJen, "Dancing Jen", 7, Tbd,
-                    "Dance Break: Dancing Jens score together, 1 / 4 / 9 / 16 / 25 Cash in total for 1 to 5 of them in chat.",
+                    "Dance Break: all Dancing Jens in chat score X Cash together, and X grows with every Jen (split between them).",
                     maxCopies: GameRules.GroupCardMaxCopies),
 
                 // --- Card edits (2026-11-10): the big Influence viewer (the starter that used to be called Whale is Fish) ---

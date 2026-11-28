@@ -81,7 +81,7 @@ When you hand the file back, I compare it with this version to see exactly what 
   while the others could still buy). This applies online, in **Couch Competitive** and **Versus the AI** (couch play and
   the AI never shared the shop before).
   - **Stack size:** 4 copies of each regular viewer for one or two players, then 2 per player (6 for three, 8 for four,
-    12 for six). Dancing Jen and Crypto Enthusiast always have at least 5; Loyal Fan and Fish at least 4 on top of the
+    12 for six). Dancing Jen and Crypto Bro always have at least 5; Loyal Fan and Fish at least 4 on top of the
     starting copies.
   - **Unlimited:** Trophy viewers and the Power User never run out.
   - In single player the stack is simply how many you can buy (4 of a regular viewer, 5 of the group cards, 4 more
@@ -391,10 +391,12 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Communities:** Troll Army
 - **Sets:** Clickbait Roulette
 
-#### Crypto Enthusiast · `CryptoEnthusiast`
+#### Crypto Bro · `CryptoEnthusiast`
 - **Cost** 6 · **Scores** as a group (below) · **Copies** up to 5
-- **Effect · To the Moon:** all Crypto Enthusiasts in chat score Influence together: 0 / 1 / 4 / 9 / 16 Influence in total for
+- **Effect · To the Moon:** all Crypto Bros in chat score Influence together: 0 / 1 / 4 / 9 / 16 Influence in total for
   1 / 2 / 3 / 4 / 5 of them. The total is split between the copies, with the remainder on the first one in chat.
+  The card says **+X** Influence; the hover pop-up lists X for 1 to 5 in chat. Named Crypto Bro since 2026-11-28 (it was
+  Crypto Enthusiast; the code id is unchanged).
 - **Communities:** Millennials
 - **Sets:** Brand Deal Wishlist, Monetization Meeting
 
@@ -449,6 +451,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 7 · **Scores** as a group (below) · **Copies** up to 5
 - **Effect · Dance Break:** all Dancing Jens in chat score Cash together: 1 / 4 / 9 / 16 / 25 Cash in total for
   1 / 2 / 3 / 4 / 5 of them. The total is split between the copies, with the remainder on the first one in chat.
+  The card says **+X** Cash; the hover pop-up lists X for 1 to 5 in chat (since 2026-11-28).
 - **Communities:** Millennials
 - **Sets:** Going Live
 
@@ -760,7 +763,7 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   (18 November; it used to inherit +1 once per point).
 - **Cap:** 2 points (+3 Cash; 3 different Millennials in chat when the Boomer retires). You need a Millennial in your
   Audience; it doesn't have to be in chat. Printed Cash stops growing at 9.
-- **Members (7):** Crypto Enthusiast, Highly Risky Collaborator, Dancing Jen, Doomer, Forever Alone, Senior Marketing
+- **Members (7):** Crypto Bro, Highly Risky Collaborator, Dancing Jen, Doomer, Forever Alone, Senior Marketing
   Manager, Terminally Online.
 
 ### Gen-Z · `GenZ`
@@ -928,8 +931,8 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 |---|---|---|
 | **Going Live** (0) | Producer, Chat Admin, Normie, Junior PR Manager, Paid Sponsorship, Mildly Risky Collaborator, Marketing Manager, Promo Code User, Dancing Jen, Billionaire Benefactor, Influential Troll, Whale, **Data Broker** | Precocious Youth |
 | **Clickbait Roulette** (1) | Risky Orbiter, Die Hard Fan, Social Media Manager, Junior PR Manager, Cybersecurity Engineer, Master of Currency, Gen Z with Job, Boomer Troll, Highly Risky Collaborator, Hate-Watcher, Influential Troll, Doomer, **Tabloid Reporter**, **Power User** | Mainstream Celebrity, Bigger Star |
-| **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Enthusiast, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User** | Evangelist, Big Boomer |
-| **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Enthusiast, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator** | Clippo The Clanker, Senior Marketing Manager |
+| **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Bro, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User** | Evangelist, Big Boomer |
+| **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Bro, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator** | Clippo The Clanker, Senior Marketing Manager |
 | **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter** | Platform Owner, Internet Starpower |
 
 **What changed on 27 November:** the **Power User** joined the two sets built on permanent growth. In **Clickbait
@@ -986,7 +989,7 @@ These are how the game behaves today. They look unintended or unfinished:
 6. **Producer's Shoutout** can already pull Trophy viewers from the queue, the same as the Evangelist's action, which
    is described as the one that can.
 7. **Die Hard Fan's "Uncancellable"** is only a name: it behaves exactly like Normie.
-8. **Crypto Enthusiast** still has an unused action name ("Rug Pull") in the strings, left from before it lost its
+8. **Crypto Bro** still has an unused action name ("Rug Pull") in the strings, left from before it lost its
    action.
 9. **Wealth Tax's in-game description** says "the most influential rival pays you", but the player picks the rival
    (see section 2). The description could say "a rival you pick" instead.

@@ -134,9 +134,11 @@ namespace DeckParty.UI
             m_Icon.gameObject.SetActive(timer && m_Icon.sprite != null);
             // Without the badge the timer moves into its place.
             float x = badge ? BadgeWidth + IconGap : 0f;
-            m_Icon.rectTransform.anchoredPosition = new Vector2(x, 0f);
+            var iconPosition = new Vector2(x, 0f);
+            if (m_Icon.rectTransform.anchoredPosition != iconPosition) m_Icon.rectTransform.anchoredPosition = iconPosition;
             float textX = x + (m_Icon.sprite != null ? IconSize + 6f : 0f);
-            m_Timer.rectTransform.offsetMin = new Vector2(textX, m_Timer.rectTransform.offsetMin.y);
+            var offset = new Vector2(textX, m_Timer.rectTransform.offsetMin.y);
+            if (m_Timer.rectTransform.offsetMin != offset) m_Timer.rectTransform.offsetMin = offset;
         }
 
         void Update()

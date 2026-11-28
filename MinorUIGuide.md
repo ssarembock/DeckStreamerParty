@@ -73,7 +73,7 @@ Run **Deck Party > Setup > Rebuild Scenes and UI Prefabs** to see it.
 | **Players panel** (multiplayer) | Now on the left, before the Stream Chat. |
 | **Borders** | Site panels (menu bar, chat, Community Beats, shop cards, players) have pure black borders, 4.5 px thick; pop-ups 3.5 px. |
 | **Community Beats** | Icons are 62 px (the old 38 px was raised in two steps); chips are 70 px tall, so the panel fits about 12 chips at 1080p. |
-| **Turn timer** | Top-right of the Stream Chat window's title band. |
+| **Turn timer** | Since 2026-11-28: the stream timer counts down on the facecam beside LIVE; the shop timer sits just above Go Live / Ready. |
 | **Grey dividers** | Horizontal ones are 4 px thick and stop 20 px short of each side of their panel; the vertical menu-bar and summary separators are 3 px. |
 | **Communities on chat avatars** | Each community icon (30 px) sits on a small white circle with a black border, sitting on the bottom of the avatar's ring. One community is centred at the bottom; two or three fan out evenly from there. The spacing is on the ChatAvatar prefab's **Community Icons View** (Arc Radius, Arc Step). |
 | **Rewards under each avatar** | Just the icons and numbers, with no dark pill behind them. |
