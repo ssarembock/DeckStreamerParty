@@ -255,7 +255,7 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 1}
   - name: IconCommunityBeats
     slot: 34
-    sprite: {fileID: -5184937823557000394, guid: 5a6e3f9daeb0e0644a9903480bd2d925, type: 3}
+    sprite: {fileID: -6733155071223451318, guid: cbcf7be503470994aabc50453e813c54, type: 3}
     imageType: 0
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
@@ -374,14 +374,14 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 1}
   - name: IconAddStream
     slot: 51
-    sprite: {fileID: 0}
+    sprite: {fileID: -229869408767437022, guid: 1dbd0d328faf5ff4fbef7e73d6012f6f, type: 3}
     imageType: 1
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
   - name: IconAddShopViewer
     slot: 52
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 928c56601d029eb4ea7260e9a41b092f, type: 3}
     imageType: 1
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
@@ -682,8 +682,8 @@ MonoBehaviour:
     overrideColor: 0
     color: {r: 0, g: 0, b: 0, a: 1}
   - id: Code/TurnTimer/Seconds
-    label: 'Countdown timer: seconds'
-    group: Stream
+    label: 'Shop timer: seconds (above Go Live)'
+    group: Shop
     sample: 30
     source: Game code
     missing: 0
@@ -698,9 +698,9 @@ MonoBehaviour:
     overrideColor: 0
     color: {r: 0, g: 0, b: 0, a: 1}
   - id: Code/StreamOverlay/Timer
-    label: 'Facecam: stream time beside LIVE'
+    label: 'Facecam: stream timer beside LIVE (time left)'
     group: Stream
-    sample: 00:42
+    sample: 0:42
     source: Game code
     missing: 0
     overrideColor: 0
@@ -1949,7 +1949,7 @@ MonoBehaviour:
       pressedOpacity: 1
     - name: RaiseSubCap
       button: 1
-      icon: {fileID: -1770117687462734149, guid: 19bfd8f95cda1424b8608f6147b38b95, type: 3}
+      icon: {fileID: 6829702515308742213, guid: 813d5d9850ed6924d90b6641628a7562, type: 3}
       iconColour:
         use: 1
         colour: {r: 1, g: 1, b: 1, a: 1}

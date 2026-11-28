@@ -1117,13 +1117,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008648
-    m_Localized: Entusiasta cripto
+    m_Localized: Criptobro
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008649
-    m_Localized: "Hasta la luna: todos los Entusiastas cripto del chat punt\xFAan
-      {icon:influence} juntos, 0 / 1 / 4 / 9 / 16 en total con 1 / 2 / 3 / 4 / 5
-      de ellos."
+    m_Localized: "Hasta la luna: todos los Criptobros del chat punt\xFAan X {icon:influence}
+      juntos, y X crece con cada Criptobro (solo no da nada; se reparte entre ellos)."
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008650
@@ -1149,7 +1148,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2838162012987393
     m_Localized: "Pausa de baile: todas las Jen la Bailarina del chat punt\xFAan
-      {icon:cash} juntas, 1 / 4 / 9 / 16 / 25 en total con 1 / 2 / 3 / 4 / 5 de ellas."
+      X {icon:cash} juntas, y X crece con cada Jen (se reparte entre ellas)."
     m_Metadata:
       m_Items: []
   - m_Id: 3526868587864064

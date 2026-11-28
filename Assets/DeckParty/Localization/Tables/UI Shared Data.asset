@@ -3131,6 +3131,14 @@ MonoBehaviour:
     m_Key: auction.shield_banner_sub
     m_Metadata:
       m_Items: []
+  - m_Id: 10134033662566400
+    m_Key: shop.tip_gone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134033738063872
+    m_Key: gate.watching
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

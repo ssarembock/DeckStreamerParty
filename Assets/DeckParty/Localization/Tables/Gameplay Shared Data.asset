@@ -2067,6 +2067,18 @@ MonoBehaviour:
     m_Key: log.auction_shield_applied
     m_Metadata:
       m_Items: []
+  - m_Id: 10134032412663808
+    m_Key: card.x_value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134032433635328
+    m_Key: card.group_steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134032433635329
+    m_Key: card.group_step
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

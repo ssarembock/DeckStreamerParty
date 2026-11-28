@@ -3257,6 +3257,15 @@ MonoBehaviour:
     m_Localized: 'Esta live anula {count} {icon:risk} (ainda restam: {left}).'
     m_Metadata:
       m_Items: []
+  - m_Id: 10134033662566400
+    m_Localized: "{count} dos seus sa\xEDram do jogo de vez (removidos ou aposentados),
+      ent\xE3o n\xE3o voltam pra loja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134033738063872
+    m_Localized: "Voc\xEA est\xE1 vendo a tela de {player}."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

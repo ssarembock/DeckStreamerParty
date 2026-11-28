@@ -1119,12 +1119,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008648
-    m_Localized: Entusiasta de cripto
+    m_Localized: Criptobro
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008649
-    m_Localized: "Rumo \xE0 lua: todos os Entusiastas de cripto do chat pontuam {icon:influence}
-      juntos, 0 / 1 / 4 / 9 / 16 no total com 1 / 2 / 3 / 4 / 5 deles."
+    m_Localized: "Rumo \xE0 lua: todos os Criptobros do chat pontuam X {icon:influence}
+      juntos, e X cresce a cada Criptobro (sozinho n\xE3o rende nada; dividido entre
+      eles)."
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008650
@@ -1149,8 +1150,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2838162012987393
-    m_Localized: "Hora da dan\xE7a: todas as Jen Dan\xE7arina do chat pontuam {icon:cash}
-      juntas, 1 / 4 / 9 / 16 / 25 no total com 1 / 2 / 3 / 4 / 5 delas."
+    m_Localized: "Hora da dan\xE7a: todas as Jen Dan\xE7arina do chat pontuam X {icon:cash}
+      juntas, e X cresce a cada Jen (dividido entre elas)."
     m_Metadata:
       m_Items: []
   - m_Id: 3526868587864064

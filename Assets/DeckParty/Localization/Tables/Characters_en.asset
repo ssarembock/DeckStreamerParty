@@ -1112,12 +1112,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008648
-    m_Localized: Crypto Enthusiast
+    m_Localized: Crypto Bro
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008649
-    m_Localized: 'To the Moon: all Crypto Enthusiasts in chat score {icon:influence}
-      together, 0 / 1 / 4 / 9 / 16 in total for 1 / 2 / 3 / 4 / 5 of them.'
+    m_Localized: 'To the Moon: all Crypto Bros in chat score X {icon:influence} together,
+      and X grows with every Bro (nothing alone; split between them).'
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008650
@@ -1142,8 +1142,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2838162012987393
-    m_Localized: 'Dance Break: all Dancing Jens in chat score {icon:cash} together,
-      1 / 4 / 9 / 16 / 25 in total for 1 / 2 / 3 / 4 / 5 of them.'
+    m_Localized: 'Dance Break: all Dancing Jens in chat score X {icon:cash} together,
+      and X grows with every Jen (split between them).'
     m_Metadata:
       m_Items: []
   - m_Id: 3526868587864064

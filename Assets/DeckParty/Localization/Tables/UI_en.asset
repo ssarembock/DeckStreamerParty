@@ -3233,6 +3233,15 @@ MonoBehaviour:
       {left}).'
     m_Metadata:
       m_Items: []
+  - m_Id: 10134033662566400
+    m_Localized: '{count} of yours left the game for good (removed or retired), so
+      they never come back to the shop.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134033738063872
+    m_Localized: You're watching {player}'s screen.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

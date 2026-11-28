@@ -2238,6 +2238,18 @@ MonoBehaviour:
       {count} \u70B9{icon:risk}\uFF08\u4E4B\u540E\u8FD8\u5269 {left} \u573A\uFF09\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 10134032412663808
+    m_Localized: +X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134032433635328
+    m_Localized: "<b>X</b> {icon} \u53D6\u51B3\u4E8E\u76F4\u64AD\u95F4\u91CC\u6709\u51E0\u4F4D\uFF08\u6574\u7EC4\u5408\u8BA1\uFF09\uFF1A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134032433635329
+    m_Localized: "{count} \u4F4D\uFF1A{value}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

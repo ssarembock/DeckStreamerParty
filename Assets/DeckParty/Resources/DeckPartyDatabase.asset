@@ -909,7 +909,7 @@ MonoBehaviour:
     framingZoom: 1
     framingOffset: {x: 0, y: 0}
     displayNameOverride: 
-  - name: Crypto Enthusiast
+  - name: Crypto Bro
     key: CryptoEnthusiast
     type: 64
     portrait: {fileID: 785415261557809399, guid: deee8d65d7fd591438c8a0740378f06d, type: 3}

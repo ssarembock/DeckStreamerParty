@@ -3230,6 +3230,14 @@ MonoBehaviour:
       {left} \u573A\uFF09\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 10134033662566400
+    m_Localized: "\u4F60\u6709 {count} \u5F20\u5DF2\u6C38\u4E45\u79BB\u5F00\u6E38\u620F\uFF08\u88AB\u79FB\u9664\u6216\u9000\u4F11\uFF09\uFF0C\u4E0D\u4F1A\u56DE\u5230\u5546\u5E97\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134033738063872
+    m_Localized: "\u4F60\u6B63\u5728\u89C2\u770B {player} \u7684\u753B\u9762\u3002"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

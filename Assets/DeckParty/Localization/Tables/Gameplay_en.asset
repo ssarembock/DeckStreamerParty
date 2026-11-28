@@ -2235,6 +2235,18 @@ MonoBehaviour:
       still to come: {left}).'
     m_Metadata:
       m_Items: []
+  - m_Id: 10134032412663808
+    m_Localized: +X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134032433635328
+    m_Localized: '<b>X</b> {icon} by how many are in chat (the whole group):'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134032433635329
+    m_Localized: '{count}: {value}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

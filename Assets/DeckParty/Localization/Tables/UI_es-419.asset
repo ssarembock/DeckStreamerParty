@@ -3269,6 +3269,15 @@ MonoBehaviour:
     m_Localized: 'Este stream anula {count} {icon:risk} (quedan: {left}).'
     m_Metadata:
       m_Items: []
+  - m_Id: 10134033662566400
+    m_Localized: "{count} de los tuyos dejaron el juego para siempre (eliminados
+      o retirados), as\xED que no vuelven a la tienda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10134033738063872
+    m_Localized: "Est\xE1s viendo la pantalla de {player}."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
