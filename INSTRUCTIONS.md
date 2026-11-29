@@ -278,7 +278,7 @@ Running **Build Everything** again never touches existing scenes. Only **Rebuild
 - **Server Down:** going over the Sub Cap (viewers who bring others) ends the stream with no payout.
   - At one risk from the police, your streamer appears at the top of the screen looking anxious, and the facecam (bottom right) pulses red.
 - **Shop:** spend Cash recruiting viewers and Influence raising your Sub Cap, use your streamer power, then start the next night (Space).
-- **Audience** (R) shows all your viewers and permanent changes.
+- **Audience** (A; it was R until 29 November) shows all your viewers and permanent changes.
 - **Esc** cancels targeting or opens the menu. **F11** or **Alt+Enter** toggles fullscreen. Hover anything for details.
 - **F9** (editor and development builds, single player): +50 Cash and +10 Influence for testing.
 - Single-player seasons autosave after every action. **Continue** appears on the main menu.

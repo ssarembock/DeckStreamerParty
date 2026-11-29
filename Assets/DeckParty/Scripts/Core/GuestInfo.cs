@@ -56,7 +56,8 @@ namespace DeckParty.Core
             int maxCopies = 0,
             bool unlimitedStock = false,
             bool onePerShop = false,
-            int growthPerPurchase = 0)
+            int growthPerPurchase = 0,
+            int stockPerPlayer = 0)
         {
             Type = type;
             Name = name;
@@ -77,14 +78,21 @@ namespace DeckParty.Core
             UnlimitedStock = unlimitedStock;
             OnePerShop = onePerShop;
             GrowthPerPurchase = growthPerPurchase;
+            StockPerPlayer = stockPerPlayer < 0 ? 0 : stockPerPlayer;
         }
 
         // 0 = the standard stack (GameRules.MaxCopiesPerGuest). Group-scoring cards (Dancing Jen, Crypto Enthusiast)
         // have 5, so the top step of their table (25) can be reached; Loyal Fan and Fish count their starting copies too.
         readonly int m_MaxCopies;
 
-        /// <summary>The shop never runs out of this card (Trophy viewers, the Power User).</summary>
+        /// <summary>The shop never runs out of this card (nothing uses it since 2026-11-29: the Power User has a stack per player now).</summary>
         public readonly bool UnlimitedStock;
+
+        /// <summary>
+        /// A stack sized by the match: this many copies per player (the Power User since 2026-11-29: 4, so 8 in a 2-player
+        /// match; it used to be unlimited). 0 = the standard stack.
+        /// </summary>
+        public readonly int StockPerPlayer;
 
         /// <summary>Each player may buy one copy per visit to the shop (the Power User).</summary>
         public readonly bool OnePerShop;
@@ -101,7 +109,7 @@ namespace DeckParty.Core
         /// The size of a single player's stack, counting the starting copies (Trophies and unlimited cards: no limit). Since
         /// 2026-11-26 nobody has a copy limit of their own: this only sizes the shared stack (<see cref="ShopStockFor"/>).
         /// </summary>
-        public int MaxCopies => IsDiamond || UnlimitedStock ? int.MaxValue : m_MaxCopies > 0 ? m_MaxCopies : GameRules.MaxCopiesPerGuest;
+        public int MaxCopies => IsDiamond || UnlimitedStock ? int.MaxValue : StockPerPlayer > 0 ? StockPerPlayer : m_MaxCopies > 0 ? m_MaxCopies : GameRules.MaxCopiesPerGuest;
 
         /// <summary>
         /// Copies of this card in the shop for the whole match, shared by every player: <see cref="GameRules.SharedStock"/> for
@@ -112,6 +120,8 @@ namespace DeckParty.Core
         public int ShopStockFor(int players, int startingCopies = 0)
         {
             if (IsDiamond || UnlimitedStock) return int.MaxValue;
+            // Sized by the match (the Power User): so many copies for every player in it.
+            if (StockPerPlayer > 0) return StockPerPlayer * System.Math.Max(1, players);
             return System.Math.Max(GameRules.SharedStock(players), System.Math.Max(0, MaxCopies - startingCopies));
         }
 

@@ -1511,7 +1511,8 @@ namespace DeckParty.UI
 
             if (ModalDialog.IsOpen || pauseMenu.IsOpen || gameOver.IsOpen || picker.IsOpen || (roundSummary != null && roundSummary.IsOpen)) return;
 
-            if (InputHelper.Pressed(HotKey.R))
+            // A opens and closes the Audience (2026-11-29; it was R).
+            if (InputHelper.Pressed(HotKey.A))
             {
                 ToggleRolodex();
                 return;

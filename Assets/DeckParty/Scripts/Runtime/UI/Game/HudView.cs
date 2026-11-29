@@ -105,7 +105,7 @@ namespace DeckParty.UI
             SetCaption(renamed ? "Influence" : "Cash", null, Loc.Get("hud.tip.influence"));
             SetCaption("House", null, Loc.Get("hud.tip.sub_cap"));
             // Icon buttons say what they do on hover; text buttons (older scenes) keep their caption.
-            SetButton(rolodexButton, Loc.Get("hud.audience"), "R");
+            SetButton(rolodexButton, Loc.Get("hud.audience"), "A");
             SetButton(menuButton, Loc.Get("hud.menu"), "Esc");
             if (cashIcon != null) cashIcon.color = GameIcons.Tint(ResourceIcon.Cash);
             if (influenceIcon != null) influenceIcon.color = GameIcons.Tint(ResourceIcon.Influence);
@@ -126,7 +126,7 @@ namespace DeckParty.UI
             if (queueLabel != null) queueLabel.text = count.ToString();
             if (queueLabel == null || rolodexButton == null || !rolodexButton.TryGetComponent<TooltipTrigger>(out var trigger)) return;
             string line = party ? Loc.Get("controls.queue_count", "count", count) : Loc.Get("hud.audience_count", "count", count);
-            trigger.Text = TipText.Titled(Loc.Get("hud.audience"), TipText.Key("R")).Line(line);
+            trigger.Text = TipText.Titled(Loc.Get("hud.audience"), TipText.Key("A")).Line(line);
         }
 
         /// <summary>Icon buttons say what they do (and their key) on hover; text buttons (older scenes) show it as their caption.</summary>

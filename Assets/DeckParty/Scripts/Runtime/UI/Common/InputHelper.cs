@@ -21,6 +21,8 @@ namespace DeckParty.UI
         Right,
         Up,
         Down,
+        /// <summary>The A key alone (the Audience since 2026-11-29; it was R). Left also takes A, for menus moved with WASD.</summary>
+        A,
     }
 
     /// <summary>Keyboard / pointer access that works with either input backend.</summary>
@@ -67,6 +69,7 @@ namespace DeckParty.UI
                 case HotKey.Right: return keyboard.rightArrowKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame;
                 case HotKey.Up: return keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame;
                 case HotKey.Down: return keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame;
+                case HotKey.A: return keyboard.aKey.wasPressedThisFrame;
             }
             return false;
 #else
@@ -84,6 +87,7 @@ namespace DeckParty.UI
                 case HotKey.Right: return Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D);
                 case HotKey.Up: return Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W);
                 case HotKey.Down: return Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S);
+                case HotKey.A: return Input.GetKeyDown(KeyCode.A);
             }
             return false;
 #endif

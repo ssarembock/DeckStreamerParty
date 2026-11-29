@@ -1250,7 +1250,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606646
     m_Localized: "<b>Espacio</b> sumar espectador / confirmar / siguiente stream  
-      <b>E</b> terminar el stream   <b>R</b> Audiencia   <b>Esc</b> cancelar / men\xFA  
+      <b>E</b> terminar el stream   <b>A</b> Audiencia   <b>Esc</b> cancelar / men\xFA  
       <b>F11</b> pantalla completa."
     m_Metadata:
       m_Items: []

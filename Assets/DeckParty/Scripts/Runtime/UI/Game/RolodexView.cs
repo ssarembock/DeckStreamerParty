@@ -86,31 +86,68 @@ namespace DeckParty.UI
             }
             else FillGrid(grid, m_Cards, m_Owned, guests, s, party);
 
-            string count = $"<size=70%><color=#B9AED6>{Loc.Get("audience.count", "count", s.PermanentCount)}</color></size>";
-            titleLabel.text = (owner == null ? Loc.Get("audience.title_you") : Loc.Get("audience.title_other", "player", owner)) + "  " + count;
-            var summary = Loc.Get("audience.summary", "owned", $"<color=#FFC94A>{s.DiamondsOwned()}</color>", "best", $"<color=#FFC94A>{s.BestDiamonds}</color>");
-            if (party) summary += "    " + Loc.Get("audience.summary_live", "queue", s.Pool.Count, "chat", s.House.Count);
-            var banned = s.BannedThisParty >= 0 ? s.Find(s.BannedThisParty) : null;
-            if (banned != null) summary += "\n" + Loc.Get("audience.banned_now", "viewer", GuestVisuals.NameTag(banned.Type));
-            else if (s.BannedNextParty >= 0 && s.Find(s.BannedNextParty) != null) summary += "\n" + Loc.Get("audience.banned_next", "viewer", GuestVisuals.NameTag(s.Find(s.BannedNextParty).Type));
-            // Teams: each player's own streamer.
-            for (int member = 0; member < (s.IsTeam ? 2 : 1); member++)
-            {
-                var streamer = s.StreamerOf(member);
-                if (streamer != StreamerType.None) summary += "\n" + Loc.Get("audience.streamer", "streamer", StreamerVisuals.NameTag(streamer), "power", StreamerVisuals.PowerName(streamer));
-            }
-            summaryLabel.text = summary + $"\n<color=#B9AED6>{Loc.Get("audience.hint")}</color>";
-            if (communitiesLabel != null) communitiesLabel.text = CommunitiesText(s);
+            // The header (2026-11-29): just "Your Audience" and, under it, how many viewers. The cards show the rest (greyed out
+            // = can't join this stream; hover a card for its details).
+            titleLabel.text = owner == null ? Loc.Get("audience.title_you") : Loc.Get("audience.title_other", "player", owner);
+            summaryLabel.text = $"<color=#53535F>{Loc.Get("audience.count", "count", s.PermanentCount)}</color>";
+            RenderCommunities(s);
         }
 
-        /// <summary>
-        /// Every community someone in the Audience belongs to: its icon and name, how many different viewer cards you own
-        /// from it, the best score they could make together in one chat (different viewers - 1, up to the cap) and the bonus at
-        /// that score. Hover an icon for the full rule. A community needs two different viewers to score at all.
-        /// </summary>
-        static string CommunitiesText(PlayerState s)
+        // ------------------------------------------------------------------ the communities column (2026-11-29)
+
+        /// <summary>Size of a community's icon in the column; its count sits on the icon's bottom-right corner.</summary>
+        const float CommunityIconSize = 52f;
+        const float CommunityRowHeight = 64f;
+
+        sealed class CommunityRow
         {
-            var sb = new System.Text.StringBuilder();
+            public GameObject Root;
+            public Image Icon;
+            public TMP_Text Count;
+            public TMP_Text Name;
+            public TooltipTrigger Tooltip;
+        }
+
+        readonly List<CommunityRow> m_CommunityRows = new List<CommunityRow>();
+
+        /// <summary>
+        /// One row per community someone in the Audience belongs to: its icon (with how many different viewer cards you own
+        /// from it on the icon's corner, like the shop filter's counts) and its name. Hover a row for what the community does,
+        /// and (during a stream) how far it has got in chat. Built at runtime under the old text, which now only shows "no
+        /// communities yet".
+        /// </summary>
+        void RenderCommunities(PlayerState s)
+        {
+            if (communitiesLabel == null) return;
+            var types = CommunityCounts(s);
+            int shown = 0;
+            foreach (var community in Communities.All)
+            {
+                int count = types[(int)community];
+                if (count == 0) continue;
+                var row = CommunityRowAt(shown++);
+                row.Root.SetActive(true);
+                row.Icon.sprite = GameIcons.Sprite(community);
+                row.Icon.color = Color.white;
+                row.Count.text = count.ToString();
+                row.Name.text = GuestVisuals.Colored(CommunityVisuals.Name(community), CommunityVisuals.Color(community));
+                var forCommunity = community;
+                int different = count;
+                var state = s;
+                row.Tooltip.Provider = () => CommunityVisuals.Tooltip(forCommunity, state) + "\n" +
+                    TipText.Faint(Loc.Get("audience.community_types", "count", different));
+            }
+            for (int i = shown; i < m_CommunityRows.Count; i++) m_CommunityRows[i].Root.SetActive(false);
+
+            // The old text block only says when there's nothing to list.
+            communitiesLabel.gameObject.SetActive(shown == 0);
+            if (shown == 0) communitiesLabel.text = $"<color=#53535F>{Loc.Get("audience.no_communities")}</color>";
+            else communitiesLabel.text = string.Empty;
+        }
+
+        /// <summary>How many different (permanent) viewer cards the Audience has in each community.</summary>
+        static int[] CommunityCounts(PlayerState s)
+        {
             var seen = new HashSet<GuestType>();
             var types = new int[Communities.Count];
             foreach (var g in s.Rolodex)
@@ -120,23 +157,53 @@ namespace DeckParty.UI
                 foreach (var community in Communities.All)
                     if (Communities.Has(mask, community)) types[(int)community]++;
             }
+            return types;
+        }
 
-            foreach (var community in Communities.All)
+        CommunityRow CommunityRowAt(int index)
+        {
+            while (m_CommunityRows.Count <= index)
             {
-                int count = types[(int)community];
-                if (count == 0) continue;
-                int best = Communities.Capped(community, Communities.PointsFromMembers(community, count));
-                sb.Append(GameIcons.Tag(community)).Append(" <b>").Append(GuestVisuals.Colored(CommunityVisuals.Name(community), CommunityVisuals.Color(community)))
-                  .Append("</b>\n<size=85%>");
-                sb.Append(Loc.Get("audience.community_types", "count", count));
-                if (best > 0)
-                    sb.Append("  ·  ").Append(Loc.Get("audience.community_best", "points", best, "effect", CommunityVisuals.ChipEffect(community, best)));
-                else
-                    sb.Append("  ·  <color=#53535F>").Append(Loc.Get("audience.community_needs", "count", Communities.MembersForPoint(community, 1))).Append("</color>");
-                sb.Append("</size>\n\n");
+                var parent = communitiesLabel.transform.parent;
+                var root = UiFactory.Rect("Community" + (m_CommunityRows.Count + 1), parent);
+                var element = root.gameObject.AddComponent<LayoutElement>();
+                element.minHeight = CommunityRowHeight;
+                element.preferredHeight = CommunityRowHeight;
+                // A see-through hit area across the row, so hovering anywhere on it shows the community's pop-up.
+                var hit = UiFactory.Image("Hit", root, new Color(1f, 1f, 1f, 0f), null);
+                UiFactory.Stretch(hit.rectTransform);
+                hit.raycastTarget = true;
+
+                var iconHolder = UiFactory.Rect("IconHolder", root);
+                iconHolder.anchorMin = iconHolder.anchorMax = new Vector2(0f, 0.5f);
+                iconHolder.pivot = new Vector2(0f, 0.5f);
+                iconHolder.anchoredPosition = new Vector2(6f, 0f);
+                iconHolder.sizeDelta = new Vector2(CommunityIconSize, CommunityIconSize);
+                var icon = UiFactory.Image("Icon", iconHolder, Color.white, null);
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+                // The icon sits a little high and left, so the count reads in its bottom-right corner (as in the shop filter).
+                UiFactory.Place(icon.rectTransform, Vector2.zero, Vector2.one, new Vector2(0f, 8f), new Vector2(-8f, 0f));
+                var count = UiFactory.Text("Count", iconHolder, 17f, SiteColours.Get(SiteColourRole.Text, root), TextAlignmentOptions.BottomRight, true);
+                count.raycastTarget = false;
+                UiFactory.Place(count.rectTransform, Vector2.zero, Vector2.one, new Vector2(0f, -2f), new Vector2(4f, 0f));
+                count.gameObject.AddComponent<ReadableOnLight>();
+
+                var name = UiFactory.Text("Name", root, 24f, SiteColours.Get(SiteColourRole.Text, root), TextAlignmentOptions.MidlineLeft, true);
+                name.raycastTarget = false;
+                name.enableAutoSizing = true;
+                name.fontSizeMin = 16f;
+                name.fontSizeMax = 24f;
+                name.textWrappingMode = TextWrappingModes.NoWrap;
+                name.overflowMode = TextOverflowModes.Ellipsis;
+                UiFactory.Place(name.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f + CommunityIconSize + 14f, 0f), new Vector2(-6f, 0f));
+                // Community colours are pale on purpose; on the white card they're darkened so they stay readable.
+                name.gameObject.AddComponent<ReadableOnLight>();
+
+                var tooltip = hit.gameObject.AddComponent<TooltipTrigger>();
+                m_CommunityRows.Add(new CommunityRow { Root = root.gameObject, Icon = icon, Count = count, Name = name, Tooltip = tooltip });
             }
-            if (sb.Length == 0) return $"<color=#53535F>{Loc.Get("audience.no_communities")}</color>";
-            return sb.ToString().TrimEnd('\n');
+            return m_CommunityRows[index];
         }
 
         public void Close() => root.SetActive(false);

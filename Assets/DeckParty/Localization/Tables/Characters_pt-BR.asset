@@ -1265,9 +1265,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962368
-    m_Localized: "Sobe de n\xEDvel: um por jogador a cada loja e nunca esgota. Cada
-      Usu\xE1rio avan\xE7ado que algu\xE9m compra faz o pr\xF3ximo ter +1 {icon:cash}
-      e +1 {icon:influence}."
+    m_Localized: "Sobe de n\xEDvel: um por jogador a cada loja, e h\xE1 4 na loja
+      para cada jogador da partida. Cada Usu\xE1rio avan\xE7ado que algu\xE9m compra
+      faz o pr\xF3ximo ter +1 {icon:cash} e +1 {icon:influence}."
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962369

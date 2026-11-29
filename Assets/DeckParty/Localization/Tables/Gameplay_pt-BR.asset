@@ -1248,7 +1248,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606646
     m_Localized: "<b>Espa\xE7o</b> adicionar espectador / confirmar / pr\xF3xima
-      live   <b>E</b> encerrar a live   <b>R</b> Audi\xEAncia   <b>Esc</b> cancelar
+      live   <b>E</b> encerrar a live   <b>A</b> Audi\xEAncia   <b>Esc</b> cancelar
       / menu   <b>F11</b> tela cheia."
     m_Metadata:
       m_Items: []

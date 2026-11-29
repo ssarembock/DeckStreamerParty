@@ -262,7 +262,7 @@ namespace DeckParty.EditorTools
             Separator(centre, "Sep3");
             var stars = Stat(centre, "Stars", EditorUI.Star, SkinSlot.IconStar, SkinSlot.FrameStars, UIPalette.Gold, 158, out var starsIcon, out var starsTip);
 
-            // Right: HudView writes their tooltips (Audience [R], Menu [Esc]) in the current language.
+            // Right: HudView writes their tooltips (Audience [A], Menu [Esc]) in the current language.
             var right = BarGroup(bar, "Right", 1f, -BarPadding);
             // Audience is wide, like the counters: its icon and the number of viewers still in the queue (HudView writes it).
             var rolodex = FramedBarButton(right, "Rolodex", EditorUI.Audience, SkinSlot.IconAudience, SkinSlot.FrameAudience, BarIconSize,
@@ -1578,27 +1578,31 @@ namespace DeckParty.EditorTools
             return view;
         }
 
+        /// <summary>The Audience's header (title, then the viewer count) ends here; the cards and communities start under it.</summary>
+        const float AudienceHeaderBottom = 124f;
+
         static RolodexView BuildRolodex(RectTransform overlay, UIPrefabs prefabs)
         {
             var host = EditorUI.ModalShell(overlay, "Rolodex", new Vector2(1640, 920), out var root, out var panel, true);
             var title = EditorUI.Readable(EditorUI.Text(panel, "Title", "-", 42, SitePalette.Text, TextAlignmentOptions.Center, true, true, false));
             title.rectTransform.TopBand(24, 56, 40, 40);
-            var summary = EditorUI.Readable(EditorUI.Text(panel, "Summary", string.Empty, 22, SitePalette.Text, TextAlignmentOptions.Center));
-            summary.rectTransform.TopBand(82, 76, 60, 60);
+            // Under the title, just how many viewers (2026-11-29: the Trophies, queue, ban and streamer lines are gone).
+            var summary = EditorUI.Readable(EditorUI.Text(panel, "Summary", string.Empty, 26, SitePalette.Text, TextAlignmentOptions.Center));
+            summary.rectTransform.TopBand(80, 36, 60, 60);
             var line = EditorUI.Line(panel, "SummaryLine", SitePalette.Divider);
-            line.rectTransform.TopBand(160, HDivider, 40, 40);
+            line.rectTransform.TopBand(AudienceHeaderBottom, HDivider, 40, 40);
             const float communitiesWidth = 400f;
             var rolodexScroll = EditorUI.Scroll(panel, "Guests", out var grid, 14, EditorUI.Pad(10), GuestCardView.CellSize(0.62f));
-            rolodexScroll.GetComponent<RectTransform>().Box(Vector2.zero, Vector2.one, new Vector2(30, 112), new Vector2(-(communitiesWidth + 54), -166));
+            rolodexScroll.GetComponent<RectTransform>().Box(Vector2.zero, Vector2.one, new Vector2(30, 112), new Vector2(-(communitiesWidth + 54), -(AudienceHeaderBottom + 6)));
             LightScrollbar(rolodexScroll);
 
             // The communities in this Audience, in a column on the right (hover an icon for its rule).
             var columnLine = EditorUI.Line(panel, "CommunitiesLine", SitePalette.Divider);
-            columnLine.rectTransform.Box(new Vector2(1, 0), new Vector2(1, 1), new Vector2(-(communitiesWidth + 40), 112), new Vector2(-(communitiesWidth + 40) + VDivider, -176));
+            columnLine.rectTransform.Box(new Vector2(1, 0), new Vector2(1, 1), new Vector2(-(communitiesWidth + 40), 112), new Vector2(-(communitiesWidth + 40) + VDivider, -(AudienceHeaderBottom + 16)));
             var communitiesTitle = EditorUI.Readable(EditorUI.Text(panel, "CommunitiesTitle", "audience.communities_title", 26, SitePalette.Text, TextAlignmentOptions.MidlineLeft, true, true, false));
-            communitiesTitle.rectTransform.Box(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-(communitiesWidth + 20), -214), new Vector2(-30, -174));
-            var communitiesScroll = EditorUI.Scroll(panel, "Communities", out var communitiesContent, 0, EditorUI.Pad(4));
-            communitiesScroll.GetComponent<RectTransform>().Box(new Vector2(1, 0), new Vector2(1, 1), new Vector2(-(communitiesWidth + 20), 112), new Vector2(-30, -222));
+            communitiesTitle.rectTransform.Box(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-(communitiesWidth + 20), -(AudienceHeaderBottom + 54)), new Vector2(-30, -(AudienceHeaderBottom + 14)));
+            var communitiesScroll = EditorUI.Scroll(panel, "Communities", out var communitiesContent, 6, EditorUI.Pad(4));
+            communitiesScroll.GetComponent<RectTransform>().Box(new Vector2(1, 0), new Vector2(1, 1), new Vector2(-(communitiesWidth + 20), 112), new Vector2(-30, -(AudienceHeaderBottom + 62)));
             LightScrollbar(communitiesScroll);
             var communities = EditorUI.Readable(EditorUI.Text(communitiesContent, "List", string.Empty, 22, SitePalette.Text, TextAlignmentOptions.TopLeft));
             communities.enableAutoSizing = false;

@@ -632,8 +632,8 @@ namespace DeckParty.Core
                 // out, each player can buy one per shop, and every copy anyone buys makes the next one +1 Cash +1 Influence (for
                 // good, on that copy).
                 new GuestInfo(GuestType.PowerUser, "Power User", 6, Tbd,
-                    "Levels Up: one per player each shop, and the stack never runs out. Every Power User anyone buys makes the next one +1 Cash and +1 Influence.",
-                    cash: 3, influence: 3, unlimitedStock: true, onePerShop: true, growthPerPurchase: 1),
+                    "Levels Up: one per player each shop, and 4 in the shop for every player in the match. Every Power User anyone buys makes the next one +1 Cash and +1 Influence.",
+                    cash: 3, influence: 3, onePerShop: true, growthPerPurchase: 1, stockPerPlayer: GameRules.PowerUserStockPerPlayer),
                 // Special event cards: only the hidden auction gives them out (SpecialEvents); no shop or set sells them.
                 new GuestInfo(GuestType.AngelInvestor, "Angel Investor", 0, Tbd,
                     "Special event: won at a hidden auction. Big Cash, a little Influence, and cancels 1 Deplatform Risk while in chat.",

@@ -12,8 +12,8 @@ Boomers and Millennials score up to 2 points, Core Fanbase up to 5, Boomers with
 Boomers, and a new Boomer, the **Legacy Media Mogul**), and the later small changes (removed and retired
 viewers are out of the game and don't go back to the shop, and Staff also pays +1 Cash per point). On 19 November every Boomer got 4 Cash dearer and Clippo The
 Clanker became a Boomer; a retiring Boomer now takes its seat with it (Sub Cap -1 for good), and so does every copy of
-the same card in chat; MrShark's active costs 5, 10, 15, 20... On 26 November: the **Power User** (a never-ending stack
-that grows with every copy bought, one per player each shop; in Clickbait Roulette and Brand Deal Wishlist since 27
+the same card in chat; MrShark's active costs 5, 10, 15, 20... On 26 November: the **Power User** (4 per player in the match since
+29 November; it grows with every copy bought, one per player each shop; in Clickbait Roulette and Brand Deal Wishlist since 27
 November), the two **special event cards** won at the multiplayer
 **hidden auction** (section 3.5), every viewer that brings others in is a **Hype Man** (the Marketing Manager joined),
 and the shop's stacks are shared with **no copy limit per player** (online, Couch Competitive and Versus the AI). The
@@ -83,7 +83,7 @@ When you hand the file back, I compare it with this version to see exactly what 
   - **Stack size:** 4 copies of each regular viewer for one or two players, then 2 per player (6 for three, 8 for four,
     12 for six). Dancing Jen and Crypto Bro always have at least 5; Loyal Fan and Fish at least 4 on top of the
     starting copies.
-  - **Unlimited:** Trophy viewers and the Power User never run out.
+  - **Unlimited:** Trophy viewers never run out. The **Power User** has 4 per player in the match (since 29 November).
   - In single player the stack is simply how many you can buy (4 of a regular viewer, 5 of the group cards, 4 more
     Loyal Fans and Fish), as before.
 - **Gone for good.** A card that leaves your Audience for good (Remove a Viewer, a retired Boomer, the This Is Fine
@@ -404,8 +404,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 6 · **Scores** +3 Cash, +3 Influence, **plus 1 Cash and 1 Influence for every Power User bought before it** in
   the match (by anyone). The first one scores +3/+3, the next +4/+4, then +5/+5... The bonus is stamped on the copy for
   good when it's bought (the shop card shows what the next one gets).
-- **Effect · Levels Up:** the stack never runs out, and each player can buy **one per shop** (per turn). Other players
-  can still buy theirs in the same round; in a team each player can buy one.
+- **Effect · Levels Up:** the shop holds **4 for every player in the match** (8 in a 2-player match, 16 in 2v2, 4 in
+  single player; since 29 November, it used to be unlimited), and each player can buy **one per shop** (per turn). Other
+  players can still buy theirs in the same round; in a team each player can buy one. Removed and retired copies stay out
+  of the stack.
 - **Communities:** Core Fanbase
 - **Sets:** Clickbait Roulette, Brand Deal Wishlist (since 27 November; it was in every shop for a day)
 

@@ -1256,8 +1256,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962368
-    m_Localized: 'Levels Up: one per player each shop, and the stack never runs out.
-      Every Power User anyone buys makes the next one +1 {icon:cash} and +1 {icon:influence}.'
+    m_Localized: 'Levels Up: one per player each shop, and 4 in the shop for every
+      player in the match. Every Power User anyone buys makes the next one +1 {icon:cash}
+      and +1 {icon:influence}.'
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962369

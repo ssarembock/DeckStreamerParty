@@ -1262,9 +1262,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962368
-    m_Localized: 'Sube de nivel: uno por jugador en cada tienda y nunca se agota.
-      Cada Usuario avanzado que alguien compra hace que el siguiente tenga +1 {icon:cash}
-      y +1 {icon:influence}.'
+    m_Localized: 'Sube de nivel: uno por jugador en cada tienda, y hay 4 en la tienda
+      por cada jugador de la partida. Cada Usuario avanzado que alguien compra hace
+      que el siguiente tenga +1 {icon:cash} y +1 {icon:influence}.'
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962369

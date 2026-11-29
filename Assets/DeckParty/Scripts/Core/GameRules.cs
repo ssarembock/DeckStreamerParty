@@ -78,6 +78,12 @@ namespace DeckParty.Core
         /// <summary>Copies in each shared stack for a match of this many players.</summary>
         public static int SharedStock(int players) => Math.Max(SharedStockPerGuest, StockPerPlayer * Math.Max(1, players));
 
+        /// <summary>
+        /// The Power User's stack (2026-11-29; it was unlimited): this many copies per player in the match, so 8 in a 2-player
+        /// match, 16 in 2v2 and 4 in single player. Removed and retired copies stay out of it, as for every card.
+        /// </summary>
+        public const int PowerUserStockPerPlayer = 4;
+
         /// <summary>Highest printed Influence permanent bonuses can raise a viewer to (Affiliate's Checkout Code, Gen Z with Job).</summary>
         public const int PermanentInfluenceCap = 9;
 

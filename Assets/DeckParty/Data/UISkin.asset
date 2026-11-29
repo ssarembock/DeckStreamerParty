@@ -1476,7 +1476,7 @@ MonoBehaviour:
   - id: Game/OverlayCanvas/Rolodex/Root/Panel/Close/Label
     label: Panel > Close > Label
     group: 'Pop-ups: Rolodex'
-    sample: 'Close  [R]'
+    sample: 'Close  [A]'
     source: Game scene
     missing: 0
     overrideColor: 0

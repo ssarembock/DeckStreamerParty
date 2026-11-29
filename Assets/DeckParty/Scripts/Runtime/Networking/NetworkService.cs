@@ -119,8 +119,9 @@ namespace DeckParty.Networking
         /// deckparty-32: the hidden auction (special event: AuctionNet, a bid RPC; GuestType 93-95 Power User, Angel Investor,
         /// Internet Darling; events 92-95), one shared shop with no copy limit per player, Ready in the shop can't be taken
         /// back, the Marketing Manager is a Hype Man; state format v18 (2026-11-26).
+        /// deckparty-33: the Power User's stack is 4 per player in the match instead of unlimited (2026-11-29).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-32";
+        public const string ProtocolVersion = "deckparty-33";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

@@ -12,7 +12,7 @@ namespace DeckParty.UI
     /// <summary>
     /// One viewer for sale in the shop grid: a big picture, the community icons, the price (icon and number) and how many are
     /// left ("x3"). The name and everything else (what it scores, ability, how many you own) is in the hover tooltip or the
-    /// Audience [R]. Click to buy. Drawn as a white website card (the stream and shop use the light <see cref="SitePalette"/>).
+    /// Audience [A]. Click to buy. Drawn as a white website card (the stream and shop use the light <see cref="SitePalette"/>).
     /// "Left" is how many more this player can recruit: the shop's stock is shared by every player in the match, and
     /// non-Plays viewers are also capped per player.
     /// <para>Your own card prefab (UI Skin > Shop > Card prefab) works too: <see cref="AutoWire"/> finds its parts by their

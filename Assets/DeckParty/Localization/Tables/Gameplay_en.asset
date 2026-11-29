@@ -1245,7 +1245,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606646
     m_Localized: <b>Space</b> add viewer / confirm picks / next stream   <b>E</b>
-      end the stream   <b>R</b> Audience   <b>Esc</b> cancel / menu   <b>F11</b>
+      end the stream   <b>A</b> Audience   <b>Esc</b> cancel / menu   <b>F11</b>
       fullscreen.
     m_Metadata:
       m_Items: []

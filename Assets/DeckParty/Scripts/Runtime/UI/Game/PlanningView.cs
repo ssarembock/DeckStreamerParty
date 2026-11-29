@@ -358,9 +358,9 @@ namespace DeckParty.UI
                 {
                     if (rolodexButton.TryGetComponent<ShopButtonSkin>(out var rolodexSkin)) rolodexSkin.SetCaption(s.PermanentCount.ToString());
                     else if (rolodexLabel != null) rolodexLabel.text = s.PermanentCount.ToString();
-                    rolodexTooltip.Text = audienceWords + "  <color=#B9AED6>[R]</color>";
+                    rolodexTooltip.Text = audienceWords + "  <color=#B9AED6>[A]</color>";
                 }
-                else if (rolodexLabel != null) rolodexLabel.text = audienceWords + "  <color=#B9AED6>[R]</color>";
+                else if (rolodexLabel != null) rolodexLabel.text = audienceWords + "  <color=#B9AED6>[A]</color>";
             }
 
             if (power != null) power.Render(s, ctx.RivalsAvailable, locked ? lockReason : null, ctx.Owner, ctx.Member);
