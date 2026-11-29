@@ -3139,6 +3139,22 @@ MonoBehaviour:
     m_Key: gate.watching
     m_Metadata:
       m_Items: []
+  - m_Id: 10345320887705600
+    m_Key: howto.communities_tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814464
+    m_Key: howto.communities_intro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814465
+    m_Key: howto.community_members
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814466
+    m_Key: howto.community_no_members
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

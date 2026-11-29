@@ -1484,7 +1484,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514456
-    m_Localized: "\u5168\u90E8 59 \u4F4D\u89C2\u4F17"
+    m_Localized: "\u5168\u90E8 {count} \u4F4D\u89C2\u4F17"
     m_Metadata:
       m_Items: []
   - m_Id: 416593395007488
@@ -3236,6 +3236,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10134033738063872
     m_Localized: "\u4F60\u6B63\u5728\u89C2\u770B {player} \u7684\u753B\u9762\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320887705600
+    m_Localized: "\u793E\u7FA4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814464
+    m_Localized: "\u6BCF\u4F4D\u89C2\u4F17\u5C5E\u4E8E\u96F6\u4E2A\u3001\u4E00\u4E2A\u6216\u591A\u4E2A<b>\u793E\u7FA4</b>\uFF08\u5361\u724C\u4E0A\u7684\u5C0F\u56FE\u6807\uFF09\u3002\u76F4\u64AD\u95F4\u91CC\u6709<b>\u4E24\u4F4D\u4E0D\u540C</b>\u7684\u540C\u793E\u7FA4\u89C2\u4F17\u65F6\uFF0C\u8BE5\u793E\u7FA4\u5F00\u59CB\u5F97\u5206\uFF1A\u4E24\u4F4D\u5F97
+      1 \u5206\uFF0C\u4E09\u4F4D\u5F97 2 \u5206\uFF0C\u4F9D\u6B64\u7C7B\u63A8\uFF0C\u76F4\u5230\u6700\u9AD8\u52A0\u6210\u3002\u540C\u4E00\u5F20\u5361\u7684\u591A\u4E2A\u526F\u672C\u53EA\u7B97\u4E00\u6B21\u3002\u76F4\u64AD\u65F6\uFF0C\u804A\u5929\u65C1\u7684<b>\u793E\u7FA4</b>\u9762\u677F\u4F1A\u663E\u793A\u5404\u793E\u7FA4\u7684\u8FDB\u5EA6\uFF1B\u60AC\u505C\u56FE\u6807\u5373\u53EF\u67E5\u770B\u5B83\u6B64\u523B\u7684\u6548\u679C\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814465
+    m_Localized: "\u89C2\u4F17\uFF1A{viewers}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814466
+    m_Localized: "\u5F53\u524D\u9635\u5BB9\u4E2D\u6CA1\u6709\u5C5E\u4E8E\u5B83\u7684\u89C2\u4F17\u3002"
     m_Metadata:
       m_Items: []
   references:

@@ -769,7 +769,11 @@ namespace DeckParty.EditorTools
         {
             var row = Rect(parent, name);
             HLayout(row, 16, Pad(0), TextAnchor.MiddleLeft, true, true, false, true);
-            var text = Text(row, "Label", label, 28, UIPalette.Text, TextAlignmentOptions.MidlineLeft, false, false, false);
+            var text = Text(row, "Label", label, 28, UIPalette.Text, TextAlignmentOptions.MidlineLeft, false, false, true);
+            // Long labels (some languages) shrink, then wrap onto a second line, instead of running under the switch (2026-11-29).
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 18f;
+            text.fontSizeMax = 28f;
             Layout(text, -1, -1, 1);
             var button = Button(row, "Switch", "OFF", ButtonStyle.Normal, 24, out var stateLabel);
             Layout(button, 140, 56, 0);
@@ -818,6 +822,10 @@ namespace DeckParty.EditorTools
             Layout(row, -1, height);
             HLayout(row, 16, Pad(0), TextAnchor.MiddleLeft, true, true, false, true);
             var text = Text(row, "Label", label, 28, UIPalette.Text, TextAlignmentOptions.MidlineLeft, false, false, false);
+            // A label longer than its column (some languages) shrinks to fit instead of running into the control (2026-11-29).
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 18f;
+            text.fontSizeMax = 28f;
             Layout(text, labelWidth, -1, 0);
             slot = Rect(row, "Control");
             Layout(slot, -1, -1, 1);

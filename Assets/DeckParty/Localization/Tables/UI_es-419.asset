@@ -1507,7 +1507,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514456
-    m_Localized: Los 59 espectadores
+    m_Localized: Los {count} espectadores
     m_Metadata:
       m_Items: []
   - m_Id: 416593395007488
@@ -3276,6 +3276,27 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10134033738063872
     m_Localized: "Est\xE1s viendo la pantalla de {player}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320887705600
+    m_Localized: Comunidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814464
+    m_Localized: "Cada espectador pertenece a ninguna, una o varias <b>comunidades</b>
+      (los iconos peque\xF1os de su carta). Una comunidad punt\xFAa cuando hay <b>dos
+      espectadores distintos</b> de ella en el chat: dos dan 1 punto, tres dan 2,
+      y as\xED hasta su bonificaci\xF3n m\xE1xima. Las copias de la misma carta cuentan
+      una vez. Durante el stream, el panel <b>Comunidades</b> junto al chat muestra
+      el progreso de cada una; pasa el cursor por un icono para ver lo que da ahora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814465
+    m_Localized: 'Espectadores: {viewers}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814466
+    m_Localized: "Ning\xFAn espectador del elenco actual pertenece a ella."
     m_Metadata:
       m_Items: []
   references:

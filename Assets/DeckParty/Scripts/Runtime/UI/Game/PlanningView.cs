@@ -633,7 +633,8 @@ namespace DeckParty.UI
 
             m_LastWidth = shopViewport.rect.width;
             float width = m_LastWidth - shopGrid.padding.horizontal;
-            if (width <= 1f) return;
+            // Also catches NaN and infinite widths (a window resized to nothing), which "<= 1" lets through.
+            if (!(width > 1f) || float.IsInfinity(width)) return;
             float spacing = shopGrid.spacing.x;
             int columns = Mathf.Max(1, Mathf.FloorToInt((width + spacing) / (minWidth + spacing)));
             float tileWidth = Mathf.Min(maxWidth, (width - spacing * (columns - 1)) / columns);

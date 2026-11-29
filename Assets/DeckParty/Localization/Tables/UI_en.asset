@@ -1487,7 +1487,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514456
-    m_Localized: All 59 Viewers
+    m_Localized: All {count} Viewers
     m_Metadata:
       m_Items: []
   - m_Id: 416593395007488
@@ -3240,6 +3240,27 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10134033738063872
     m_Localized: You're watching {player}'s screen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320887705600
+    m_Localized: Communities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814464
+    m_Localized: 'Every viewer belongs to none, one or several <b>communities</b>
+      (the small icons on their card). A community scores once <b>two different</b>
+      viewers from it are in chat: two score 1 point, three score 2, and so on, up
+      to its top bonus. Two copies of the same card count once. During a stream,
+      the <b>Communities</b> panel beside the chat shows how far each one has got;
+      hover an icon to see what it gives right now.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814465
+    m_Localized: 'Viewers: {viewers}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10345320954814466
+    m_Localized: No viewer in the current roster belongs to it.
     m_Metadata:
       m_Items: []
   references:

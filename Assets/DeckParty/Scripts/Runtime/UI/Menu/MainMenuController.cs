@@ -25,6 +25,9 @@ namespace DeckParty.UI
 
         void Start()
         {
+            // Every menu screen lays out in the 16:9 design frame (2026-11-29; scenes built before get it here).
+            if (mainScreen != null && mainScreen.transform.parent is RectTransform screens && !screens.TryGetComponent<DesignFrame>(out _))
+                DesignFrame.Ensure(screens, DesignFrame.Fit.Frame, DesignFrame.Fit.Frame);
             mainScreen.Init(this);
             singlePlayerScreen.Init(this);
             multiplayerScreen.Init(this);

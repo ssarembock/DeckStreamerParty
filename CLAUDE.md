@@ -33,4 +33,5 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   `CardsAndUI_Updates.md` (27 November: owned cards with the 3D tilt, the card grey-out, no bonus tag, no Lobby News,
   Random Mix Trophies, icon proportions), `changes_summary.md` (28 November: stream countdown on the facecam, shop
   timer above Go Live, 4-character join codes, +X on Dancing Jen / Crypto Bro, removals, multiplayer independence,
-  Server Down in the stream summary, watching a finished player shows their gate)).
+  Server Down in the stream summary, watching a finished player shows their gate), `QuickFixGuide.md` (29 November: shop filter
+  tray, the 16:9 design frame and the window-resize crash guard, How to Play Communities tab, Settings layout)).

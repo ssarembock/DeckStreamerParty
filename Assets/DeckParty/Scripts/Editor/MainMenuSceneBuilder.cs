@@ -27,6 +27,8 @@ namespace DeckParty.EditorTools
 
             var canvas = SceneCommon.CreateCanvas("MenuCanvas", 0);
             var screens = EditorUI.Rect(canvas, "Screens").Stretch();
+            // Every menu screen lays out in the 16:9 design frame (2026-11-29); the background stretches across the rest.
+            DesignFrame.Ensure(screens, DesignFrame.Fit.Frame, DesignFrame.Fit.Frame);
 
             var main = BuildMainScreen(screens);
             var modes = BuildSinglePlayerModeScreen(screens);
@@ -710,7 +712,8 @@ namespace DeckParty.EditorTools
 
             // Left: name, audio, animations, reset. Right: display and language.
             var panel = EditorUI.Panel(screen, "Panel");
-            panel.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(-470, -20), new Vector2(900, 720));
+            // 760 tall (2026-11-29): room for every row, Apply in its own row, and long translations.
+            panel.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(-470, 0), new Vector2(900, 760));
             EditorUI.VLayout(panel, 18, EditorUI.Pad(44, 40), TextAnchor.UpperCenter, true, true, true, false);
 
             EditorUI.LabelledRow(panel.transform, "NameRow", "settings.player_name", 70, out var nameSlot, 260);
@@ -733,11 +736,11 @@ namespace DeckParty.EditorTools
             EditorUI.Layout(reset, -1, 72);
 
             var displayPanel = EditorUI.Panel(screen, "DisplayPanel");
-            displayPanel.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(470, -20), new Vector2(900, 720));
+            displayPanel.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(470, 0), new Vector2(900, 760));
             EditorUI.VLayout(displayPanel, 10, EditorUI.Pad(44, 30), TextAnchor.UpperCenter, true, true, true, false);
             var displayHeader = EditorUI.Text(displayPanel.transform, "Header", "settings.display", 30, UIPalette.Gold, TextAlignmentOptions.MidlineLeft, true, true, false);
             EditorUI.Layout(displayHeader, -1, 40);
-            // Apply sits in this panel's bottom-right corner (2026-11-21).
+            // Apply sits in its own row at this panel's bottom right (2026-11-29; it floated over the corner before).
             var display = SceneCommon.DisplayBlock(displayPanel.transform, displayPanel.rectTransform);
 
             var back = SceneCommon.BackButton(screen);
@@ -770,10 +773,12 @@ namespace DeckParty.EditorTools
             var screen = SceneCommon.Screen(parent, "HowToPlayScreen");
             SceneCommon.Header(screen, "howto.title", null);
 
-            var tabs = EditorUI.Rect(screen, "Tabs").Place(new Vector2(0, 1), new Vector2(80, -136), new Vector2(620, 64), new Vector2(0, 1));
+            // Rules, Viewers and (2026-11-29) Communities.
+            var tabs = EditorUI.Rect(screen, "Tabs").Place(new Vector2(0, 1), new Vector2(80, -136), new Vector2(HowToPlayScreen.TabsWidth, 64), new Vector2(0, 1));
             EditorUI.HLayout(tabs, 12, EditorUI.Pad(0), TextAnchor.MiddleLeft, true, true, true, true);
             var rulesTab = EditorUI.Button(tabs, "RulesTab", "howto.rules_tab", ButtonStyle.Primary, 28);
             var guestsTab = EditorUI.Button(tabs, "GuestsTab", "howto.viewers_tab", ButtonStyle.Normal, 28);
+            var communitiesTab = EditorUI.Button(tabs, "CommunitiesTab", "howto.communities_tab", ButtonStyle.Normal, 28);
 
             var content = EditorUI.Panel(screen, "Content");
             content.rectTransform.Box(Vector2.zero, Vector2.one, new Vector2(80, 140), new Vector2(-80, -220));
@@ -785,6 +790,12 @@ namespace DeckParty.EditorTools
             var guestsPanel = EditorUI.Rect(content.transform, "Guests").Stretch(20, 18, 20, 18);
             EditorUI.Scroll(guestsPanel, "Scroll", out var guestList, 10, EditorUI.Pad(6)).GetComponent<RectTransform>().Stretch();
             guestsPanel.gameObject.SetActive(false);
+
+            // Communities: how they score, each one's rule and the viewers in it (HowToPlayScreen fills it from the live data).
+            var communitiesPanel = EditorUI.Rect(content.transform, "Communities").Stretch(20, 18, 20, 18);
+            EditorUI.Scroll(communitiesPanel, "Scroll", out var communitiesContent, 0, EditorUI.Pad(16, 10)).GetComponent<RectTransform>().Stretch();
+            var communitiesText = EditorUI.Text(communitiesContent, "Text", string.Empty, 25, UIPalette.Text, TextAlignmentOptions.TopLeft);
+            communitiesPanel.gameObject.SetActive(false);
 
             var back = SceneCommon.BackButton(screen);
 
@@ -798,6 +809,10 @@ namespace DeckParty.EditorTools
             view.rulesText = rulesText;
             view.guestList = guestList;
             view.guestRowPrefab = prefabs.GuestRow;
+            view.communitiesTab = communitiesTab;
+            view.communitiesTabImage = communitiesTab.GetComponent<Image>();
+            view.communitiesPanel = communitiesPanel.gameObject;
+            view.communitiesText = communitiesText;
             view.backButton = back;
             return view;
         }

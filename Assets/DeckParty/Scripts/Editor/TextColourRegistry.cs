@@ -88,6 +88,12 @@ namespace DeckParty.EditorTools
                 ("Game/GameCanvas/TopBar/Fill/Centre/Cash/", "Game/GameCanvas/TopBar/Fill/Centre/Influence/"),
                 ("Game/GameCanvas/TopBar/Fill/Centre/Pop/", "Game/GameCanvas/TopBar/Fill/Centre/Cash/"),
             },
+            // 2 (2026-11-29): the 16:9 design frame. The menu bar sits in a full-width row at the frame's top (BarFrame), and its
+            // items in a 16:9-wide Content holder inside the bar's fill.
+            new[]
+            {
+                ("Game/GameCanvas/TopBar/Fill/", "Game/GameCanvas/BarFrame/TopBar/Fill/Content/"),
+            },
         };
 
         /// <summary>Renames the saved entries for any revision this UI Skin hasn't had yet.</summary>

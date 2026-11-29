@@ -291,14 +291,15 @@ namespace DeckParty.EditorTools
         public const float ApplyMargin = 26f;
 
         /// <param name="applyCorner">
-        /// The panel whose bottom-right corner holds Apply (2026-11-21: it used to sit beside Resolution, too high up). The panel
-        /// should leave <see cref="ApplySize"/> + <see cref="ApplyMargin"/> free at its bottom.
+        /// The panel whose bottom-right corner holds Apply when <paramref name="parent"/> has no vertical layout. With one
+        /// (the Settings screen, the in-game menu; 2026-11-29) Apply gets its own right-aligned row at the bottom of that
+        /// column instead, inside the layout, so it can never cover a setting.
         /// </param>
         /// <param name="comfortParent">Where Screen Shake, Reduce Flashing and the Activity Log go (null: under the display settings).</param>
         public static DisplaySettingsView DisplayBlock(Transform parent, RectTransform applyCorner, float labelWidth = 260f, Transform comfortParent = null)
         {
             var root = EditorUI.Rect(parent, "Display");
-            EditorUI.VLayout(root, 10, EditorUI.Pad(0), TextAnchor.UpperCenter, true, true, true, false);
+            EditorUI.VLayout(root, 8, EditorUI.Pad(0), TextAnchor.UpperCenter, true, true, true, false);
 
             var language = EditorUI.Selector(root, "Language", "settings.language");
             EditorUI.Layout(language, -1, 96);
@@ -307,16 +308,10 @@ namespace DeckParty.EditorTools
             var resolution = EditorUI.Selector(root, "Resolution", "settings.resolution");
             EditorUI.Layout(resolution, -1, 96);
 
-            var hint = EditorUI.Text(root, "Hint", "settings.fullscreen_hint", 18, UIPalette.TextDim, TextAlignmentOptions.MidlineLeft, false, false, false);
-            EditorUI.Layout(hint, -1, 24);
-
-            // Apply sits in the panel's bottom-right corner, outside the column's layout.
-            var apply = EditorUI.Button(applyCorner, "Apply", "settings.apply", ButtonStyle.Secondary, 24, out var applyLabel);
-            apply.GetComponent<RectTransform>().Place(new Vector2(1, 0), new Vector2(-ApplyMargin, ApplyMargin), ApplySize, new Vector2(1, 0));
-            var applyElement = apply.GetComponent<LayoutElement>();
-            if (applyElement == null) applyElement = apply.gameObject.AddComponent<LayoutElement>();
-            applyElement.ignoreLayout = true;
-            Object.DestroyImmediate(applyLabel.GetComponent<LocalizedLabel>());
+            // The hint wraps onto a second line when a language needs it (its height follows the text).
+            var hint = EditorUI.Text(root, "Hint", "settings.fullscreen_hint", 18, UIPalette.TextDim, TextAlignmentOptions.MidlineLeft, false, false, true);
+            var hintElement = hint.gameObject.AddComponent<LayoutElement>();
+            hintElement.minHeight = 24f;
 
             var comfort = comfortParent != null ? comfortParent : root;
             var shake = MainMenuSceneBuilder.SliderRow(comfort, "Shake", "settings.shake", labelWidth);
@@ -326,6 +321,30 @@ namespace DeckParty.EditorTools
             // multiplayer-only panel since 2026-11-21, so the in-game menu hides this in single player.
             var activityLog = EditorUI.Toggle(comfort, "ActivityLog", "settings.activity_log");
             EditorUI.Layout(activityLog, -1, 56);
+
+            // Apply (2026-11-29): its own row at the bottom right of the panel's column, inside the layout, so no setting can
+            // ever end up under it (it used to float over the panel's corner). Without a column layout it keeps the corner.
+            Button apply;
+            TMPro.TextMeshProUGUI applyLabel;
+            if (parent.GetComponent<VerticalLayoutGroup>() != null)
+            {
+                var push = EditorUI.Rect(parent, "ApplySpacer");
+                EditorUI.Layout(push, -1, 0, -1, 1);
+                var footer = EditorUI.Rect(parent, "ApplyRow");
+                EditorUI.Layout(footer, -1, ApplySize.y);
+                EditorUI.HLayout(footer, 0, EditorUI.Pad(0), TextAnchor.MiddleRight, true, true, false, false);
+                apply = EditorUI.Button(footer, "Apply", "settings.apply", ButtonStyle.Secondary, 24, out applyLabel);
+                EditorUI.Layout(apply, ApplySize.x, ApplySize.y, 0);
+            }
+            else
+            {
+                apply = EditorUI.Button(applyCorner, "Apply", "settings.apply", ButtonStyle.Secondary, 24, out applyLabel);
+                apply.GetComponent<RectTransform>().Place(new Vector2(1, 0), new Vector2(-ApplyMargin, ApplyMargin), ApplySize, new Vector2(1, 0));
+                var applyElement = apply.GetComponent<LayoutElement>();
+                if (applyElement == null) applyElement = apply.gameObject.AddComponent<LayoutElement>();
+                applyElement.ignoreLayout = true;
+            }
+            Object.DestroyImmediate(applyLabel.GetComponent<LocalizedLabel>());
 
             var view = root.gameObject.AddComponent<DisplaySettingsView>();
             view.languageSelector = language;

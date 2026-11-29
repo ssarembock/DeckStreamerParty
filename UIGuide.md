@@ -246,7 +246,7 @@ Card portraits use one **uber material** (`FX/Materials/PortraitUber.mat`, shade
 
 | To change | Open | Do |
 |---|---|---|
-| Widest UI shape (default 21:9) and side panel width (420 to 520 px) | Game > Root > **ContentFrame** (`maxAspect`, `minSideWidth`, `maxSideWidth`, `gap`) | Wider screens get side margins (the background still fills them) |
+| The 16:9 design frame (2026-11-29) | Game > Root > **ContentFrame** (the stream, shop and side panel), Game > **BarFrame** > TopBar > Fill > **Content** (the menu bar's items), Main menu > MenuCanvas > **Screens** (every menu screen): each has a **DesignFrame** or does the same. | The UI always lays out at 1920 x 1080. Other screen shapes add padding: wider screens at the sides, taller ones above and below. The backgrounds and the menu bar's strip stretch across it (**DesignFrame** Horizontal / Vertical: Frame or Extend). Side panel width: `minSideWidth` (16:9 is always used now). |
 | Chat columns | Game > HouseArea > **HouseView**: 9 columns at 16:9, up to 12 on wider screens. Cards shrink down to **MinCardScale** (0.62), then the chat scrolls. | – |
 | Resolution list | `Runtime/App/DisplaySettings.cs`, `Presets` (16:9, 16:10, 21:9, 32:9). Only sizes that fit the monitor are offered. | Add or remove entries |
 | Fullscreen style | `DisplaySettings.Apply`: borderless (FullScreenWindow) or Windowed. F11 and Alt+Enter toggle it. | – |
@@ -299,4 +299,4 @@ Every nice-to-have can be turned off on its own:
 | Cards look plain (no glow or outline) | **FX > Rebuild FX**. Check the **Status Effects** switch and that Sprite Shaders Ultimate is installed. |
 | Effects missing in a build but fine in the editor | An SSU effect was used that isn't on the uber material. Add it as in section 9. |
 | Animated character invisible | Validate Character Animations. Check the **CardPortraits** layer exists and the database's **Portrait Stage** is set. |
-| UI too wide on a 32:9 monitor | That's the 21:9 cap working. Raise `ContentFrame.maxAspect` if you want it wider. |
+| Empty space at the sides (or above and below) | That's the 16:9 design frame (2026-11-29): the UI keeps its 16:9 layout on every screen shape, and the page background fills the rest. |

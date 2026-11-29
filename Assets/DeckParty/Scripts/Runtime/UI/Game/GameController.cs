@@ -116,6 +116,8 @@ namespace DeckParty.UI
                 OwnedCards.BuiltInPrefab = planning.shopItemPrefab;
                 OwnedCards.BuiltInAspect = planning.tileAspect;
             }
+            // The 16:9 design frame (2026-11-29): scenes built before it get the menu bar's full-width row and 16:9 items here.
+            if (hud != null) DesignFrame.FrameMenuBar(hud.transform as RectTransform);
             // Server Down's last viewers in (in the stream summary) look as they did in chat.
             if (house != null) ServerDownStrip.AvatarPrefab = house.cardPrefab;
             // The shop timer sits just above Go Live / Ready (2026-11-28); older scenes had it over the Stream Chat.

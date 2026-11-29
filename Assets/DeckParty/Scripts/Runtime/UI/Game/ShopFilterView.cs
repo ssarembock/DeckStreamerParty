@@ -24,8 +24,22 @@ namespace DeckParty.UI
         /// <summary>Height of the band the builder (and older scenes, at runtime) makes for the filter above the shop grid.</summary>
         public const float BandHeight = 74f;
 
-        [Tooltip("Height of the button and the tray.")]
-        public float height = 56f;
+        [Tooltip("Height of the button and the tray (at least tall enough for a filter, its count and the tray's border).")]
+        public float height = 64f;
+
+        /// <summary>
+        /// The button's and the tray's height: the set height, raised so a full-size filter and its count fit inside the tray's
+        /// border with room above and below (2026-11-29), never taller than the band it sits in.
+        /// </summary>
+        float BarHeight
+        {
+            get
+            {
+                float wanted = Mathf.Max(height, optionSize + 2f * VerticalMargin);
+                float band = m_Root != null && m_Root.rect.height > 1f ? m_Root.rect.height : BandHeight;
+                return Mathf.Min(wanted, band);
+            }
+        }
         [Tooltip("Width of the button (icon, the filter's name and the arrow).")]
         public float buttonWidth = 210f;
         [Tooltip("Size of each filter in the tray (it shrinks when the shop is too narrow for them all).")]
@@ -38,7 +52,13 @@ namespace DeckParty.UI
         /// <summary>Sorting order of the open tray: above the game screen, below the overlays (tooltips, dialogs: 100).</summary>
         const int OpenSortingOrder = 50;
         const float TrayGap = 10f;
-        const float TrayPadding = 8f;
+        // Room inside the tray (2026-11-29): the frame's line is about 4.6 px thick (RuntimeSprites.RoundedFrame at
+        // BorderPixelsPerUnit) with rounded corners, so the filters keep clear of it on every side, counts included.
+        const float TrayPadding = 14f;
+        /// <summary>The frame's line: the tray's mask stops inside it, so nothing ever draws over the border.</summary>
+        const float BorderInset = 5f;
+        /// <summary>Space between a filter and the tray's top and bottom edges (the line plus a little air).</summary>
+        const float VerticalMargin = 9f;
         const float SeparatorWidth = 18f;
         const float BorderPixelsPerUnit = 1.4f;
 
@@ -217,7 +237,7 @@ namespace DeckParty.UI
         {
             m_Openness = Mathf.Clamp01(openness);
             float width = m_TrayWidth * m_Openness;
-            m_Tray.sizeDelta = new Vector2(width, height);
+            m_Tray.sizeDelta = new Vector2(width, BarHeight);
             m_Tray.gameObject.SetActive(width > 0.5f || IsOpen);
             // Each filter pops in as the edge passes it.
             foreach (var option in m_Options)
@@ -288,7 +308,7 @@ namespace DeckParty.UI
 
             // The button: [funnel or the chosen filter's icon] [its name] [>]
             var buttonRect = UiFactory.Rect("FilterButton", m_Root);
-            UiFactory.Place(buttonRect, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, -height * 0.5f), new Vector2(buttonWidth, height * 0.5f));
+            UiFactory.Place(buttonRect, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, -BarHeight * 0.5f), new Vector2(buttonWidth, BarHeight * 0.5f));
             m_ButtonFill = UiFactory.Image("Fill", buttonRect, Color.white, RuntimeSprites.Rounded, true);
             UiFactory.Stretch(m_ButtonFill.rectTransform);
             m_ButtonFill.raycastTarget = true;
@@ -297,7 +317,7 @@ namespace DeckParty.UI
             UiFactory.Stretch(m_ButtonBorder.rectTransform);
             m_ButtonIcon = UiFactory.Image("Icon", buttonRect, Color.black);
             m_ButtonIcon.preserveAspect = true;
-            float icon = height * 0.56f;
+            float icon = BarHeight * 0.56f;
             UiFactory.Place(m_ButtonIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(16f, -icon * 0.5f), new Vector2(16f + icon, icon * 0.5f));
             m_ButtonLabel = UiFactory.Text("Label", buttonRect, 24f, Color.black, TextAlignmentOptions.MidlineLeft);
             m_ButtonLabel.fontStyle = FontStyles.Bold;
@@ -322,7 +342,7 @@ namespace DeckParty.UI
             UiFactory.Stretch(m_TrayFill.rectTransform);
             m_TrayFill.raycastTarget = true;
             var mask = UiFactory.Rect("Mask", m_Tray);
-            UiFactory.Stretch(mask);
+            UiFactory.Stretch(mask, BorderInset);
             mask.gameObject.AddComponent<RectMask2D>();
             m_TrayContent = UiFactory.Rect("Filters", mask);
             m_TrayContent.anchorMin = m_TrayContent.anchorMax = new Vector2(0f, 0.5f);
@@ -358,10 +378,12 @@ namespace DeckParty.UI
             hit.raycastTarget = true;
             var iconImage = UiFactory.Image("Icon", rect, Color.white);
             iconImage.preserveAspect = true;
-            UiFactory.Stretch(iconImage.rectTransform, 7f);
+            // The icon sits a little high, so its count (bottom right) reads under it.
+            UiFactory.Place(iconImage.rectTransform, Vector2.zero, Vector2.one, new Vector2(7f, 10f), new Vector2(-7f, -4f));
             var count = UiFactory.Text("Count", rect, 15f, Color.black, TextAlignmentOptions.BottomRight);
             count.fontStyle = FontStyles.Bold;
-            UiFactory.Place(count.rectTransform, Vector2.zero, Vector2.one, new Vector2(0f, -6f), new Vector2(5f, 0f));
+            // Inside the filter's own square (it used to hang 6 px below and 5 px right of it, into the tray's line and past its mask).
+            UiFactory.Place(count.rectTransform, Vector2.zero, Vector2.one, new Vector2(0f, 0f), new Vector2(-2f, 0f));
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = hit;
             button.transition = Selectable.Transition.None;
@@ -398,7 +420,8 @@ namespace DeckParty.UI
             float size = optionSize;
             if (available > 1f && needed > available)
                 size = Mathf.Max(24f, (available - TrayPadding * 2f - separators - (count - 1) * optionSpacing) / count);
-            size = Mathf.Min(size, height - 8f);
+            // The filter and its count fit inside the tray's line, top and bottom.
+            size = Mathf.Min(size, BarHeight - 2f * VerticalMargin);
 
             float x = TrayPadding;
             int separator = 0;
@@ -407,7 +430,7 @@ namespace DeckParty.UI
                 if (separator < m_SeparatorAfter.Count && m_SeparatorAfter[separator] == i)
                 {
                     var line = m_Separators[separator];
-                    line.sizeDelta = new Vector2(3f, height * 0.56f);
+                    line.sizeDelta = new Vector2(3f, BarHeight * 0.56f);
                     line.anchoredPosition = new Vector2(x - optionSpacing * 0.5f + SeparatorWidth * 0.5f, 0f);
                     x += SeparatorWidth;
                     separator++;
@@ -419,8 +442,9 @@ namespace DeckParty.UI
                 x += size + optionSpacing;
             }
             m_TrayWidth = x - optionSpacing + TrayPadding;
-            m_TrayContent.sizeDelta = new Vector2(m_TrayWidth, height);
-            m_TrayContent.anchoredPosition = Vector2.zero;
+            m_TrayContent.sizeDelta = new Vector2(m_TrayWidth, BarHeight);
+            // The mask starts inside the line: the filters keep the tray's own coordinates.
+            m_TrayContent.anchoredPosition = new Vector2(-BorderInset, 0f);
         }
 
         // ------------------------------------------------------------------ looks

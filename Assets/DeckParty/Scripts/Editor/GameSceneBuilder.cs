@@ -302,6 +302,9 @@ namespace DeckParty.EditorTools
             view.rolodexButton = rolodex;
             view.queueLabel = queue;
             view.menuButton = menu;
+            // The 16:9 design frame (2026-11-29): the bar sits at the frame's top, its strip spans the whole screen (and reaches up
+            // to the screen's top edge on taller screens), its items stay inside the 16:9 width.
+            DesignFrame.FrameMenuBar(bar);
             return view;
         }
 

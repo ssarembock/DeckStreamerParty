@@ -841,7 +841,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.96862745, g: 0.94509804, b: 1, a: 1}
-  - id: Game/GameCanvas/TopBar/Fill/Left/Night/Value
+  - id: Game/GameCanvas/BarFrame/TopBar/Fill/Content/Left/Night/Value
     label: Left > Night > Value
     group: Menu bar
     sample: 0
@@ -849,7 +849,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
-  - id: Game/GameCanvas/TopBar/Fill/Centre/Cash/Value
+  - id: Game/GameCanvas/BarFrame/TopBar/Fill/Content/Centre/Cash/Value
     label: Centre > Cash > Value
     group: Menu bar
     sample: 0
@@ -857,7 +857,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 1
     color: {r: 0.3529412, g: 0.80784315, b: 0.23529412, a: 1}
-  - id: Game/GameCanvas/TopBar/Fill/Centre/Influence/Value
+  - id: Game/GameCanvas/BarFrame/TopBar/Fill/Content/Centre/Influence/Value
     label: Centre > Influence > Value
     group: Menu bar
     sample: 0
@@ -865,7 +865,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 1
     color: {r: 0.21960784, g: 0.61960787, b: 0.827451, a: 1}
-  - id: Game/GameCanvas/TopBar/Fill/Centre/Stars/Value
+  - id: Game/GameCanvas/BarFrame/TopBar/Fill/Content/Centre/Stars/Value
     label: Centre > Stars > Value
     group: Menu bar
     sample: 0
@@ -873,7 +873,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 1
     color: {r: 0.99607843, g: 0.7372549, b: 0.08235294, a: 1}
-  - id: Game/GameCanvas/TopBar/Fill/Right/RolodexSlot/Rolodex/Count
+  - id: Game/GameCanvas/BarFrame/TopBar/Fill/Content/Right/RolodexSlot/Rolodex/Count
     label: Rolodex Slot > Rolodex > Count
     group: Menu bar
     sample: 0
@@ -1777,8 +1777,8 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.7254902, g: 0.68235296, b: 0.8392157, a: 1}
-  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Apply/Label
-    label: Display Card > Apply > Label
+  - id: Game/OverlayCanvas/PauseMenu/Root/Panel/DisplayCard/Settings/ApplyRow/Apply/Label
+    label: Apply Row > Apply > Label
     group: 'Pop-ups: Pause Menu'
     sample: Apply
     source: Game scene
@@ -1913,7 +1913,7 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
-  textColourRevision: 1
+  textColourRevision: 2
   shop:
     buttons:
     - name: Power

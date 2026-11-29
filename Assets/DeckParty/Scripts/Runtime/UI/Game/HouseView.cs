@@ -335,7 +335,8 @@ namespace DeckParty.UI
         void LayoutTeam()
         {
             m_LastAreaSize = Viewport.rect.size;
-            if (m_LastAreaSize.x <= 1f || m_LastAreaSize.y <= 1f) return;
+            // Also catches NaN and infinite sizes (a window resized to nothing), which "<= 1" lets through.
+            if (!DesignFrame.IsUsable(m_LastAreaSize)) return;
 
             int widest = Mathf.Max(1, Mathf.Max(m_SideCounts[0], m_SideCounts[1]));
             int total = m_SideCounts[0] + m_SideCounts[1];
@@ -458,7 +459,8 @@ namespace DeckParty.UI
             m_Capacity = capacity;
             m_LastAreaSize = Viewport.rect.size;
             m_LastObstacle = Obstacle();
-            if (m_LastAreaSize.x <= 1f || m_LastAreaSize.y <= 1f) return;
+            // Also catches NaN and infinite sizes (a window resized to nothing), which "<= 1" lets through.
+            if (!DesignFrame.IsUsable(m_LastAreaSize)) return;
 
             float spacing = Spacing(capacity, GameRules.MaxCapacity);
             grid.spacing = new Vector2(spacing, spacing);

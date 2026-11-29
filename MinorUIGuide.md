@@ -90,7 +90,7 @@ Run **Deck Party > Setup > Rebuild Scenes and UI Prefabs** to see it.
 
 | Area | Now |
 |---|---|
-| **Menu bar** | A plain rectangle along the top edge of the screen, the full width of the screen (outside the 21:9 frame), with a border along its bottom edge only. Its colours are in UI Skin > Site Colours > Menu bar. |
+| **Menu bar** | A plain rectangle along the top edge of the screen, the full width of the screen (its items stay inside the 16:9 design frame since 2026-11-29), with a border along its bottom edge only. Its colours are in UI Skin > Site Colours > Menu bar. |
 | **Menu bar items** | Left: the platform logo and the stream count. Centred on the screen: Cash, Influence and Trophies. Right: Audience and Menu, with the risky-queue count under Audience during a stream. The Sub Cap count is gone (the chat's seats show it); the Raise Sub Cap button in the shop is unchanged. |
 | **Trophies** | One Trophy icon and "in chat / needed to win" (for example 2/4), counting up as Trophy viewers join the stream. It shows 0 in the shop. Hover it for your Trophies owned and your best. |
 | **Deplatform Risk** | The three risk pips moved from the menu bar to the Stream Chat's title band, centred, where the Stream Chat title icon was (92 px each: `GameSceneBuilder.RiskPipSize`). They light up the same way; hover them for the details. The IconStreamChat UI Skin entry is no longer shown. |
