@@ -200,6 +200,10 @@ namespace DeckParty
                  "emote buttons (background, hover, locked, picture tint). The cards around them are Site Colours > Players and Emotes.")]
         public SidePanelLook sidePanel = new SidePanelLook();
 
+        [Tooltip("The hidden auction pop-up (special event, 2026-11-29): the card, its texts, the picture and amount boxes and the " +
+                 "buttons. Unticked colours follow a Site Colours panel (Pop-ups by default).")]
+        public AuctionLook auction = new AuctionLook();
+
         [NonSerialized] Dictionary<SkinSlot, SkinEntry> m_Lookup;
         [NonSerialized] Dictionary<string, TextColourEntry> m_TextLookup;
 
@@ -263,6 +267,7 @@ namespace DeckParty
             if (shop == null) shop = new ShopLook();
             shop.EnsureAll();
             if (sidePanel == null) sidePanel = new SidePanelLook();
+            if (auction == null) auction = new AuctionLook();
             m_Lookup = null;
             m_TextLookup = null;
         }

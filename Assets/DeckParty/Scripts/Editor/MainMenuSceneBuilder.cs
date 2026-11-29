@@ -43,7 +43,8 @@ namespace DeckParty.EditorTools
             MarkBackdropText(screens);
 
             var overlay = SceneCommon.CreateCanvas("OverlayCanvas", 100);
-            SceneCommon.CreateOverlays(overlay);
+            // The dialog, notices and hover pop-ups follow UI Skin > Site Colours > Pop-ups / Tooltips, as in the game (2026-11-29).
+            using (EditorUI.SiteColourScope()) SceneCommon.CreateOverlays(overlay);
 
             var controllerGo = new GameObject("MainMenuController");
             var controller = controllerGo.AddComponent<MainMenuController>();

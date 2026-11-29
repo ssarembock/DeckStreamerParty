@@ -137,6 +137,8 @@ namespace DeckParty.EditorTools
             EditorGUILayout.Space(6);
             DrawSidePanel();
             EditorGUILayout.Space(6);
+            DrawAuction();
+            EditorGUILayout.Space(6);
             DrawPad();
             EditorGUILayout.Space(6);
             if (coloursChanged)

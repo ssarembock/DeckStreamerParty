@@ -9,12 +9,14 @@ using UnityEngine.UI;
 namespace DeckParty.UI
 {
     /// <summary>
-    /// The hidden auction pop-up (special event, experimental, 2026-11-26). A white card in the middle of the screen over a
-    /// dimmed backdrop: the reward (the special card as a chat avatar, or the Risk / Shield picture from Game Database >
-    /// Special Event), a Cash stepper with Pass and Place Bid, the time left, who is still bidding, and at the end every bid
-    /// and the winner. Couch play gets a hand-over screen between the two bids, so the second player never sees the first
-    /// bid. Everything is built in code on this object's RectTransform (stretched over the overlay, above the stream recaps
-    /// and below the dialogs). Keyboard: Up / Down change the bid by 1, Enter places it.
+    /// The hidden auction pop-up (special event, experimental, 2026-11-26). A card in the middle of the screen over a dimmed
+    /// backdrop: the reward (the special card as a shop card, or the Risk / Shield picture from Game Database > Special
+    /// Event), a Cash stepper with Pass and Place Bid, the time left, who is still bidding, and at the end every bid and the
+    /// winner. Couch play gets a hand-over screen between the two bids, so the second player never sees the first bid.
+    /// Everything is built in code on this object's RectTransform (stretched over the overlay, above the stream recaps and
+    /// below the dialogs). Its colours and art are UI Skin > Hidden auction pop-up (<see cref="AuctionLook"/>, 2026-11-29):
+    /// unticked colours follow a Site Colours panel (Pop-ups by default), repainted live on UI Skin changes. Keyboard: Up /
+    /// Down change the bid by 1, Enter places it.
     /// </summary>
     public sealed class AuctionView : MonoBehaviour
     {
@@ -75,6 +77,27 @@ namespace DeckParty.UI
 
         TMP_Text m_Status;
 
+        /// <summary>A button's parts, repainted from the UI Skin (<see cref="AuctionLook.buttons"/> or <see cref="AuctionLook.mainButton"/>).</summary>
+        struct ButtonParts
+        {
+            public Button Button;
+            public Image Fill;
+            public Image Border;
+            public TMP_Text Label;
+            public bool Main;
+        }
+
+        readonly List<ButtonParts> m_ButtonParts = new List<ButtonParts>();
+        Image m_Backdrop, m_Fill, m_Border, m_PictureBack, m_AmountBack;
+        SiteAreaTag m_AreaTag;
+        /// <summary>What the view wrote into each text, before <see cref="Ink"/> (so a repaint can redo it).</summary>
+        readonly Dictionary<TMP_Text, string> m_Raw = new Dictionary<TMP_Text, string>();
+        bool m_LightCard;
+        Color m_Ink = SitePalette.Text;
+        Color m_Dim = SitePalette.TextDim;
+        bool m_PlaceholderIcon;
+        SkinSlot m_PlaceholderSlot;
+
         int m_Value;
         int m_MaxBid;
         Action<int> m_OnBid;
@@ -102,8 +125,8 @@ namespace DeckParty.UI
             m_OnBid = onBid;
             m_SecondsLeft = secondsLeft;
             m_StatusText = status;
-            m_Title.text = bidder != null ? Loc.Get("auction.title_couch", "player", bidder) : Loc.Get("auction.title");
-            m_Wallet.text = Loc.Get("auction.wallet", "cash", GameIcons.Amount(ResourceIcon.Cash, m_MaxBid));
+            SetText(m_Title, bidder != null ? Loc.Get("auction.title_couch", "player", bidder) : Loc.Get("auction.title"));
+            SetText(m_Wallet, Loc.Get("auction.wallet", "cash", GameIcons.Amount(ResourceIcon.Cash, m_MaxBid)));
             RefreshAmount();
             PadDefaultFocus.Mark(m_BidButton, 60);
             PadNavigator.Wake();
@@ -116,7 +139,7 @@ namespace DeckParty.UI
             Open(reward, viewerState, Mode.Waiting);
             m_SecondsLeft = secondsLeft;
             m_StatusText = status;
-            m_Title.text = title ?? Loc.Get("auction.title");
+            SetText(m_Title, title ?? Loc.Get("auction.title"));
             ShowInfo(null, null, null, null);
         }
 
@@ -126,7 +149,7 @@ namespace DeckParty.UI
             Open(reward, viewerState, Mode.Handover);
             m_SecondsLeft = null;
             m_StatusText = null;
-            m_Title.text = Loc.Get("auction.title");
+            SetText(m_Title, Loc.Get("auction.title"));
             ShowInfo(title, body, button, onReady);
             PadDefaultFocus.Mark(m_InfoButton, 60);
             PadNavigator.Wake();
@@ -139,7 +162,7 @@ namespace DeckParty.UI
             Open(reward, viewerState, Mode.Result);
             m_SecondsLeft = null;
             m_StatusText = null;
-            m_Title.text = Loc.Get("auction.result_title");
+            SetText(m_Title, Loc.Get("auction.result_title"));
             var lines = new List<string>();
             if (rows != null)
                 foreach (var row in rows)
@@ -195,7 +218,7 @@ namespace DeckParty.UI
             m_BidArea.gameObject.SetActive(bidding);
             // Waiting has nothing but the status line under the reward.
             m_InfoArea.gameObject.SetActive(!bidding && mode != Mode.Waiting);
-            m_Rule.text = Loc.Get("auction.rule");
+            SetText(m_Rule, Loc.Get("auction.rule"));
             SetCaption(m_PassButton, Loc.Get("auction.pass"));
             SetCaption(m_MaxButton, Loc.Get("auction.max"));
             if (bidding) m_Value = 0;
@@ -212,9 +235,9 @@ namespace DeckParty.UI
         void ShowInfo(string title, string body, string button, Action onClick)
         {
             m_InfoTitle.gameObject.SetActive(!string.IsNullOrEmpty(title));
-            m_InfoTitle.text = title ?? string.Empty;
+            SetText(m_InfoTitle, title ?? string.Empty);
             m_InfoBody.gameObject.SetActive(!string.IsNullOrEmpty(body));
-            m_InfoBody.text = body ?? string.Empty;
+            SetText(m_InfoBody, body ?? string.Empty);
             m_OnInfoButton = onClick;
             m_InfoButton.gameObject.SetActive(!string.IsNullOrEmpty(button));
             var label = m_InfoButton.GetComponentInChildren<TMP_Text>();
@@ -231,8 +254,8 @@ namespace DeckParty.UI
         /// <summary>The prize: a special card as a chat avatar (the stream's own prefab), or the Risk / Shield picture.</summary>
         void ShowReward(AuctionReward reward, PlayerState viewerState)
         {
-            m_RewardName.text = AuctionVisuals.RewardName(reward);
-            m_RewardDescription.text = AuctionVisuals.RewardDescription(reward);
+            SetText(m_RewardName, AuctionVisuals.RewardName(reward));
+            SetText(m_RewardDescription, AuctionVisuals.RewardDescription(reward));
             bool card = SpecialEvents.TryGetCard(reward, out var type);
             // A card prize shows as the shop's card (2026-11-27), as tall as the picture box; the chat avatar is the fallback.
             if (m_RewardCard != null && (!card || m_RewardCard.Source != OwnedCards.Source))
@@ -300,6 +323,7 @@ namespace DeckParty.UI
                 // No chat avatar prefab: the card's portrait.
                 sprite = GuestVisuals.Portrait(type);
             }
+            m_PlaceholderIcon = false;
             if (sprite != null)
             {
                 m_RewardImage.sprite = sprite;
@@ -307,14 +331,101 @@ namespace DeckParty.UI
             }
             else
             {
-                // No art yet: the Deplatform Risk or Shield icon from the UI Skin.
+                // No art yet: the Deplatform Risk or Shield icon from the UI Skin (placeholders take the card's text colour).
                 var slot = AuctionVisuals.PlaceholderIcon(reward);
                 var skin = GameDatabase.Instance.skin;
                 var icon = skin != null ? skin.GetSprite(slot) : null;
                 m_RewardImage.sprite = icon != null ? icon : RuntimeSprites.Circle;
-                m_RewardImage.color = icon != null ? GameIcons.SlotTint(slot, SitePalette.Text) : SitePalette.Danger;
+                m_PlaceholderIcon = icon != null;
+                m_PlaceholderSlot = slot;
+                m_RewardImage.color = icon != null ? GameIcons.SlotTint(slot, m_Ink) : SitePalette.Danger;
             }
         }
+
+        // ================================================================== colours (UI Skin > Hidden auction pop-up)
+
+        /// <summary>Writes a text (rich text written for dark panels is made readable when the card is light).</summary>
+        void SetText(TMP_Text label, string text)
+        {
+            if (label == null) return;
+            if (text == null) text = string.Empty;
+            if (m_Raw.TryGetValue(label, out var raw) && raw == text) return;
+            m_Raw[label] = text;
+            label.text = Ink(text);
+        }
+
+        /// <summary>On a light card, colour tags too pale to read are darkened (names, numbers); on a dark one they stay.</summary>
+        string Ink(string text) => m_LightCard ? LightText.Adapt(text, m_Ink, m_Dim) : text;
+
+        /// <summary>Colours the card, its texts, boxes and buttons from the UI Skin (unticked colours from its Site Colours panel).</summary>
+        void Paint()
+        {
+            if (!m_Built || this == null) return;
+            var look = AuctionLook.OrDefault;
+            if (m_AreaTag != null && m_AreaTag.Area != look.coloursFrom) m_AreaTag.Area = look.coloursFrom;
+
+            m_Backdrop.color = look.backdrop;
+            var fill = look.CardFill;
+            m_Fill.sprite = look.cardArt != null ? look.cardArt : RuntimeSprites.Rounded;
+            m_Fill.type = Image.Type.Sliced;
+            m_Fill.color = fill;
+            m_Border.enabled = look.cardBorder;
+            m_Border.color = look.CardBorder;
+            m_PictureBack.color = look.PictureBox;
+            m_AmountBack.color = look.AmountBox;
+
+            m_LightCard = SiteColours.IsLight(fill);
+            m_Ink = look.Text;
+            m_Dim = look.SecondaryText;
+            m_Title.color = look.Title;
+            m_Timer.color = look.timerColour;
+            m_Rule.color = m_Dim;
+            m_Wallet.color = m_Dim;
+            m_Status.color = m_Dim;
+            m_RewardName.color = m_Ink;
+            m_RewardDescription.color = m_Ink;
+            m_Amount.color = m_Ink;
+            m_InfoTitle.color = m_Ink;
+            m_InfoBody.color = m_Ink;
+            if (m_PlaceholderIcon) m_RewardImage.color = GameIcons.SlotTint(m_PlaceholderSlot, m_Ink);
+
+            look.ButtonColours(out var buttonFill, out var buttonBorder, out var buttonText);
+            look.MainButtonColours(out var mainFill, out var mainBorder, out var mainText);
+            foreach (var parts in m_ButtonParts)
+            {
+                if (parts.Main) PaintButton(parts, look.mainButton, mainFill, mainBorder, mainText);
+                else PaintButton(parts, look.buttons, buttonFill, buttonBorder, buttonText);
+            }
+
+            foreach (var pair in m_Raw)
+                if (pair.Key != null) pair.Key.text = Ink(pair.Value);
+        }
+
+        /// <summary>
+        /// The fill image stays white and the button's colour states carry the colours, so hover, pressed and can't-use show
+        /// exact colours on light and dark buttons alike (a tint can only darken).
+        /// </summary>
+        static void PaintButton(ButtonParts parts, AuctionButtonLook look, Color fill, Color border, Color text)
+        {
+            if (parts.Button == null) return;
+            parts.Fill.sprite = look.art != null ? look.art : RuntimeSprites.Rounded;
+            parts.Fill.type = Image.Type.Sliced;
+            parts.Fill.color = Color.white;
+            parts.Border.enabled = look.showBorder;
+            parts.Border.color = border;
+            parts.Label.color = text;
+            look.States(fill, out var hovered, out var down, out var disabled);
+            var colours = parts.Button.colors;
+            colours.normalColor = fill;
+            colours.selectedColor = fill;
+            colours.highlightedColor = hovered;
+            colours.pressedColor = down;
+            colours.disabledColor = disabled;
+            colours.colorMultiplier = 1f;
+            parts.Button.colors = colours;
+        }
+
+        void OnDestroy() => UISkin.SkinChanged -= Paint;
 
         /// <param name="avatarPrefab">The stream's chat avatar (special cards show as they will in chat). Optional.</param>
         public void SetAvatarPrefab(GuestCardView avatarPrefab) => m_AvatarPrefab = avatarPrefab;
@@ -328,12 +439,12 @@ namespace DeckParty.UI
             {
                 float left = m_SecondsLeft != null ? m_SecondsLeft() : -1f;
                 m_Timer.gameObject.SetActive(left >= 0f);
-                if (left >= 0f) m_Timer.text = Loc.Get("auction.seconds_left", "seconds", Mathf.CeilToInt(left));
+                if (left >= 0f) SetText(m_Timer, Loc.Get("auction.seconds_left", "seconds", Mathf.CeilToInt(left)));
             }
             if (m_Status != null)
             {
                 string status = m_StatusText != null ? m_StatusText() : null;
-                m_Status.text = status ?? string.Empty;
+                SetText(m_Status, status ?? string.Empty);
             }
             if (m_Mode != Mode.Bidding) return;
             if (InputHelper.IsTyping) return;
@@ -378,20 +489,23 @@ namespace DeckParty.UI
             UiFactory.Stretch(layer);
             m_Group = layer.gameObject.AddComponent<CanvasGroup>();
             // The dim backdrop catches every click: nothing under the auction can be used while it's up.
-            var backdrop = UiFactory.Image("Backdrop", layer, new Color(0f, 0f, 0f, 0.55f), RuntimeSprites.Square);
-            UiFactory.Stretch(backdrop.rectTransform);
-            backdrop.raycastTarget = true;
+            m_Backdrop = UiFactory.Image("Backdrop", layer, new Color(0f, 0f, 0f, 0.55f), RuntimeSprites.Square);
+            UiFactory.Stretch(m_Backdrop.rectTransform);
+            m_Backdrop.raycastTarget = true;
 
             m_Card = UiFactory.Rect("Card", layer);
             m_Card.anchorMin = m_Card.anchorMax = new Vector2(0.5f, 0.5f);
             m_Card.pivot = new Vector2(0.5f, 0.5f);
-            // The website look: a white card with a black border (every pop-up on the stream is light).
-            var fill = UiFactory.Image("Fill", m_Card, SitePalette.Surface, RuntimeSprites.Rounded, true);
-            UiFactory.Stretch(fill.rectTransform);
-            fill.raycastTarget = true;
-            var border = UiFactory.Image("Border", m_Card, SitePalette.Outline, RuntimeSprites.RoundedFrame, true);
-            border.pixelsPerUnitMultiplier = 1.4f;
-            UiFactory.Stretch(border.rectTransform);
+            // The card is a Site Colours panel (Pop-ups unless the UI Skin says otherwise), so the prize card or avatar
+            // inside follows the same colours. Paint() colours everything from UI Skin > Hidden auction pop-up.
+            m_AreaTag = m_Card.gameObject.AddComponent<SiteAreaTag>();
+            m_AreaTag.Area = AuctionLook.OrDefault.coloursFrom;
+            m_Fill = UiFactory.Image("Fill", m_Card, SitePalette.Surface, RuntimeSprites.Rounded, true);
+            UiFactory.Stretch(m_Fill.rectTransform);
+            m_Fill.raycastTarget = true;
+            m_Border = UiFactory.Image("Border", m_Card, SitePalette.Outline, RuntimeSprites.RoundedFrame, true);
+            m_Border.pixelsPerUnitMultiplier = 1.4f;
+            UiFactory.Stretch(m_Border.rectTransform);
 
             m_Banner = UiFactory.Image("Banner", m_Card, Color.white);
             m_Banner.preserveAspect = true;
@@ -402,10 +516,10 @@ namespace DeckParty.UI
 
             // The prize: picture on the left, its name and what it does on the right.
             m_Reward = UiFactory.Rect("Reward", m_Card);
-            var pictureBack = UiFactory.Image("PictureBack", m_Reward, SitePalette.SurfaceAlt, RuntimeSprites.Rounded, true);
-            pictureBack.rectTransform.anchorMin = pictureBack.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            pictureBack.rectTransform.pivot = new Vector2(0f, 0.5f);
-            pictureBack.rectTransform.sizeDelta = new Vector2(PictureSize, PictureSize);
+            m_PictureBack = UiFactory.Image("PictureBack", m_Reward, SitePalette.SurfaceAlt, RuntimeSprites.Rounded, true);
+            m_PictureBack.rectTransform.anchorMin = m_PictureBack.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            m_PictureBack.rectTransform.pivot = new Vector2(0f, 0.5f);
+            m_PictureBack.rectTransform.sizeDelta = new Vector2(PictureSize, PictureSize);
             m_RewardImage = UiFactory.Image("Picture", m_Reward, Color.white);
             m_RewardImage.preserveAspect = true;
             m_RewardImage.rectTransform.anchorMin = m_RewardImage.rectTransform.anchorMax = new Vector2(0f, 0.5f);
@@ -417,16 +531,16 @@ namespace DeckParty.UI
             m_RewardDescription = UiFactory.Text("Description", m_Reward, 24f, SitePalette.Text, TextAlignmentOptions.TopLeft);
             m_RewardDescription.textWrappingMode = TextWrappingModes.Normal;
             UiFactory.Place(m_RewardDescription.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0.55f), new Vector2(PictureSize + 30f, 0f), new Vector2(0f, -8f));
-            m_RewardDescription.gameObject.AddComponent<ReadableOnLight>();
 
             BuildBidArea();
             BuildInfoArea();
 
             m_Status = UiFactory.Text("Status", m_Card, 22f, SitePalette.TextDim, TextAlignmentOptions.Center);
             m_Status.textWrappingMode = TextWrappingModes.Normal;
-            m_Status.gameObject.AddComponent<ReadableOnLight>();
 
             layer.gameObject.SetActive(false);
+            Paint();
+            UISkin.SkinChanged += Paint;
         }
 
         void BuildBidArea()
@@ -442,22 +556,22 @@ namespace DeckParty.UI
             float shift = -(maxWidth + gap) * 0.5f;
             float near = amountWidth * 0.5f + gap + step * 0.5f;
             float far = near + step + gap;
-            m_Minus5 = MakeButton(m_BidArea, "Minus5", "-5", SitePalette.Surface, SitePalette.Text, step, StepperHeight, () => Step(-5));
+            m_Minus5 = MakeButton(m_BidArea, "Minus5", "-5", false, step, StepperHeight, () => Step(-5));
             Put(m_Minus5, shift - far, y, step, StepperHeight);
-            m_Minus1 = MakeButton(m_BidArea, "Minus1", "-1", SitePalette.Surface, SitePalette.Text, step, StepperHeight, () => Step(-1));
+            m_Minus1 = MakeButton(m_BidArea, "Minus1", "-1", false, step, StepperHeight, () => Step(-1));
             Put(m_Minus1, shift - near, y, step, StepperHeight);
-            var amountBack = UiFactory.Image("AmountBack", m_BidArea, SitePalette.SurfaceAlt, RuntimeSprites.Rounded, true);
-            amountBack.rectTransform.anchorMin = amountBack.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-            amountBack.rectTransform.pivot = new Vector2(0.5f, 1f);
-            amountBack.rectTransform.sizeDelta = new Vector2(amountWidth, StepperHeight);
-            amountBack.rectTransform.anchoredPosition = new Vector2(shift, y);
-            m_Amount = UiFactory.Text("Amount", amountBack.rectTransform, 40f, SitePalette.Text, TextAlignmentOptions.Center, true);
+            m_AmountBack = UiFactory.Image("AmountBack", m_BidArea, SitePalette.SurfaceAlt, RuntimeSprites.Rounded, true);
+            m_AmountBack.rectTransform.anchorMin = m_AmountBack.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            m_AmountBack.rectTransform.pivot = new Vector2(0.5f, 1f);
+            m_AmountBack.rectTransform.sizeDelta = new Vector2(amountWidth, StepperHeight);
+            m_AmountBack.rectTransform.anchoredPosition = new Vector2(shift, y);
+            m_Amount = UiFactory.Text("Amount", m_AmountBack.rectTransform, 40f, SitePalette.Text, TextAlignmentOptions.Center, true);
             UiFactory.Stretch(m_Amount.rectTransform, 6f);
-            m_Plus1 = MakeButton(m_BidArea, "Plus1", "+1", SitePalette.Surface, SitePalette.Text, step, StepperHeight, () => Step(1));
+            m_Plus1 = MakeButton(m_BidArea, "Plus1", "+1", false, step, StepperHeight, () => Step(1));
             Put(m_Plus1, shift + near, y, step, StepperHeight);
-            m_Plus5 = MakeButton(m_BidArea, "Plus5", "+5", SitePalette.Surface, SitePalette.Text, step, StepperHeight, () => Step(5));
+            m_Plus5 = MakeButton(m_BidArea, "Plus5", "+5", false, step, StepperHeight, () => Step(5));
             Put(m_Plus5, shift + far, y, step, StepperHeight);
-            m_MaxButton = MakeButton(m_BidArea, "Max", Loc.Get("auction.max"), SitePalette.Surface, SitePalette.Text, maxWidth, StepperHeight, () =>
+            m_MaxButton = MakeButton(m_BidArea, "Max", Loc.Get("auction.max"), false, maxWidth, StepperHeight, () =>
             {
                 m_Value = m_MaxBid;
                 RefreshAmount();
@@ -465,9 +579,9 @@ namespace DeckParty.UI
             Put(m_MaxButton, shift + far + step * 0.5f + gap + maxWidth * 0.5f, y, maxWidth, StepperHeight);
 
             float actionY = y - StepperHeight - 18f;
-            m_PassButton = MakeButton(m_BidArea, "Pass", Loc.Get("auction.pass"), SitePalette.Surface, SitePalette.Text, 230f, ActionHeight, () => Submit(0));
+            m_PassButton = MakeButton(m_BidArea, "Pass", Loc.Get("auction.pass"), false, 230f, ActionHeight, () => Submit(0));
             Put(m_PassButton, -150f, actionY, 230f, ActionHeight);
-            m_BidButton = MakeButton(m_BidArea, "PlaceBid", Loc.Get("auction.place_bid_zero"), SitePalette.Go, Color.white, 330f, ActionHeight, () => Submit(m_Value));
+            m_BidButton = MakeButton(m_BidArea, "PlaceBid", Loc.Get("auction.place_bid_zero"), true, 330f, ActionHeight, () => Submit(m_Value));
             Put(m_BidButton, 140f, actionY, 330f, ActionHeight);
         }
 
@@ -477,12 +591,10 @@ namespace DeckParty.UI
             m_InfoTitle = UiFactory.Text("InfoTitle", m_InfoArea, 30f, SitePalette.Text, TextAlignmentOptions.Center, true);
             UiFactory.Place(m_InfoTitle.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -44f), Vector2.zero);
             m_InfoTitle.textWrappingMode = TextWrappingModes.Normal;
-            m_InfoTitle.gameObject.AddComponent<ReadableOnLight>();
             m_InfoBody = UiFactory.Text("InfoBody", m_InfoArea, 24f, SitePalette.Text, TextAlignmentOptions.Top);
             UiFactory.Place(m_InfoBody.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0f, ActionHeight + 14f), new Vector2(0f, -52f));
             m_InfoBody.textWrappingMode = TextWrappingModes.Normal;
-            m_InfoBody.gameObject.AddComponent<ReadableOnLight>();
-            m_InfoButton = MakeButton(m_InfoArea, "InfoButton", string.Empty, SitePalette.Go, Color.white, 330f, ActionHeight, () => m_OnInfoButton?.Invoke());
+            m_InfoButton = MakeButton(m_InfoArea, "InfoButton", string.Empty, true, 330f, ActionHeight, () => m_OnInfoButton?.Invoke());
             var rect = (RectTransform)m_InfoButton.transform;
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
             rect.pivot = new Vector2(0.5f, 0f);
@@ -545,30 +657,29 @@ namespace DeckParty.UI
             rect.anchoredPosition = new Vector2(centreX, top);
         }
 
-        /// <summary>A rounded button with a black border (the site's look) and a caption.</summary>
-        static Button MakeButton(Transform parent, string name, string caption, Color fillColour, Color textColour, float width, float height, Action onClick)
+        /// <summary>
+        /// A rounded button with a border and a caption. <paramref name="main"/>: Place Bid / Close / Ready (UI Skin > Hidden
+        /// auction pop-up > Main button), else the bid buttons' look. Paint() gives it its colours.
+        /// </summary>
+        Button MakeButton(Transform parent, string name, string caption, bool main, float width, float height, Action onClick)
         {
             var rect = UiFactory.Rect(name, parent);
             rect.sizeDelta = new Vector2(width, height);
-            var fill = UiFactory.Image("Fill", rect, fillColour, RuntimeSprites.Rounded, true);
+            var fill = UiFactory.Image("Fill", rect, Color.white, RuntimeSprites.Rounded, true);
             UiFactory.Stretch(fill.rectTransform);
             fill.raycastTarget = true;
             var border = UiFactory.Image("Border", rect, SitePalette.Outline, RuntimeSprites.RoundedFrame, true);
             border.pixelsPerUnitMultiplier = 1.8f;
             UiFactory.Stretch(border.rectTransform);
-            var label = UiFactory.Text("Label", rect, 26f, textColour, TextAlignmentOptions.Center, true);
+            var label = UiFactory.Text("Label", rect, 26f, main ? Color.white : SitePalette.Text, TextAlignmentOptions.Center, true);
             UiFactory.Stretch(label.rectTransform, 8f);
             label.text = caption;
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = fill;
             var colours = button.colors;
-            colours.normalColor = Color.white;
-            colours.highlightedColor = new Color(0.9f, 0.9f, 0.93f, 1f);
-            colours.pressedColor = new Color(0.75f, 0.75f, 0.8f, 1f);
-            colours.selectedColor = Color.white;
-            colours.disabledColor = new Color(0.8f, 0.8f, 0.84f, 0.45f);
             colours.fadeDuration = 0.08f;
             button.colors = colours;
+            m_ButtonParts.Add(new ButtonParts { Button = button, Fill = fill, Border = border, Label = label, Main = main });
             var navigation = button.navigation;
             navigation.mode = Navigation.Mode.None;
             button.navigation = navigation;

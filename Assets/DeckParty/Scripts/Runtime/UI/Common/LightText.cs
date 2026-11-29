@@ -27,7 +27,8 @@ namespace DeckParty.UI
         public static string AdaptOn(Transform on, string text) =>
             TryLightPanel(on, out var ink, out var dim) ? Adapt(text, ink, dim) : text;
 
-        static string Adapt(string text, Color ink, Color dim)
+        /// <summary><see cref="Adapt(string)"/> with the panel's own text colours for whites and greys (<paramref name="ink"/>, <paramref name="dim"/>).</summary>
+        public static string Adapt(string text, Color ink, Color dim)
         {
             if (string.IsNullOrEmpty(text) || text.IndexOf("<color=#", System.StringComparison.OrdinalIgnoreCase) < 0) return text;
             return s_ColorTag.Replace(text, match =>
