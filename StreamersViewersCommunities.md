@@ -928,6 +928,9 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 - **Random Mix:** sells Loyal Fan, Fish, 13 random regular viewers (at least 3 of them carrying Risk) and 3 random
   Trophy viewers, picked again every season. Until 18 November it was 12 regular viewers with no Risk rule.
 - **Open Lobby:** sells every buyable viewer.
+- **Custom Set** (7, added 29 November): sells the viewers the player picks in the Custom Set pop-up (any buyable viewers,
+  at least one Trophy viewer; Loyal Fan and Fish are always in). The last set used is saved between runs. In a lobby the
+  host picks it and the others see it. Like Open Lobby, it doesn't count toward progress. Rules: `Core/CustomSet.cs`.
 
 | Set | Viewers in the shop (plus Loyal Fan and Fish) | Trophy viewers |
 |---|---|---|

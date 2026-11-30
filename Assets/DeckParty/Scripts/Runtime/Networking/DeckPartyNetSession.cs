@@ -459,6 +459,8 @@ namespace DeckParty.Networking
         {
             if (!IsServer || Phase != MatchPhase.Lobby) return;
             settings.Nights = (byte)Mathf.Clamp(settings.Nights, 5, 40);
+            // The custom set always holds Loyal Fan, Fish and a Trophy viewer (2026-11-29), whatever the lobby sent.
+            if (settings.ScenarioId == ScenarioCatalog.CustomScenarioId) settings.CustomSet = GuestSetMask.Of(CustomSets.Sanitise(settings.CustomSet.ToList()));
             // Race was removed (2026-11-17): a lobby still set to it plays Take Turns.
             settings.Mode = MatchModes.Valid(settings.Mode);
             // Too many players for the mode: Free For All (a co-op lobby stays co-op and waits for a player to leave).
@@ -642,7 +644,8 @@ namespace DeckParty.Networking
                     if (!p.Connected) continue;
                     var streamer = StreamerCatalog.Resolve(p.Streamer, random, p.StreamerMask);
                     p.Streamer = (byte)streamer;
-                    m_Games[p.ClientId] = PartyEngine.CreateGame(settings.ScenarioId, seed, settings.Nights, streamer, trophiesToWin: MatchTrophiesToWin);
+                    m_Games[p.ClientId] = PartyEngine.CreateGame(settings.ScenarioId, seed, settings.Nights, streamer, trophiesToWin: MatchTrophiesToWin,
+                        customSet: settings.CustomViewers);
                     p.Rank = 0;
                     p.ReadyNextNight = false;
                     p.Member = 0;
@@ -698,7 +701,7 @@ namespace DeckParty.Networking
                 byte secondPick = count > 1 ? m_Players[members[1]].Streamer : (byte)StreamerType.None;
                 var streamer = ResolveDistinct(first.Streamer, first.StreamerMask, IsRealPick(secondPick) ? (StreamerType)secondPick : StreamerType.None, random);
                 var partner = count > 1 ? ResolveDistinct(secondPick, m_Players[members[1]].StreamerMask, streamer, random) : StreamerType.None;
-                var state = PartyEngine.CreateGame(settings.ScenarioId, seed, nights, streamer, mode, count, MatchTrophiesToWin, partner);
+                var state = PartyEngine.CreateGame(settings.ScenarioId, seed, nights, streamer, mode, count, MatchTrophiesToWin, partner, settings.CustomViewers);
                 for (int k = 0; k < members.Count; k++)
                 {
                     var p = m_Players[members[k]];

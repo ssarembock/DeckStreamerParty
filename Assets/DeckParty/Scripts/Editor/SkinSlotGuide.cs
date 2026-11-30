@@ -117,7 +117,7 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.IconStreamChat, Area.NotShown, "Stream Chat title (not used)", Kind.Icon,
                 "Nothing shows it at the moment: the Stream Chat window's title band now holds the Deplatform Risk pips (the Deplatform Risk icon entry)."),
             new Info(SkinSlot.IconCommunityBeats, Area.Stream, "Community Beats title", Kind.Icon,
-                "The 60 px icon at the top of the Community Beats panel beside the chat, on the left of the word \"Communities\" (CSV beats.communities_title; since 2026-11-26). Square art works best."),
+                "The 60 px icon at the top of the Community Beats panel beside the chat, on the left of the word \"Communities\" (CSV beats.communities_title; since 2026-11-26). Also the 40 px icon left of \"Communities\" in the Audience (A), above its community list (since 2026-11-29). Square art works best."),
             new Info(SkinSlot.IconAddViewer, Area.Stream, "Add Viewer button icon", Kind.Icon,
                 "The icon on the green Add Viewer button at the bottom of the Stream Chat window. The button is always green; only the icon comes from here."),
             new Info(SkinSlot.IconEndStream, Area.Stream, "End the Stream button icon", Kind.Icon,

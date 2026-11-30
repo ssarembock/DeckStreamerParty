@@ -35,4 +35,5 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   timer above Go Live, 4-character join codes, +X on Dancing Jen / Crypto Bro, removals, multiplayer independence,
   Server Down in the stream summary, watching a finished player shows their gate), `QuickFixGuide.md` (29 November: shop filter
   tray, the 16:9 design frame and the window-resize crash guard, How to Play Communities tab, Settings layout), `UIColour.md` (29 November: audit of
-  everything that doesn't follow the dark stream / shop Site Colours, grouped by UI Skin / card prefab / builder / code; the hidden auction pop-up now in UI Skin > Hidden auction pop-up)).
+  everything that doesn't follow the dark stream / shop Site Colours, grouped by UI Skin / card prefab / builder / code; the hidden auction pop-up now in UI Skin > Hidden auction pop-up), `CustomSets_Guide.md` (29 November: the character set screen's
+  viewer cards, the Custom Set pop-up and its UI Skin section, the lobby's custom set, Audience community names and title icon)).

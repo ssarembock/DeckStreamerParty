@@ -29,6 +29,11 @@ namespace DeckParty
         /// <see cref="OpponentStreamer"/> Player 2's. Not saved.
         /// </summary>
         public bool Couch;
+        /// <summary>
+        /// The custom set's viewers when <see cref="ScenarioId"/> is the custom set (2026-11-29). Null = the saved custom set
+        /// (<see cref="CustomSetStore"/>), so Play Again and a quick start in the Game scene use it too.
+        /// </summary>
+        public System.Collections.Generic.List<Core.GuestType> CustomSet;
     }
 
     /// <summary>Local (non-networked) scene transitions plus hand-off data between scenes.</summary>

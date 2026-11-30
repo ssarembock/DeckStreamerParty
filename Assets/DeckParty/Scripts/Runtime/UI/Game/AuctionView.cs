@@ -401,29 +401,9 @@ namespace DeckParty.UI
                 if (pair.Key != null) pair.Key.text = Ink(pair.Value);
         }
 
-        /// <summary>
-        /// The fill image stays white and the button's colour states carry the colours, so hover, pressed and can't-use show
-        /// exact colours on light and dark buttons alike (a tint can only darken).
-        /// </summary>
-        static void PaintButton(ButtonParts parts, AuctionButtonLook look, Color fill, Color border, Color text)
-        {
-            if (parts.Button == null) return;
-            parts.Fill.sprite = look.art != null ? look.art : RuntimeSprites.Rounded;
-            parts.Fill.type = Image.Type.Sliced;
-            parts.Fill.color = Color.white;
-            parts.Border.enabled = look.showBorder;
-            parts.Border.color = border;
-            parts.Label.color = text;
-            look.States(fill, out var hovered, out var down, out var disabled);
-            var colours = parts.Button.colors;
-            colours.normalColor = fill;
-            colours.selectedColor = fill;
-            colours.highlightedColor = hovered;
-            colours.pressedColor = down;
-            colours.disabledColor = disabled;
-            colours.colorMultiplier = 1f;
-            parts.Button.colors = colours;
-        }
+        /// <summary>The shared pop-up button colouring (<see cref="PopUpButton.Paint(Button, Image, Image, TMP_Text, PopUpButtonLook, Color, Color, Color)"/>).</summary>
+        static void PaintButton(ButtonParts parts, PopUpButtonLook look, Color fill, Color border, Color text) =>
+            PopUpButton.Paint(parts.Button, parts.Fill, parts.Border, parts.Label, look, fill, border, text);
 
         void OnDestroy() => UISkin.SkinChanged -= Paint;
 
@@ -663,29 +643,9 @@ namespace DeckParty.UI
         /// </summary>
         Button MakeButton(Transform parent, string name, string caption, bool main, float width, float height, Action onClick)
         {
-            var rect = UiFactory.Rect(name, parent);
-            rect.sizeDelta = new Vector2(width, height);
-            var fill = UiFactory.Image("Fill", rect, Color.white, RuntimeSprites.Rounded, true);
-            UiFactory.Stretch(fill.rectTransform);
-            fill.raycastTarget = true;
-            var border = UiFactory.Image("Border", rect, SitePalette.Outline, RuntimeSprites.RoundedFrame, true);
-            border.pixelsPerUnitMultiplier = 1.8f;
-            UiFactory.Stretch(border.rectTransform);
-            var label = UiFactory.Text("Label", rect, 26f, main ? Color.white : SitePalette.Text, TextAlignmentOptions.Center, true);
-            UiFactory.Stretch(label.rectTransform, 8f);
-            label.text = caption;
-            var button = rect.gameObject.AddComponent<Button>();
-            button.targetGraphic = fill;
-            var colours = button.colors;
-            colours.fadeDuration = 0.08f;
-            button.colors = colours;
-            m_ButtonParts.Add(new ButtonParts { Button = button, Fill = fill, Border = border, Label = label, Main = main });
-            var navigation = button.navigation;
-            navigation.mode = Navigation.Mode.None;
-            button.navigation = navigation;
-            button.onClick.AddListener(() => onClick?.Invoke());
-            rect.gameObject.AddComponent<ButtonFeedback>();
-            return button;
+            var made = PopUpButton.Create(parent, name, caption, width, height, onClick);
+            m_ButtonParts.Add(new ButtonParts { Button = made.Button, Fill = made.Fill, Border = made.Border, Label = made.Label, Main = main });
+            return made.Button;
         }
     }
 }

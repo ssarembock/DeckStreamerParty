@@ -58,6 +58,11 @@ namespace DeckParty.UI
         readonly List<string> m_RowPlatformIds = new List<string>();
         IOnlinePlatform m_AvatarPlatform;
         bool m_Applying;
+        /// <summary>The host's custom set (their saved one), sent with the match settings (2026-11-29).</summary>
+        List<GuestType> m_HostCustom;
+        /// <summary>After the Character Set selector's arrows: the host's Custom Set button, or the others' See the Set.</summary>
+        Button m_CustomButton;
+        TMP_Text m_CustomLabel;
         /// <summary>Where the builder put the Invite button (it moves left of Copy when both show).</summary>
         Vector2 m_InviteHome;
         bool m_InviteHomeKnown;
@@ -73,6 +78,7 @@ namespace DeckParty.UI
             startButton.onClick.AddListener(StartMatch);
             leaveButton.onClick.AddListener(Leave);
             scenarioSelector.Changed += _ => PushSettings();
+            EnsureCustomSetButton();
             modeSelector.Changed += _ => PushSettings();
             nightsSelector.Changed += _ => PushSettings();
             // Stream setups are no longer picked (2026-11-17): scenes built before still have the selector, hidden.
@@ -101,6 +107,7 @@ namespace DeckParty.UI
             m_Session.SettingsChanged += Refresh;
             m_Session.PhaseChanged += OnPhaseChanged;
             DeckPartyNetSession.Despawned += OnSessionDespawned;
+            m_HostCustom = CustomSetStore.Load();
             m_AvatarPlatform = OnlinePlatforms.Current;
             if (m_AvatarPlatform != null) m_AvatarPlatform.AvatarLoaded += OnAvatarLoaded;
             // A host's new lobby starts in the section picked on the multiplayer mode screen (Competitive or Co-Op).
@@ -187,6 +194,7 @@ namespace DeckParty.UI
             if (m_AvatarPlatform != null) m_AvatarPlatform.AvatarLoaded -= OnAvatarLoaded;
             m_AvatarPlatform = null;
             if (friendsPanel != null) friendsPanel.Close();
+            CustomSetView.Cancel();
         }
 
         // Starting a season loads the Game scene while the lobby is showing; the session outlives this screen.
@@ -308,6 +316,7 @@ namespace DeckParty.UI
             bool coop = category == OnlineCategory.Coop;
             bool freeForAllOnly = !coop && m_Session.ConnectedCount > MatchModes.TwoVsTwoPlayers;
             scenarioSelector.Interactable = isHost;
+            RefreshCustomSet(settings, isHost);
             // Co-Op Endless has one mode and its own number of streams: neither selector applies.
             modeSelector.gameObject.SetActive(!coop);
             modeSelector.Interactable = isHost && !freeForAllOnly;
@@ -317,6 +326,8 @@ namespace DeckParty.UI
 
             // One short line on the mode, plus a warning when the players don't fit it (the selectors say the rest).
             var summary = new StringBuilder(ModeSummary(settings.Mode));
+            string customLine = CustomSetLine(settings);
+            if (customLine != null) summary.Append('\n').Append(customLine);
             if (freeForAllOnly) summary.Append("\n<color=#FF9A3D>").Append(Loc.Get("lobby.ffa_only", "count", MatchModes.TwoVsTwoPlayers)).Append("</color>");
             else if (MatchModes.RequiredPlayers(settings.Mode) > 0 && m_Session.ConnectedCount != MatchModes.RequiredPlayers(settings.Mode))
                 summary.Append("\n<color=#FF9A3D>").Append(Loc.Get("lobby.mode_needs", "count", MatchModes.RequiredPlayers(settings.Mode))).Append("</color>");
@@ -390,6 +401,84 @@ namespace DeckParty.UI
                 Nights = (byte)s_NightOptions[Mathf.Clamp(nightsSelector.Index, 0, s_NightOptions.Length - 1)],
                 TurnSeconds = (ushort)SelectedTimer(),
                 ShopSeconds = (ushort)(shopTimerSelector != null ? ShopTimers.Presets[Mathf.Clamp(shopTimerSelector.Index, 0, ShopTimers.Presets.Length - 1)] : 0),
+                // The host's custom set travels with the settings (used when the Character Set is the custom set).
+                CustomSet = GuestSetMask.Of(m_HostCustom ?? CustomSetStore.Load()),
+            });
+        }
+
+        // ------------------------------------------------------------------ the custom set (2026-11-29)
+
+        /// <summary>
+        /// A button at the end of the Character Set selector's row, after its arrows (so the settings keep their height): the
+        /// host's Custom Set... (opens the Custom Set pop-up; using a set switches the lobby to it) or, while the lobby plays a
+        /// custom set, the other players' See the Set (read-only). Built at runtime from the selector's arrow (no Rebuild).
+        /// </summary>
+        void EnsureCustomSetButton()
+        {
+            if (m_CustomButton != null || scenarioSelector == null || scenarioSelector.nextButton == null) return;
+            var arrow = scenarioSelector.nextButton;
+            var copy = Instantiate(arrow.gameObject, arrow.transform.parent, false);
+            copy.name = "CustomSet";
+            copy.transform.SetSiblingIndex(arrow.transform.GetSiblingIndex() + 1);
+            foreach (var label in copy.GetComponentsInChildren<LocalizedLabel>(true)) DestroyImmediate(label);
+            foreach (var shortcut in copy.GetComponentsInChildren<PadShortcut>(true)) DestroyImmediate(shortcut);
+            m_CustomButton = copy.GetComponent<Button>();
+            m_CustomButton.onClick = new Button.ButtonClickedEvent();
+            m_CustomButton.onClick.AddListener(OnCustomSetClicked);
+            m_CustomButton.interactable = true;
+            if (!copy.TryGetComponent<LayoutElement>(out var element)) element = copy.AddComponent<LayoutElement>();
+            element.minWidth = 150f;
+            element.preferredWidth = 200f;
+            element.flexibleWidth = 0f;
+            m_CustomLabel = copy.GetComponentInChildren<TMP_Text>(true);
+            if (m_CustomLabel != null)
+            {
+                m_CustomLabel.enableAutoSizing = true;
+                m_CustomLabel.fontSizeMin = 13f;
+                m_CustomLabel.fontSizeMax = 22f;
+                m_CustomLabel.textWrappingMode = TextWrappingModes.NoWrap;
+            }
+            copy.SetActive(false);
+        }
+
+        /// <summary>The custom set button for this lobby: the host always has it, the others only while it's the custom set.</summary>
+        void RefreshCustomSet(MatchSettings settings, bool isHost)
+        {
+            if (m_CustomButton == null) return;
+            bool custom = settings.ScenarioId == ScenarioCatalog.CustomScenarioId;
+            m_CustomButton.gameObject.SetActive(isHost || custom);
+            if (m_CustomLabel != null) m_CustomLabel.text = Loc.Get(isHost ? (custom ? "lobby.custom_edit" : "lobby.custom_pick") : "lobby.custom_see");
+            // Someone looking at the host's set sees it change as the host edits it (and it closes if the host picks another set).
+            if (isHost) return;
+            if (custom) CustomSetView.RefreshView(settings.CustomViewers);
+            else CustomSetView.Cancel();
+        }
+
+        /// <summary>The summary's line on the custom set ("Custom set: 18 viewers, 2 Trophy viewers"), or null.</summary>
+        static string CustomSetLine(MatchSettings settings)
+        {
+            var viewers = settings.CustomViewers;
+            return viewers != null ? Loc.Get("lobby.custom_summary", "count", viewers.Count, "trophies", CustomSets.CountTrophies(viewers)) : null;
+        }
+
+        void OnCustomSetClicked()
+        {
+            if (m_Session == null) return;
+            if (!m_Session.IsServer)
+            {
+                var viewers = m_Session.Settings.CustomViewers;
+                if (viewers != null) CustomSetView.View(viewers);
+                return;
+            }
+            CustomSetView.Edit(m_HostCustom ?? CustomSetStore.Load(), set =>
+            {
+                if (m_Session == null || !m_Session.IsServer) return;
+                m_HostCustom = set;
+                // Using a custom set switches the lobby to it.
+                m_Applying = true;
+                scenarioSelector.SetIndex(IndexOfScenario(ScenarioCatalog.CustomScenarioId));
+                m_Applying = false;
+                PushSettings();
             });
         }
 

@@ -58,6 +58,7 @@ namespace DeckParty.EditorTools
             controller.singlePlayerModeScreen = modes;
             controller.multiplayerModeScreen = multiModes;
             controller.controllerScreen = controllerSettings;
+            controller.builtInCard = prefabs.ShopItem;
 
             EditorSceneManager.SaveScene(scene, DeckPartyPaths.MainMenuScene);
         }
@@ -318,6 +319,9 @@ namespace DeckParty.EditorTools
 
         // ------------------------------------------------------------------ single player
 
+        /// <summary>Width of the character set screen's Edit Set button (custom set only).</summary>
+        const float EditSetWidth = 220f;
+
         static SinglePlayerScreen BuildSinglePlayerScreen(Transform parent, UIPrefabs prefabs)
         {
             var screen = SceneCommon.Screen(parent, "SinglePlayerScreen");
@@ -340,10 +344,15 @@ namespace DeckParty.EditorTools
             description.rectTransform.TopBand(130, 70, 32, 32);
             var progress = EditorUI.Text(right.transform, "Progress", string.Empty, 23, UIPalette.TextDim, TextAlignmentOptions.MidlineLeft, false, false, false);
             progress.rectTransform.TopBand(204, 34, 32, 32);
+            // The set's viewers as the shop's cards in a scrolling grid (2026-11-29; SinglePlayerScreen sizes the cells from UI Skin >
+            // Custom set pop-up). The Custom Set adds Edit Set on the right of the header.
             var shopHeader = EditorUI.Text(right.transform, "ShopHeader", "-", 23, UIPalette.Text, TextAlignmentOptions.MidlineLeft, true, false, false);
-            shopHeader.rectTransform.TopBand(244, 34, 32, 32);
-            EditorUI.Scroll(right.transform, "Shop", out var shopList, 10, EditorUI.Pad(6)).GetComponent<RectTransform>()
-                .Box(Vector2.zero, Vector2.one, new Vector2(20, 18), new Vector2(-20, -284));
+            shopHeader.rectTransform.TopBand(244, 34, 32, 32 + EditSetWidth + 16);
+            var editSet = EditorUI.Button(right.transform, "EditSet", "single.edit_set", ButtonStyle.Normal, 24);
+            editSet.GetComponent<RectTransform>().Place(new Vector2(1, 1), new Vector2(-32, -238), new Vector2(EditSetWidth, 50), new Vector2(1, 1));
+            editSet.gameObject.SetActive(false);
+            var shopScroll = EditorUI.Scroll(right.transform, "Shop", out var shopList, 24, EditorUI.Pad(14), new Vector2(150, 204));
+            shopScroll.GetComponent<RectTransform>().Box(Vector2.zero, Vector2.one, new Vector2(20, 18), new Vector2(-20, -294));
 
             var back = SceneCommon.BackButton(screen);
 
@@ -362,6 +371,7 @@ namespace DeckParty.EditorTools
             view.shopHeader = shopHeader;
             view.shopList = shopList;
             view.guestRowPrefab = prefabs.GuestRow;
+            view.editSetButton = editSet;
             view.startButton = start;
             view.backButton = back;
             return view;

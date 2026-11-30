@@ -22,6 +22,10 @@ namespace DeckParty.UI
         [SerializeField] internal Button closeButton;
         [Tooltip("Optional: the communities in this Audience (how many different viewers each has and what that can score).")]
         [SerializeField] internal TMP_Text communitiesLabel;
+        [Tooltip("The Communities column's title, with the community icon on its left (UI Skin slot Community Beats icon, like the " +
+                 "stream's Community Beats title). Optional: scenes built before 2026-11-29 get the icon at runtime.")]
+        [SerializeField] internal TMP_Text communitiesTitle;
+        [SerializeField] internal Image communitiesIcon;
 
         const float CardScale = 0.62f;
         /// <summary>The owned cards' width (their height follows the shop card's proportions).</summary>
@@ -36,6 +40,7 @@ namespace DeckParty.UI
         void Awake()
         {
             closeButton.onClick.AddListener(Close);
+            EnsureCommunitiesIcon();
             root.SetActive(false);
         }
 
@@ -160,6 +165,46 @@ namespace DeckParty.UI
             return types;
         }
 
+        /// <summary>Size of the community icon left of the column's title, and the gap to the title.</summary>
+        const float TitleIconSize = 40f;
+        const float TitleIconGap = 12f;
+
+        /// <summary>
+        /// The community icon left of "Communities" (2026-11-29, like the stream's Community Beats title). The builder makes it;
+        /// a scene built before gets it here, from the UI Skin's Community Beats icon (none while that slot has no art).
+        /// </summary>
+        void EnsureCommunitiesIcon()
+        {
+            if (communitiesIcon != null) return;
+            if (communitiesTitle == null && root != null)
+                foreach (var text in root.GetComponentsInChildren<TMP_Text>(true))
+                    if (text.name == "CommunitiesTitle")
+                    {
+                        communitiesTitle = text;
+                        break;
+                    }
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            var art = skin != null ? skin.GetSprite(SkinSlot.IconCommunityBeats) : null;
+            if (communitiesTitle == null || art == null) return;
+
+            var title = communitiesTitle.rectTransform;
+            communitiesIcon = UiFactory.Image("CommunitiesIcon", title.parent, Color.white, art);
+            communitiesIcon.preserveAspect = true;
+            communitiesIcon.raycastTarget = false;
+            var icon = communitiesIcon.rectTransform;
+            icon.SetSiblingIndex(title.GetSiblingIndex());
+            icon.anchorMin = icon.anchorMax = title.anchorMin;
+            icon.pivot = new Vector2(0f, 0.5f);
+            float middle = (title.offsetMin.y + title.offsetMax.y) * 0.5f;
+            icon.sizeDelta = new Vector2(TitleIconSize, TitleIconSize);
+            icon.anchoredPosition = new Vector2(title.offsetMin.x, middle);
+            title.offsetMin = new Vector2(title.offsetMin.x + TitleIconSize + TitleIconGap, title.offsetMin.y);
+            var skinned = communitiesIcon.gameObject.AddComponent<SkinnedImage>();
+            skinned.tintPlaceholderOnly = true;
+            skinned.siteText = true;
+            skinned.Slot = SkinSlot.IconCommunityBeats;
+        }
+
         CommunityRow CommunityRowAt(int index)
         {
             while (m_CommunityRows.Count <= index)
@@ -190,6 +235,8 @@ namespace DeckParty.UI
                 count.gameObject.AddComponent<ReadableOnLight>();
 
                 var name = UiFactory.Text("Name", root, 24f, SiteColours.Get(SiteColourRole.Text, root), TextAlignmentOptions.MidlineLeft, true);
+                // The header font, in the names' own case (2026-11-29: "Core Fanbase", not "CORE FANBASE").
+                name.fontStyle = FontStyles.Bold;
                 name.raycastTarget = false;
                 name.enableAutoSizing = true;
                 name.fontSizeMin = 16f;

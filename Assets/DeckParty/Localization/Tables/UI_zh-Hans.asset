@@ -3255,6 +3255,93 @@ MonoBehaviour:
     m_Localized: "\u5F53\u524D\u9635\u5BB9\u4E2D\u6CA1\u6709\u5C5E\u4E8E\u5B83\u7684\u89C2\u4F17\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 10539801868066816
+    m_Localized: "{count} \u4F4D\u89C2\u4F17"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592768
+    m_Localized: "\u81EA\u5B9A\u4E49\u89D2\u8272\u7EC4 - \u4E0D\u8BB0\u5F55\u8FDB\u5EA6\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592769
+    m_Localized: "\u7F16\u8F91\u89D2\u8272\u7EC4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592770
+    m_Localized: "\u81EA\u5B9A\u4E49\u89D2\u8272\u7EC4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592771
+    m_Localized: "\u623F\u4E3B\u7684\u81EA\u5B9A\u4E49\u89D2\u8272\u7EC4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592772
+    m_Localized: "\u70B9\u51FB\u5361\u724C\u5373\u53EF\u52A0\u5165\u6216\u79FB\u51FA\u3002\u94C1\u7C89\u548C\u5C0F\u9C7C\u59CB\u7EC8\u5728\u5185\uFF0C\u4E14\u81F3\u5C11\u9700\u8981
+      {count} \u4F4D\u5956\u676F\u89C2\u4F17\u624D\u80FD\u83B7\u80DC\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592773
+    m_Localized: "\u672C\u5927\u5385\u5546\u5E97\u91CC\u7684\u89C2\u4F17\u3002\u53EA\u6709\u623F\u4E3B\u53EF\u4EE5\u4FEE\u6539\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592774
+    m_Localized: "\u89C2\u4F17"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592775
+    m_Localized: "{icon:plays} \u5956\u676F\u89C2\u4F17"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592776
+    m_Localized: "\u5DF2\u9009 {picked}/{total}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592777
+    m_Localized: "\u5546\u5E97\u91CC\u6709 {count} \u4F4D\u89C2\u4F17 \xB7 {trophies}
+      \u4F4D\u5956\u676F\u89C2\u4F17"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592778
+    m_Localized: "\u81F3\u5C11\u9009\u62E9 {count} \u4F4D\u5956\u676F\u89C2\u4F17\u624D\u80FD\u4F7F\u7528\u8FD9\u4E2A\u89D2\u8272\u7EC4\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592779
+    m_Localized: "\u94C1\u7C89\u548C\u5C0F\u9C7C\u5728\u6BCF\u4E2A\u89D2\u8272\u7EC4\u91CC\u90FD\u6709\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592780
+    m_Localized: "\u56FA\u5B9A\u5728\u5185"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592781
+    m_Localized: "\u6E05\u7A7A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592782
+    m_Localized: "\u5168\u9009"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592783
+    m_Localized: "\u4F7F\u7528\u8FD9\u4E2A\u89D2\u8272\u7EC4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592784
+    m_Localized: "\u81EA\u5B9A\u4E49\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592785
+    m_Localized: "\u7F16\u8F91\u89D2\u8272\u7EC4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592786
+    m_Localized: "\u67E5\u770B\u89D2\u8272\u7EC4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592787
+    m_Localized: "\u81EA\u5B9A\u4E49\u89D2\u8272\u7EC4\uFF1A{count} \u4F4D\u89C2\u4F17\uFF0C{trophies}
+      \u4F4D\u5956\u676F\u89C2\u4F17"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

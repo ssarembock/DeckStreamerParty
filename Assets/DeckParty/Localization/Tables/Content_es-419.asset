@@ -267,17 +267,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590601601024
-    m_Localized: Brecha generacional
+    m_Localized: Elenco personalizado
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904192
-    m_Localized: OK boomer
+    m_Localized: Elige tus propios espectadores
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904193
-    m_Localized: '{icon:Boomer} Boomer paga en {icon:cash}, {icon:Millennial} Millennial
-      en {icon:subs} y {icon:Zoomer} Zoomer tira los dados. Maestro de la moneda
-      y Director de PR sacan provecho de cada espectador riesgoso del chat.'
+    m_Localized: "Los espectadores que elijas, m\xE1s Fans incondicionales y Pececitos.
+      La mezcla que quieras, con al menos un espectador Trofeo para poder ganar.
+      No cuenta para el progreso."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904194

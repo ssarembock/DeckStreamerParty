@@ -183,7 +183,9 @@ namespace DeckParty.UI
                 int streams = mode == GameMode.Endless ? GameRules.EndlessStartingStreams
                     : couchMatch ? GameRules.CompetitiveStreams : GameRules.DefaultNights;
                 int goal = couchMatch ? GameRules.CompetitiveTrophiesToWin : GameRules.DiamondsToWin;
-                state = PartyEngine.CreateGame(scenarioId, seed, streams, streamer, mode, trophiesToWin: goal);
+                // The custom set: the viewers picked on the character set screen (or, for Play Again and a quick start, the saved set).
+                var custom = scenarioId == ScenarioCatalog.CustomScenarioId ? launch?.CustomSet ?? CustomSetStore.Load() : null;
+                state = PartyEngine.CreateGame(scenarioId, seed, streams, streamer, mode, trophiesToWin: goal, customSet: custom);
                 log.Add(mode == GameMode.Endless
                     ? Loc.Get("game.endless_welcome", ("set", $"<b>{ContentText.ScenarioName(scenarioId)}</b>"), ("nights", state.TotalNights),
                         ("cost", GameRules.EndlessFirstTrophyCost))

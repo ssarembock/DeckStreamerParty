@@ -3299,6 +3299,97 @@ MonoBehaviour:
     m_Localized: "Ning\xFAn espectador del elenco actual pertenece a ella."
     m_Metadata:
       m_Items: []
+  - m_Id: 10539801868066816
+    m_Localized: '{count} {count:plural:espectador|espectadores}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592768
+    m_Localized: 'Tu propio elenco: no se registra el progreso.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592769
+    m_Localized: Editar elenco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592770
+    m_Localized: Elenco personalizado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592771
+    m_Localized: "El elenco del anfitri\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592772
+    m_Localized: "Haz clic en una carta para meterla en tu elenco o sacarla. Los
+      Fans incondicionales y los Pececitos siempre est\xE1n, y necesitas al menos
+      {count} {count:plural:espectador Trofeo|espectadores Trofeo} para poder ganar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592773
+    m_Localized: "Los espectadores de la tienda de este lobby. Solo el anfitri\xF3n
+      puede cambiarlos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592774
+    m_Localized: Espectadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592775
+    m_Localized: Espectadores Trofeo {icon:plays}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592776
+    m_Localized: '{picked} de {total} elegidos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592777
+    m_Localized: "{count} {count:plural:espectador|espectadores} en la tienda \xB7
+      {trophies} {trophies:plural:Trofeo|Trofeos}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592778
+    m_Localized: Elige al menos {count} {count:plural:espectador Trofeo|espectadores
+      Trofeo} para usar este elenco.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592779
+    m_Localized: "Los Fans incondicionales y los Pececitos est\xE1n en todos los
+      elencos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592780
+    m_Localized: Siempre incluido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592781
+    m_Localized: Vaciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592782
+    m_Localized: Todos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592783
+    m_Localized: Usar este elenco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592784
+    m_Localized: "Personalizar\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592785
+    m_Localized: Editar elenco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592786
+    m_Localized: Ver elenco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592787
+    m_Localized: 'Elenco personalizado: {count} {count:plural:espectador|espectadores},
+      {trophies} {trophies:plural:Trofeo|Trofeos}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

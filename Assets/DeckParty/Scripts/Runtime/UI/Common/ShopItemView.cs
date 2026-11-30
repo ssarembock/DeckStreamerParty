@@ -324,6 +324,43 @@ namespace DeckParty.UI
         }
 
         /// <summary>
+        /// Shows a viewer card as it is in the catalogue (2026-11-29): the character set screen's set and the Custom Set
+        /// pop-up. The card's face with no price, pile or copies left; the hover pop-up says what it does and scores.
+        /// </summary>
+        public void BindCatalogue(GuestType type, bool clickable)
+        {
+            Hook();
+            InCollection = true;
+            Instance = null;
+            Type = type;
+            var info = GuestCatalog.Get(type);
+            var look = ShopLook.Current;
+            ApplyShape(look);
+            ShowFace(type, info, 0, 0, look);
+            ShowPurchaseParts(false);
+            if (m_Feedback != null) m_Feedback.hoverScale = 1f;
+            if (leftLabel != null) leftLabel.gameObject.SetActive(false);
+            if (button != null) button.interactable = clickable;
+            SetUnavailable(false, look);
+            if (tooltip != null) tooltip.Provider = () => GuestVisuals.Tooltip(type, catalogue: true);
+        }
+
+        /// <summary>
+        /// Fades the whole card with <paramref name="tint"/> (the Custom Set pop-up's cards that aren't picked), whatever UI
+        /// Skin > Shop's can't-buy look is.
+        /// </summary>
+        public void SetDimmed(bool dimmed, Color tint)
+        {
+            if (dim != null) dim.enabled = false;
+            if (m_GreyOut == null)
+            {
+                if (!dimmed) return;
+                m_GreyOut = CardGreyOut.On(gameObject, priceLabel, leftLabel, soldOutLabel, soldOutBadge, dim);
+            }
+            m_GreyOut.Set(dimmed, tint);
+        }
+
+        /// <summary>
         /// Shows or hides the parts that only make sense in the shop: the price, the pile of card backs and the sold-out
         /// stamp (the copies-left number is handled by the binding itself).
         /// </summary>

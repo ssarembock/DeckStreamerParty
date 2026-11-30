@@ -266,9 +266,10 @@ namespace DeckParty
         /// it scores and how many are left; in chat what it scores now and this stream's modifiers.
         /// </summary>
         /// <param name="shopState">In the shop: the player whose shop it is, for their owned and copies-left numbers.</param>
+        /// <param name="catalogue">Outside a season (the character set screen, the Custom Set pop-up): adds how it scores.</param>
         /// <param name="shopMember">Teams: which player of the team is shopping (copy limits are per player).</param>
         public static string Tooltip(GuestType type, GuestInstance instance = null, PlayerState state = null, PlayerState shopState = null,
-            int shopMember = 0)
+            int shopMember = 0, bool catalogue = false)
         {
             var info = GuestCatalog.Get(type);
             var tip = TipText.Titled(DisplayName(type), info.Purchasable ? GameIcons.Amount(ResourceIcon.Cash, info.Cost) : null);
@@ -292,6 +293,10 @@ namespace DeckParty
                 int inChat = instance != null && state != null && state.House.Contains(instance.Id) ? PartyEngine.CopiesInChat(state, type) : 0;
                 tip.Section().Line(TipText.Small(GroupSteps(type, inChat)));
             }
+
+            // Outside a season (2026-11-29): just how it scores, as in the shop.
+            if (catalogue && shopState == null && info.Purchasable)
+                tip.Section().Line(TipText.Faint(Loc.Get("card.when_scored")) + "  " + ScoringIcons(info, 0));
 
             // In the shop: how it scores (the three resource icons), how many you own and how many are left (the tile's "x3").
             if (shopState != null && info.Purchasable)

@@ -267,17 +267,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590601601024
-    m_Localized: "Conflito de gera\xE7\xF5es"
+    m_Localized: Elenco personalizado
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904192
-    m_Localized: OK boomer
+    m_Localized: "Escolha seus pr\xF3prios espectadores"
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904193
-    m_Localized: '{icon:Boomer} Boomer paga em {icon:cash}, {icon:Millennial} Millennial
-      em {icon:subs} e {icon:Zoomer} Zoomer joga os dados. Mestre da grana e Diretor
-      de PR lucram com cada espectador arriscado no chat.'
+    m_Localized: "Os espectadores que voc\xEA escolher, mais F\xE3s de carteirinha
+      e Peixinhos. A mistura que quiser, com pelo menos um espectador Trof\xE9u pra
+      poder ganhar. N\xE3o conta pro progresso."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904194

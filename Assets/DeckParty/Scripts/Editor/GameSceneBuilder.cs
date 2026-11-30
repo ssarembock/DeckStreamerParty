@@ -1599,8 +1599,12 @@ namespace DeckParty.EditorTools
             // The communities in this Audience, in a column on the right (hover an icon for its rule).
             var columnLine = EditorUI.Line(panel, "CommunitiesLine", SitePalette.Divider);
             columnLine.rectTransform.Box(new Vector2(1, 0), new Vector2(1, 1), new Vector2(-(communitiesWidth + 40), 112), new Vector2(-(communitiesWidth + 40) + VDivider, -(AudienceHeaderBottom + 16)));
+            // The title with the community icon on its left (2026-11-29), the UI Skin's Community Beats icon as on the stream.
+            const float titleIcon = 40f, titleGap = 12f;
+            var communitiesIcon = EditorUI.Icon(panel, "CommunitiesIcon", EditorUI.Audience, SitePalette.Text, SkinSlot.IconCommunityBeats, titleIcon);
+            communitiesIcon.rectTransform.Box(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-(communitiesWidth + 20), -(AudienceHeaderBottom + 54)), new Vector2(-(communitiesWidth + 20) + titleIcon, -(AudienceHeaderBottom + 14)));
             var communitiesTitle = EditorUI.Readable(EditorUI.Text(panel, "CommunitiesTitle", "audience.communities_title", 26, SitePalette.Text, TextAlignmentOptions.MidlineLeft, true, true, false));
-            communitiesTitle.rectTransform.Box(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-(communitiesWidth + 20), -(AudienceHeaderBottom + 54)), new Vector2(-30, -(AudienceHeaderBottom + 14)));
+            communitiesTitle.rectTransform.Box(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-(communitiesWidth + 20) + titleIcon + titleGap, -(AudienceHeaderBottom + 54)), new Vector2(-30, -(AudienceHeaderBottom + 14)));
             var communitiesScroll = EditorUI.Scroll(panel, "Communities", out var communitiesContent, 6, EditorUI.Pad(4));
             communitiesScroll.GetComponent<RectTransform>().Box(new Vector2(1, 0), new Vector2(1, 1), new Vector2(-(communitiesWidth + 20), 112), new Vector2(-30, -(AudienceHeaderBottom + 62)));
             LightScrollbar(communitiesScroll);
@@ -1613,6 +1617,8 @@ namespace DeckParty.EditorTools
 
             var view = host.gameObject.AddComponent<RolodexView>();
             view.communitiesLabel = communities;
+            view.communitiesTitle = communitiesTitle;
+            view.communitiesIcon = communitiesIcon;
             view.root = root;
             view.titleLabel = title;
             view.summaryLabel = summary;

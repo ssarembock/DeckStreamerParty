@@ -144,6 +144,17 @@ namespace DeckParty
             return Mathf.Clamp01(0.5f - (Mathf.Min(a, b) - 4.5f));
         }));
 
+        static Sprite s_Tick;
+
+        /// <summary>A bold tick (the Custom Set pop-up's "picked" badge while the UI Skin has no picture for it).</summary>
+        public static Sprite Tick => s_Tick != null ? s_Tick : (s_Tick = Build("dp_tick", 64, Vector4.zero, (x, y) =>
+        {
+            var p = new Vector2(x, y) * 32f;
+            float a = Segment(p, new Vector2(-15, 1), new Vector2(-5, -10));
+            float b = Segment(p, new Vector2(-5, -10), new Vector2(16, 12));
+            return Mathf.Clamp01(0.5f - (Mathf.Min(a, b) - 4.5f));
+        }));
+
         /// <summary>Signed distance to a simple polygon (any winding, convex or not), in the polygon's units.</summary>
         static float SdPolygon(Vector2 p, Vector2[] v)
         {

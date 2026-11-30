@@ -48,11 +48,11 @@ namespace DeckParty.EditorTools
             Field(look, "timerColour", "Time left", "The seconds left, top right.");
 
             EditorGUILayout.Space(4);
-            DrawAuctionButton(look.FindPropertyRelative("buttons"), "Bid buttons (-5, -1, +1, +5, Max, Pass)",
-                "Unticked: the panel's soft fill, border and text colours.");
+            DrawPopUpButton(look.FindPropertyRelative("buttons"), "Bid buttons (-5, -1, +1, +5, Max, Pass)",
+                "Unticked: the panel's soft fill, border and text colours.", "Max at your limit, -1 at 0");
             EditorGUILayout.Space(4);
-            DrawAuctionButton(look.FindPropertyRelative("mainButton"), "Main button (Place Bid, Close, Ready)",
-                "Unticked: green with white text and the panel's border colour.");
+            DrawPopUpButton(look.FindPropertyRelative("mainButton"), "Main button (Place Bid, Close, Ready)",
+                "Unticked: green with white text and the panel's border colour.", "if it can't be pressed");
 
             if (EditorGUI.EndChangeCheck())
             {
@@ -73,7 +73,9 @@ namespace DeckParty.EditorTools
             }
         }
 
-        static void DrawAuctionButton(SerializedProperty button, string title, string defaults)
+        /// <summary>One <see cref="PopUpButtonLook"/> (the auction and Custom Set pop-ups).</summary>
+        /// <param name="whenDisabled">When the button can't be used, for the opacity's tooltip.</param>
+        static void DrawPopUpButton(SerializedProperty button, string title, string defaults, string whenDisabled)
         {
             if (button == null) return;
             EditorGUILayout.LabelField(new GUIContent(title, defaults), EditorStyles.boldLabel);
@@ -84,7 +86,7 @@ namespace DeckParty.EditorTools
             Field(button, "text", "Caption", "Tick for the caption's own colour.");
             Field(button, "hover", "Hover", "Tick for the colour while the pointer is over it (unticked: a little darker, or lighter on a dark button).");
             Field(button, "pressed", "Pressed", "Tick for the colour while it's pressed (unticked: darker, or lighter on a dark button).");
-            Field(button, "disabledOpacity", "Can't use: opacity", "How see-through the button is while it can't be used (Max at your limit, -1 at 0).");
+            Field(button, "disabledOpacity", "Can't use: opacity", "How see-through the button is while it can't be used (" + whenDisabled + ").");
         }
     }
 }

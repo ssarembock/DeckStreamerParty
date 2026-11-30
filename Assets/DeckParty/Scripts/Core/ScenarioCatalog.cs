@@ -13,9 +13,11 @@ namespace DeckParty.Core
         public readonly GuestType[] FixedShop;
         public readonly bool IsRandom;
         public readonly bool IsSandbox;
+        /// <summary>The custom set (2026-11-29): the viewers the player picks (see <see cref="CustomSets"/>).</summary>
+        public readonly bool IsCustom;
 
         public ScenarioDefinition(int id, string name, string tagline, string description, string venueId,
-            GuestType[] shop, bool isRandom = false, bool isSandbox = false)
+            GuestType[] shop, bool isRandom = false, bool isSandbox = false, bool isCustom = false)
         {
             Id = id;
             Name = name;
@@ -25,17 +27,20 @@ namespace DeckParty.Core
             FixedShop = shop ?? new GuestType[0];
             IsRandom = isRandom;
             IsSandbox = isSandbox;
+            IsCustom = isCustom;
         }
 
         /// <summary>Preset character sets count toward the completion goal.</summary>
-        public bool IsPreset => !IsRandom && !IsSandbox;
+        public bool IsPreset => !IsRandom && !IsSandbox && !IsCustom;
     }
 
     public static class ScenarioCatalog
     {
         public const int RandomScenarioId = 5;
         public const int SandboxScenarioId = 6;
-        /// <summary>Preset character sets (ids 0-4; 5 and 6 are Random Mix and Open Lobby).</summary>
+        /// <summary>The custom set (2026-11-29), listed last: the shop is the viewers the player picked.</summary>
+        public const int CustomScenarioId = 7;
+        /// <summary>Preset character sets (ids 0-4; 5, 6 and 7 are Random Mix, Open Lobby and the custom set).</summary>
         public const int PresetCount = 5;
 
         /// <summary>Random Mix: regular viewers drawn (13 since 2026-11-18, it was 12), at least <see cref="RandomRiskyGuests"/> of them carrying Risk.</summary>
@@ -127,6 +132,11 @@ namespace DeckParty.Core
             new ScenarioDefinition(SandboxScenarioId, "Open Lobby", "Everyone's invited (sandbox)",
                 "Every recruitable guest is in the shop. Great for experimenting; does not count toward progress.",
                 "irl_beach", null, isSandbox: true),
+            // 2026-11-29: the player's own set (picked in the Custom Set pop-up, saved between runs). Like Open Lobby, it doesn't
+            // count toward progress.
+            new ScenarioDefinition(CustomScenarioId, "Custom Set", "Pick your own viewers",
+                "The viewers you choose, plus Loyal Fans and Fish. Any mix you like, with at least one Trophy viewer to win with. Does not count toward progress.",
+                "studio_stage", null, isCustom: true),
         };
 
         /// <summary>
@@ -147,13 +157,19 @@ namespace DeckParty.Core
         }
 
         /// <summary>Builds the shop for a character set. Random shops are derived from the game seed.</summary>
-        public static List<GuestType> BuildShop(int scenarioId, uint seed)
+        /// <param name="customSet">The custom set's viewers (only read for <see cref="CustomScenarioId"/>; made playable by
+        /// <see cref="CustomSets.Sanitise"/>, so a missing or broken list still gives a shop that can be won).</param>
+        public static List<GuestType> BuildShop(int scenarioId, uint seed, IEnumerable<GuestType> customSet = null)
         {
             var scenario = Get(scenarioId);
             var shop = new List<GuestType>();
 
             // Only the current roster: put-aside viewers and the Bot token never reach a shop.
-            if (scenario.IsSandbox)
+            if (scenario.IsCustom)
+            {
+                shop.AddRange(CustomSets.Sanitise(customSet));
+            }
+            else if (scenario.IsSandbox)
             {
                 foreach (var info in GuestCatalog.Roster)
                     if (info.Purchasable) shop.Add(info.Type);

@@ -90,6 +90,12 @@ namespace DeckParty.UI
             if (IsOpen) s_Active.Close(false);
         }
 
+        /// <summary>
+        /// The dialog's own object in the overlay canvas (null when the scene has none): pop-ups built at runtime go just under it,
+        /// so a dialog opened from them shows on top, and so do the hover pop-ups after it.
+        /// </summary>
+        public static Transform Host => s_Active != null ? s_Active.transform : null;
+
         void Open(string title, string message, Action onConfirm, string confirm, string cancel, Action onCancel)
         {
             HideChoices();

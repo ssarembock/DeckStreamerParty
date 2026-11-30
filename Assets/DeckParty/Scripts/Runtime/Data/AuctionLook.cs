@@ -53,10 +53,10 @@ namespace DeckParty
         // ------------------------------------------------------------------ buttons
 
         [Tooltip("The -5 / -1 / +1 / +5 / Max and Pass buttons. Tick for their own colour (unticked: the panel's soft fill).")]
-        public AuctionButtonLook buttons = new AuctionButtonLook(SitePalette.SurfaceAlt, SitePalette.Text);
+        public PopUpButtonLook buttons = new PopUpButtonLook(SitePalette.SurfaceAlt, SitePalette.Text);
         [Tooltip("Place Bid, and the button under the result (Close) or the couch hand-over (Ready). Green with white text " +
                  "unless ticked.")]
-        public AuctionButtonLook mainButton = new AuctionButtonLook(SitePalette.Go, Color.white);
+        public PopUpButtonLook mainButton = new PopUpButtonLook(SitePalette.Go, Color.white);
 
         /// <summary>The UI Skin's look, or null without a Game Database.</summary>
         public static AuctionLook Current
@@ -101,9 +101,12 @@ namespace DeckParty
         }
     }
 
-    /// <summary>One kind of button on the auction card (see <see cref="AuctionLook"/>).</summary>
+    /// <summary>
+    /// One kind of button on a pop-up the UI Skin colours: the hidden auction card (<see cref="AuctionLook"/>) and the Custom
+    /// Set pop-up (<see cref="CustomSetLook"/>). Unticked colours come from the look that holds it.
+    /// </summary>
     [Serializable]
-    public sealed class AuctionButtonLook
+    public sealed class PopUpButtonLook
     {
         [Tooltip("Tick for the button's own inside colour.")]
         public OptionalColour fill = new OptionalColour(Color.white);
@@ -120,12 +123,12 @@ namespace DeckParty
         public OptionalColour hover = new OptionalColour(new Color(0.9f, 0.9f, 0.93f));
         [Tooltip("Tick for the colour while the button is pressed (unticked: darker, or lighter on a dark button).")]
         public OptionalColour pressed = new OptionalColour(new Color(0.76f, 0.76f, 0.83f));
-        [Tooltip("How see-through the button is while it can't be used (Max at your limit, -1 at 0).")]
+        [Tooltip("How see-through the button is while it can't be used.")]
         [Range(0f, 1f)] public float disabledOpacity = 0.45f;
 
-        public AuctionButtonLook() { }
+        public PopUpButtonLook() { }
 
-        public AuctionButtonLook(Color fill, Color text)
+        public PopUpButtonLook(Color fill, Color text)
         {
             this.fill = new OptionalColour(fill);
             this.text = new OptionalColour(text);

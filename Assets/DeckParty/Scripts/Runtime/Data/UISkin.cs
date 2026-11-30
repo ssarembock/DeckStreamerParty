@@ -204,6 +204,11 @@ namespace DeckParty
                  "buttons. Unticked colours follow a Site Colours panel (Pop-ups by default).")]
         public AuctionLook auction = new AuctionLook();
 
+        [Tooltip("The Custom Set pop-up (2026-11-29): where a player picks the viewers of their own character set (the pop-up, " +
+                 "its texts, the picked / not picked cards and the buttons), and the card size on the character set screen. " +
+                 "Unticked colours follow a Site Colours panel (Pop-ups by default).")]
+        public CustomSetLook customSet = new CustomSetLook();
+
         [NonSerialized] Dictionary<SkinSlot, SkinEntry> m_Lookup;
         [NonSerialized] Dictionary<string, TextColourEntry> m_TextLookup;
 
@@ -268,6 +273,7 @@ namespace DeckParty
             shop.EnsureAll();
             if (sidePanel == null) sidePanel = new SidePanelLook();
             if (auction == null) auction = new AuctionLook();
+            if (customSet == null) customSet = new CustomSetLook();
             m_Lookup = null;
             m_TextLookup = null;
         }

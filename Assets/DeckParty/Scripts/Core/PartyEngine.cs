@@ -26,9 +26,10 @@ namespace DeckParty.Core
         /// <param name="members">1, or 2 for a team (2v2, co-op): each member gets the starting Audience and their own Sub Cap.</param>
         /// <param name="trophiesToWin">Trophies in one scored stream that win: 4 in single player, 3 in competitive multiplayer.</param>
         /// <param name="partnerStreamer">Teams: member 1's own streamer (member 0 plays <paramref name="streamer"/>). Never the same one.</param>
+        /// <param name="customSet">The custom set's viewers (only read for <see cref="ScenarioCatalog.CustomScenarioId"/>).</param>
         public static PlayerState CreateGame(int scenarioId, uint seed, int nights = GameRules.DefaultNights, StreamerType streamer = StreamerType.None,
             GameMode mode = GameMode.Classic, int members = 1, int trophiesToWin = GameRules.DiamondsToWin,
-            StreamerType partnerStreamer = StreamerType.None)
+            StreamerType partnerStreamer = StreamerType.None, IEnumerable<GuestType> customSet = null)
         {
             if (!StreamerCatalog.IsValid(streamer)) streamer = StreamerType.None;
             if (!StreamerCatalog.IsValid(partnerStreamer) || partnerStreamer == streamer) partnerStreamer = StreamerType.None;
@@ -48,7 +49,7 @@ namespace DeckParty.Core
                 TrophiesToWin = Math.Max(1, trophiesToWin),
                 PartnerStreamer = members > 1 ? partnerStreamer : StreamerType.None,
             };
-            s.Shop.AddRange(ScenarioCatalog.BuildShop(scenarioId, seed));
+            s.Shop.AddRange(ScenarioCatalog.BuildShop(scenarioId, seed, customSet));
 
             for (int member = 0; member < members; member++)
                 foreach (var (type, count) in s_StartingAudience)

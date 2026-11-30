@@ -109,5 +109,19 @@ namespace DeckParty.UI
         {
             if (Item != null) Item.SetUnavailable(unavailable);
         }
+
+        /// <summary>
+        /// A viewer card from the catalogue, not one someone owns (2026-11-29: the character set screen and the Custom Set
+        /// pop-up): the card's face, its hover pop-up, no price or pile.
+        /// </summary>
+        public void ShowType(GuestType type, bool clickable)
+        {
+            if (Item == null) return;
+            GuestId = -1;
+            gameObject.SetActive(true);
+            Item.BindCatalogue(type, clickable);
+            if (m_Tilt != null) m_Tilt.Refresh();
+            ApplyLook();
+        }
     }
 }

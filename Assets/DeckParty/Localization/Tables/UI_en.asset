@@ -3263,6 +3263,95 @@ MonoBehaviour:
     m_Localized: No viewer in the current roster belongs to it.
     m_Metadata:
       m_Items: []
+  - m_Id: 10539801868066816
+    m_Localized: '{count} {count:plural:viewer|viewers}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592768
+    m_Localized: Your own set - progress isn't recorded.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592769
+    m_Localized: Edit Set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592770
+    m_Localized: Custom Set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592771
+    m_Localized: The Host's Custom Set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592772
+    m_Localized: Click a card to put it in your set or take it out. Loyal Fans and
+      Fish are always in, and you need at least {count} {count:plural:Trophy viewer|Trophy
+      viewers} to win with.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592773
+    m_Localized: The viewers in this lobby's shop. Only the host can change them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592774
+    m_Localized: Viewers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592775
+    m_Localized: '{icon:plays} Trophy viewers'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592776
+    m_Localized: '{picked} of {total} picked'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592777
+    m_Localized: "{count} {count:plural:viewer|viewers} in the shop \xB7 {trophies}
+      {trophies:plural:Trophy viewer|Trophy viewers}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592778
+    m_Localized: Pick at least {count} {count:plural:Trophy viewer|Trophy viewers}
+      to use this set.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592779
+    m_Localized: Loyal Fans and Fish are in every set.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592780
+    m_Localized: Always in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592781
+    m_Localized: Clear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592782
+    m_Localized: Everyone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592783
+    m_Localized: Use This Set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592784
+    m_Localized: "Custom Set\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592785
+    m_Localized: Edit Set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592786
+    m_Localized: See the Set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10539801922592787
+    m_Localized: 'Custom set: {count} {count:plural:viewer|viewers}, {trophies} {trophies:plural:Trophy
+      viewer|Trophy viewers}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

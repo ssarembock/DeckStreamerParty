@@ -2281,3 +2281,91 @@ MonoBehaviour:
         use: 0
         colour: {r: 0.32941177, g: 0.710902, b: 0.475451, a: 1}
       disabledOpacity: 0.45
+  customSet:
+    coloursFrom: 8
+    backdrop: {r: 0, g: 0, b: 0, a: 0.6}
+    size: {x: 1640, y: 960}
+    panelFill:
+      use: 0
+      colour: {r: 1, g: 1, b: 1, a: 1}
+    panelArt: {fileID: 0}
+    panelBorder: 1
+    panelBorderColour:
+      use: 0
+      colour: {r: 0, g: 0, b: 0, a: 1}
+    dividerColour:
+      use: 0
+      colour: {r: 0.8901961, g: 0.8901961, b: 0.9098039, a: 1}
+    titleColour:
+      use: 0
+      colour: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+    sectionColour:
+      use: 0
+      colour: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+    textColour:
+      use: 0
+      colour: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+    secondaryTextColour:
+      use: 0
+      colour: {r: 0.3254902, g: 0.3254902, b: 0.37254903, a: 1}
+    warningColour: {r: 0.8980392, g: 0.28235295, b: 0.3019608, a: 1}
+    cardWidth: 150
+    cardSpacing: 24
+    selectedOutline:
+      use: 0
+      colour: {r: 0.11764706, g: 0.61960787, b: 0.30980393, a: 1}
+    selectedOutlineWidth: 6
+    checkIcon: {fileID: 0}
+    checkBadge:
+      use: 0
+      colour: {r: 0.11764706, g: 0.61960787, b: 0.30980393, a: 1}
+    checkSize: 42
+    unpickedTint:
+      use: 0
+      colour: {r: 0.5, g: 0.5, b: 0.55, a: 0.55}
+    lockedTagFill:
+      use: 0
+      colour: {r: 0.9372549, g: 0.9372549, b: 0.94509804, a: 1}
+    lockedTagText:
+      use: 0
+      colour: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+    buttons:
+      fill:
+        use: 0
+        colour: {r: 0.9372549, g: 0.9372549, b: 0.94509804, a: 1}
+      border:
+        use: 0
+        colour: {r: 0, g: 0, b: 0, a: 1}
+      showBorder: 1
+      text:
+        use: 0
+        colour: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+      art: {fileID: 0}
+      hover:
+        use: 0
+        colour: {r: 0.8435294, g: 0.8435294, b: 0.8789412, a: 1}
+      pressed:
+        use: 0
+        colour: {r: 0.7123137, g: 0.7123137, b: 0.7863216, a: 1}
+      disabledOpacity: 0.45
+    mainButton:
+      fill:
+        use: 0
+        colour: {r: 0.11764706, g: 0.61960787, b: 0.30980393, a: 1}
+      border:
+        use: 0
+        colour: {r: 0, g: 0, b: 0, a: 1}
+      showBorder: 1
+      text:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      art: {fileID: 0}
+      hover:
+        use: 0
+        colour: {r: 0.22352941, g: 0.66525495, b: 0.39262745, a: 1}
+      pressed:
+        use: 0
+        colour: {r: 0.32941177, g: 0.710902, b: 0.475451, a: 1}
+      disabledOpacity: 0.45
+    previewCardWidth: 150
+    previewSpacing: 24

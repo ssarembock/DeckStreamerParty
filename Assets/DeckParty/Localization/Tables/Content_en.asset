@@ -261,17 +261,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590601601024
-    m_Localized: Generation Gap
+    m_Localized: Custom Set
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904192
-    m_Localized: OK boomer
+    m_Localized: Pick your own viewers
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904193
-    m_Localized: '{icon:Boomer} Boomer pays in {icon:cash}, {icon:Millennial} Millennial
-      in {icon:subs} and {icon:Zoomer} Zoomer rolls the dice. The Master of Currency
-      and the Executive PR cash in on every risky viewer in chat.'
+    m_Localized: The viewers you choose, plus Loyal Fans and Fish. Any mix you like,
+      with at least one Trophy viewer to win with. Does not count toward progress.
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904194

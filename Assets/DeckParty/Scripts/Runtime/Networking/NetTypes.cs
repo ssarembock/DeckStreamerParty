@@ -308,6 +308,11 @@ namespace DeckParty.Networking
         public ushort TurnSeconds;
         /// <summary>The shop timer: seconds for one visit to the shop (Take Turns and Free For All; 0 = no timer).</summary>
         public ushort ShopSeconds;
+        /// <summary>
+        /// The custom set's viewers (2026-11-29), used when <see cref="ScenarioId"/> is <see cref="ScenarioCatalog.CustomScenarioId"/>:
+        /// the host's own saved set, sent to everyone so the lobby can show it.
+        /// </summary>
+        public GuestSetMask CustomSet;
 
         public static MatchSettings Default => new MatchSettings
         {
@@ -324,14 +329,22 @@ namespace DeckParty.Networking
             serializer.SerializeValue(ref Mode);
             serializer.SerializeValue(ref TurnSeconds);
             serializer.SerializeValue(ref ShopSeconds);
+            serializer.SerializeValue(ref CustomSet.W0);
+            serializer.SerializeValue(ref CustomSet.W1);
+            serializer.SerializeValue(ref CustomSet.W2);
+            serializer.SerializeValue(ref CustomSet.W3);
         }
 
-        public bool Equals(MatchSettings other) => ScenarioId == other.ScenarioId && Nights == other.Nights && Mode == other.Mode && TurnSeconds == other.TurnSeconds && ShopSeconds == other.ShopSeconds;
+        public bool Equals(MatchSettings other) => ScenarioId == other.ScenarioId && Nights == other.Nights && Mode == other.Mode && TurnSeconds == other.TurnSeconds && ShopSeconds == other.ShopSeconds
+            && CustomSet.Equals(other.CustomSet);
         public override bool Equals(object obj) => obj is MatchSettings other && Equals(other);
-        public override int GetHashCode() => (ScenarioId * 397) ^ (Nights * 31) ^ (int)Mode ^ (TurnSeconds << 8) ^ (ShopSeconds << 20);
+        public override int GetHashCode() => (ScenarioId * 397) ^ (Nights * 31) ^ (int)Mode ^ (TurnSeconds << 8) ^ (ShopSeconds << 20) ^ CustomSet.GetHashCode();
 
         /// <summary>Whether the stream and shop timers apply in this mode (not in Race, where everyone plays at their own pace).</summary>
         public bool TimersApply => Mode == MatchMode.Turns || Mode == MatchMode.SyncNights || MatchModes.IsTeam(Mode);
+
+        /// <summary>The custom set's viewers when this lobby plays it (made playable), else null.</summary>
+        public System.Collections.Generic.List<GuestType> CustomViewers => ScenarioId == ScenarioCatalog.CustomScenarioId ? CustomSets.Sanitise(CustomSet.ToList()) : null;
     }
 
     /// <summary>A lobby member plus a live summary of their season (what opponents see).</summary>

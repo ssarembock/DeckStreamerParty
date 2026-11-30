@@ -20,6 +20,9 @@ namespace DeckParty.UI
         [SerializeField] internal MultiplayerModeScreen multiplayerModeScreen;
         [Tooltip("Settings > Controller: the gamepad mapping (scenes from before 2026-11-17 have none).")]
         [SerializeField] internal ControllerSettingsScreen controllerScreen;
+        [Tooltip("The built-in shop card (set by the builder): the character set screen and the Custom Set pop-up show viewers as it " +
+                 "when UI Skin > Shop has no card prefab of yours. Scenes built before 2026-11-29 have none (they show rows then).")]
+        [SerializeField] internal ShopItemView builtInCard;
 
         UIScreen m_Current;
 
@@ -28,6 +31,8 @@ namespace DeckParty.UI
             // Every menu screen lays out in the 16:9 design frame (2026-11-29; scenes built before get it here).
             if (mainScreen != null && mainScreen.transform.parent is RectTransform screens && !screens.TryGetComponent<DesignFrame>(out _))
                 DesignFrame.Ensure(screens, DesignFrame.Fit.Frame, DesignFrame.Fit.Frame);
+            // The viewer cards outside the game (character sets, the Custom Set pop-up) use the shop's card, like in the game.
+            if (builtInCard != null) OwnedCards.BuiltInPrefab = builtInCard;
             mainScreen.Init(this);
             singlePlayerScreen.Init(this);
             multiplayerScreen.Init(this);
@@ -76,6 +81,8 @@ namespace DeckParty.UI
 
             if (InputHelper.MenuPressed(HotKey.Escape) && !InputHelper.IsTyping && !ModalDialog.IsOpen)
             {
+                // The Custom Set pop-up closes first (without using the set).
+                if (CustomSetView.Cancel()) return;
                 if (m_Current == settingsScreen || m_Current == howToPlayScreen) ShowMain();
                 else if (m_Current == controllerScreen) ShowSettings();
                 else if (m_Current == singlePlayerScreen) BackFromCharacterSets();
