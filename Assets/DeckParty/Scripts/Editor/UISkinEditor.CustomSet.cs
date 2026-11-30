@@ -44,7 +44,7 @@ namespace DeckParty.EditorTools
             EditorGUILayout.LabelField("Texts", EditorStyles.boldLabel);
             Field(look, "titleColour", "Title", "Tick for the title's own colour (\"Custom set\").");
             Field(look, "sectionColour", "Headings", "Tick for the section headings (\"Viewers\", \"Trophy viewers\").");
-            Field(look, "textColour", "Main text", "Tick for the count at the bottom (\"18 viewers, 2 Trophy viewers\").");
+            Field(look, "textColour", "Main text", "Tick for the counts at the bottom (the viewers and Trophy icons with their numbers).");
             Field(look, "secondaryTextColour", "Small text", "Tick for the line under the title and the counts beside the headings.");
             Field(look, "warningColour", "Warning", "The warning when no Trophy viewer is picked yet.");
 
@@ -62,11 +62,13 @@ namespace DeckParty.EditorTools
             Field(look, "lockedTagText", "\"Always in\" text", "Tick for the tag's text colour.");
 
             EditorGUILayout.Space(4);
-            DrawPopUpButton(look.FindPropertyRelative("buttons"), "Buttons (Clear, Everyone, Cancel)",
+            DrawPopUpButton(look.FindPropertyRelative("buttons"), "Buttons (Clear All, Select All, Cancel)",
                 "Unticked: the panel's soft fill, border and text colours.", "if it can't be pressed");
             EditorGUILayout.Space(4);
-            DrawPopUpButton(look.FindPropertyRelative("mainButton"), "Main button (Use This Set, Close)",
-                "Unticked: green with white text and the panel's border colour.", "no Trophy viewer picked yet");
+            DrawPopUpButton(look.FindPropertyRelative("mainButton"), "Confirm button (the tick: use the set, or close)",
+                "Unticked: green, the panel's border colour, and white for the built-in tick.", "no Trophy viewer picked yet");
+            Field(look, "confirmIcon", "Tick picture", "Optional picture on the confirm button (empty = the UI Skin's Tick icon, or a built-in tick). Shown in its own colours.");
+            Field(look, "confirmIconSize", "Tick size", "The tick's height on the confirm button.");
 
             EditorGUILayout.Space(4);
             EditorGUILayout.LabelField("Character set screen", EditorStyles.boldLabel);

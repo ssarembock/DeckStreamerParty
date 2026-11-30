@@ -76,10 +76,16 @@ namespace DeckParty
 
         // ------------------------------------------------------------------ buttons
 
-        [Tooltip("Clear, Everyone and Cancel. Tick for their own colours (unticked: the panel's soft fill, border and text).")]
+        [Tooltip("Clear All, Select All and Cancel. Tick for their own colours (unticked: the panel's soft fill, border and text).")]
         public PopUpButtonLook buttons = new PopUpButtonLook(SitePalette.SurfaceAlt, SitePalette.Text);
-        [Tooltip("Use This Set (and Close when looking at the host's set). Green with white text unless ticked.")]
+        [Tooltip("The confirm button (a tick: use the set, or close when looking at the host's set). Green unless ticked; its " +
+                 "Caption colour tints the built-in tick.")]
         public PopUpButtonLook mainButton = new PopUpButtonLook(SitePalette.Go, Color.white);
+        [Tooltip("Optional picture on the main button (it shows a tick, no words). Empty = the UI Skin's Tick icon (Approve, " +
+                 "Confirm, Ready), or a built-in tick. Shown in its own colours.")]
+        public Sprite confirmIcon;
+        [Tooltip("The tick's height on the main button.")]
+        [Range(20f, 80f)] public float confirmIconSize = 44f;
 
         // ------------------------------------------------------------------ the character set screen
 

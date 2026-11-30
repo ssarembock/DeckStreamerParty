@@ -172,6 +172,9 @@ namespace DeckParty
         /// <summary>The Audience button's icon (UI Skin: Icon Audience) as an inline tag.</summary>
         public static string AudienceTag => Tag(AudienceId, SlotTint(SkinSlot.IconAudience, SitePalette.Text));
 
+        /// <summary>The Audience icon as an inline tag, its placeholder in <paramref name="placeholderTint"/> (a panel's text colour; your art keeps its own colours).</summary>
+        public static string AudienceTagIn(Color placeholderTint) => Tag(AudienceId, SlotTint(SkinSlot.IconAudience, placeholderTint));
+
         /// <summary>The streamer active's icon (UI Skin: Icon Action) as an inline tag.</summary>
         public static string ActiveTag => Tag(ActiveId, SlotTint(SkinSlot.IconAction, UIPalette.Pink));
 

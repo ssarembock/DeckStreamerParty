@@ -2367,5 +2367,7 @@ MonoBehaviour:
         use: 0
         colour: {r: 0.32941177, g: 0.710902, b: 0.475451, a: 1}
       disabledOpacity: 0.45
+    confirmIcon: {fileID: 0}
+    confirmIconSize: 44
     previewCardWidth: 150
     previewSpacing: 24

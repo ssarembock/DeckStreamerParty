@@ -134,7 +134,7 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.IconAction, Area.Stream, "Action button icon", Kind.Icon,
                 "The small action button on chat avatars whose action is ready, and the icon beside the streamer's portrait on the streamer active button in the shop."),
             new Info(SkinSlot.IconCheck, Area.Stream, "Tick icon (Approve, Confirm, Ready)", Kind.Icon,
-                "Approve on the waiting-viewer panel, Confirm on the targeting bar, the ready tick in player rows, the tick on an armed streamer power, and the cleared tick on character sets."),
+                "Approve on the waiting-viewer panel, Confirm on the targeting bar, the ready tick in player rows, the tick on an armed streamer power, and the cleared tick on character sets. Also the confirm button of the Custom Set pop-up (unless UI Skin > Custom set pop-up > Tick picture is set; since 2026-11-30)."),
             new Info(SkinSlot.IconClose, Area.Stream, "Cross icon (Deny, Cancel, Sold out)", Kind.Icon,
                 "Deny on the waiting-viewer panel, Cancel on the targeting bar, and the red cross over sold-out shop tiles."),
 

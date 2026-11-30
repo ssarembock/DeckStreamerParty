@@ -27,9 +27,12 @@ namespace DeckParty.Core
         /// <param name="trophiesToWin">Trophies in one scored stream that win: 4 in single player, 3 in competitive multiplayer.</param>
         /// <param name="partnerStreamer">Teams: member 1's own streamer (member 0 plays <paramref name="streamer"/>). Never the same one.</param>
         /// <param name="customSet">The custom set's viewers (only read for <see cref="ScenarioCatalog.CustomScenarioId"/>).</param>
+        /// <param name="shopSeed">The shop's seed when it isn't <paramref name="seed"/> (0 = <paramref name="seed"/>): in a match every player
+        /// has their own <paramref name="seed"/> (their queue, their draws) and the match seed builds the one shared shop (a Random
+        /// Mix shop depends on it).</param>
         public static PlayerState CreateGame(int scenarioId, uint seed, int nights = GameRules.DefaultNights, StreamerType streamer = StreamerType.None,
             GameMode mode = GameMode.Classic, int members = 1, int trophiesToWin = GameRules.DiamondsToWin,
-            StreamerType partnerStreamer = StreamerType.None, IEnumerable<GuestType> customSet = null)
+            StreamerType partnerStreamer = StreamerType.None, IEnumerable<GuestType> customSet = null, uint shopSeed = 0)
         {
             if (!StreamerCatalog.IsValid(streamer)) streamer = StreamerType.None;
             if (!StreamerCatalog.IsValid(partnerStreamer) || partnerStreamer == streamer) partnerStreamer = StreamerType.None;
@@ -49,7 +52,7 @@ namespace DeckParty.Core
                 TrophiesToWin = Math.Max(1, trophiesToWin),
                 PartnerStreamer = members > 1 ? partnerStreamer : StreamerType.None,
             };
-            s.Shop.AddRange(ScenarioCatalog.BuildShop(scenarioId, seed, customSet));
+            s.Shop.AddRange(ScenarioCatalog.BuildShop(scenarioId, shopSeed != 0 ? shopSeed : seed, customSet));
 
             for (int member = 0; member < members; member++)
                 foreach (var (type, count) in s_StartingAudience)

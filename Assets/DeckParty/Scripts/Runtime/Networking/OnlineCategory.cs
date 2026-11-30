@@ -16,7 +16,7 @@ namespace DeckParty.Networking
         /// <summary>The section a mode belongs to.</summary>
         public static int Of(MatchMode mode) => mode == MatchMode.CoopEndless ? Coop : Competitive;
 
-        /// <summary>The mode a new lobby of this section starts with.</summary>
-        public static MatchMode DefaultMode(int category) => category == Coop ? MatchMode.CoopEndless : MatchMode.Turns;
+        /// <summary>The mode a new lobby of this section starts with: Free For All for Competitive (2026-11-30; it was Take Turns), the co-op run for Co-Op.</summary>
+        public static MatchMode DefaultMode(int category) => category == Coop ? MatchMode.CoopEndless : MatchMode.SyncNights;
     }
 }

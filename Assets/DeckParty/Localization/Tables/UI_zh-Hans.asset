@@ -2784,7 +2784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6046009991454762
-    m_Localized: "\u5728\u7EBF\u4E0E\u4ED6\u4EBA\u5BF9\u6218\uFF1A\u8F6E\u6D41\u3001\u5927\u4E71\u6597\u6216
+    m_Localized: "\u5728\u7EBF\u4E0E\u4ED6\u4EBA\u5BF9\u6218\uFF1A\u5927\u4E71\u6597\u3001\u8F6E\u6D41\u6216
       2v2\u3002"
     m_Metadata:
       m_Items: []
@@ -3276,8 +3276,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592772
-    m_Localized: "\u70B9\u51FB\u5361\u724C\u5373\u53EF\u52A0\u5165\u6216\u79FB\u51FA\u3002\u94C1\u7C89\u548C\u5C0F\u9C7C\u59CB\u7EC8\u5728\u5185\uFF0C\u4E14\u81F3\u5C11\u9700\u8981
-      {count} \u4F4D\u5956\u676F\u89C2\u4F17\u624D\u80FD\u83B7\u80DC\u3002"
+    m_Localized: "\u6DFB\u52A0\u6216\u79FB\u9664\u89C2\u4F17"
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592773
@@ -3314,7 +3313,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592781
-    m_Localized: "\u6E05\u7A7A"
+    m_Localized: "\u5168\u90E8\u6E05\u7A7A"
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592782
@@ -3340,6 +3339,26 @@ MonoBehaviour:
   - m_Id: 10539801922592787
     m_Localized: "\u81EA\u5B9A\u4E49\u89D2\u8272\u7EC4\uFF1A{count} \u4F4D\u89C2\u4F17\uFF0C{trophies}
       \u4F4D\u5956\u676F\u89C2\u4F17"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390130085888
+    m_Localized: "\u7B49\u5F85\u5176\u4ED6\u73A9\u5BB6"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194752
+    m_Localized: "\u4F60\u7684\u8D5B\u5B63\u7ED3\u675F\u4E86\u3002\u6240\u6709\u73A9\u5BB6\u5B8C\u6210\u6700\u540E\u4E00\u573A\u76F4\u64AD\u540E\u516C\u5E03\u7ED3\u679C\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194753
+    m_Localized: "\u5DF2\u5B8C\u6210"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194754
+    m_Localized: "\u4ECD\u5728\u8FDB\u884C \xB7 \u7B2C {night} \u573A\u76F4\u64AD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194755
+    m_Localized: "\u70B9\u51FB\u201C\u7EE7\u7EED\u89C2\u770B\u201D\u53EF\u5173\u95ED\u6B64\u7A97\u53E3\uFF0C\u516C\u5E03\u7ED3\u679C\u65F6\u4F1A\u518D\u6B21\u6253\u5F00\u3002"
     m_Metadata:
       m_Items: []
   references:

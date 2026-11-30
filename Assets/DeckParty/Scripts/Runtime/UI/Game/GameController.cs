@@ -347,6 +347,7 @@ namespace DeckParty.UI
             planning.AddShopViewerClicked += OpenShopViewerChoice;
 
             raidBlame.GuestChosen += id => Submit(GameCommand.Blame(id));
+            raidBlame.MemberName = TeamMemberName;
             targetingBanner.CancelClicked += () => CancelTargeting(true);
             targetingBanner.ConfirmClicked += ConfirmTargets;
 
@@ -869,7 +870,8 @@ namespace DeckParty.UI
             else if (matchOver)
                 gameOver.ShowMultiplayer(m_Net, State, true, null, null, LeaveGame, Loc.Get("over.leave"), Loc.Get("over.waiting_host"));
             else
-                gameOver.ShowMultiplayer(m_Net, State, false, KeepWatching, Loc.Get("over.keep_watching"), LeaveGame, Loc.Get("over.leave"), Loc.Get("over.scoreboard_live"));
+                // Your season is over but not the match: a waiting screen (no result until everyone has finished, 2026-11-30).
+                gameOver.ShowMultiplayer(m_Net, State, false, KeepWatching, Loc.Get("over.keep_watching"), LeaveGame, Loc.Get("over.leave"), Loc.Get("over.waiting_hint"));
         }
 
         void KeepWatching()

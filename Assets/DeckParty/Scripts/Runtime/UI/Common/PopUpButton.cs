@@ -17,10 +17,15 @@ namespace DeckParty.UI
         public Image Fill { get; private set; }
         public Image Border { get; private set; }
         public TMP_Text Label { get; private set; }
+        /// <summary>The icon in place of the caption (<see cref="SetIcon"/>); null until one is set.</summary>
+        public Image Icon { get; private set; }
 
         public RectTransform Rect => (RectTransform)transform;
 
-        public static PopUpButton Create(Transform parent, string name, string caption, float width, float height, Action onClick, float fontSize = 26f)
+        /// <param name="capitals">The caption in capitals (the header font's title style, as on the auction card); false keeps the
+        /// caption's own case ("Clear All").</param>
+        public static PopUpButton Create(Transform parent, string name, string caption, float width, float height, Action onClick, float fontSize = 26f,
+            bool capitals = true)
         {
             var rect = UiFactory.Rect(name, parent);
             rect.sizeDelta = new Vector2(width, height);
@@ -31,6 +36,7 @@ namespace DeckParty.UI
             border.pixelsPerUnitMultiplier = 1.8f;
             UiFactory.Stretch(border.rectTransform);
             var label = UiFactory.Text("Label", rect, fontSize, SitePalette.Text, TextAlignmentOptions.Center, true);
+            if (!capitals) label.fontStyle = FontStyles.Bold;
             UiFactory.Stretch(label.rectTransform, 8f);
             label.text = caption;
 
@@ -56,6 +62,36 @@ namespace DeckParty.UI
         public void SetCaption(string text)
         {
             if (Label != null) Label.text = text;
+        }
+
+        /// <summary>
+        /// Shows <paramref name="sprite"/> in the middle instead of the caption (null = the caption again). <paramref name="size"/> is
+        /// the icon's height (it keeps its proportions).
+        /// </summary>
+        public void SetIcon(Sprite sprite, Color colour, float size)
+        {
+            if (sprite == null)
+            {
+                if (Icon != null) Icon.gameObject.SetActive(false);
+                if (Label != null) Label.gameObject.SetActive(true);
+                return;
+            }
+            if (Icon == null)
+            {
+                Icon = UiFactory.Image("Icon", transform, Color.white, sprite);
+                Icon.preserveAspect = true;
+                Icon.raycastTarget = false;
+                var rect = Icon.rectTransform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.anchoredPosition = Vector2.zero;
+            }
+            Icon.gameObject.SetActive(true);
+            Icon.sprite = sprite;
+            Icon.color = colour;
+            float width = sprite.rect.height > 0f ? size * sprite.rect.width / sprite.rect.height : size;
+            Icon.rectTransform.sizeDelta = new Vector2(width, size);
+            if (Label != null) Label.gameObject.SetActive(false);
         }
 
         /// <summary>Colours this button: <paramref name="fill"/> inside, <paramref name="border"/> round it, <paramref name="text"/> for the caption.</summary>

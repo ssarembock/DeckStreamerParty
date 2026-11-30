@@ -2784,7 +2784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6046009991454762
-    m_Localized: 'Play online against others: Take Turns, Free For All or 2v2.'
+    m_Localized: 'Play online against others: Free For All, Take Turns or 2v2.'
     m_Metadata:
       m_Items: []
   - m_Id: 6046009991454763
@@ -3284,9 +3284,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592772
-    m_Localized: Click a card to put it in your set or take it out. Loyal Fans and
-      Fish are always in, and you need at least {count} {count:plural:Trophy viewer|Trophy
-      viewers} to win with.
+    m_Localized: Add or Remove Viewers
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592773
@@ -3324,11 +3322,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592781
-    m_Localized: Clear
+    m_Localized: Clear All
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592782
-    m_Localized: Everyone
+    m_Localized: Select All
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592783
@@ -3350,6 +3348,27 @@ MonoBehaviour:
   - m_Id: 10539801922592787
     m_Localized: 'Custom set: {count} {count:plural:viewer|viewers}, {trophies} {trophies:plural:Trophy
       viewer|Trophy viewers}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390130085888
+    m_Localized: WAITING FOR THE OTHER PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194752
+    m_Localized: Your season is over. The results show once every player has finished
+      their final stream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194753
+    m_Localized: Finished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194754
+    m_Localized: "Still playing \xB7 stream {night}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194755
+    m_Localized: Keep Watching closes this; it opens again with the results.
     m_Metadata:
       m_Items: []
   references:

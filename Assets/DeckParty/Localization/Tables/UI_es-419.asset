@@ -2817,7 +2817,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6046009991454762
-    m_Localized: "Juega en l\xEDnea contra otros: por turnos, todos contra todos
+    m_Localized: "Juega en l\xEDnea contra otros: todos contra todos, por turnos
       o 2 vs 2."
     m_Metadata:
       m_Items: []
@@ -3320,9 +3320,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592772
-    m_Localized: "Haz clic en una carta para meterla en tu elenco o sacarla. Los
-      Fans incondicionales y los Pececitos siempre est\xE1n, y necesitas al menos
-      {count} {count:plural:espectador Trofeo|espectadores Trofeo} para poder ganar."
+    m_Localized: Agrega o quita espectadores
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592773
@@ -3362,11 +3360,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592781
-    m_Localized: Vaciar
+    m_Localized: Quitar todos
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592782
-    m_Localized: Todos
+    m_Localized: Elegir todos
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592783
@@ -3388,6 +3386,27 @@ MonoBehaviour:
   - m_Id: 10539801922592787
     m_Localized: 'Elenco personalizado: {count} {count:plural:espectador|espectadores},
       {trophies} {trophies:plural:Trofeo|Trofeos}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390130085888
+    m_Localized: "ESPERANDO A LOS DEM\xC1S JUGADORES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194752
+    m_Localized: "Tu temporada termin\xF3. Los resultados aparecen cuando todos los
+      jugadores terminen su \xFAltimo stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194753
+    m_Localized: "Termin\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194754
+    m_Localized: "Sigue jugando \xB7 stream {night}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194755
+    m_Localized: Seguir mirando cierra esto, se abre de nuevo con los resultados.
     m_Metadata:
       m_Items: []
   references:

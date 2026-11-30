@@ -9,8 +9,8 @@ namespace DeckParty.UI
 {
     /// <summary>
     /// Modal grid for choosing a viewer who isn't in chat (Shoutout, Grumpy Cat, Distracted Boyfriend...), or one of your
-    /// cards (Remove a Viewer), or a viewer to add to the shop (Endless). Identical viewers are grouped ("x2") unless grouping
-    /// is turned off. Since 2026-11-27 they show as the shop's cards with no price or pile, tilting in 3D under the pointer
+    /// cards (Remove a Viewer), or a viewer to add to the shop (Endless). Every copy is its own card, identical ones too
+    /// (2026-11-30: they used to be grouped as one card with "x2"). Since 2026-11-27 they show as the shop's cards with no price or pile, tilting in 3D under the pointer
     /// (<see cref="OwnedCards"/>).
     /// </summary>
     public sealed class GuestPickerView : MonoBehaviour
@@ -61,7 +61,7 @@ namespace DeckParty.UI
 
         /// <summary>
         /// Opens the picker. <paramref name="onCancel"/> runs when the player backs out (Cancel button or Esc);
-        /// <paramref name="keepOrder"/> shows the guests in the given order (one card each) instead of grouped.
+        /// <paramref name="keepOrder"/> shows the guests in the given order instead of sorted (Trophy viewers first, then by name).
         /// </summary>
         public void Open(string title, string hint, PlayerState s, IReadOnlyList<int> ids, Action<int> onPick,
             Action onCancel = null, string cancelLabel = null, bool keepOrder = false)
@@ -73,36 +73,26 @@ namespace DeckParty.UI
             hintLabel.text = hint;
             if (m_CancelLabel != null) m_CancelLabel.text = string.IsNullOrEmpty(cancelLabel) ? Loc.Get("common.cancel_esc") : cancelLabel;
 
-            var groups = new List<(GuestInstance guest, int count)>();
+            // One card per copy, identical copies included (each is a viewer you own).
+            var guests = new List<GuestInstance>();
             foreach (var id in ids)
             {
                 var g = s.Find(id);
-                if (g == null) continue;
-                int found = -1;
-                for (int i = 0; !keepOrder && i < groups.Count; i++)
-                {
-                    var other = groups[i].guest;
-                    if (other.Type == g.Type && other.BonusCash == g.BonusCash && other.BonusInfluence == g.BonusInfluence && other.StrikeCount == g.StrikeCount && other.Temporary == g.Temporary)
-                    {
-                        found = i;
-                        break;
-                    }
-                }
-                if (found >= 0) groups[found] = (groups[found].guest, groups[found].count + 1);
-                else groups.Add((g, 1));
+                if (g != null) guests.Add(g);
             }
 
             if (!keepOrder)
             {
-                groups.Sort((a, b) =>
+                guests.Sort((a, b) =>
                 {
-                    if (a.guest.BaseInfo.IsDiamond != b.guest.BaseInfo.IsDiamond) return a.guest.BaseInfo.IsDiamond ? -1 : 1;
-                    return string.CompareOrdinal(a.guest.BaseInfo.Name, b.guest.BaseInfo.Name);
+                    if (a.BaseInfo.IsDiamond != b.BaseInfo.IsDiamond) return a.BaseInfo.IsDiamond ? -1 : 1;
+                    int byName = string.CompareOrdinal(a.BaseInfo.Name, b.BaseInfo.Name);
+                    return byName != 0 ? byName : a.Id.CompareTo(b.Id);
                 });
             }
 
-            if (OwnedCards.Available) FillOwned(s, groups);
-            else FillSmall(s, groups);
+            if (OwnedCards.Available) FillOwned(s, guests);
+            else FillSmall(s, guests);
 
             root.SetActive(true);
             root.transform.SetAsLastSibling();
@@ -110,12 +100,12 @@ namespace DeckParty.UI
         }
 
         /// <summary>The shop's cards (2026-11-27).</summary>
-        void FillOwned(PlayerState s, List<(GuestInstance guest, int count)> groups)
+        void FillOwned(PlayerState s, List<GuestInstance> guests)
         {
             foreach (var old in m_Cards) old.gameObject.SetActive(false);
             OwnedCards.DropStale(m_Owned);
             OwnedCards.FitGrid(grid, OwnedCardWidth);
-            for (int i = 0; i < groups.Count; i++)
+            for (int i = 0; i < guests.Count; i++)
             {
                 if (i >= m_Owned.Count)
                 {
@@ -127,17 +117,17 @@ namespace DeckParty.UI
                 }
                 var owned = m_Owned[i];
                 owned.transform.SetSiblingIndex(i);
-                owned.Show(groups[i].guest, s, false, true, groups[i].count);
+                owned.Show(guests[i], s, false, true);
                 owned.SetUnavailable(false);
             }
-            for (int i = groups.Count; i < m_Owned.Count; i++) m_Owned[i].gameObject.SetActive(false);
+            for (int i = guests.Count; i < m_Owned.Count; i++) m_Owned[i].gameObject.SetActive(false);
         }
 
         /// <summary>The older small cards (only while no shop card is known).</summary>
-        void FillSmall(PlayerState s, List<(GuestInstance guest, int count)> groups)
+        void FillSmall(PlayerState s, List<GuestInstance> guests)
         {
             GuestCardView.FitGrid(grid, CardScale);
-            for (int i = 0; i < groups.Count; i++)
+            for (int i = 0; i < guests.Count; i++)
             {
                 if (i >= m_Cards.Count)
                 {
@@ -148,13 +138,13 @@ namespace DeckParty.UI
                 }
                 var card = m_Cards[i];
                 card.gameObject.SetActive(true);
-                card.ShowGuest(groups[i].guest, s, false);
-                card.SetCount(groups[i].count);
+                card.ShowGuest(guests[i], s, false);
+                card.SetCount(1);
                 card.SetClickable(true);
                 card.SetHighlight(CardHighlight.None);
                 card.SetScale(CardScale);
             }
-            for (int i = groups.Count; i < m_Cards.Count; i++) m_Cards[i].gameObject.SetActive(false);
+            for (int i = guests.Count; i < m_Cards.Count; i++) m_Cards[i].gameObject.SetActive(false);
         }
 
         void Pick(GuestCardView card) => PickId(card.GuestId);

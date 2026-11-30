@@ -3239,6 +3239,26 @@ MonoBehaviour:
     m_Key: lobby.custom_summary
     m_Metadata:
       m_Items: []
+  - m_Id: 10779390130085888
+    m_Key: over.waiting_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194752
+    m_Key: over.waiting_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194753
+    m_Key: over.player_finished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194754
+    m_Key: over.player_playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194755
+    m_Key: over.waiting_hint
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -130,22 +130,27 @@ namespace DeckParty.UI
             }
             else
             {
-                bool won = local != null && local.Phase == GamePhase.Victory;
-                titleLabel.text = won ? Loc.Get("over.diamond_stream", "count", PartyEngine.TrophiesToWin(local)) : Loc.Get("over.your_season_over");
-                titleLabel.color = won ? UIPalette.Gold : UIPalette.TextDim;
-                subtitleLabel.text = Loc.Get("over.waiting_others");
+                // Your season is over but not everyone's (2026-11-30): no result yet. Several players can reach the goal in the
+                // same round (the best of them wins), so the winner is only announced once every player has finished their
+                // final stream; until then, just who has finished and who's still playing.
+                titleLabel.text = Loc.Get("over.waiting_title");
+                titleLabel.color = UIPalette.Teal;
+                subtitleLabel.text = Loc.Get("over.waiting_body");
             }
+            bool resultsPending = !matchOver && net.Settings.Mode != MatchMode.CoopEndless;
 
             statsLabel.text = local != null ? Stats(local) : string.Empty;
 
             rankingGroup.SetActive(true);
             var mode = net.Settings.Mode;
+            if (resultsPending) players.Sort((a, b) => a.Finished != b.Finished ? (a.Finished ? 1 : -1) : string.CompareOrdinal(a.DisplayName, b.DisplayName));
             for (int i = 0; i < players.Count; i++)
             {
                 if (i >= m_Rows.Count) m_Rows.Add(Instantiate(rowPrefab, rankingList));
                 var p = players[i];
                 m_Rows[i].gameObject.SetActive(true);
-                m_Rows[i].Set(p.DisplayName, OpponentsView.Status(p, mode, net.ActivePlayer == p.ClientId), UIPalette.PlayerColor(p.ColorIndex), false,
+                string status = resultsPending ? WaitingStatus(p) : OpponentsView.Status(p, mode, net.ActivePlayer == p.ClientId);
+                m_Rows[i].Set(p.DisplayName, status, UIPalette.PlayerColor(p.ColorIndex), resultsPending && p.Finished,
                     net.IsHostPlayer(p.ClientId), matchOver ? p.Rank : 0, p.ClientId == net.LocalClientId);
             }
             for (int i = players.Count; i < m_Rows.Count; i++) m_Rows[i].gameObject.SetActive(false);
@@ -185,6 +190,18 @@ namespace DeckParty.UI
             waitingLabel.text = string.Empty;
             SetButtons(Loc.Get("over.play_again"), playAgain, Loc.Get("over.main_menu"), mainMenu);
             Open();
+        }
+
+        /// <summary>
+        /// A player's line while the results wait (2026-11-30): finished or still playing (and on which stream), nothing about
+        /// how they did, so the waiting screen doesn't give the result away.
+        /// </summary>
+        static string WaitingStatus(NetPlayer p)
+        {
+            if (!p.Connected) return $"<color=#B9AED6>{Loc.Get("players.left")}</color>";
+            return p.Finished
+                ? $"<color=#6BE38B>{Loc.Get("over.player_finished")}</color>"
+                : $"<color=#FFC94A>{Loc.Get("over.player_playing", "night", p.Night)}</color>";
         }
 
         static string Stats(PlayerState s)

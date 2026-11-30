@@ -13,6 +13,17 @@ namespace DeckParty.Core
             return state;
         }
 
+        /// <summary>
+        /// A different seed made from <paramref name="seed"/> and <paramref name="salt"/> (never 0): each player's own season seed
+        /// in a match (2026-11-30), so their queues are shuffled independently even when they play exactly the same moves.
+        /// </summary>
+        public static uint Derive(uint seed, uint salt)
+        {
+            ulong state = Seed(seed ^ (salt * 0x85EBCA6Bu + 0x27D4EB2Fu));
+            uint derived = (uint)(Next(ref state) >> 32);
+            return derived != 0 ? derived : 1u;
+        }
+
         public static ulong Next(ref ulong state)
         {
             state += 0x9E3779B97F4A7C15UL;

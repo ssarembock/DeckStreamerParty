@@ -148,6 +148,9 @@ namespace DeckParty.UI
         SiteAreaTag m_AreaTag;
         Image m_Backdrop, m_Fill, m_Border, m_TopLine, m_BottomLine;
         TMP_Text m_Title, m_Hint, m_Status;
+        TooltipTrigger m_UseTip, m_StatusTip;
+        /// <summary>The counts at the bottom in words (the hover pop-up on the icons), or null while a warning shows.</summary>
+        string m_StatusWords;
         ScrollRect m_Scroll;
         RectTransform m_Content;
         Image m_ScrollHandle;
@@ -173,11 +176,10 @@ namespace DeckParty.UI
             SetPicked(set);
 
             m_Title.text = Loc.Get(readOnly ? "custom.title_host" : "custom.title");
-            m_Hint.text = Loc.Get(readOnly ? "custom.hint_host" : "custom.hint", "count", CustomSets.MinTrophies);
+            m_Hint.text = Loc.Get(readOnly ? "custom.hint_host" : "custom.hint");
             m_Clear.gameObject.SetActive(!readOnly);
             m_Everyone.gameObject.SetActive(!readOnly);
             m_Cancel.gameObject.SetActive(!readOnly);
-            m_Use.SetCaption(Loc.Get(readOnly ? "common.close" : "custom.use"));
             // Captions are read on every opening, so a language changed since shows.
             m_Clear.SetCaption(Loc.Get("custom.clear"));
             m_Everyone.SetCaption(Loc.Get("custom.everyone"));
@@ -329,6 +331,7 @@ namespace DeckParty.UI
             var list = PickedList();
             bool valid = CustomSets.IsValid(list);
             m_Use.Button.interactable = m_ReadOnly || valid;
+            m_StatusWords = null;
             if (m_NoteUntil > 0f)
             {
                 m_Status.text = m_Note;
@@ -341,8 +344,11 @@ namespace DeckParty.UI
                 m_Status.color = look.warningColour;
                 return;
             }
-            m_Status.text = Loc.Get("custom.status", "count", list.Count, "trophies", CustomSets.CountTrophies(list));
+            // Just the icons and the numbers (2026-11-30): viewers in the shop, then Trophy viewers.
+            int trophies = CustomSets.CountTrophies(list);
+            m_Status.text = $"<size=130%>{GameIcons.AudienceTagIn(look.Text)}</size> {list.Count}        <size=130%>{GameIcons.Tag(ResourceIcon.Plays)}</size> {trophies}";
             m_Status.color = look.Text;
+            m_StatusWords = Loc.Get("custom.status", "count", list.Count, "trophies", trophies);
         }
 
         /// <summary>A card's picked / not picked look: the outline and tick badge, or faded.</summary>
@@ -428,9 +434,28 @@ namespace DeckParty.UI
             m_Everyone.Paint(look.buttons, fill, border, text);
             m_Cancel.Paint(look.buttons, fill, border, text);
             m_Use.Paint(look.mainButton, mainFill, mainBorder, mainText);
+            PaintConfirmIcon(look, mainText);
             foreach (var section in m_Sections)
                 foreach (var entry in section.Entries)
                     if (entry.Chip != null) entry.Chip.Paint(look.buttons, fill, border, text);
+        }
+
+        /// <summary>
+        /// The confirm button's tick (2026-11-30: no words): UI Skin > Custom set pop-up > Tick picture in its own colours, else
+        /// the UI Skin's Tick icon (Approve, Confirm, Ready; its placeholder in the button's caption colour), else a built-in tick.
+        /// </summary>
+        void PaintConfirmIcon(CustomSetLook look, Color caption)
+        {
+            float size = Mathf.Clamp(look.confirmIconSize, 16f, ButtonHeight - 8f);
+            if (look.confirmIcon != null)
+            {
+                m_Use.SetIcon(look.confirmIcon, Color.white, size);
+                return;
+            }
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            var tick = skin != null ? skin.GetSprite(SkinSlot.IconCheck) : null;
+            if (tick != null) m_Use.SetIcon(tick, GameIcons.SlotTint(SkinSlot.IconCheck, caption), size);
+            else m_Use.SetIcon(RuntimeSprites.Tick, caption, size);
         }
 
         /// <summary>The pop-up's size (UI Skin, shrunk to fit the screen) and the cards' cell size.</summary>
@@ -611,15 +636,18 @@ namespace DeckParty.UI
 
         void BuildFooter()
         {
-            const float side = 190f, main = 300f, gap = 14f;
+            const float side = 190f, main = 170f, gap = 14f;
             float y = (FooterHeight - ButtonHeight) * 0.5f;
-            m_Clear = PopUpButton.Create(m_Card, "Clear", Loc.Get("custom.clear"), side, ButtonHeight, () => PickAll(false), 24f);
+            m_Clear = PopUpButton.Create(m_Card, "Clear", Loc.Get("custom.clear"), side, ButtonHeight, () => PickAll(false), 24f, false);
             Anchor(m_Clear.Rect, new Vector2(0f, 0f), new Vector2(Padding, y));
-            m_Everyone = PopUpButton.Create(m_Card, "Everyone", Loc.Get("custom.everyone"), side, ButtonHeight, () => PickAll(true), 24f);
+            m_Everyone = PopUpButton.Create(m_Card, "Everyone", Loc.Get("custom.everyone"), side, ButtonHeight, () => PickAll(true), 24f, false);
             Anchor(m_Everyone.Rect, new Vector2(0f, 0f), new Vector2(Padding + side + gap, y));
-            m_Use = PopUpButton.Create(m_Card, "Use", Loc.Get("custom.use"), main, ButtonHeight, Confirm, 26f);
+            // The confirm button is a tick with no words (2026-11-30); its hover pop-up says what it does.
+            m_Use = PopUpButton.Create(m_Card, "Use", Loc.Get("custom.use"), main, ButtonHeight, Confirm, 26f, false);
+            m_UseTip = m_Use.gameObject.AddComponent<TooltipTrigger>();
+            m_UseTip.Provider = () => Loc.Get(m_ReadOnly ? "common.close" : "custom.use");
             Anchor(m_Use.Rect, new Vector2(1f, 0f), new Vector2(-Padding, y));
-            m_Cancel = PopUpButton.Create(m_Card, "Cancel", Loc.Get("common.cancel"), side, ButtonHeight, Close, 24f);
+            m_Cancel = PopUpButton.Create(m_Card, "Cancel", Loc.Get("common.cancel"), side, ButtonHeight, Close, 24f, false);
             Anchor(m_Cancel.Rect, new Vector2(1f, 0f), new Vector2(-(Padding + main + gap), y));
             // Gamepad: the pop-up opens with Use This Set highlighted (above anything on the screen under it).
             PadDefaultFocus.Mark(m_Use.Button, 90);
@@ -627,6 +655,10 @@ namespace DeckParty.UI
             m_Status = UiFactory.Text("Status", m_Card, 24f, SitePalette.Text, TextAlignmentOptions.Center);
             m_Status.textWrappingMode = TextWrappingModes.Normal;
             m_Status.fontSizeMin = 16f;
+            // The counts are icons and numbers: hovering them says it in words.
+            m_Status.raycastTarget = true;
+            m_StatusTip = m_Status.gameObject.AddComponent<TooltipTrigger>();
+            m_StatusTip.Provider = () => m_StatusWords;
             var status = m_Status.rectTransform;
             status.anchorMin = new Vector2(0f, 0f);
             status.anchorMax = new Vector2(1f, 0f);

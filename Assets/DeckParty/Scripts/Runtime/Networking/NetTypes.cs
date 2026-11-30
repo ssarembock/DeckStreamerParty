@@ -67,8 +67,11 @@ namespace DeckParty.Networking
 
         public static readonly MatchMode[] Order = { MatchMode.Turns, MatchMode.SyncNights, MatchMode.TwoVsTwo, MatchMode.CoopEndless };
 
-        /// <summary>Online Competitive's modes (the lobby offers only these): Take Turns, Free For All and 2v2.</summary>
-        public static readonly MatchMode[] Competitive = { MatchMode.Turns, MatchMode.SyncNights, MatchMode.TwoVsTwo };
+        /// <summary>
+        /// Online Competitive's modes (the lobby offers only these), in the selector's order: Free For All first, the default
+        /// since 2026-11-30 (<see cref="OnlineCategory.DefaultMode"/>), then Take Turns and 2v2.
+        /// </summary>
+        public static readonly MatchMode[] Competitive = { MatchMode.SyncNights, MatchMode.Turns, MatchMode.TwoVsTwo };
 
         /// <summary>Online Co-Op Endless's modes: just the co-op run.</summary>
         public static readonly MatchMode[] Coop = { MatchMode.CoopEndless };
@@ -318,7 +321,8 @@ namespace DeckParty.Networking
         {
             ScenarioId = 0,
             Nights = GameRules.CompetitiveStreams,
-            Mode = MatchMode.Turns,
+            // Free For All by default (2026-11-30; it was Take Turns).
+            Mode = MatchMode.SyncNights,
             TurnSeconds = 0,
         };
 

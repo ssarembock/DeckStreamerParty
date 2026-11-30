@@ -2808,7 +2808,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6046009991454762
-    m_Localized: 'Jogue online contra outros: em turnos, todos contra todos ou 2x2.'
+    m_Localized: 'Jogue online contra outros: todos contra todos, em turnos ou 2x2.'
     m_Metadata:
       m_Items: []
   - m_Id: 6046009991454763
@@ -3309,9 +3309,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592772
-    m_Localized: "Clique numa carta pra colocar no seu elenco ou tirar. F\xE3s de
-      carteirinha e Peixinhos sempre est\xE3o, e voc\xEA precisa de pelo menos {count}
-      {count:plural:espectador Trof\xE9u|espectadores Trof\xE9u} pra poder ganhar."
+    m_Localized: Adicione ou remova espectadores
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592773
@@ -3350,11 +3348,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592781
-    m_Localized: Limpar
+    m_Localized: Limpar tudo
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592782
-    m_Localized: Todos
+    m_Localized: Selecionar todos
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592783
@@ -3376,6 +3374,27 @@ MonoBehaviour:
   - m_Id: 10539801922592787
     m_Localized: "Elenco personalizado: {count} {count:plural:espectador|espectadores},
       {trophies} {trophies:plural:Trof\xE9u|Trof\xE9us}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390130085888
+    m_Localized: ESPERANDO OS OUTROS JOGADORES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194752
+    m_Localized: "Sua temporada acabou. Os resultados aparecem quando todos os jogadores
+      terminarem a \xFAltima live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194753
+    m_Localized: Terminou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194754
+    m_Localized: "Ainda jogando \xB7 live {night}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10779390197194755
+    m_Localized: Continuar assistindo fecha isto, e ele abre de novo com os resultados.
     m_Metadata:
       m_Items: []
   references:

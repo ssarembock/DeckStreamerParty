@@ -644,8 +644,10 @@ namespace DeckParty.Networking
                     if (!p.Connected) continue;
                     var streamer = StreamerCatalog.Resolve(p.Streamer, random, p.StreamerMask);
                     p.Streamer = (byte)streamer;
-                    m_Games[p.ClientId] = PartyEngine.CreateGame(settings.ScenarioId, seed, settings.Nights, streamer, trophiesToWin: MatchTrophiesToWin,
-                        customSet: settings.CustomViewers);
+                    // Each player's own seed (their queue and draws), the match seed for the one shared shop (2026-11-30: everyone
+                    // used to get the match seed, so the same moves drew the same viewers).
+                    m_Games[p.ClientId] = PartyEngine.CreateGame(settings.ScenarioId, PlayerSeed(seed, i), settings.Nights, streamer,
+                        trophiesToWin: MatchTrophiesToWin, customSet: settings.CustomViewers, shopSeed: seed);
                     p.Rank = 0;
                     p.ReadyNextNight = false;
                     p.Member = 0;
@@ -668,6 +670,9 @@ namespace DeckParty.Networking
                 : Core.Err.Of("mp.season_begins", "@s" + settings.ScenarioId, settings.Nights) + Core.Err.Separator + MatchTrophiesToWin);
             NetworkManager.SceneManager.LoadScene(SceneNames.Game, LoadSceneMode.Single);
         }
+
+        /// <summary>A player's (or a team's) own season seed in this match: independent queues and draws (2026-11-30).</summary>
+        static uint PlayerSeed(uint matchSeed, int index) => DeterministicRandom.Derive(matchSeed, (uint)(index + 1));
 
         /// <summary>
         /// Team modes: one season per team, shared by its two players (Cash, Influence, the stream and the shop), each with
@@ -701,7 +706,9 @@ namespace DeckParty.Networking
                 byte secondPick = count > 1 ? m_Players[members[1]].Streamer : (byte)StreamerType.None;
                 var streamer = ResolveDistinct(first.Streamer, first.StreamerMask, IsRealPick(secondPick) ? (StreamerType)secondPick : StreamerType.None, random);
                 var partner = count > 1 ? ResolveDistinct(secondPick, m_Players[members[1]].StreamerMask, streamer, random) : StreamerType.None;
-                var state = PartyEngine.CreateGame(settings.ScenarioId, seed, nights, streamer, mode, count, MatchTrophiesToWin, partner, settings.CustomViewers);
+                // The team's own seed (its queue and draws), the match seed for the shared shop.
+                var state = PartyEngine.CreateGame(settings.ScenarioId, PlayerSeed(seed, 100 + kv.Key), nights, streamer, mode, count, MatchTrophiesToWin,
+                    partner, settings.CustomViewers, seed);
                 for (int k = 0; k < members.Count; k++)
                 {
                     var p = m_Players[members[k]];
@@ -1381,11 +1388,10 @@ namespace DeckParty.Networking
                     case GameEventType.PowerUsed:
                         if (!StreamerCatalog.Get((StreamerType)e.A).NeedsRival) ServerHeadline(Core.Err.Of("mp.power", name, "@t" + e.A) + Core.Err.Separator + "@w" + e.A);
                         break;
-                    case GameEventType.Victory when IsTeamMode:
-                        ServerHeadline(Core.Err.Of("mp.team_won", TeamName(TeamOf(clientId)), MatchTrophiesToWin) + Core.Err.Separator + e.A);
-                        break;
+                    // Reaching the goal isn't winning yet (2026-11-30): others may reach it in the same round, and the best of them
+                    // wins. The winner is announced when the match ends (ServerEndMatch); this only says the round is being finished.
                     case GameEventType.Victory:
-                        ServerHeadline(Core.Err.Of("mp.won_finishing", name, MatchTrophiesToWin) + Core.Err.Separator + e.A);
+                        ServerHeadline(Core.Err.Of("mp.won_finishing", IsTeamMode ? TeamName(TeamOf(clientId)) : name, MatchTrophiesToWin) + Core.Err.Separator + e.A);
                         break;
                 }
             }

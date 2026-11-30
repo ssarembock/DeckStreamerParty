@@ -60,30 +60,73 @@ namespace DeckParty.UI
             for (int i = s.RaidSuspects.Count; i < m_Cards.Count; i++) m_Cards[i].gameObject.SetActive(false);
         }
 
-        /// <summary>The suspects as the shop's cards (2026-11-27). Click one to ban it (on your own stream).</summary>
+        /// <summary>
+        /// The suspects as the shop's cards (2026-11-27). Click one to ban it (on your own stream). Teams (2026-11-30): each
+        /// player's viewers in their own column, their name on top, as in the Audience.
+        /// </summary>
         void RenderOwned(PlayerState s, bool clickable)
         {
             foreach (var old in m_Cards) old.gameObject.SetActive(false);
-            OwnedCards.DropStale(m_Owned);
-            OwnedCards.FitGrid(grid, OwnedCardWidth);
-            int shown = 0;
-            for (int i = 0; i < s.RaidSuspects.Count; i++)
+            var suspects = new List<GuestInstance>();
+            foreach (var id in s.RaidSuspects)
             {
-                var g = s.Find(s.RaidSuspects[i]);
-                if (g == null) continue;
-                if (shown >= m_Owned.Count)
+                var g = s.Find(id);
+                if (g != null) suspects.Add(g);
+            }
+
+            bool split = s.IsTeam && Columns.SetTeam(true);
+            if (!s.IsTeam) Columns.SetTeam(false);
+            if (!split)
+            {
+                Fill(grid, m_Owned, suspects, s, clickable);
+                return;
+            }
+            var left = suspects.FindAll(g => g.Owner == 0);
+            var right = suspects.FindAll(g => g.Owner != 0);
+            Fill(grid, m_Owned, left, s, clickable);
+            Fill(Columns.Right, m_Owned2, right, s, clickable);
+            for (int member = 0; member < 2; member++)
+            {
+                string name = MemberName != null ? MemberName(member) : null;
+                if (string.IsNullOrEmpty(name)) name = Loc.Get("couch.player", "number", member + 1);
+                int count = member == 0 ? left.Count : right.Count;
+                Columns.Head(member).text = $"<b>{name}</b>  <size=75%>{Loc.Get("audience.count", "count", count)}</size>";
+            }
+        }
+
+        /// <summary>One column's cards (the whole grid when not a team).</summary>
+        void Fill(RectTransform target, List<CollectionCard> cards, List<GuestInstance> guests, PlayerState s, bool clickable)
+        {
+            OwnedCards.DropStale(cards);
+            OwnedCards.FitGrid(target, OwnedCardWidth);
+            int shown = 0;
+            foreach (var g in guests)
+            {
+                if (shown >= cards.Count)
                 {
-                    var made = CollectionCard.Create(grid);
+                    var made = CollectionCard.Create(target);
                     if (made == null) return;
                     made.Clicked += card => GuestChosen?.Invoke(card.GuestId);
-                    m_Owned.Add(made);
+                    cards.Add(made);
                 }
-                var owned = m_Owned[shown++];
+                var owned = cards[shown++];
                 owned.transform.SetSiblingIndex(shown - 1);
                 owned.Show(g, s, false, clickable);
                 owned.SetUnavailable(false);
             }
-            for (int i = shown; i < m_Owned.Count; i++) m_Owned[i].gameObject.SetActive(false);
+            for (int i = shown; i < cards.Count; i++) cards[i].gameObject.SetActive(false);
         }
+
+        // ------------------------------------------------------------------ teams (2026-11-30)
+
+        /// <summary>Teams: a player's name for their column (0 = left, 1 = right), set by the game screen.</summary>
+        public Func<int, string> MemberName;
+
+        readonly List<CollectionCard> m_Owned2 = new List<CollectionCard>();
+        TeamColumns m_Columns;
+
+        /// <summary>The two columns (made the first time a team is deplatformed); the names take the message's colour.</summary>
+        TeamColumns Columns => m_Columns ?? (m_Columns = new TeamColumns(grid, messageLabel.font,
+            _ => messageLabel.color, _ => new Color(messageLabel.color.r, messageLabel.color.g, messageLabel.color.b, 0.3f)));
     }
 }

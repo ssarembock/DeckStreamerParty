@@ -80,13 +80,14 @@ namespace DeckParty.UI
                 var left = guests.FindAll(g => g.Owner == 0);
                 var right = guests.FindAll(g => g.Owner != 0);
                 FillGrid(grid, m_Cards, m_Owned, left, s, party);
-                FillGrid(m_Grid2, m_Cards2, m_Owned2, right, s, party);
+                FillGrid(m_Columns.Right, m_Cards2, m_Owned2, right, s, party);
                 for (int member = 0; member < 2; member++)
                 {
                     string name = MemberName != null ? MemberName(member) : null;
                     if (string.IsNullOrEmpty(name)) name = Loc.Get("couch.player", "number", member + 1);
                     string owned = $"<size=75%><color=#53535F>{Loc.Get("audience.count", "count", s.PermanentCountOf(member))}</color></size>";
-                    m_Heads[member].text = LightText.AdaptOn(m_Heads[member].transform, $"<b>{name}</b>  {owned}");
+                    var head = m_Columns.Head(member);
+                    head.text = LightText.AdaptOn(head.transform, $"<b>{name}</b>  {owned}");
                 }
             }
             else FillGrid(grid, m_Cards, m_Owned, guests, s, party);
@@ -308,128 +309,22 @@ namespace DeckParty.UI
         /// <summary>Teams: a member's name for their column (0 = left, 1 = right), set by the game screen.</summary>
         public Func<int, string> MemberName;
 
-        const float HeadBand = 46f;
-        const float ColumnGap = 28f;
-
         static GuestCardView s_CardPrefab;
         readonly List<GuestCardView> m_Cards2 = new List<GuestCardView>();
-        readonly TMP_Text[] m_Heads = new TMP_Text[2];
-        RectTransform m_Scroll;
-        RectTransform m_Scroll2;
-        RectTransform m_Grid2;
-        Image m_Split;
-        Vector2 m_ScrollMin, m_ScrollMax;
-        bool m_Split2Made;
-        bool m_TeamLayout;
+        /// <summary>Teams: the two columns (shared with the Temporary Ban picker, see <see cref="TeamColumns"/>).</summary>
+        TeamColumns m_Columns;
 
         /// <summary>
-        /// Lays the cards out in two columns (teams) or one. The second column is a copy of the scroll view, made the first
-        /// time a team's Audience opens, so older scenes need no Rebuild. False when the scene's grid isn't in a scroll view.
+        /// Lays the cards out in two columns (teams) or one. False when the scene's grid isn't in a scroll view (then everyone
+        /// stays in one grid).
         /// </summary>
         bool SetTeamLayout(bool team)
         {
             s_CardPrefab = cardPrefab;
-            if (team == m_TeamLayout) return team && m_Split2Made;
-            if (team && !EnsureTeamColumns()) return false;
-            m_TeamLayout = team;
-            if (m_Scroll == null) return false;
-
-            if (!team)
-            {
-                m_Scroll.offsetMin = m_ScrollMin;
-                m_Scroll.offsetMax = m_ScrollMax;
-                if (m_Scroll2 != null) m_Scroll2.gameObject.SetActive(false);
-                foreach (var head in m_Heads) if (head != null) head.gameObject.SetActive(false);
-                if (m_Split != null) m_Split.gameObject.SetActive(false);
-                return false;
-            }
-
-            var parent = (RectTransform)m_Scroll.parent;
-            float width = parent.rect.width;
-            float leftInset = m_ScrollMin.x;
-            float rightInset = -m_ScrollMax.x;
-            float column = Mathf.Max(100f, (width - leftInset - rightInset - ColumnGap) * 0.5f);
-            float top = m_ScrollMax.y - HeadBand;
-
-            m_Scroll.offsetMin = new Vector2(leftInset, m_ScrollMin.y);
-            m_Scroll.offsetMax = new Vector2(-(rightInset + column + ColumnGap), top);
-            m_Scroll2.offsetMin = new Vector2(leftInset + column + ColumnGap, m_ScrollMin.y);
-            m_Scroll2.offsetMax = new Vector2(m_ScrollMax.x, top);
-            m_Scroll2.gameObject.SetActive(true);
-
-            PlaceHead(m_Heads[0], leftInset, -(rightInset + column + ColumnGap), top);
-            PlaceHead(m_Heads[1], leftInset + column + ColumnGap, m_ScrollMax.x, top);
-
-            float middle = leftInset + column + ColumnGap * 0.5f;
-            var line = m_Split.rectTransform;
-            line.anchorMin = new Vector2(0f, 0f);
-            line.anchorMax = new Vector2(0f, 1f);
-            line.pivot = new Vector2(0.5f, 0.5f);
-            line.offsetMin = new Vector2(middle - 1.5f, m_ScrollMin.y);
-            line.offsetMax = new Vector2(middle + 1.5f, m_ScrollMax.y);
-            m_Split.gameObject.SetActive(true);
-            return true;
-        }
-
-        /// <summary>A column's name band: across the column, from <paramref name="bottom"/> up (offsets from the top edge).</summary>
-        static void PlaceHead(TMP_Text head, float left, float right, float bottom)
-        {
-            var rect = head.rectTransform;
-            rect.anchorMin = new Vector2(0f, 1f);
-            rect.anchorMax = new Vector2(1f, 1f);
-            rect.pivot = new Vector2(0.5f, 1f);
-            rect.offsetMin = new Vector2(left + 10f, bottom);
-            rect.offsetMax = new Vector2(right - 10f, bottom + HeadBand);
-            head.gameObject.SetActive(true);
-        }
-
-        bool EnsureTeamColumns()
-        {
-            if (m_Split2Made) return true;
-            var scroll = grid != null ? grid.GetComponentInParent<ScrollRect>(true) : null;
-            if (scroll == null) return false;
-            m_Scroll = (RectTransform)scroll.transform;
-            m_ScrollMin = m_Scroll.offsetMin;
-            m_ScrollMax = m_Scroll.offsetMax;
-
-            var copy = Instantiate(scroll.gameObject, m_Scroll.parent);
-            copy.name = scroll.gameObject.name + "Right";
-            m_Scroll2 = (RectTransform)copy.transform;
-            m_Grid2 = copy.GetComponent<ScrollRect>().content;
-            // The copy may hold copies of cards already shown: start it empty.
-            if (m_Grid2 != null)
-                for (int i = m_Grid2.childCount - 1; i >= 0; i--)
-                {
-                    var child = m_Grid2.GetChild(i).gameObject;
-                    child.SetActive(false);
-                    Destroy(child);
-                }
-            if (m_Grid2 == null) m_Grid2 = (RectTransform)copy.transform;
-
-            for (int i = 0; i < 2; i++)
-            {
-                var go = new GameObject(i == 0 ? "LeftPlayer" : "RightPlayer", typeof(RectTransform));
-                go.transform.SetParent(m_Scroll.parent, false);
-                var head = go.AddComponent<TextMeshProUGUI>();
-                head.font = titleLabel.font;
-                head.fontSize = 26f;
-                head.enableAutoSizing = true;
-                head.fontSizeMin = 16f;
-                head.fontSizeMax = 26f;
-                head.alignment = TextAlignmentOptions.MidlineLeft;
-                head.color = SiteColours.Get(SiteColourRole.Text, m_Scroll.parent);
-                head.raycastTarget = false;
-                head.richText = true;
-                m_Heads[i] = head;
-            }
-
-            var split = new GameObject("PlayersDivider", typeof(RectTransform));
-            split.transform.SetParent(m_Scroll.parent, false);
-            m_Split = split.AddComponent<Image>();
-            m_Split.color = SiteColours.Get(SiteColourRole.Divider, m_Scroll.parent);
-            m_Split.raycastTarget = false;
-            m_Split2Made = true;
-            return true;
+            if (m_Columns == null)
+                m_Columns = new TeamColumns(grid, titleLabel.font,
+                    panel => SiteColours.Get(SiteColourRole.Text, panel), panel => SiteColours.Get(SiteColourRole.Divider, panel));
+            return m_Columns.SetTeam(team);
         }
     }
 }
