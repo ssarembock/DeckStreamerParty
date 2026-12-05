@@ -15,9 +15,14 @@ namespace DeckParty.Core
         public readonly bool IsSandbox;
         /// <summary>The custom set (2026-11-29): the viewers the player picks (see <see cref="CustomSets"/>).</summary>
         public readonly bool IsCustom;
+        /// <summary>
+        /// The Puzzles tutorial's set (2026-12-05): only played from the puzzle map's first level, never listed with the
+        /// character sets or in lobbies (it isn't in <see cref="ScenarioCatalog.All"/>).
+        /// </summary>
+        public readonly bool IsTutorial;
 
         public ScenarioDefinition(int id, string name, string tagline, string description, string venueId,
-            GuestType[] shop, bool isRandom = false, bool isSandbox = false, bool isCustom = false)
+            GuestType[] shop, bool isRandom = false, bool isSandbox = false, bool isCustom = false, bool isTutorial = false)
         {
             Id = id;
             Name = name;
@@ -28,10 +33,11 @@ namespace DeckParty.Core
             IsRandom = isRandom;
             IsSandbox = isSandbox;
             IsCustom = isCustom;
+            IsTutorial = isTutorial;
         }
 
         /// <summary>Preset character sets count toward the completion goal.</summary>
-        public bool IsPreset => !IsRandom && !IsSandbox && !IsCustom;
+        public bool IsPreset => !IsRandom && !IsSandbox && !IsCustom && !IsTutorial;
     }
 
     public static class ScenarioCatalog
@@ -40,6 +46,13 @@ namespace DeckParty.Core
         public const int SandboxScenarioId = 6;
         /// <summary>The custom set (2026-11-29), listed last: the shop is the viewers the player picked.</summary>
         public const int CustomScenarioId = 7;
+        /// <summary>
+        /// The Puzzles tutorial (2026-12-05): a small, cheap set for the guided first level. Hidden: <see cref="Get"/> finds it,
+        /// <see cref="All"/> (the character set lists, lobbies, progress counts) doesn't list it.
+        /// </summary>
+        public const int TutorialScenarioId = 8;
+        /// <summary>The tutorial always deals the same viewers, so its steps read the same for everyone.</summary>
+        public const uint TutorialSeed = 20261205u;
         /// <summary>Preset character sets (ids 0-4; 5, 6 and 7 are Random Mix, Open Lobby and the custom set).</summary>
         public const int PresetCount = 5;
 
@@ -71,6 +84,8 @@ namespace DeckParty.Core
         // 2026-11-27: the Power User (a stack that never runs out and grows with every copy bought) joins the two sets built
         // on permanent growth: Clickbait Roulette (Gen Z with Job grows every time it joins) and Brand Deal Wishlist (the
         // Affiliate's Checkout Codes, and a strong Core Fanbase). Random Mix can draw it like any regular viewer.
+        // 2026-12-05: the two advanced cards, the Ban Speedrunner (Remove a Viewer pays back as Cash) and the Burner Account
+        // (burns itself for its cost in Influence), join the two later puzzle sets, Monetization Meeting and Algorithm Magic.
         // Ids are kept (progress is stored per id); the old sets 7-9 are gone.
         static readonly ScenarioDefinition[] s_All =
         {
@@ -114,6 +129,7 @@ namespace DeckParty.Core
                     GuestType.CybersecurityEngineer, GuestType.DieHardFan, GuestType.AccountManager, GuestType.PaidSponsorship,
                     GuestType.HighlyRiskyCollaborator, GuestType.BillionaireIsolationist, GuestType.Whale,
                     GuestType.MildlyRiskyCollaborator,
+                    GuestType.BanSpeedrunner, GuestType.BurnerAccount,
                     GuestType.ClippoTheClanker, GuestType.SeniorMarketingManager,
                 }),
             new ScenarioDefinition(4, "Algorithm Magic", "One perfect stream",
@@ -124,10 +140,11 @@ namespace DeckParty.Core
                     GuestType.BillionaireIsolationist, GuestType.PrManager, GuestType.DieHardFan, GuestType.ChatAdmin,
                     GuestType.TechAdmin, GuestType.DistraughtCat, GuestType.ForeverAlone,
                     GuestType.RiskyOrbiter,
+                    GuestType.BanSpeedrunner, GuestType.BurnerAccount,
                     GuestType.PlatformOwner, GuestType.InternetStarpower,
                 }),
             new ScenarioDefinition(RandomScenarioId, "Random Mix", "A fresh character set every time",
-                "Loyal Fans, Fish, thirteen random viewers (at least three carrying Risk) and three random Trophy viewers. Win five in a row to earn the Cherry.",
+                "Loyal Fans, Fish, thirteen random viewers (at least three carrying Risk) and three random Trophy viewers.",
                 "metaverse", null, isRandom: true),
             new ScenarioDefinition(SandboxScenarioId, "Open Lobby", "Everyone's invited (sandbox)",
                 "Every recruitable guest is in the shop. Great for experimenting; does not count toward progress.",
@@ -147,14 +164,36 @@ namespace DeckParty.Core
 
         public static bool IsAlwaysInShop(GuestType type) => System.Array.IndexOf(AlwaysInShop, type) >= 0;
 
+        /// <summary>
+        /// Sets that are played but never listed (2026-12-05): the Puzzles tutorial. Cheap staff and regulars, one viewer that
+        /// cancels Risk, one that carries it, and an affordable Trophy viewer, so every idea the tutorial shows is in the shop.
+        /// </summary>
+        static readonly ScenarioDefinition[] s_Hidden =
+        {
+            new ScenarioDefinition(TutorialScenarioId, "Tutorial", "Learn the ropes",
+                "A small set for your first streams: a few cheap viewers, one that cancels Risk, one that carries it, and a Trophy viewer to aim for.",
+                "bedroom", new[]
+                {
+                    GuestType.Producer, GuestType.Normie, GuestType.ChatAdmin, GuestType.MarketingManager, GuestType.DieHardFan,
+                    GuestType.MildlyRiskyCollaborator,
+                    GuestType.PrecociousYouth,
+                }, isTutorial: true),
+        };
+
+        /// <summary>The sets the player can pick (character set screen, lobbies). The tutorial isn't one of them.</summary>
         public static IReadOnlyList<ScenarioDefinition> All => s_All;
 
         public static ScenarioDefinition Get(int id)
         {
             for (int i = 0; i < s_All.Length; i++)
                 if (s_All[i].Id == id) return s_All[i];
+            for (int i = 0; i < s_Hidden.Length; i++)
+                if (s_Hidden[i].Id == id) return s_Hidden[i];
             return s_All[0];
         }
+
+        /// <summary>True for the Puzzles tutorial's set.</summary>
+        public static bool IsTutorial(int id) => id == TutorialScenarioId;
 
         /// <summary>Builds the shop for a character set. Random shops are derived from the game seed.</summary>
         /// <param name="customSet">The custom set's viewers (only read for <see cref="CustomScenarioId"/>; made playable by

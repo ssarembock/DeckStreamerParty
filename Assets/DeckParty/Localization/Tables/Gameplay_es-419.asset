@@ -2274,6 +2274,63 @@ MonoBehaviour:
     m_Localized: '{count}: {value}'
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675683508224
+    m_Localized: "Tu pr\xF3ximo espectador ya es gratis: compra uno primero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868352
+    m_Localized: "\xA1Descuento de estudiante! Tu pr\xF3ximo espectador es gratis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868353
+    m_Localized: "\xA1GRATIS! Ahorraste {cash}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868354
+    m_Localized: "\xA1REACCI\xD3N! {values}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868355
+    m_Localized: "\xA1El clip del baneo de {viewer} se hizo viral: {cash}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868356
+    m_Localized: "\xA1QUEMADA! {influence}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868357
+    m_Localized: "Descuento de estudiante: el pr\xF3ximo espectador que compres es
+      gratis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868358
+    m_Localized: "{viewer} se une gratis (el descuento de estudiante te ahorr\xF3
+      {cash})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868359
+    m_Localized: "Contenido de reacci\xF3n activado: cuando este stream pague, el
+      \xFAltimo espectador en entrar al chat punt\xFAa otra vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868360
+    m_Localized: "\xA1Contenido de reacci\xF3n! {viewer} punt\xFAa otra vez: {values}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868361
+    m_Localized: "Sinfon\xEDa colaborativa activada: cada comunidad con un espectador
+      en el chat cuenta {count} {count:plural:espectador distinto|espectadores distintos}
+      m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868362
+    m_Localized: 'El clip del baneo de {viewer} se hace viral: {cash}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868363
+    m_Localized: '{viewer} quema la cuenta y deja tu audiencia para siempre: {influence}.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -81,9 +81,49 @@ namespace DeckParty.UI
                 m_Rows[i].SetPresence(PresenceLine != null ? PresenceLine(p.ClientId) : null);
                 bool other = p.ClientId != session.LocalClientId && p.Connected;
                 m_Rows[i].SetMute(other, other && IsMuted != null && IsMuted(p.ClientId));
+                // Deplatformed / Server Down this stream (2026-12-05): the row's badge, and the panel's alert when it just happened.
+                // Teams share one season: their two rows get the badge, the alert plays once for the pair.
+                bool alerted = session.IsTeamMode && alertedTeams.Contains(p.Team);
+                bool yours = p.ClientId == session.LocalClientId || session.SameTeam(p.ClientId, session.LocalClientId);
+                if (TrackOutcome(p.ClientId, p.Connected ? StreamOutcomeOf(p.GamePhase, (PartyOutcome)p.LastOutcome) : PartyOutcome.None, p.Night,
+                        yours, alerted, m_Rows[i], p.DisplayName, color))
+                    alertedTeams.Add(p.Team);
                 m_Rows[i].FitCompact();
             }
             for (int i = players.Count; i < m_Rows.Count; i++) m_Rows[i].gameObject.SetActive(false);
+            alertedTeams.Clear();
+        }
+
+        // ================================================================== Deplatformed / Server Down (2026-12-05)
+
+        /// <summary>The last stream outcome seen per player (key: night * 4 + outcome; 0 = none). Missing = not seen yet.</summary>
+        readonly Dictionary<ulong, int> m_SeenOutcome = new Dictionary<ulong, int>();
+        readonly HashSet<byte> alertedTeams = new HashSet<byte>();
+
+        /// <summary>
+        /// The outcome to badge for a player: their last stream's, once it's over (during a stream the last outcome is the one
+        /// before, so no badge). Only Deplatformed and Server Down get one.
+        /// </summary>
+        public static PartyOutcome StreamOutcomeOf(GamePhase phase, PartyOutcome last)
+        {
+            if (phase == GamePhase.Party) return PartyOutcome.None;
+            return last == PartyOutcome.Raid || last == PartyOutcome.FireMarshal ? last : PartyOutcome.None;
+        }
+
+        /// <summary>
+        /// Shows the badge on <paramref name="row"/> and, when the outcome is new since the last render (not on the first sight
+        /// of a player, so joining late or a scene load doesn't replay old news), plays the alert. True when an alert was queued.
+        /// </summary>
+        bool TrackOutcome(ulong id, PartyOutcome outcome, int night, bool isLocal, bool suppressAlert, PlayerRowView row, string name, Color colour)
+        {
+            int key = outcome == PartyOutcome.None ? 0 : night * 4 + (int)outcome;
+            bool fresh = m_SeenOutcome.TryGetValue(id, out int seen) && seen != key && key != 0;
+            m_SeenOutcome[id] = key;
+            var look = StreamAlertLook.OrDefault;
+            bool alert = fresh && look.alert && !suppressAlert && (!isLocal || look.alertForYou) && isActiveAndEnabled;
+            row.SetOutcome(outcome, night, fresh, alert);
+            if (alert) PlayersPanelAlert.On((RectTransform)transform).Play(name, colour, outcome == PartyOutcome.Raid, row);
+            return alert;
         }
 
         /// <summary>Multiplayer presence: what a player is doing right now ("choosing Trollface's target..."), or null.</summary>
@@ -99,6 +139,11 @@ namespace DeckParty.UI
             public bool IsLocal;
             /// <summary>Shown as a ready tick (the AI has finished its turn, or its season is over).</summary>
             public bool Done;
+            /// <summary>The badge (2026-12-05): Deplatformed or Server Down when the row's last stream ended so and is over
+            /// (see <see cref="StreamOutcomeOf"/>), else None.</summary>
+            public PartyOutcome Outcome;
+            /// <summary>The stream that outcome belongs to.</summary>
+            public int Night;
         }
 
         /// <summary>Versus the AI (2026-11-16): the panel lists you and the AI from local states (no network session).</summary>
@@ -123,10 +168,15 @@ namespace DeckParty.UI
                 m_Rows[i].SetViewed(row.IsLocal, row.Color);
                 m_Rows[i].SetPresence(null);
                 m_Rows[i].SetMute(false, false);
+                // Couch play and Versus the AI: the same badge and alert as online (keyed by the row's place).
+                TrackOutcome(LocalRowKey + (ulong)i, row.Outcome, row.Night, row.IsLocal, false, m_Rows[i], row.Name, row.Color);
                 m_Rows[i].FitCompact();
             }
             for (int i = rows.Count; i < m_Rows.Count; i++) m_Rows[i].gameObject.SetActive(false);
         }
+
+        /// <summary>Local rows' ids for the outcome tracking (far from any network client id).</summary>
+        const ulong LocalRowKey = ulong.MaxValue - 16;
 
         public PlayerRowView RowFor(ulong clientId)
         {

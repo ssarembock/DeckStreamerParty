@@ -3259,6 +3259,494 @@ MonoBehaviour:
     m_Key: over.waiting_hint
     m_Metadata:
       m_Items: []
+  - m_Id: 12587537395826688
+    m_Key: puzzles.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935552
+    m_Key: puzzles.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935553
+    m_Key: puzzles.subtitle_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935554
+    m_Key: puzzles.levels_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935555
+    m_Key: puzzles.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935556
+    m_Key: puzzles.tutorial_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935557
+    m_Key: puzzles.bonus_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935558
+    m_Key: puzzles.locked_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935559
+    m_Key: puzzles.locked_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935560
+    m_Key: puzzles.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935561
+    m_Key: puzzles.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935562
+    m_Key: puzzles.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935563
+    m_Key: puzzles.replay_tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935564
+    m_Key: puzzles.skip_tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935565
+    m_Key: puzzles.skip_tutorial_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935566
+    m_Key: puzzles.tutorial_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935567
+    m_Key: puzzles.tutorial_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935568
+    m_Key: puzzles.tutorial_skipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935569
+    m_Key: puzzles.goals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935570
+    m_Key: puzzles.goal_clear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935571
+    m_Key: puzzles.goal_fast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935572
+    m_Key: puzzles.goal_clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935573
+    m_Key: puzzles.best_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935574
+    m_Key: puzzles.plays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935575
+    m_Key: puzzles.free_play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935576
+    m_Key: puzzles.free_play_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935577
+    m_Key: puzzles.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935578
+    m_Key: modes.puzzles_map_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935579
+    m_Key: tutorial.step_of
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935580
+    m_Key: tutorial.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935581
+    m_Key: tutorial.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935582
+    m_Key: tutorial.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935583
+    m_Key: tutorial.not_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935584
+    m_Key: tutorial.keep_playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935585
+    m_Key: tutorial.back_to_map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935586
+    m_Key: tutorial.skip_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935587
+    m_Key: tutorial.skip_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935588
+    m_Key: tutorial.skip_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935589
+    m_Key: tutorial.skip_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935590
+    m_Key: tutorial.welcome.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935591
+    m_Key: tutorial.welcome.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935592
+    m_Key: tutorial.add_viewer.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935593
+    m_Key: tutorial.add_viewer.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935594
+    m_Key: tutorial.add_viewer.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935595
+    m_Key: tutorial.your_chat.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935596
+    m_Key: tutorial.your_chat.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935597
+    m_Key: tutorial.risk.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935598
+    m_Key: tutorial.risk.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935599
+    m_Key: tutorial.sub_cap.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935600
+    m_Key: tutorial.sub_cap.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935601
+    m_Key: tutorial.add_more.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935602
+    m_Key: tutorial.add_more.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935603
+    m_Key: tutorial.add_more.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935604
+    m_Key: tutorial.add_more.enough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935605
+    m_Key: tutorial.end_stream.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935606
+    m_Key: tutorial.end_stream.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935607
+    m_Key: tutorial.end_stream.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935608
+    m_Key: tutorial.deplatformed.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935609
+    m_Key: tutorial.deplatformed.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935610
+    m_Key: tutorial.server_down.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935611
+    m_Key: tutorial.server_down.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935612
+    m_Key: tutorial.ban.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935613
+    m_Key: tutorial.ban.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935614
+    m_Key: tutorial.ban.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935615
+    m_Key: tutorial.shop.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935616
+    m_Key: tutorial.shop.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935617
+    m_Key: tutorial.buy.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935618
+    m_Key: tutorial.buy.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935619
+    m_Key: tutorial.buy.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935620
+    m_Key: tutorial.buy.body_broke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935621
+    m_Key: tutorial.influence.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935622
+    m_Key: tutorial.influence.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935623
+    m_Key: tutorial.trophies.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935624
+    m_Key: tutorial.trophies.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935625
+    m_Key: tutorial.go_live.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935626
+    m_Key: tutorial.go_live.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935627
+    m_Key: tutorial.go_live.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935628
+    m_Key: tutorial.done.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935629
+    m_Key: tutorial.done.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935630
+    m_Key: players.badge_deplatformed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935631
+    m_Key: players.badge_server_down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935632
+    m_Key: players.badge_deplatformed_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935633
+    m_Key: players.badge_server_down_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935634
+    m_Key: achievement.tutorial_complete.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935635
+    m_Key: achievement.tutorial_complete.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935636
+    m_Key: achievement.all_puzzles.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935637
+    m_Key: achievement.all_puzzles.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677235400704
+    m_Key: confirm.burn_account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677268955136
+    m_Key: confirm.burn_account_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315264
+    m_Key: achievement.three_puzzles.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315265
+    m_Key: achievement.three_puzzles.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315266
+    m_Key: howto.play_tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315267
+    m_Key: modes.endless_in_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315268
+    m_Key: modes.endless_new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315269
+    m_Key: single.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315270
+    m_Key: single.in_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315271
+    m_Key: single.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315272
+    m_Key: single.restart_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315273
+    m_Key: single.restart_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315274
+    m_Key: single.replace_endless_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315275
+    m_Key: single.replace_endless_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315276
+    m_Key: puzzles.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315277
+    m_Key: puzzles.in_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315278
+    m_Key: puzzles.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315279
+    m_Key: puzzles.restart_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315280
+    m_Key: puzzles.restart_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315281
+    m_Key: platform.invite_again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315282
+    m_Key: platform.invited_wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315283
+    m_Key: platform.invite_resent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315284
+    m_Key: tutorial.communities.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315285
+    m_Key: tutorial.communities.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315286
+    m_Key: tutorial.core_fanbase.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315287
+    m_Key: tutorial.core_fanbase.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315288
+    m_Key: tutorial.fill_chat.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315289
+    m_Key: tutorial.fill_chat.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315290
+    m_Key: tutorial.fill_chat.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315291
+    m_Key: tutorial.fill_chat.enough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315292
+    m_Key: tutorial.end_stream.body_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315293
+    m_Key: tutorial.student_discount.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315294
+    m_Key: tutorial.student_discount.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315295
+    m_Key: tutorial.student_discount.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315296
+    m_Key: tutorial.buy.body_free
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

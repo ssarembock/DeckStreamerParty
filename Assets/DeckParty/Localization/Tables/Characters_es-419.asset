@@ -1286,6 +1286,28 @@ MonoBehaviour:
       El favorito de todos: algo de {icon:cash} y mucha {icon:influence}.'
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675129860096
+    m_Localized: Speedrunner de baneos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220224
+    m_Localized: "Qu\xEDtalo con \xABQuitar un espectador\xBB en la tienda y el clip
+      del baneo se hace viral: recibes en {icon:cash} lo que cost\xF3 quitarlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220225
+    m_Localized: Cuenta desechable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220226
+    m_Localized: "Acci\xF3n: quema la cuenta. Deja tu audiencia para siempre y recibes
+      su costo (10) en {icon:influence}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220227
+    m_Localized: Quemarla
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

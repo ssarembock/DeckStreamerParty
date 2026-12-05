@@ -228,6 +228,22 @@ namespace DeckParty
                     return GuestVisuals.Colored(Loc.Get("log.double_down_paid", "value", e.A), UIPalette.Green);
                 case GameEventType.DoubleDownLost:
                     return GuestVisuals.Colored(Loc.Get("log.double_down_lost", "value", e.A), UIPalette.Red);
+                // --- 2026-12-05 (second batch) ---
+                case GameEventType.FreeBuyArmed:
+                    return GuestVisuals.Colored(Loc.Get("log.free_buy_armed"), StreamerVisuals.Color(StreamerType.TheStudent));
+                case GameEventType.FreeBuyUsed:
+                    return GuestVisuals.Colored(Loc.Get("log.free_buy_used", "viewer", GuestVisuals.NameTag(e.Guest), "cash", GameIcons.Amount(ResourceIcon.Cash, e.A)),
+                        StreamerVisuals.Color(StreamerType.TheStudent));
+                case GameEventType.ReactReady:
+                    return GuestVisuals.Colored(Loc.Get("log.react_ready"), StreamerVisuals.Color(StreamerType.XQueue));
+                case GameEventType.ReactScored:
+                    return GuestVisuals.Colored(Loc.Get("log.react_scored", "viewer", viewer, "values", Amounts(e.A, e.B)), StreamerVisuals.Color(StreamerType.XQueue));
+                case GameEventType.SymphonyReady:
+                    return GuestVisuals.Colored(Loc.Get("log.symphony_ready", "count", e.A), StreamerVisuals.Color(StreamerType.Streamhoven));
+                case GameEventType.BanClipViral:
+                    return GuestVisuals.Colored(Loc.Get("log.ban_clip", "viewer", GuestVisuals.NameTag(e.Guest), "cash", GuestVisuals.CashText(e.A)), UIPalette.Green);
+                case GameEventType.AccountBurned:
+                    return GuestVisuals.Colored(Loc.Get("log.account_burned", "viewer", GuestVisuals.NameTag(e.Guest), "influence", GuestVisuals.InfluenceText(e.A)), UIPalette.Orange);
                 // --- Game modes (2026-11-16) ---
                 case GameEventType.StreamBought:
                     return GuestVisuals.Colored(Loc.Get("log.stream_bought", "cost", GameIcons.Amount(ResourceIcon.Plays, e.A), "total", e.B), UIPalette.Teal);

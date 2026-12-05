@@ -121,6 +121,12 @@ namespace DeckParty
         /// All, 2v2 and co-op, while the button stays locked. Empty: the built-in tick.
         /// </summary>
         IconGoLiveReady = 72,
+
+        // --- 2026-12-05: Puzzles map, players panel alerts ---
+        /// <summary>The badge icon on a player's row (multiplayer Players panel) whose stream ended Deplatformed. Empty: the Risk icon.</summary>
+        IconDeplatformed = 73,
+        /// <summary>The badge icon on a player's row whose stream ended Server Down. Empty: a built-in plug icon.</summary>
+        IconServerDown = 74,
     }
 
     [Serializable]
@@ -209,6 +215,20 @@ namespace DeckParty
                  "Unticked colours follow a Site Colours panel (Pop-ups by default).")]
         public CustomSetLook customSet = new CustomSetLook();
 
+        [Tooltip("The Puzzles map (2026-12-05): background, road, level nodes, your streamer's marker, the level card and the " +
+                 "unlock animations.")]
+        public PuzzleMapLook puzzleMap = new PuzzleMapLook();
+
+        [Tooltip("The Puzzles tutorial (2026-12-05): its panel, the spotlight and pointer on what to press, and its buttons.")]
+        public TutorialLook tutorial = new TutorialLook();
+
+        [Tooltip("The pop-up when a stream starts (2026-12-05): the stream icon and the count rolling over (9/20 to 10/20).")]
+        public StreamPopUpLook streamPopUp = new StreamPopUpLook();
+
+        [Tooltip("Multiplayer's Players panel (2026-12-05): the alert and the row badge when someone's stream ends Deplatformed " +
+                 "or Server Down.")]
+        public StreamAlertLook streamAlerts = new StreamAlertLook();
+
         [NonSerialized] Dictionary<SkinSlot, SkinEntry> m_Lookup;
         [NonSerialized] Dictionary<string, TextColourEntry> m_TextLookup;
 
@@ -274,6 +294,10 @@ namespace DeckParty
             if (sidePanel == null) sidePanel = new SidePanelLook();
             if (auction == null) auction = new AuctionLook();
             if (customSet == null) customSet = new CustomSetLook();
+            if (puzzleMap == null) puzzleMap = new PuzzleMapLook();
+            if (tutorial == null) tutorial = new TutorialLook();
+            if (streamPopUp == null) streamPopUp = new StreamPopUpLook();
+            if (streamAlerts == null) streamAlerts = new StreamAlertLook();
             m_Lookup = null;
             m_TextLookup = null;
         }

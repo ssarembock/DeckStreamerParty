@@ -212,6 +212,14 @@ namespace DeckParty.UI
                 PlaceRight((RectTransform)muteButton.transform, right, 38f);
                 right += 38f + gap;
             }
+            // Deplatformed / Server Down this stream (2026-12-05): the badge sits right of the name, before the ticks.
+            if (m_Badge != null && m_Badge.gameObject.activeSelf)
+            {
+                m_Badge.anchorMin = m_Badge.anchorMax = new Vector2(1f, 0.5f);
+                m_Badge.pivot = new Vector2(1f, 0.5f);
+                m_Badge.anchoredPosition = new Vector2(-right, 0f);
+                right += m_Badge.sizeDelta.x + gap;
+            }
             if (readyIcon != null && readyIcon.activeSelf)
             {
                 PlaceRight((RectTransform)readyIcon.transform, right, 30f);
@@ -252,6 +260,187 @@ namespace DeckParty.UI
             rect.pivot = new Vector2(1f, 0.5f);
             rect.sizeDelta = new Vector2(size, size);
             rect.anchoredPosition = new Vector2(-inset, 0f);
+        }
+
+        // ================================================================== Deplatformed / Server Down badge (2026-12-05)
+
+        RectTransform m_Badge;
+        Image m_BadgeFill;
+        Image m_BadgeIcon;
+        TMP_Text m_BadgeLabel;
+        TooltipTrigger m_BadgeTip;
+        Image m_Flash;
+        Core.PartyOutcome m_Outcome;
+        int m_OutcomeNight;
+        Coroutine m_BadgeRoutine;
+
+        /// <summary>The badge's place on screen (the alert flies into it), or null when no badge shows.</summary>
+        public RectTransform OutcomeBadge => m_Badge != null && m_Badge.gameObject.activeSelf ? m_Badge : null;
+
+        /// <summary>
+        /// The player's stream <paramref name="night"/> ended Deplatformed or Server Down (<paramref name="outcome"/>; anything
+        /// else hides the badge). The badge stays until their next stream starts. <paramref name="burst"/> plays the row's flash
+        /// and shake and pops the badge in (it just happened); <paramref name="popLater"/> keeps the badge hidden until
+        /// <see cref="PopOutcomeBadge"/> (the panel's alert flies into it first). Call before <see cref="FitCompact"/>.
+        /// </summary>
+        public void SetOutcome(Core.PartyOutcome outcome, int night, bool burst, bool popLater = false)
+        {
+            bool show = outcome == Core.PartyOutcome.Raid || outcome == Core.PartyOutcome.FireMarshal;
+            if (!show)
+            {
+                m_Outcome = Core.PartyOutcome.None;
+                if (m_Badge != null) m_Badge.gameObject.SetActive(false);
+                return;
+            }
+            EnsureBadge();
+            var look = StreamAlertLook.OrDefault;
+            bool changed = outcome != m_Outcome || night != m_OutcomeNight;
+            m_Outcome = outcome;
+            m_OutcomeNight = night;
+            bool raid = outcome == Core.PartyOutcome.Raid;
+            var colour = raid ? look.deplatformColour : look.serverDownColour;
+            m_BadgeFill.color = colour;
+            m_BadgeIcon.sprite = OutcomeIcon(raid);
+            m_BadgeIcon.color = OutcomeIconTint(raid, look.textColour);
+            m_BadgeLabel.color = look.textColour;
+            m_BadgeLabel.text = Loc.Get(raid ? "players.badge_deplatformed" : "players.badge_server_down");
+            m_BadgeLabel.gameObject.SetActive(look.badgeWords);
+            if (m_BadgeTip != null)
+                m_BadgeTip.Text = Loc.Get(raid ? "players.badge_deplatformed_tip" : "players.badge_server_down_tip", "player", m_Name ?? string.Empty, "night", night);
+
+            float height = look.badgeHeight;
+            float icon = height - 6f;
+            m_BadgeIcon.rectTransform.sizeDelta = new Vector2(icon, icon);
+            m_BadgeIcon.rectTransform.anchoredPosition = new Vector2(height * 0.5f, 0f);
+            float width = height;
+            if (look.badgeWords)
+            {
+                m_BadgeLabel.fontSize = Mathf.Max(11f, height * 0.5f);
+                float words = Mathf.Min(150f, m_BadgeLabel.GetPreferredValues(m_BadgeLabel.text).x);
+                m_BadgeLabel.rectTransform.sizeDelta = new Vector2(words, height);
+                m_BadgeLabel.rectTransform.anchoredPosition = new Vector2(height - 2f + words * 0.5f, 0f);
+                width = height + words + 6f;
+            }
+            m_Badge.sizeDelta = new Vector2(width, height);
+            m_Badge.gameObject.SetActive(true);
+
+            if (!changed && !burst) return;
+            if (popLater)
+            {
+                m_Badge.localScale = Vector3.zero;
+                if (burst) PlayRowBurst(colour, look);
+                return;
+            }
+            if (burst)
+            {
+                PlayRowBurst(colour, look);
+                PopOutcomeBadge();
+            }
+            else m_Badge.localScale = Vector3.one;
+        }
+
+        /// <summary>The badge pops in (the alert has just landed on it), then pulses for a few seconds.</summary>
+        public void PopOutcomeBadge()
+        {
+            if (m_Badge == null || !isActiveAndEnabled) return;
+            if (m_BadgeRoutine != null) StopCoroutine(m_BadgeRoutine);
+            m_BadgeRoutine = StartCoroutine(BadgePop());
+        }
+
+        System.Collections.IEnumerator BadgePop()
+        {
+            yield return UITween.Run(0.32f, t => m_Badge.localScale = Vector3.one * Mathf.LerpUnclamped(0f, 1f, UITween.EaseOutBack(t)));
+            float until = Time.unscaledTime + 3f;
+            while (Time.unscaledTime < until && m_Badge != null)
+            {
+                float pulse = 1f + Mathf.Sin((Time.unscaledTime - until) * 9f) * 0.07f * Mathf.Clamp01((until - Time.unscaledTime) / 3f);
+                m_Badge.localScale = Vector3.one * pulse;
+                yield return null;
+            }
+            if (m_Badge != null) m_Badge.localScale = Vector3.one;
+            m_BadgeRoutine = null;
+        }
+
+        /// <summary>The row flashes the alert's colour, punches and wobbles (layout groups own the position, not scale or tilt).</summary>
+        void PlayRowBurst(Color colour, StreamAlertLook look)
+        {
+            if (!isActiveAndEnabled || !look.rowFlash) return;
+            if (m_Flash == null)
+            {
+                m_Flash = UiFactory.Image("OutcomeFlash", transform, Color.clear, background != null ? background.sprite : null, background != null && background.type == Image.Type.Sliced);
+                UiFactory.Stretch(m_Flash.rectTransform);
+                m_Flash.raycastTarget = false;
+                var element = m_Flash.gameObject.AddComponent<LayoutElement>();
+                element.ignoreLayout = true;
+            }
+            m_Flash.transform.SetAsLastSibling();
+            if (m_Badge != null) m_Badge.SetAsLastSibling();
+            float shake = look.shake;
+            StartCoroutine(UITween.Run(0.7f, t =>
+            {
+                if (m_Flash != null) m_Flash.color = new Color(colour.r, colour.g, colour.b, 0.65f * (1f - t));
+                float wobble = Mathf.Sin(t * Mathf.PI * 7f) * (1f - t) * shake * 0.35f;
+                transform.localRotation = Quaternion.Euler(0f, 0f, wobble);
+                transform.localScale = Vector3.one * (1f + Mathf.Sin(t * Mathf.PI) * 0.05f);
+            }));
+        }
+
+        void OnDisable()
+        {
+            transform.localRotation = Quaternion.identity;
+            transform.localScale = Vector3.one;
+            if (m_Flash != null) m_Flash.color = Color.clear;
+            if (m_Badge != null) m_Badge.localScale = Vector3.one;
+            m_BadgeRoutine = null;
+        }
+
+        void EnsureBadge()
+        {
+            if (m_Badge != null) return;
+            m_Badge = UiFactory.Rect("OutcomeBadge", transform);
+            var element = m_Badge.gameObject.AddComponent<LayoutElement>();
+            element.ignoreLayout = true;
+            m_BadgeFill = UiFactory.Image("Fill", m_Badge, Color.red, RuntimeSprites.Rounded, true);
+            UiFactory.Stretch(m_BadgeFill.rectTransform);
+            m_BadgeFill.pixelsPerUnitMultiplier = 2.2f;
+            m_BadgeFill.raycastTarget = true;
+            m_BadgeIcon = UiFactory.Image("Icon", m_Badge, Color.white);
+            m_BadgeIcon.preserveAspect = true;
+            m_BadgeIcon.raycastTarget = false;
+            var icon = m_BadgeIcon.rectTransform;
+            icon.anchorMin = icon.anchorMax = new Vector2(0f, 0.5f);
+            icon.pivot = new Vector2(0.5f, 0.5f);
+            m_BadgeLabel = UiFactory.Text("Label", m_Badge, 14f, Color.white, TextAlignmentOptions.Center);
+            m_BadgeLabel.fontStyle = FontStyles.Bold;
+            m_BadgeLabel.textWrappingMode = TextWrappingModes.NoWrap;
+            m_BadgeLabel.raycastTarget = false;
+            var label = m_BadgeLabel.rectTransform;
+            label.anchorMin = label.anchorMax = new Vector2(0f, 0.5f);
+            label.pivot = new Vector2(0.5f, 0.5f);
+            m_BadgeTip = m_Badge.gameObject.AddComponent<TooltipTrigger>();
+        }
+
+        /// <summary>The badge's icon: UI Skin > Deplatformed / Server Down badge icon, else the Risk icon / a built-in plug.</summary>
+        public static Sprite OutcomeIcon(bool deplatformed)
+        {
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            var art = skin != null ? skin.GetSprite(deplatformed ? SkinSlot.IconDeplatformed : SkinSlot.IconServerDown) : null;
+            if (art != null) return art;
+            if (deplatformed)
+            {
+                var risk = GameIcons.Sprite(ResourceIcon.Risk);
+                if (risk != null) return risk;
+            }
+            return RuntimeSprites.Plug;
+        }
+
+        /// <summary>Your own art keeps its colours (unless the entry overrides them); the built-in shapes take <paramref name="placeholder"/>.</summary>
+        public static Color OutcomeIconTint(bool deplatformed, Color placeholder)
+        {
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            var slot = deplatformed ? SkinSlot.IconDeplatformed : SkinSlot.IconServerDown;
+            if (skin != null && skin.GetSprite(slot) != null) return GameIcons.SlotTint(slot, placeholder);
+            return deplatformed ? Color.white : placeholder;
         }
 
         /// <summary>Outlines the row whose stream is on screen. Call after <see cref="Set"/>.</summary>

@@ -97,11 +97,11 @@ namespace DeckParty.EditorTools
             rosterPanel.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, 118), new Vector2(1300, 300), new Vector2(0.5f, 0));
             var grid = EditorUI.Rect(rosterPanel.transform, "Grid").Stretch(20, 16, 20, 16);
             var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            layout.cellSize = new Vector2(146, 128);
+            layout.cellSize = new Vector2(128, 128);
             layout.spacing = new Vector2(10, 12);
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = 8;
+            layout.constraintCount = 9; // 15 streamers + No Streamer + Random in two rows (2026-12-05)
 
             var tile = BuildTile(screen);
 
@@ -109,8 +109,7 @@ namespace DeckParty.EditorTools
             hint.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, 84), new Vector2(1300, 30), new Vector2(0.5f, 0));
 
             var back = SceneCommon.BackButton(screen);
-            var confirm = EditorUI.Button(screen, "Confirm", "select.confirm", ButtonStyle.Gold, 38, out var confirmLabel);
-            confirm.GetComponent<RectTransform>().Place(new Vector2(1, 0), new Vector2(-60, 34), new Vector2(340, 96), new Vector2(1, 0));
+            // No Go Live button (2026-12-05): picking a streamer (a click, or Enter / the pad's A) moves straight on.
 
             var flash = EditorUI.Image(screen, "Flash", Color.white.WithAlpha(0f));
             flash.rectTransform.Stretch();
@@ -147,8 +146,6 @@ namespace DeckParty.EditorTools
             view.p2Name = p2Name;
             view.p2Sub = p2Sub;
             view.vsLabel = vs;
-            view.confirmButton = confirm;
-            view.confirmLabel = confirmLabel;
             view.backButton = back;
             view.announcerLabel = announcer;
             view.flash = flash;

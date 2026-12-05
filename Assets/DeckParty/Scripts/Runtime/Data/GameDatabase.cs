@@ -573,11 +573,14 @@ namespace DeckParty
 
         public static string VenueName(VenueDefinition venue) => venue == null ? string.Empty : Loc.RawOr($"venue.{venue.id}", venue.displayName);
 
-        /// <summary>One entry per streamer, in roster order. New entries start with the streamer's original catchphrase as their first quote.</summary>
+        /// <summary>
+        /// One entry per streamer, in roster order, plus the tutorial's Student (art only; nobody can pick it). New entries
+        /// start with the streamer's original catchphrase as their first quote.
+        /// </summary>
         public void EnsureAllStreamers()
         {
             streamers.RemoveAll(s => s == null || !StreamerCatalog.IsValid(s.type) || s.type == StreamerType.None);
-            foreach (var type in StreamerCatalog.Roster)
+            foreach (var type in StreamerCatalog.WithArt)
             {
                 var existing = streamers.Find(s => s.type == type);
                 if (existing == null) streamers.Add(existing = new StreamerArt { type = type });

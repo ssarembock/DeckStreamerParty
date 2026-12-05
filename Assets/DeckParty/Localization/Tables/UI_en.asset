@@ -3371,6 +3371,531 @@ MonoBehaviour:
     m_Localized: Keep Watching closes this; it opens again with the results.
     m_Metadata:
       m_Items: []
+  - m_Id: 12587537395826688
+    m_Localized: Puzzles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935552
+    m_Localized: Finish a level to open the next one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935553
+    m_Localized: 'Every level is open: play them in any order'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935554
+    m_Localized: '{done}/{count} levels done'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935555
+    m_Localized: Level {number}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935556
+    m_Localized: Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935557
+    m_Localized: Bonus Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935558
+    m_Localized: Locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935559
+    m_Localized: Finish {level} to open this level.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935560
+    m_Localized: NEW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935561
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935562
+    m_Localized: Locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935563
+    m_Localized: Play Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935564
+    m_Localized: Skip Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935565
+    m_Localized: The tutorial teaches the basics while you play. Skip it and the
+      first level opens now; you can play the tutorial any time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935566
+    m_Localized: 'Your first stream, step by step: bring in viewers, dodge {icon:risk}
+      Risk and the Sub Cap, shop, then go live again. It takes a few minutes, and
+      you can skip it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935567
+    m_Localized: Tutorial done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935568
+    m_Localized: Tutorial skipped. Play it any time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935569
+    m_Localized: Stars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935570
+    m_Localized: 'Win: {trophies} Trophy viewers {icon:plays} in one stream'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935571
+    m_Localized: Win by stream {stream}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935572
+    m_Localized: Win without being Deplatformed or going Server Down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935573
+    m_Localized: 'Best win: stream {stream}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935574
+    m_Localized: Played {count} {count:plural:time|times}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935575
+    m_Localized: Free Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935576
+    m_Localized: Play any character set you've opened on the map, Open Lobby or your
+      Custom Set.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935577
+    m_Localized: "Arrow keys to choose \xB7 Enter to play \xB7 Esc to go back"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935578
+    m_Localized: "{done}/{count} levels \xB7 {stars}/{max} stars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935579
+    m_Localized: Step {step} of {count}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935580
+    m_Localized: Next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935581
+    m_Localized: Let's Go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935582
+    m_Localized: Skip Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935583
+    m_Localized: Not Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935584
+    m_Localized: Keep Playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935585
+    m_Localized: Back to the Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935586
+    m_Localized: Skip the tutorial?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935587
+    m_Localized: You can play it again any time from the Puzzles map. The next level
+      opens either way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935588
+    m_Localized: Skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935589
+    m_Localized: Keep Learning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935590
+    m_Localized: Welcome to your first stream!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935591
+    m_Localized: You're live! Bring viewers into your chat, end the stream before
+      it goes wrong, and spend what you earn on new viewers. Get {trophies} Trophy
+      viewers {icon:plays} into one stream to win. You have {streams} streams.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935592
+    m_Localized: Bring in a viewer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935593
+    m_Localized: Add Viewer to Chat brings the next viewer from your Audience into
+      the chat. You never know who's next!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935594
+    m_Localized: Click Add Viewer to Chat (or press Space).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935595
+    m_Localized: Your Stream Chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935596
+    m_Localized: 'Everyone in chat scores when the stream ends: {icon:cash} Cash
+      buys new viewers, {icon:influence} Influence buys upgrades. Hover a viewer
+      to read what they do; some have an action you can click.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935597
+    m_Localized: Watch the Risk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935598
+    m_Localized: 'Some viewers carry Risk {icon:risk}. If the chat reaches {risk}
+      Risk, you''re Deplatformed: the stream ends and nothing scores.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935599
+    m_Localized: Mind the Sub Cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935600
+    m_Localized: 'Your chat holds {cap} viewers. One more than that and the server
+      goes down: the stream ends and nothing scores.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935601
+    m_Localized: Keep it going
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935602
+    m_Localized: Bring in one more viewer. Every viewer belongs to communities, and
+      the right mix pays off.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935603
+    m_Localized: Add one more viewer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935604
+    m_Localized: I'm Ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935605
+    m_Localized: End the stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935606
+    m_Localized: Stop while you're ahead! End the Stream scores everyone in chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935607
+    m_Localized: Click End the Stream (or press E).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935608
+    m_Localized: Deplatformed!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935609
+    m_Localized: The chat hit {risk} Risk {icon:risk}, so this stream scored nothing.
+      It happens to everyone, and your viewers stay in your Audience. Next time,
+      end the stream a little sooner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935610
+    m_Localized: Server Down!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935611
+    m_Localized: More than {cap} viewers crashed the server, so this stream scored
+      nothing. Your viewers stay in your Audience. Next time, end the stream before
+      the chat is over-full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935612
+    m_Localized: Temporary Ban
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935613
+    m_Localized: 'Pick one of the viewers who carried Risk for a Temporary Ban: they
+      sit out the next stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935614
+    m_Localized: Choose a viewer to ban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935615
+    m_Localized: The Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935616
+    m_Localized: Between streams you shop. Viewers cost {icon:cash} Cash and join
+      your Audience for good, so they can turn up in any later stream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935617
+    m_Localized: Buy a viewer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935618
+    m_Localized: Pick a viewer you can afford. Hover a card to see what they score
+      and do.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935619
+    m_Localized: Click a viewer card to buy it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935620
+    m_Localized: You can't afford anyone yet, and that's fine. Stream again to earn
+      more {icon:cash} Cash.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935621
+    m_Localized: Raise your Sub Cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935622
+    m_Localized: '{icon:influence} Influence buys a bigger Sub Cap (more room in
+      chat) and your streamer''s active. More room means bigger streams.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935623
+    m_Localized: Trophy viewers win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935624
+    m_Localized: Trophy viewers {icon:plays} cost a lot, but get {trophies} of them
+      into one stream that ends well and you win the set.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935625
+    m_Localized: Go live again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935626
+    m_Localized: Ready? Go Live starts your next stream, with your new viewers in
+      your Audience.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935627
+    m_Localized: Click Go Live.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935628
+    m_Localized: You're a streamer now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935629
+    m_Localized: 'That''s the basics: build your Audience, push your luck, and stop
+      before it goes wrong. Keep playing this set, or head back to the map for your
+      first real level.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935630
+    m_Localized: DEPLATFORMED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935631
+    m_Localized: SERVER DOWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935632
+    m_Localized: '{player} was Deplatformed on stream {night}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935633
+    m_Localized: '{player} went Server Down on stream {night}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935634
+    m_Localized: Stream School
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935635
+    m_Localized: Finish the Puzzles tutorial.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935636
+    m_Localized: Content Machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935637
+    m_Localized: Clear every Puzzles level.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677235400704
+    m_Localized: Burn It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677268955136
+    m_Localized: '{viewer} leaves your Audience for good and you bank {influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315264
+    m_Localized: Hat Trick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315265
+    m_Localized: Clear three Puzzles levels.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315266
+    m_Localized: Play the Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315267
+    m_Localized: 'Run in progress: Stream {night}/{total}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315268
+    m_Localized: New Run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315269
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315270
+    m_Localized: 'In progress: {save}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315271
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315272
+    m_Localized: Restart this set?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315273
+    m_Localized: Your season in progress on {set} will be replaced by a new one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315274
+    m_Localized: Start a new Endless run?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315275
+    m_Localized: You have a run in progress ({save}). Starting a new one replaces
+      it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315276
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315277
+    m_Localized: 'In progress: {save}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315278
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315279
+    m_Localized: Restart this level?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315280
+    m_Localized: Your season in progress on {level} will be replaced by a new one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315281
+    m_Localized: Invite Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315282
+    m_Localized: Invited ({seconds})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315283
+    m_Localized: Invite sent to {name} again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315284
+    m_Localized: Communities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315285
+    m_Localized: 'Every viewer belongs to communities: the icons on their card. Each
+      community gives a bonus that grows with the number of different viewers from
+      it in chat (copies of the same viewer only count once). Hover one to see its
+      bonus.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315286
+    m_Localized: Your first community point!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315287
+    m_Localized: 'Loyal Fan and Fish are two different Core Fanbase viewers: that''s
+      the community''s first point. Now each Core Fanbase viewer in chat has a chance
+      to score twice, and every different one you add raises it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315288
+    m_Localized: Fill the chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315289
+    m_Localized: Keep adding viewers until your chat holds {cap}. Watch the communities
+      grow, and keep an eye on the Risk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315290
+    m_Localized: Add viewers until the chat is full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315291
+    m_Localized: I'm Done Adding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315292
+    m_Localized: 'Your chat is full: one more viewer would bring the server down.
+      End the Stream now to score everyone in chat.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315293
+    m_Localized: Your streamer's active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315294
+    m_Localized: Every streamer has an active, paid in {icon:influence}. The Student's
+      Student Discount makes your next viewer free. The first use costs nothing,
+      then 5 more each time, once per shop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315295
+    m_Localized: Click your active to use Student Discount.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315296
+    m_Localized: Your next viewer is free! Pick any card, even a pricey one. Hover
+      a card to see what they score and do.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

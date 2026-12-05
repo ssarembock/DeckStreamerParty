@@ -388,7 +388,7 @@ namespace DeckParty.EditorTools
             }
             // New streamers (and unlock conditions, 2026-11-18) get their entries straight away, so edits here always apply.
             bool missing = false;
-            foreach (var type in StreamerCatalog.Roster)
+            foreach (var type in StreamerCatalog.WithArt)
             {
                 var art = db.GetStreamerArt(type);
                 if (art == null || !art.unlockSeeded) missing = true;
@@ -428,12 +428,16 @@ namespace DeckParty.EditorTools
                     using (new EditorGUILayout.VerticalScope())
                     {
                         var info = StreamerCatalog.Get(art.type);
+                        bool tutorialOnly = StreamerCatalog.IsTutorialOnly(art.type);
                         string badge = art.IsAnimated ? "  [animated]" : art.portrait != null ? "  [sprite]" : "  [placeholder]";
-                        if (!string.IsNullOrEmpty(art.unlockAchievement)) badge += "  [locked]";
+                        if (tutorialOnly) badge += "  [tutorial only]";
+                        else if (!string.IsNullOrEmpty(art.unlockAchievement)) badge += "  [locked]";
                         int quoteCount = art.quotes != null ? art.quotes.FindAll(q => !string.IsNullOrWhiteSpace(q)).Count : 0;
                         EditorGUILayout.LabelField(art.name + badge, $"{info.Kind} power  -  {quoteCount} quote{(quoteCount == 1 ? "" : "s")}", EditorStyles.boldLabel);
                         EditorGUILayout.PropertyField(element.FindPropertyRelative("portrait"), new GUIContent("Portrait"));
-                        EditorGUILayout.PropertyField(element.FindPropertyRelative("unlockAchievement"), new GUIContent("Unlock Condition"));
+                        // The Student only plays the tutorial: it's never on the select screen, so it has no unlock condition.
+                        if (tutorialOnly) EditorGUILayout.LabelField("Plays the Puzzles tutorial only (never on the select screen).", EditorStyles.miniLabel);
+                        else EditorGUILayout.PropertyField(element.FindPropertyRelative("unlockAchievement"), new GUIContent("Unlock Condition"));
                         EditorGUILayout.PropertyField(element.FindPropertyRelative("platform"), new GUIContent("Platform (logo, buttons)"));
                     }
                     if (GUILayout.Button(m_ExpandedStreamer == index ? "Less" : "More...", GUILayout.Width(90), GUILayout.Height(38)))

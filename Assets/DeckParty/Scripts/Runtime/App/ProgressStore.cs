@@ -116,6 +116,20 @@ namespace DeckParty
             Persist();
         }
 
+        /// <summary>Testing (the Progression Tester): marks a set cleared or not.</summary>
+        public static void SetCleared(int scenarioId, bool cleared)
+        {
+            var data = Data;
+            bool has = data.cleared.Contains(scenarioId);
+            if (has == cleared) return;
+            if (cleared) data.cleared.Add(scenarioId);
+            else data.cleared.Remove(scenarioId);
+            Persist();
+        }
+
+        /// <summary>Reads the saved progress again (the tester, after Play Mode wrote it).</summary>
+        public static void Reload() => s_Data = null;
+
         public static void ResetAll()
         {
             s_Data = new ProgressData();

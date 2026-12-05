@@ -295,6 +295,30 @@ MonoBehaviour:
     m_Key: venue.stage_trainwrex.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 12690674089672704
+    m_Key: venue.stage_thestudent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032832
+    m_Key: venue.stage_thestudent.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032833
+    m_Key: venue.stage_xqueue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032834
+    m_Key: venue.stage_xqueue.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032835
+    m_Key: venue.stage_streamhoven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032836
+    m_Key: venue.stage_streamhoven.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

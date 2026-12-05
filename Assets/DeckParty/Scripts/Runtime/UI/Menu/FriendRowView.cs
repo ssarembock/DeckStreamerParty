@@ -19,6 +19,8 @@ namespace DeckParty.UI
 
         public string FriendId { get; private set; }
         public string FriendName { get; private set; }
+        /// <summary>Invited a moment ago: the button counts down to Invite Again.</summary>
+        public bool IsCountingDown { get; private set; }
         public event Action<FriendRowView> InviteClicked;
 
         void Awake()
@@ -26,7 +28,9 @@ namespace DeckParty.UI
             if (inviteButton != null) inviteButton.onClick.AddListener(() => InviteClicked?.Invoke(this));
         }
 
-        public void Set(PlatformFriend friend, bool invited, Texture avatarTexture)
+        /// <param name="invited">Invited to this lobby already.</param>
+        /// <param name="resendIn">Seconds before they can be invited again (2026-12-05; 0 = Invite Again now).</param>
+        public void Set(PlatformFriend friend, bool invited, int resendIn, Texture avatarTexture)
         {
             FriendId = friend.Id;
             FriendName = friend.Name;
@@ -34,9 +38,12 @@ namespace DeckParty.UI
             statusLabel.text = StatusText(friend);
             SetAvatar(avatarTexture);
 
-            bool canInvite = !friend.InYourLobby && !invited;
-            inviteButton.interactable = canInvite;
-            inviteLabel.text = Loc.Get(friend.InYourLobby ? "platform.in_lobby" : invited ? "platform.invited" : "platform.invite");
+            IsCountingDown = !friend.InYourLobby && invited && resendIn > 0;
+            inviteButton.interactable = !friend.InYourLobby && !IsCountingDown;
+            inviteLabel.text = friend.InYourLobby ? Loc.Get("platform.in_lobby")
+                : IsCountingDown ? Loc.Get("platform.invited_wait", "seconds", resendIn)
+                : invited ? Loc.Get("platform.invite_again")
+                : Loc.Get("platform.invite");
         }
 
         public void SetAvatar(Texture texture)

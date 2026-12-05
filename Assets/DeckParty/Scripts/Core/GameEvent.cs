@@ -126,6 +126,14 @@ namespace DeckParty.Core
         AuctionRiskReceived = 93,  // A rival won "+2 Risk for everyone else": this season's next streams start riskier. A = Risk a stream, B = streams
         AuctionRiskApplied = 94,   // This stream starts with the auction's Deplatform Risk. A = Risk, B = streams still to come after this one
         AuctionShieldApplied = 95, // This stream starts with the auction's Shield. A = Risk cancelled, B = streams still to come after this one
+        // --- 2026-12-05 (second batch) ---
+        FreeBuyArmed = 96,     // Student Discount: the next A viewers bought from the shop are free
+        FreeBuyUsed = 97,      // Student Discount: this viewer was bought for nothing. Guest = the card, A = the price it would have cost, B = free buys left
+        ReactReady = 98,       // React Content is on for this stream (the newest viewer in chat scores twice)
+        ReactScored = 99,      // React Content: the newest viewer scored again. GuestId/Guest = that viewer, A = Cash, B = Influence
+        SymphonyReady = 100,   // Collab Symphony is on for this stream (every community in chat counts A more viewer)
+        BanClipViral = 101,    // Ban Speedrunner: removed with Remove a Viewer, the clip paid back the removal. Guest = the card, A = Cash gained
+        AccountBurned = 102,   // Burner Account: burned for good and banked its cost. GuestId/Guest = the card, A = Influence banked
     }
 
     public struct GameEvent

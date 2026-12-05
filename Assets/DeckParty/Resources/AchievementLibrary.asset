@@ -88,3 +88,48 @@ MonoBehaviour:
       nintendoSwitch: 
       appleGameCenter: 
       googlePlayGames: 
+  - id: tutorial_complete
+    stat: 7
+    target: 1
+    fallbackName: Stream School
+    fallbackDescription: Finish the Puzzles tutorial.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: TUTORIAL_COMPLETE
+      epic: TUTORIAL_COMPLETE
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: three_puzzles
+    stat: 6
+    target: 3
+    fallbackName: Three-Peat
+    fallbackDescription: Clear three Puzzles levels.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: THREE_PUZZLES
+      epic: THREE_PUZZLES
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: all_puzzles
+    stat: 6
+    target: 6
+    fallbackName: Content Machine
+    fallbackDescription: Clear every Puzzles level.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: ALL_PUZZLES
+      epic: ALL_PUZZLES
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 

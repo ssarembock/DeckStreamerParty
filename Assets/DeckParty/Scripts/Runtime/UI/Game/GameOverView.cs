@@ -40,10 +40,9 @@ namespace DeckParty.UI
 
         /// <param name="rival">Versus the AI: the AI's season (null otherwise).</param>
         /// <param name="rivalName">Versus the AI: the AI's name.</param>
-        public void ShowSingle(PlayerState s, Action playAgain, Action mainMenu, PlayerState rival = null, string rivalName = null)
+        public void ShowSingle(PlayerState s, Action playAgain, Action mainMenu, PlayerState rival = null, string rivalName = null, string mainMenuText = null)
         {
             bool won = s.Phase == GamePhase.Victory;
-            var scenario = ScenarioCatalog.Get(s.ScenarioId);
             titleLabel.text = Loc.Get(won ? "over.victory" : "over.season_over");
             titleLabel.color = won ? UIPalette.Gold : UIPalette.TextDim;
 
@@ -72,10 +71,8 @@ namespace DeckParty.UI
             }
             else if (won)
             {
+                // No Random Mix streak line (streaks are gone, 2026-12-05).
                 subtitleLabel.text = Loc.Get("over.won_detail", ("count", PartyEngine.TrophiesToWin(s)), ("night", s.WinNight), ("total", s.TotalNights), ("set", ContentText.ScenarioName(s.ScenarioId)));
-                if (scenario.IsRandom)
-                    subtitleLabel.text += "\n" + Loc.Get("over.random_streak", "streak", ProgressStore.RandomStreak, "goal", ProgressStore.CherryStreak) +
-                                          (ProgressStore.HasCherry ? $"  <color=#FF4F8B>{Loc.Get("over.cherry")}</color>" : string.Empty);
             }
             else
             {
@@ -85,7 +82,8 @@ namespace DeckParty.UI
             statsLabel.text = Stats(s);
             rankingGroup.SetActive(false);
             waitingLabel.text = string.Empty;
-            SetButtons(Loc.Get("over.play_again"), playAgain, Loc.Get("over.main_menu"), mainMenu);
+            // Puzzle seasons go back to the map (2026-12-05): the caller names the button.
+            SetButtons(Loc.Get("over.play_again"), playAgain, mainMenuText ?? Loc.Get("over.main_menu"), mainMenu);
             Open();
         }
 

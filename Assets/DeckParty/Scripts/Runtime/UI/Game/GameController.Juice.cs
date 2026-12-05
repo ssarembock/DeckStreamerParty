@@ -34,6 +34,29 @@ namespace DeckParty.UI
             Fx.Play(FxCue.RiskPip, hud.RiskAnchor, intensity);
         }
 
+        /// <summary>
+        /// The next stream pop-up (2026-12-05): the menu bar's stream icon and "<paramref name="night"/> - 1 / total" rolling over to
+        /// "<paramref name="night"/> / total". False when UI Skin > Next stream pop-up is switched off (the caller shows the old banner).
+        /// </summary>
+        bool ShowStreamCount(int night, int total, string whose)
+        {
+            if (!StreamPopUpLook.OrDefault.enabled || banner == null) return false;
+            Sprite icon = hud != null && hud.nightIcon != null ? hud.nightIcon.sprite : null;
+            if (icon == null && GameDatabase.Instance != null && GameDatabase.Instance.skin != null) icon = GameDatabase.Instance.skin.GetSprite(SkinSlot.IconNight);
+            var iconColour = hud != null && hud.nightIcon != null ? hud.nightIcon.color : GameIcons.SlotTint(SkinSlot.IconNight, SitePalette.Text);
+            string line = string.IsNullOrEmpty(whose) ? null : Loc.Get("game.whose_stream", "player", whose);
+            banner.ShowStreamCount(night - 1, night, total, line, icon, iconColour, UIPalette.Purple);
+            return true;
+        }
+
+        /// <summary>A new stream: the next stream pop-up (UI Skin > Next stream pop-up), else the old banner.</summary>
+        void AnnounceStream(PlayerState s, int night, string whose)
+        {
+            if (ShowStreamCount(night, s.TotalNights, whose) || banner == null) return;
+            string left = s.NightsRemaining > 0 ? Loc.Get("game.nights_left", "count", s.NightsRemaining) : Loc.Get("game.final_night");
+            banner.Show(Loc.Get("game.night_banner", "night", night), whose == null ? left : Loc.Get("game.whose_stream", "player", whose) + "  -  " + left, UIPalette.Purple, 1.0f);
+        }
+
         /// <summary>Banners, sounds and effects for events on the board being shown. <paramref name="who"/> is null for your own stream.</summary>
         /// <param name="partner">Teams: your teammate's name when the events come from their move on your shared season (null otherwise).
         /// Their purchases, removals, Sub Cap raises and actives then skip the feedback meant for your own buttons.</param>
@@ -62,9 +85,14 @@ namespace DeckParty.UI
                 {
                     case GameEventType.NightStarted:
                     {
-                        string left = s.NightsRemaining > 0 ? Loc.Get("game.nights_left", "count", s.NightsRemaining) : Loc.Get("game.final_night");
                         string whose = who ?? CouchWho;
-                        banner.Show(Loc.Get("game.night_banner", "night", e.A), whose == null ? left : Loc.Get("game.whose_stream", "player", whose) + "  -  " + left, UIPalette.Purple, 1.0f);
+                        // The tutorial's last panel comes first: the pop-up waits for its Keep Playing (2026-12-05).
+                        if (who == null && HoldStreamCountForTutorial(e.A, whose))
+                        {
+                            Consider(Sfx.Notify, 1);
+                            break;
+                        }
+                        AnnounceStream(s, e.A, whose);
                         Consider(Sfx.Notify, 1);
                         break;
                     }
@@ -339,7 +367,45 @@ namespace DeckParty.UI
                     case GameEventType.SoftLandingReady:
                     case GameEventType.SubathonReady:
                     case GameEventType.DoubleDownReady:
+                    case GameEventType.ReactReady:
+                    case GameEventType.SymphonyReady:
                         Consider(Sfx.Notify, 4);
+                        break;
+                    // --- 2026-12-05 (second batch) ---
+                    case GameEventType.FreeBuyArmed:
+                        // Student Discount: the shop's prices drop to 0 until the next purchase (the tiles re-render).
+                        if (partner == null && who == null)
+                            ToastView.Show(Loc.Get("game.free_buy_armed"), ToastKind.Success);
+                        Consider(Sfx.Coin, 5);
+                        break;
+                    case GameEventType.FreeBuyUsed:
+                        if (partner == null && who == null)
+                            effects.FloatText(GuestVisuals.Colored(Loc.Get("game.free_buy_used", "cash", GameIcons.Amount(ResourceIcon.Cash, e.A)),
+                                StreamerVisuals.Color(Core.StreamerType.TheStudent)), new Vector2(0f, -60f), 40f);
+                        break;
+                    case GameEventType.ReactScored:
+                        // React Content: the newest viewer's second scoring already played in the scoring sequence.
+                        if (!m_AfterSequence && who == null)
+                            effects.FloatText(GuestVisuals.Colored(Loc.Get("game.react_scored", "values", EventText.Amounts(e.A, e.B)),
+                                StreamerVisuals.Color(Core.StreamerType.XQueue)), new Vector2(0f, -120f), 40f);
+                        Consider(Sfx.Coin, 5);
+                        break;
+                    case GameEventType.BanClipViral:
+                        if (who == null && partner == null)
+                        {
+                            ToastView.Show(Loc.Get("game.ban_clip", "viewer", GuestVisuals.NameTag(e.Guest), "cash", GuestVisuals.CashText(e.A)), ToastKind.Success);
+                            Fx.Play(FxCue.CounterPunch, hud.cashLabel.transform, 1.3f);
+                        }
+                        Consider(Sfx.Coin, 6);
+                        break;
+                    case GameEventType.AccountBurned:
+                        if (who == null)
+                        {
+                            effects.FloatText(GuestVisuals.Colored(Loc.Get("game.account_burned", "influence", GuestVisuals.InfluenceText(e.A)), UIPalette.Orange),
+                                new Vector2(0f, -120f), 40f);
+                            if (hud.influenceLabel != null) Fx.Play(FxCue.CounterPunch, hud.influenceLabel.transform, 1.3f);
+                        }
+                        Consider(Sfx.Boot, 6);
                         break;
                     // --- Game modes (2026-11-16) ---
                     case GameEventType.TrophiesBanked:

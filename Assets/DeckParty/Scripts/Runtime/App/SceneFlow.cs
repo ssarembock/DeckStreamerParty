@@ -15,7 +15,13 @@ namespace DeckParty
         public int ScenarioId;
         public uint Seed;
         public string VenueChoice = AppSettings.VenueAuto;
+        /// <summary>Carry on with the save in <see cref="SaveSlot"/> (or the slot this launch plays into) instead of a new season.</summary>
         public bool ContinueSave;
+        /// <summary>
+        /// The save slot (2026-12-05, <see cref="SaveSlots"/>): every Puzzles level, Free Play set and the Endless run has its
+        /// own. Null = worked out from the launch (<see cref="SaveSlots.ForLaunch"/>).
+        /// </summary>
+        public string SaveSlot;
         /// <summary>The streamer picked on the select screen (a StreamerType; the Random pick is resolved when the game is created).</summary>
         public byte Streamer;
         /// <summary>Classic (the character sets) or Endless.</summary>
@@ -34,6 +40,13 @@ namespace DeckParty
         /// (<see cref="CustomSetStore"/>), so Play Again and a quick start in the Game scene use it too.
         /// </summary>
         public System.Collections.Generic.List<Core.GuestType> CustomSet;
+        /// <summary>
+        /// Puzzles (2026-12-05): the level of the puzzle map this season plays (a <see cref="PuzzleLevel.id"/>), or null.
+        /// Finishing or quitting goes back to the map, which plays any unlock it earned.
+        /// </summary>
+        public string PuzzleLevel;
+        /// <summary>The interactive tutorial (the map's first level): the tutorial set, its fixed seed, not saved.</summary>
+        public bool Tutorial;
     }
 
     /// <summary>Local (non-networked) scene transitions plus hand-off data between scenes.</summary>
@@ -47,6 +60,16 @@ namespace DeckParty
 
         /// <summary>When true the main menu opens straight on the multiplayer screen.</summary>
         public static bool OpenMultiplayerOnMenu;
+
+        /// <summary>When true the main menu opens straight on the Puzzles map (back from a puzzle level, 2026-12-05).</summary>
+        public static bool OpenPuzzleMapOnMenu;
+
+        /// <summary>Back to the main menu, opening on the Puzzles map (it plays any unlock the season just earned).</summary>
+        public static void GoToPuzzleMap()
+        {
+            GoToMainMenu();
+            OpenPuzzleMapOnMenu = true;
+        }
 
         public static void StartSinglePlayer(SinglePlayerLaunch launch)
         {

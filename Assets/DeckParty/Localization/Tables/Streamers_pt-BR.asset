@@ -240,8 +240,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189492
-    m_Localized: "Capture de gra\xE7a um espectador aleat\xF3rio da loja (custo 6
-      ou menos, que n\xE3o seja Trof\xE9u)."
+    m_Localized: "Capture de gra\xE7a um espectador aleat\xF3rio da loja (de qualquer
+      custo, que n\xE3o seja Trof\xE9u)."
     m_Metadata:
       m_Items: []
   - m_Id: 496189493
@@ -375,8 +375,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189525
-    m_Localized: "Setas ou clique para escolher \xB7 Enter para entrar ao vivo \xB7
-      Esc para voltar"
+    m_Localized: "Setas ou aponte para escolher \xB7 Clique ou Enter para come\xE7ar
+      a live \xB7 Esc para voltar"
     m_Metadata:
       m_Items: []
   - m_Id: 496189526
@@ -590,6 +590,76 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6478702021533696
     m_Localized: "Seu parceiro {player} j\xE1 escolheu esse streamer. Escolha outro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674538463232
+    m_Localized: O Estudante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794880
+    m_Localized: Aprendendo ao vivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794881
+    m_Localized: Desconto de estudante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794882
+    m_Localized: "Seu pr\xF3ximo espectador da loja sai de gra\xE7a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794883
+    m_Localized: Beleza, chat, li as regras duas vezes. Bora!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794884
+    m_Localized: xQueue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794885
+    m_Localized: Reagidor profissional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794886
+    m_Localized: "Conte\xFAdo de react"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794887
+    m_Localized: "Na sua pr\xF3xima live, o \xFAltimo espectador a entrar no chat
+      pontua de novo quando a live paga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794888
+    m_Localized: Pera, pera, pera, pausa. PAUSA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794889
+    m_Localized: Ludwig van Streamhoven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794890
+    m_Localized: O Maestro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794891
+    m_Localized: Sinfonia de collab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794892
+    m_Localized: "Na sua pr\xF3xima live, cada comunidade com um espectador no chat
+      conta um espectador diferente a mais."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794893
+    m_Localized: "Chat, do come\xE7o. E um, e dois..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794894
+    m_Localized: 0 na primeira vez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794895
+    m_Localized: "Gr\xE1tis"
     m_Metadata:
       m_Items: []
   references:

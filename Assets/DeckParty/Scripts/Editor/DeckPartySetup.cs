@@ -86,6 +86,21 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Achievements and Unlocks Guide", priority = 68)]
         public static void OpenAchievementsGuide() => OpenDoc("AchievementsAndUnlocks_Guide.md");
 
+        [MenuItem("Deck Party/Open Puzzles and UI Guide (puzzle map, tutorial, stream pop-up)", priority = 69)]
+        public static void OpenPuzzlesGuide() => OpenDoc("PuzzlesAndUI_Guide.md");
+
+        [MenuItem("Deck Party/Open Tutorial, Saves and New Streamers Guide", priority = 70)]
+        public static void OpenTutorialSavesGuide() => OpenDoc("TutorialSavesAndStreamers_Guide.md");
+
+        [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
+        public static void SelectPuzzleLibrary()
+        {
+            var library = DeckPartyAssets.EnsurePuzzleLibrary();
+            AssetDatabase.SaveAssets();
+            Selection.activeObject = library;
+            EditorGUIUtility.PingObject(library);
+        }
+
         static void OpenDoc(string fileName)
         {
             var path = Path.GetFullPath(Path.Combine(Application.dataPath, "..", fileName));

@@ -19,6 +19,11 @@ namespace DeckParty
         public const string FirstEndless = "first_endless";
         public const string FirstStreamerUnlock = "first_streamer_unlock";
         public const string FirstEmoteUnlock = "first_emote_unlock";
+        // Puzzles (2026-12-05).
+        public const string TutorialComplete = "tutorial_complete";
+        public const string AllPuzzles = "all_puzzles";
+        // 2026-12-05 (second batch): unlocks Ludwig van Streamhoven.
+        public const string ThreePuzzles = "three_puzzles";
 
         [Tooltip("The achievements, in the order the tester and any achievements list show them.")]
         public List<AchievementDefinition> achievements = new List<AchievementDefinition>();
@@ -69,13 +74,17 @@ namespace DeckParty
             Starter(FirstEndless, AchievementStat.EndlessGamesPlayed, "24/7 Stream", "Finish your first Endless run.", "FIRST_ENDLESS"),
             Starter(FirstStreamerUnlock, AchievementStat.StreamersUnlocked, "New Talent", "Unlock your first streamer.", "FIRST_STREAMER_UNLOCK"),
             Starter(FirstEmoteUnlock, AchievementStat.EmotesUnlocked, "Emote-Only Mode", "Unlock your first emote.", "FIRST_EMOTE_UNLOCK"),
+            // Puzzles (2026-12-05): the tutorial, and every puzzle level after it (the five sets and the bonus level).
+            Starter(TutorialComplete, AchievementStat.TutorialsCompleted, "Stream School", "Finish the Puzzles tutorial.", "TUTORIAL_COMPLETE"),
+            Starter(ThreePuzzles, AchievementStat.PuzzleLevelsCleared, "Three-Peat", "Clear three Puzzles levels.", "THREE_PUZZLES", 3),
+            Starter(AllPuzzles, AchievementStat.PuzzleLevelsCleared, "Content Machine", "Clear every Puzzles level.", "ALL_PUZZLES", 6),
         };
 
-        static AchievementDefinition Starter(string id, AchievementStat stat, string name, string description, string storeId) => new AchievementDefinition
+        static AchievementDefinition Starter(string id, AchievementStat stat, string name, string description, string storeId, int target = 1) => new AchievementDefinition
         {
             id = id,
             stat = stat,
-            target = 1,
+            target = target,
             fallbackName = name,
             fallbackDescription = description,
             platformIds = new PlatformAchievementIds { steam = storeId, epic = storeId },

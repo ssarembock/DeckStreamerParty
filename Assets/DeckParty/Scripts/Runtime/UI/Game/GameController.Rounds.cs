@@ -226,6 +226,13 @@ namespace DeckParty.UI
                 case GameEventType.DoubleDownReady:
                 case GameEventType.DoubleDownPaid:
                 case GameEventType.DoubleDownLost:
+                case GameEventType.FreeBuyArmed:
+                case GameEventType.FreeBuyUsed:
+                case GameEventType.ReactReady:
+                case GameEventType.ReactScored:
+                case GameEventType.SymphonyReady:
+                case GameEventType.BanClipViral:
+                case GameEventType.AccountBurned:
                 case GameEventType.AuctionWon:
                 case GameEventType.AuctionRiskReceived:
                 case GameEventType.AuctionRiskApplied:

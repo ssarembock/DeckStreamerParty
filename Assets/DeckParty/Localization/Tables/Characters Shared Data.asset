@@ -1175,6 +1175,26 @@ MonoBehaviour:
     m_Key: char.InternetDarling.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675129860096
+    m_Key: char.BanSpeedrunner.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220224
+    m_Key: char.BanSpeedrunner.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220225
+    m_Key: char.BurnerAccount.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220226
+    m_Key: char.BurnerAccount.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220227
+    m_Key: char.BurnerAccount.action
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

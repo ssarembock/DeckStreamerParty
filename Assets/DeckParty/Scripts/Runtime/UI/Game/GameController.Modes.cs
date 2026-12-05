@@ -113,11 +113,13 @@ namespace DeckParty.UI
                 {
                     Name = Loc.Get("common.you"), Line = ResourceLine(own, null), Color = UIPalette.PlayerColor(0), Streamer = own.Streamer,
                     IsLocal = true, Done = own.IsGameOver,
+                    Outcome = OpponentsView.StreamOutcomeOf(own.Phase, own.LastOutcome), Night = own.Night,
                 },
                 new OpponentsView.LocalRow
                 {
                     Name = Loc.Get("game.ai_name", "rival", m_RivalName), Line = ResourceLine(rival, m_RivalLastLine), Color = UIPalette.PlayerColor(1),
                     Streamer = rival.Streamer, Done = rival.IsGameOver,
+                    Outcome = OpponentsView.StreamOutcomeOf(rival.Phase, rival.LastOutcome), Night = rival.Night,
                 },
             };
             opponents.RenderLocal(Loc.Get("players.title_versus"), rows);

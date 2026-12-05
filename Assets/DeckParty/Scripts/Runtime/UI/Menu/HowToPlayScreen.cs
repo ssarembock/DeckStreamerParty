@@ -30,8 +30,14 @@ namespace DeckParty.UI
         [SerializeField] internal GameObject communitiesPanel;
         [SerializeField] internal TMP_Text communitiesText;
 
+        [Tooltip("Play the Tutorial (2026-12-05): starts the Puzzles map's interactive tutorial. Scenes built before get a copy " +
+                 "of Back, bottom right.")]
+        [SerializeField] internal Button tutorialButton;
+
         /// <summary>Width of the tab row with three tabs.</summary>
         public const float TabsWidth = 960f;
+        /// <summary>Width of the Play the Tutorial button.</summary>
+        public const float TutorialButtonWidth = 340f;
 
         enum Tab { Rules, Viewers, Communities }
 
@@ -52,10 +58,45 @@ namespace DeckParty.UI
             guestsTab.onClick.AddListener(() => ShowTab(Tab.Viewers));
             if (communitiesTab != null) communitiesTab.onClick.AddListener(() => ShowTab(Tab.Communities));
             backButton.onClick.AddListener(() => m_Menu.ShowMain());
+            EnsureTutorialButton();
+            if (tutorialButton != null) tutorialButton.onClick.AddListener(PlayTutorial);
             Loc.Changed += () =>
             {
                 if (IsVisible) Refresh();
             };
+        }
+
+        /// <summary>The interactive tutorial (the Puzzles map's first level; finishing it opens the next level there too).</summary>
+        static void PlayTutorial()
+        {
+            if (ModalDialog.IsOpen) return;
+            SceneFlow.StartSinglePlayer(PuzzleMapScreen.TutorialLaunch());
+        }
+
+        /// <summary>Scenes built before 2026-12-05: Play the Tutorial is a copy of Back, bottom right.</summary>
+        void EnsureTutorialButton()
+        {
+            if (tutorialButton != null || backButton == null) return;
+            var copy = Instantiate(backButton.gameObject, backButton.transform.parent, false);
+            copy.name = "PlayTutorial";
+            foreach (var label in copy.GetComponentsInChildren<LocalizedLabel>(true)) DestroyImmediate(label);
+            foreach (var shortcut in copy.GetComponentsInChildren<PadShortcut>(true)) DestroyImmediate(shortcut);
+            tutorialButton = copy.GetComponent<Button>();
+            tutorialButton.onClick = new Button.ButtonClickedEvent();
+            var rect = (RectTransform)copy.transform;
+            var back = (RectTransform)backButton.transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = new Vector2(1f, 0f);
+            rect.sizeDelta = new Vector2(TutorialButtonWidth, back.sizeDelta.y);
+            rect.anchoredPosition = new Vector2(-back.anchoredPosition.x, back.anchoredPosition.y);
+            var text = copy.GetComponentInChildren<TMP_Text>(true);
+            if (text != null)
+            {
+                text.enableAutoSizing = true;
+                text.fontSizeMin = 16f;
+                text.fontSizeMax = 28f;
+                text.gameObject.AddComponent<LocalizedLabel>().SetKey("howto.play_tutorial");
+            }
         }
 
         protected override void OnShow()

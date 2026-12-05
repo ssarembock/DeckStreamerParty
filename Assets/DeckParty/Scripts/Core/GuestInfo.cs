@@ -190,7 +190,8 @@ namespace DeckParty.Core
                 case AbilityKind.Invest:
                 case AbilityKind.Photograph:
                 case AbilityKind.Interview:
-                case AbilityKind.EarlyRetirement: return ActionCategory.Economy;
+                case AbilityKind.EarlyRetirement:
+                case AbilityKind.BurnAccount: return ActionCategory.Economy;
                 default: return ActionCategory.None;
             }
         }

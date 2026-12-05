@@ -115,6 +115,26 @@ namespace DeckParty.EditorTools
             return library;
         }
 
+        /// <summary>The Puzzles levels (Resources/PuzzleLibrary.asset), made with the built-in levels the first time.</summary>
+        public static PuzzleLibrary EnsurePuzzleLibrary()
+        {
+            var library = AssetDatabase.LoadAssetAtPath<PuzzleLibrary>(DeckPartyPaths.PuzzleLibrary);
+            if (library == null)
+            {
+                if (!AssetDatabase.IsValidFolder(DeckPartyPaths.Resources)) AssetDatabase.CreateFolder(DeckPartyPaths.Root, "Resources");
+                library = ScriptableObject.CreateInstance<PuzzleLibrary>();
+                library.ResetToDefaults();
+                AssetDatabase.CreateAsset(library, DeckPartyPaths.PuzzleLibrary);
+                PuzzleLibrary.ClearCache();
+            }
+            else if (library.levels.Count == 0)
+            {
+                library.ResetToDefaults();
+                EditorUtility.SetDirty(library);
+            }
+            return library;
+        }
+
         public static GameDatabase EnsureDataAssets()
         {
             var venues = new List<VenueDefinition>();
@@ -163,6 +183,8 @@ namespace DeckParty.EditorTools
 
             // Achievements (2026-11-18): the library with the starters; achievements you add are kept.
             EnsureAchievementLibrary();
+            // Puzzles (2026-12-05): the levels on the puzzle map; your edits are kept.
+            EnsurePuzzleLibrary();
 
             var db = LoadOrCreate<GameDatabase>(DeckPartyPaths.Database);
             int reset = db.EnsureAllGuests();

@@ -250,7 +250,7 @@ namespace DeckParty.EditorTools
             foreach (var special in GuestCatalog.SpecialCards)
                 sb.AppendLine($"  {GuestCatalog.Get(special).Name} (special event card: the hidden auction)  ->  {FileName(GuestCatalog.Get(special).Name)}.png");
             sb.AppendLine("\nStreamers (Assets/DeckParty/Art/Characters or Art/Streamers):");
-            foreach (var type in StreamerCatalog.Roster) sb.AppendLine($"  {type}  ->  streamer_{FileName(SplitWords(type.ToString()))}.png");
+            foreach (var type in StreamerCatalog.WithArt) sb.AppendLine($"  {type}  ->  streamer_{FileName(SplitWords(type.ToString()))}.png");
             sb.AppendLine("\nBackgrounds (Assets/DeckParty/Art/Backgrounds):");
             foreach (var preset in VenuePresets.AllWithStages()) sb.AppendLine($"  {preset.Name}  ->  bg_{preset.Id}.png  (optional: bg_{preset.Id}_fg.png, bg_{preset.Id}_thumb.png)");
             Debug.Log(sb.ToString());
@@ -332,7 +332,7 @@ namespace DeckParty.EditorTools
             string stripped = StripPrefix(key, s_StreamerPrefixes);
             if (stripped == key && !inStreamersFolder) return false;
 
-            foreach (var type in StreamerCatalog.Roster)
+            foreach (var type in StreamerCatalog.WithArt)
             {
                 bool match = stripped == Normalize(type.ToString());
                 foreach (var (alias, aliasType) in s_StreamerAliases)

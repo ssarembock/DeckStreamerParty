@@ -122,7 +122,7 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 1}
   - name: IconDoor
     slot: 15
-    sprite: {fileID: 21300000, guid: 056098d5d1814674fb93d4774dda20a5, type: 3}
+    sprite: {fileID: 6829702515308742213, guid: 813d5d9850ed6924d90b6641628a7562, type: 3}
     imageType: 0
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
@@ -283,7 +283,7 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 1}
   - name: IconRemoveViewer
     slot: 38
-    sprite: {fileID: 21300000, guid: b6ec82e38b88082458f1155efc34383d, type: 3}
+    sprite: {fileID: 6829702515308742213, guid: 813d5d9850ed6924d90b6641628a7562, type: 3}
     imageType: 0
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
@@ -523,6 +523,20 @@ MonoBehaviour:
     slot: 72
     sprite: {fileID: 21300000, guid: 2eb217c9ea014ce4687a855c80057d9f, type: 3}
     imageType: 0
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - name: IconDeplatformed
+    slot: 73
+    sprite: {fileID: 0}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - name: IconServerDown
+    slot: 74
+    sprite: {fileID: 0}
+    imageType: 1
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
@@ -2371,3 +2385,197 @@ MonoBehaviour:
     confirmIconSize: 44
     previewCardWidth: 150
     previewSpacing: 24
+  puzzleMap:
+    backgroundTop: {r: 0.09, g: 0.07, b: 0.2, a: 1}
+    backgroundBottom: {r: 0.2, g: 0.08, b: 0.26, a: 1}
+    backgroundArt: {fileID: 0}
+    backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+    mapArt: {fileID: 0}
+    mapArtTint: {r: 1, g: 1, b: 1, a: 1}
+    sparkles: 26
+    sparkleColour: {r: 1, g: 1, b: 1, a: 0.22}
+    titleColour: {r: 1, g: 1, b: 1, a: 1}
+    textColour: {r: 0.86, g: 0.83, b: 0.95, a: 1}
+    starColour: {r: 1, g: 0.79, b: 0.29, a: 1}
+    starEmptyColour: {r: 1, g: 1, b: 1, a: 0.18}
+    starArt: {fileID: 0}
+    roadColour: {r: 1, g: 1, b: 1, a: 0.9}
+    roadLockedColour: {r: 1, g: 1, b: 1, a: 0.16}
+    roadDotSize: 12
+    roadDotSpacing: 26
+    roadCurve: 0.35
+    roadDotArt: {fileID: 0}
+    nodeSize: 118
+    accent: {r: 1, g: 0.31, b: 0.55, a: 1}
+    nodeFill: {r: 0.13, g: 0.1, b: 0.24, a: 1}
+    nodeLockedFill: {r: 0.16, g: 0.15, b: 0.2, a: 1}
+    nodeLockedRing: {r: 1, g: 1, b: 1, a: 0.22}
+    nodeText: {r: 1, g: 1, b: 1, a: 1}
+    clearedBadge: {r: 0.42, g: 0.89, b: 0.55, a: 1}
+    newTag: {r: 1, g: 0.31, b: 0.55, a: 1}
+    nodeArt: {fileID: 0}
+    nodeRingArt: {fileID: 0}
+    lockArt: {fileID: 0}
+    tutorialIcon: {fileID: 0}
+    setIcons: []
+    selectedScale: 1.18
+    newPulse: 0.08
+    showMarker: 1
+    markerSize: 96
+    markerRing: {r: 1, g: 1, b: 1, a: 1}
+    markerHopSeconds: 0.42
+    markerHopHeight: 34
+    cardOnRight: 1
+    cardSize: 560
+    cardFill: {r: 0.1, g: 0.08, b: 0.18, a: 0.94}
+    cardBorder: {r: 1, g: 1, b: 1, a: 0.18}
+    cardArt: {fileID: 0}
+    cardTitle: {r: 1, g: 1, b: 1, a: 1}
+    cardText: {r: 0.86, g: 0.83, b: 0.95, a: 1}
+    cardDimText: {r: 0.72, g: 0.68, b: 0.84, a: 1}
+    goalDone: {r: 0.42, g: 0.89, b: 0.55, a: 1}
+    playButton:
+      fill:
+        use: 0
+        colour: {r: 0.42, g: 0.89, b: 0.55, a: 1}
+      border:
+        use: 0
+        colour: {r: 0, g: 0, b: 0, a: 1}
+      showBorder: 1
+      text:
+        use: 0
+        colour: {r: 0.06, g: 0.05, b: 0.1, a: 1}
+      art: {fileID: 0}
+      hover:
+        use: 0
+        colour: {r: 0.378, g: 0.80099994, b: 0.5115, a: 1}
+      pressed:
+        use: 0
+        colour: {r: 0.31919998, g: 0.6764, b: 0.4576, a: 1}
+      disabledOpacity: 0.45
+    smallButtons:
+      fill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 0.1}
+      border:
+        use: 0
+        colour: {r: 0, g: 0, b: 0, a: 1}
+      showBorder: 1
+      text:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      art: {fileID: 0}
+      hover:
+        use: 0
+        colour: {r: 0.9, g: 0.9, b: 0.93, a: 0.1}
+      pressed:
+        use: 0
+        colour: {r: 0.76, g: 0.76, b: 0.832, a: 0.1}
+      disabledOpacity: 0.45
+    roadFillSecondsPerDot: 0.045
+    starPopSeconds: 0.32
+    bursts: 1
+    burstColour: {r: 1, g: 0.87, b: 0.45, a: 0.75}
+  tutorial:
+    placement: 0
+    panelWidth: 560
+    panelGap: 34
+    panelFill: {r: 0.1, g: 0.08, b: 0.18, a: 0.97}
+    panelBorder: {r: 0.24, g: 0.86, b: 0.85, a: 1}
+    panelBorderWidth: 3
+    panelArt: {fileID: 0}
+    accentStripe: 1
+    accent: {r: 0.24, g: 0.86, b: 0.85, a: 1}
+    guidePortrait: {fileID: 0}
+    useStreamerPortrait: 1
+    portraitSize: 112
+    portraitRing: {r: 0.24, g: 0.86, b: 0.85, a: 1}
+    titleColour: {r: 1, g: 1, b: 1, a: 1}
+    titleSize: 34
+    bodyColour: {r: 0.88, g: 0.86, b: 0.95, a: 1}
+    bodySize: 25
+    dimColour: {r: 0.66, g: 0.62, b: 0.8, a: 1}
+    typeSpeed: 90
+    spotlight: 1
+    spotlightDim: {r: 0, g: 0, b: 0, a: 0.55}
+    ringColour: {r: 1, g: 0.87, b: 0.3, a: 1}
+    ringWidth: 5
+    ringPadding: 12
+    ringPulse: 1.3
+    arrow: 1
+    arrowColour: {r: 1, g: 0.87, b: 0.3, a: 1}
+    arrowSize: 64
+    arrowArt: {fileID: 0}
+    nextButton:
+      fill:
+        use: 0
+        colour: {r: 0.24, g: 0.86, b: 0.85, a: 1}
+      border:
+        use: 0
+        colour: {r: 0, g: 0, b: 0, a: 1}
+      showBorder: 1
+      text:
+        use: 0
+        colour: {r: 0.06, g: 0.05, b: 0.1, a: 1}
+      art: {fileID: 0}
+      hover:
+        use: 0
+        colour: {r: 0.21599999, g: 0.774, b: 0.7905, a: 1}
+      pressed:
+        use: 0
+        colour: {r: 0.18239999, g: 0.6536, b: 0.7072, a: 1}
+      disabledOpacity: 0.45
+    skipButton:
+      fill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 0.08}
+      border:
+        use: 0
+        colour: {r: 0, g: 0, b: 0, a: 1}
+      showBorder: 1
+      text:
+        use: 0
+        colour: {r: 0.72, g: 0.68, b: 0.84, a: 1}
+      art: {fileID: 0}
+      hover:
+        use: 0
+        colour: {r: 0.9, g: 0.9, b: 0.93, a: 0.08}
+      pressed:
+        use: 0
+        colour: {r: 0.76, g: 0.76, b: 0.832, a: 0.08}
+      disabledOpacity: 0.45
+    panelPopSeconds: 0.28
+    spotlightMoveSeconds: 0.35
+  streamPopUp:
+    enabled: 1
+    iconSize: 110
+    iconColour:
+      use: 0
+      colour: {r: 1, g: 1, b: 1, a: 1}
+    numberSize: 120
+    totalSize: 70
+    numberColour:
+      use: 0
+      colour: {r: 0, g: 0, b: 0, a: 1}
+    totalColour:
+      use: 0
+      colour: {r: 0.4, g: 0.4, b: 0.45, a: 1}
+    gap: 26
+    rollDelay: 0.45
+    rollSeconds: 0.42
+    rollBounce: 0.25
+    landPunch: 0.18
+    holdSeconds: 0.9
+    showWhose: 1
+  streamAlerts:
+    alert: 1
+    alertForYou: 0
+    deplatformColour: {r: 1, g: 0.33, b: 0.33, a: 1}
+    serverDownColour: {r: 1, g: 0.6, b: 0.2, a: 1}
+    textColour: {r: 1, g: 1, b: 1, a: 1}
+    alertHeight: 70
+    alertSeconds: 2.2
+    badgeHeight: 28
+    badgeWords: 1
+    rowFlash: 1
+    shake: 10

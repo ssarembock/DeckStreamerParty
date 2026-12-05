@@ -239,8 +239,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189492
-    m_Localized: Atrapa gratis a un espectador al azar de la tienda (costo 6 o menos,
-      que no sea Trofeo).
+    m_Localized: Atrapa gratis a un espectador al azar de la tienda (de cualquier
+      costo, que no sea Trofeo).
     m_Metadata:
       m_Items: []
   - m_Id: 496189493
@@ -374,8 +374,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189525
-    m_Localized: "Flechas o clic para elegir \xB7 Enter para salir en vivo \xB7 Esc
-      para volver"
+    m_Localized: "Flechas o apunta para elegir \xB7 Clic o Enter para empezar el
+      stream \xB7 Esc para volver"
     m_Metadata:
       m_Items: []
   - m_Id: 496189526
@@ -588,6 +588,76 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6478702021533696
     m_Localized: "Tu compa\xF1ero {player} ya eligi\xF3 a este streamer. Elige otro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674538463232
+    m_Localized: El Estudiante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794880
+    m_Localized: Aprendiendo en directo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794881
+    m_Localized: Descuento de estudiante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794882
+    m_Localized: "Tu pr\xF3ximo espectador de la tienda es gratis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794883
+    m_Localized: "Bueno, chat, le\xED las reglas dos veces. \xA1Vamos!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794884
+    m_Localized: xQueue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794885
+    m_Localized: Reaccionador profesional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794886
+    m_Localized: "Contenido de reacci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794887
+    m_Localized: "En tu pr\xF3ximo stream, el \xFAltimo espectador en entrar al chat
+      punt\xFAa otra vez cuando el stream paga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794888
+    m_Localized: "Espera, espera, espera, ponle pausa. \xA1PAUSA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794889
+    m_Localized: Ludwig van Streamhoven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794890
+    m_Localized: El Maestro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794891
+    m_Localized: "Sinfon\xEDa colaborativa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794892
+    m_Localized: "En tu pr\xF3ximo stream, cada comunidad con un espectador en el
+      chat cuenta un espectador distinto m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794893
+    m_Localized: Chat, desde el principio. Y-un, y-dos...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794894
+    m_Localized: 0 la primera vez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794895
+    m_Localized: Gratis
     m_Metadata:
       m_Items: []
   references:

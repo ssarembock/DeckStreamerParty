@@ -216,6 +216,10 @@ namespace DeckParty.Core
                 for (int c = 0; c < Communities.Count; c++)
                     if ((mask & (1 << c)) != 0) members[c]++;
             }
+            // Collab Symphony (Streamhoven, armed for this stream): every community with a viewer in chat counts one more.
+            if (s.PartySymphony)
+                for (int c = 0; c < members.Length; c++)
+                    if (members[c] > 0) members[c] += StreamerCatalog.SymphonyExtraMembers;
             return members;
         }
 
@@ -566,6 +570,16 @@ namespace DeckParty.Core
             var scores = CommunityScores(s);
             Communities.FixedRewards(scores, out int communityCash, out int communityInfluence);
             cash += communityCash + Communities.StaffCash(scores[(int)Community.Staff]) + TrollArmyCash(s, scores) + LurkersCash(s, scores);
+            // React Content armed: the newest viewer in chat scores again.
+            if (s.PartyReact)
+            {
+                int react = ReactIndex(s);
+                if (react >= 0 && react < cashes.Length)
+                {
+                    cash += cashes[react];
+                    influence += influences[react];
+                }
+            }
             // Double or Nothing armed: a scored stream earns its Cash again (capped).
             if (s.PartyDoubleDown) cash += Math.Min(StreamerCatalog.DoubleDownMaxBonus, Math.Max(0, cash));
             influence += communityInfluence + Communities.StaffInfluence(scores[(int)Community.Staff]) + CheckoutCodesNow(s);
@@ -641,9 +655,13 @@ namespace DeckParty.Core
 
         /// <summary>
         /// What recruiting this viewer costs right now: its price, less your Shop Control discount and plus rival Saboteurs'
-        /// surcharge (both only on your next recruit).
+        /// surcharge (both only on your next recruit). Nothing at all while the Student's Student Discount is waiting.
         /// </summary>
         public static int RecruitCost(PlayerState s, GuestType type) =>
+            s.FreeBuys > 0 ? 0 : FullRecruitCost(s, type);
+
+        /// <summary>What recruiting this viewer would cost without a Student Discount.</summary>
+        public static int FullRecruitCost(PlayerState s, GuestType type) =>
             Math.Max(0, GuestCatalog.Get(type).Cost - s.RecruitDiscount + s.IncomingSabotage);
 
         /// <summary>Whether "chat is full" bonuses apply: full, or within Full Stream's slack of full.</summary>
@@ -841,6 +859,11 @@ namespace DeckParty.Core
                     break;
                 case AbilityKind.SendBack:
                     if (s.House.Count < 2) return Err.Of("err.no_target");
+                    break;
+                case AbilityKind.BurnAccount:
+                    // Like Remove a Viewer, it never takes the Audience below its minimum.
+                    if (actor.Temporary) return Err.Of("err.unknown_viewer");
+                    if (s.PermanentCountOf(actor.Owner) <= GameRules.MinAudience) return Err.Of("err.min_audience", GameRules.MinAudience);
                     break;
             }
 
@@ -1174,6 +1197,13 @@ namespace DeckParty.Core
             else s.Removals++;
             LeaveForGood(s, g);
             Emit(ev, GameEventType.GuestDismissed, g, cost);
+            // Ban Speedrunner (2026-12-05): the ban clip goes viral, and what the removal cost comes back as Cash.
+            if (GuestCatalog.BehavesAs(g.Type) == GuestType.BanSpeedrunner && cost > 0)
+            {
+                s.Cash += cost;
+                s.TotalCashEarned += cost;
+                Emit(ev, GameEventType.BanClipViral, g, cost, 0, member);
+            }
             return CommandResult.Success;
         }
 
@@ -1210,6 +1240,8 @@ namespace DeckParty.Core
                 if (id != s.BannedThisParty) s.Pool.Add(id);
             }
             Shuffle(s, s.Pool);
+            // The tutorial's first stream always deals the same opening, so every step of it reads true.
+            if (ScenarioCatalog.IsTutorial(s.ScenarioId) && s.Night == 1) ArrangeQueue(s, TutorialOpening);
 
             s.Phase = GamePhase.Party;
             // The shop visit is over: one-per-shop cards (the Power User) can be bought again in the next one.
@@ -1260,6 +1292,8 @@ namespace DeckParty.Core
             s.PartySoftLanding = false;
             s.PartySubathon = false;
             s.PartyDoubleDown = false;
+            s.PartyReact = false;
+            s.PartySymphony = false;
             s.PartyInterviewUsed = false;
             s.PartyDoom = 0;
             s.PartyExtraEvictions = 0;
@@ -1268,6 +1302,33 @@ namespace DeckParty.Core
 
             foreach (var g in s.Rolodex) g.ResetParty();
             s.Rolodex.RemoveAll(g => g.Temporary);
+        }
+
+        /// <summary>
+        /// The tutorial's first queue (2026-12-05): Loyal Fan, Fish (the first Core Fanbase point), Ineffective Troll, Fish,
+        /// Ineffective Troll, Loyal Fan. That fills the starting Sub Cap of 6 with 2 Risk, one short of a Deplatform.
+        /// </summary>
+        public static readonly GuestType[] TutorialOpening =
+        {
+            GuestType.LoyalFan, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.LoyalFan,
+        };
+
+        /// <summary>Moves viewers of these types to the front of the queue in this order (the rest stay shuffled behind them).</summary>
+        static void ArrangeQueue(PlayerState s, GuestType[] order)
+        {
+            int placed = 0;
+            foreach (var type in order)
+            {
+                for (int i = placed; i < s.Pool.Count; i++)
+                {
+                    var g = s.Find(s.Pool[i]);
+                    if (g == null || g.Type != type) continue;
+                    int id = s.Pool[i];
+                    s.Pool.RemoveAt(i);
+                    s.Pool.Insert(placed++, id);
+                    break;
+                }
+            }
         }
 
         static void Shuffle(PlayerState s, List<int> list)
@@ -2169,6 +2230,10 @@ namespace DeckParty.Core
                     EarlyRetirement(s, actor, ev);
                     break;
 
+                case AbilityKind.BurnAccount:
+                    BurnAccount(s, actor, ev);
+                    break;
+
                 case AbilityKind.Style:
                 {
                     var target = s.Find(a);
@@ -2284,6 +2349,9 @@ namespace DeckParty.Core
                 cash += againCash;
                 influence += againInfluence;
             }
+
+            // React Content (xQueue): the newest viewer in chat scores once more (an Early Retirement doesn't use it up).
+            ReactScore(s, ref cash, ref influence, ev);
 
             if (s.InvestCash > 0 || s.InvestInfluence > 0)
                 Emit(ev, GameEventType.InvestmentPaid, null, s.InvestCash * GameRules.StonksMultiplier, s.InvestInfluence * GameRules.StonksMultiplier);
@@ -2436,6 +2504,60 @@ namespace DeckParty.Core
             foreach (var retiring in EarlyRetirementGroup(s, boomer))
                 RetireBoomer(s, retiring, millennialPoints, ev);
             // A Boomer that cancelled Risk takes its cancel with it.
+            CheckRaid(s, ev);
+        }
+
+        /// <summary>
+        /// React Content's viewer: the newest viewer in chat (the last seat; a temporary Bot token is skipped). -1 if none.
+        /// </summary>
+        public static int ReactIndex(PlayerState s)
+        {
+            if (s == null) return -1;
+            for (int i = s.House.Count - 1; i >= 0; i--)
+            {
+                var g = s.Find(s.House[i]);
+                if (g != null && !g.Temporary) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>The viewer React Content (armed for this stream) would score again right now, or null.</summary>
+        public static GuestInstance ReactViewer(PlayerState s)
+        {
+            if (s == null || !s.PartyReact) return null;
+            int index = ReactIndex(s);
+            return index >= 0 ? s.Find(s.House[index]) : null;
+        }
+
+        /// <summary>React Content (xQueue, 2026-12-05) when the stream is scored: the newest viewer in chat scores again.</summary>
+        static void ReactScore(PlayerState s, ref int cash, ref int influence, List<GameEvent> ev)
+        {
+            if (!s.PartyReact) return;
+            s.PartyReact = false;
+            int index = ReactIndex(s);
+            if (index < 0) return;
+            ScoreHouse(s, out var cashes, out var influences);
+            if (index >= cashes.Length) return;
+            var g = s.Find(s.House[index]);
+            // Played like a second scoring (Core Fanbase's encore), then named in the log.
+            Emit(ev, GameEventType.GuestScored, g, cashes[index], influences[index], EncoreScoringTag);
+            Emit(ev, GameEventType.ReactScored, g, cashes[index], influences[index]);
+            cash += cashes[index];
+            influence += influences[index];
+        }
+
+        /// <summary>
+        /// Burner Account's Burn It (2026-12-05): the card leaves the chat and the Audience for good (its Risk goes with it,
+        /// and it doesn't score this stream) and you bank its printed cost as Influence straight away.
+        /// </summary>
+        static void BurnAccount(PlayerState s, GuestInstance card, List<GameEvent> ev)
+        {
+            int banked = Math.Max(0, card.Info.Cost);
+            if (s.House.Contains(card.Id)) RemoveFromParty(s, card.Id, LeaveReason.Gone, -1, false, ev);
+            LeaveForGood(s, card);
+            Emit(ev, GameEventType.AccountBurned, card, banked);
+            Bank(s, 0, banked, ev);
+            // Its Risk left with it.
             CheckRaid(s, ev);
         }
 
@@ -2749,9 +2871,12 @@ namespace DeckParty.Core
             int cost = RecruitCost(s, type);
             // A growing card (the Power User) is as strong as the copies bought before it, in the whole match.
             int bonus = NextCopyBonus(s, type);
+            bool free = s.FreeBuys > 0;
+            int fullPrice = free ? FullRecruitCost(s, type) : cost;
             s.Cash -= cost;
             s.RecruitDiscount = 0;
             s.IncomingSabotage = 0;
+            if (free) s.FreeBuys--;
             var g = AddGuest(s, type, false, member);
             if (bonus > 0)
             {
@@ -2761,6 +2886,7 @@ namespace DeckParty.Core
             var info = GuestCatalog.Get(type);
             if (info.OnePerShop) s.BoughtThisShop.Add(ShopPurchaseKey(s, type, member));
             Emit(ev, GameEventType.GuestPurchased, g, cost, member);
+            if (free) Emit(ev, GameEventType.FreeBuyUsed, g, fullPrice, s.FreeBuys, member);
             return CommandResult.Success;
         }
 
@@ -2828,6 +2954,7 @@ namespace DeckParty.Core
             }
             if (streamer == StreamerType.Palmane && PalSphereChoices(s).Count == 0) return Err.Of("err.power_no_pals");
             if (streamer == StreamerType.ManimMakethMan && s.Streak <= 0) return Err.Of("err.power_no_streak");
+            if (streamer == StreamerType.TheStudent && s.FreeBuys > 0) return Err.Of("err.power_free_pending");
             if (streamer == StreamerType.BroJogan && EpisodeRoom(s, member) <= 0) return Err.Of("err.sub_cap_maxed");
 
             int cost = StreamerCatalog.Cost(s, member);
@@ -2843,14 +2970,17 @@ namespace DeckParty.Core
             return null;
         }
 
-        /// <summary>Viewer types Palmane's Pal Sphere could catch from the shop.</summary>
+        /// <summary>
+        /// Viewer types Palmane's Pal Sphere could catch from the shop: any buyable viewer still in stock, whatever it costs
+        /// (2026-12-05: there used to be a limit of 6), but never a Trophy viewer.
+        /// </summary>
         public static List<GuestType> PalSphereChoices(PlayerState s)
         {
             var result = new List<GuestType>();
             foreach (var type in s.Shop)
             {
                 var info = GuestCatalog.Get(type);
-                if (!info.Purchasable || info.IsDiamond || info.Cost > StreamerCatalog.PalSphereMaxCost) continue;
+                if (!info.Purchasable || info.IsDiamond) continue;
                 // A caught viewer comes out of the shared shop like a bought one.
                 if (ShopLeft(s, type) <= 0 || result.Contains(type)) continue;
                 result.Add(type);
@@ -2888,6 +3018,12 @@ namespace DeckParty.Core
                 s.Cash += bonus;
                 s.TotalCashEarned += bonus;
                 Emit(ev, GameEventType.StreakBonus, null, bonus, s.Streak);
+            }
+            else if (streamer == StreamerType.TheStudent)
+            {
+                // Student Discount: the next viewer bought from the shop costs nothing (kept until it's used).
+                s.FreeBuys += StreamerCatalog.StudentFreeBuys;
+                Emit(ev, GameEventType.FreeBuyArmed, null, s.FreeBuys, 0, member);
             }
             return CommandResult.Success;
         }
@@ -3029,6 +3165,14 @@ namespace DeckParty.Core
                 case StreamerType.TrainWrex:
                     s.PartyDoubleDown = true;
                     Emit(ev, GameEventType.DoubleDownReady, null, StreamerCatalog.DoubleDownMaxBonus, StreamerCatalog.DoubleDownLoss, member);
+                    break;
+                case StreamerType.XQueue:
+                    s.PartyReact = true;
+                    Emit(ev, GameEventType.ReactReady, null, 0, 0, member);
+                    break;
+                case StreamerType.Streamhoven:
+                    s.PartySymphony = true;
+                    Emit(ev, GameEventType.SymphonyReady, null, StreamerCatalog.SymphonyExtraMembers, 0, member);
                     break;
             }
         }

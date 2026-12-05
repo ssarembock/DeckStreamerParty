@@ -18,7 +18,9 @@ November), the two **special event cards** won at the multiplayer
 **hidden auction** (section 3.5), every viewer that brings others in is a **Hype Man** (the Marketing Manager joined),
 and the shop's stacks are shared with **no copy limit per player** (online, Couch Competitive and Versus the AI). The
 communities are the built-in ones: the Game Database takes them once after the next
-Setup, and your edits there rule after that.
+Setup, and your edits there rule after that. On **5 December**: two new locked streamers (**xQueue** and **Ludwig van
+Streamhoven**) and the tutorial-only **The Student** (section 2), two new viewers (**Ban Speedrunner** and **Burner
+Account**, in Monetization Meeting and Algorithm Magic), and Palmane's Pal Sphere without a price limit.
 
 **Changing it:**
 - Rewrite any rule, number, community list or name directly.
@@ -127,7 +129,7 @@ The platform only changes the animated logo in the menu bar.
 
 **Locked streamers** (since 18 November 2026): a streamer can need an achievement first. Set it in the Game
 Database > Streamers > **Unlock Condition** (None = unlocked from the start; see AchievementsAndUnlocks_Guide.md).
-Kai Sonnet and Train Wrex start locked; every other streamer starts unlocked.
+Kai Sonnet, Train Wrex, xQueue and Ludwig van Streamhoven start locked; every other streamer starts unlocked.
 
 ### Fate · `Fate`
 - **Title:** The Debate Lord · **Platform:** Lookout
@@ -187,8 +189,8 @@ Kai Sonnet and Train Wrex start locked; every other streamer starts unlocked.
 ### Palmane · `Palmane`
 - **Title:** Gotta Catch 'Em (Legally) · **Platform:** Swipe
 - **Power: Pal Sphere** (active, instant). Costs 2 Influence (+1 per use), cooldown 3.
-- **Rule:** catch a random viewer from your shop for free. Only viewers that cost 6 or less, aren't Trophy viewers and
-  are still in stock; the copy comes out of the shared stock.
+- **Rule:** catch a random viewer from your shop for free: any price (since 5 December; it was only viewers costing 6
+  or less), never a Trophy viewer, and only viewers still in stock; the copy comes out of the shared stock.
 - **Quote:** "Hiii chat, who wants to be my pal?"
 
 ### Manim Maketh Man · `ManimMakethMan`
@@ -222,6 +224,34 @@ Kai Sonnet and Train Wrex start locked; every other streamer starts unlocked.
   Server Down), you lose 2 Influence (never below 0).
 - **Quote:** "Let it ride, chat."
 
+### xQueue · `XQueue` (NEW 5 December, locked)
+- **Title:** Professional Reactor · **Platform:** Stomp
+- **Unlock:** finish the Puzzles tutorial (achievement `tutorial_complete`, "Stream School").
+- **Power: React Content** (active, next stream). Costs 2 Influence (+1 per use), cooldown 2.
+- **Rule:** if your next stream pays out, the last viewer to join the chat scores a second time (its Cash and
+  Influence, with its permanent bonus; group cards add their share again). Comes before Double or Nothing, so Train
+  Wrex's doubling sees it. Nothing if the stream fails or the chat is empty.
+- **Quote:** "Wait wait wait, pause it. PAUSE IT."
+
+### Ludwig van Streamhoven · `Streamhoven` (NEW 5 December, locked)
+- **Title:** The Maestro · **Platform:** Cough
+- **Unlock:** clear three Puzzles levels (new achievement `three_puzzles`, "Hat Trick").
+- **Power: Collab Symphony** (active, next stream). Costs 2 Influence (+1 per use), cooldown 2.
+- **Rule:** in your next stream, every community with at least one viewer in chat counts **one more different viewer**
+  (so a lone member already scores the first point, and every community's caps come one viewer sooner). Shows on the
+  Community Beats and in the scoring.
+- **Quote:** "Chat, from the top. And-a one, and-a two..."
+
+### The Student · `TheStudent` (NEW 5 December, tutorial only)
+- **Title:** Learning on Stream · **Platform:** Lookout
+- **Not playable:** only the Puzzles tutorial uses it (never on the streamer select, never Random). Its art and quotes
+  are set in the Game Database like any streamer's (marked "tutorial only").
+- **Power: Student Discount** (active, instant). Costs **0** the first time, then 5 more each use (0, 5, 10, 15...),
+  no cooldown (once per shop, so it's back in the next shop).
+- **Rule:** your next viewer from the shop is free (any card, Trophy viewers included). The free buy waits until you
+  use it, even into a later shop, and Student Discount can't be used again while one is waiting.
+- **Quote:** "Okay chat, I read the rules twice. Let's go!"
+
 ### No Streamer · `None`
 - **Title:** Classic rules
 - **Power:** none. The power slot stays empty.
@@ -234,7 +264,7 @@ Kai Sonnet and Train Wrex start locked; every other streamer starts unlocked.
 
 ---
 
-## 3. Viewers (57 cards in the game, plus 2 special event cards)
+## 3. Viewers (59 cards in the game, plus 2 special event cards)
 
 Each block lists:
 
@@ -278,6 +308,14 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   the same action as the Evangelist's.
 - **Communities:** Staff
 - **Sets:** Going Live
+
+#### Ban Speedrunner · `BanSpeedrunner` (NEW 5 December)
+- **Cost** 4 · **Scores** +1 Influence · **Risk** 1
+- **Effect · Any% Ban:** when you remove it with the shop's **Remove a Viewer**, the clip goes viral: you get what the
+  removal cost back as **Cash** (spend 10 Influence removing it, get 10 Cash). Only Remove a Viewer pays; other ways
+  out (Gatekeepers sending it back, a Temporary Ban) don't.
+- **Communities:** Troll Army
+- **Sets:** Monetization Meeting, Algorithm Magic
 
 #### Influential Troll · `InfluentialTroll`
 - **Cost** 5 · **Scores** +4 Influence · **Risk** 1
@@ -557,6 +595,14 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   Boomers point, 25% at 2.
 - **Communities:** Boomers
 - **Sets:** none yet (Open Lobby, Random Mix)
+
+#### Burner Account · `BurnerAccount` (NEW 5 December)
+- **Cost** 10 · **Scores** +1 Cash · **Risk** 1
+- **Action · Burn It:** the card leaves your Audience **for good** (it doesn't go back to the shop) and you bank its
+  cost, **10 Influence**, straight away. Used from chat during a stream: it leaves chat at once (its Risk goes with it
+  and it doesn't score). Asks first. Can't take your Audience below 5 viewers (like Remove a Viewer).
+- **Communities:** Troll Army, Lurkers
+- **Sets:** Monetization Meeting, Algorithm Magic
 
 ### 3.3 Trophy viewers
 
@@ -937,8 +983,14 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 | **Going Live** (0) | Producer, Chat Admin, Normie, Junior PR Manager, Paid Sponsorship, Mildly Risky Collaborator, Marketing Manager, Promo Code User, Dancing Jen, Billionaire Benefactor, Influential Troll, Whale, **Data Broker** | Precocious Youth |
 | **Clickbait Roulette** (1) | Risky Orbiter, Die Hard Fan, Social Media Manager, Junior PR Manager, Cybersecurity Engineer, Master of Currency, Gen Z with Job, Boomer Troll, Highly Risky Collaborator, Hate-Watcher, Influential Troll, Doomer, **Tabloid Reporter**, **Power User** | Mainstream Celebrity, Bigger Star |
 | **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Bro, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User** | Evangelist, Big Boomer |
-| **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Bro, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator** | Clippo The Clanker, Senior Marketing Manager |
-| **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter** | Platform Owner, Internet Starpower |
+| **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Bro, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator**, **Ban Speedrunner**, **Burner Account** | Clippo The Clanker, Senior Marketing Manager |
+| **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter**, **Ban Speedrunner**, **Burner Account** | Platform Owner, Internet Starpower |
+| *Tutorial* (8, hidden) | The Puzzles tutorial's own set (not listed anywhere). Its first stream's queue is fixed: Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan, then the rest shuffled. | |
+
+**What changed on 5 December:** the **Ban Speedrunner** and the **Burner Account** joined the last two preset sets
+(the latest Puzzles levels), because both turn the economy around (Remove a Viewer that pays you back in Cash, and a
+card you cash out for Influence). Monetization Meeting is about money and Algorithm Magic already has the Lurkers the
+Burner Account belongs to.
 
 **What changed on 27 November:** the **Power User** joined the two sets built on permanent growth. In **Clickbait
 Roulette** it grows alongside Gen Z with Job and gives a risky set a safe, steady engine; in **Brand Deal Wishlist** it

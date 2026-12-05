@@ -24,11 +24,19 @@ namespace DeckParty.UI
         [SerializeField] internal TMP_Text overlayLabel;
         [SerializeField] internal Button closeButton;
 
+        /// <summary>
+        /// Seconds before a friend can be invited again (2026-12-05): a missed invite can be sent once more, but not spammed.
+        /// The row counts down ("Invited 12") and then says Invite Again.
+        /// </summary>
+        public const float ResendSeconds = 20f;
+
         readonly List<FriendRowView> m_Rows = new List<FriendRowView>();
-        /// <summary>Friends already invited to the current lobby (cleared when the lobby changes).</summary>
-        readonly HashSet<string> m_Invited = new HashSet<string>();
+        /// <summary>Friends invited to the current lobby, with when (unscaled time); cleared when the lobby changes.</summary>
+        readonly Dictionary<string, float> m_Invited = new Dictionary<string, float>();
         string m_InvitedLobby;
         IOnlinePlatform m_Platform;
+        /// <summary>The countdown second last drawn (rows are re-drawn once a second while one is counting down).</summary>
+        int m_LastTick = -1;
 
         public bool IsOpen => root != null && root.activeSelf;
 
@@ -112,7 +120,7 @@ namespace DeckParty.UI
                 }
                 var f = shown[i];
                 m_Rows[i].gameObject.SetActive(true);
-                m_Rows[i].Set(f, m_Invited.Contains(f.Id), m_Platform.GetAvatar(f.Id));
+                m_Rows[i].Set(f, m_Invited.ContainsKey(f.Id), ResendWait(f.Id), m_Platform.GetAvatar(f.Id));
             }
             for (int i = shown.Count; i < m_Rows.Count; i++) m_Rows[i].gameObject.SetActive(false);
 
@@ -132,13 +140,40 @@ namespace DeckParty.UI
             }
         }
 
+        /// <summary>Whole seconds before this friend can be invited again (0 = now, never invited included).</summary>
+        int ResendWait(string friendId)
+        {
+            if (string.IsNullOrEmpty(friendId) || !m_Invited.TryGetValue(friendId, out float sentAt)) return 0;
+            return Mathf.Max(0, Mathf.CeilToInt(sentAt + ResendSeconds - Time.unscaledTime));
+        }
+
+        /// <summary>The rows' countdowns, once a second while one is running.</summary>
+        void Update()
+        {
+            if (!IsOpen || m_Platform == null || m_Invited.Count == 0) return;
+            int tick = Mathf.FloorToInt(Time.unscaledTime);
+            if (tick == m_LastTick) return;
+            m_LastTick = tick;
+            bool counting = false;
+            foreach (var row in m_Rows)
+                if (row.gameObject.activeSelf && row.IsCountingDown)
+                {
+                    counting = true;
+                    break;
+                }
+            if (counting) Refresh();
+        }
+
         void Invite(FriendRowView row)
         {
             if (m_Platform == null) return;
+            // Still counting down (the button is off, but a pad or a double click can get here).
+            if (ResendWait(row.FriendId) > 0) return;
+            bool again = m_Invited.ContainsKey(row.FriendId);
             if (m_Platform.InviteToLobby(row.FriendId))
             {
-                m_Invited.Add(row.FriendId);
-                ToastView.Show(Loc.Get("platform.invite_sent", "name", row.FriendName), ToastKind.Success);
+                m_Invited[row.FriendId] = Time.unscaledTime;
+                ToastView.Show(Loc.Get(again ? "platform.invite_resent" : "platform.invite_sent", "name", row.FriendName), ToastKind.Success);
             }
             else
             {

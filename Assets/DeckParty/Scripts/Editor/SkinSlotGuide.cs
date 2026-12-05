@@ -152,6 +152,12 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.IconFilter, Area.Shop, "Shop filter icon", Kind.Icon,
                 "The filter button above the shop's viewer cards (it opens the row of community, Risk, Shield and Trophy filters) and the tray's All option. Without art: a funnel."),
 
+            // --- Players panel alerts (2026-12-05) ---
+            new Info(SkinSlot.IconDeplatformed, Area.Players, "Deplatformed badge icon", Kind.Icon,
+                "Multiplayer's Players panel: the icon on the alert and on a player's row when their stream ended Deplatformed (the badge stays until their next stream). Colours and timing: UI Skin > Players panel alerts. Without art: the Risk icon."),
+            new Info(SkinSlot.IconServerDown, Area.Players, "Server Down badge icon", Kind.Icon,
+                "Multiplayer's Players panel: the icon on the alert and on a player's row when their stream ended Server Down (the badge stays until their next stream). Colours and timing: UI Skin > Players panel alerts. Without art: a built-in plug."),
+
             // --- Game modes ---
             new Info(SkinSlot.TeamDivider, Area.Stream, "Team divider (2v2 and co-op)", Kind.Frame,
                 "Team modes only: the vertical line between the two players' sides of the Stream Chat window. Override Colour sets its colour; art is stretched to the line."),

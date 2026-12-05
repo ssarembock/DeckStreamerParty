@@ -16,22 +16,27 @@ namespace DeckParty
 
         readonly List<GameEvent> m_Events = new List<GameEvent>();
         readonly List<GameEvent> m_RivalEvents = new List<GameEvent>();
-        readonly bool m_Persist;
+        /// <summary>The save slot this season autosaves into (null = not saved: Versus the AI, couch play, the tutorial).</summary>
+        readonly string m_SaveSlot;
+        bool m_Persist => m_SaveSlot != null;
         string m_VenueChoice;
         SimpleAI m_Ai;
 
-        /// <param name="persist">Autosave the season (Versus the AI isn't saved: the AI's season couldn't be resumed).</param>
-        public LocalGameSession(PlayerState state, string venueChoice, bool persist = true)
+        /// <param name="saveSlot">The save slot to autosave into (<see cref="SaveSlots"/>), or null for a season that isn't saved
+        /// (Versus the AI: the AI's season couldn't be resumed; couch play; the tutorial).</param>
+        public LocalGameSession(PlayerState state, string venueChoice, string saveSlot)
         {
             m_Solo = state ?? throw new ArgumentNullException(nameof(state));
             m_VenueChoice = venueChoice;
-            m_Persist = persist;
-            if (m_Persist && !State.IsGameOver) SaveSystem.Save(State, m_VenueChoice);
+            m_SaveSlot = string.IsNullOrEmpty(saveSlot) ? null : saveSlot;
+            if (m_Persist && !State.IsGameOver) SaveSystem.Save(m_SaveSlot, State, m_VenueChoice);
         }
 
         public bool IsMultiplayer => false;
         /// <summary>The season is autosaved (single player and Endless; not Versus the AI or Couch Competitive).</summary>
         public bool Persists => m_Persist;
+        /// <summary>The slot it saves into (null when it isn't saved).</summary>
+        public string SaveSlot => m_SaveSlot;
         /// <summary>The season being played: yours, or in couch play the season of whoever's turn it is.</summary>
         public PlayerState State => IsCouch ? m_Seats[ActiveSeat] : m_Solo;
 
@@ -70,7 +75,7 @@ namespace DeckParty
             set
             {
                 m_VenueChoice = value;
-                if (m_Persist && !State.IsGameOver) SaveSystem.Save(State, m_VenueChoice);
+                if (m_Persist && !State.IsGameOver) SaveSystem.Save(m_SaveSlot, State, m_VenueChoice);
             }
         }
 
@@ -106,11 +111,11 @@ namespace DeckParty
             if (State.IsGameOver)
             {
                 if (!wasOver) RecordResult();
-                if (m_Persist) SaveSystem.Delete();
+                if (m_Persist) SaveSystem.Delete(m_SaveSlot);
             }
             else if (m_Persist)
             {
-                SaveSystem.Save(State, m_VenueChoice);
+                SaveSystem.Save(m_SaveSlot, State, m_VenueChoice);
             }
 
             StateChanged?.Invoke(State, m_Events);
@@ -128,7 +133,13 @@ namespace DeckParty
         {
             if (HasRival) ProgressStore.RecordVersus(State.Phase == GamePhase.Victory);
             else if (State.IsEndless) ProgressStore.RecordEndlessRun(PartyEngine.StreamsLasted(State));
-            else ProgressStore.RecordSeason(State.ScenarioId, State.Phase == GamePhase.Victory);
+            else
+            {
+                // The tutorial's set isn't one of the character sets: its level is done when its steps finish (PuzzleProgress).
+                if (!ScenarioCatalog.IsTutorial(State.ScenarioId)) ProgressStore.RecordSeason(State.ScenarioId, State.Phase == GamePhase.Victory);
+                // Puzzles (2026-12-05): the level playing this set gets its stars.
+                PuzzleProgress.RecordSeason(State);
+            }
         }
 
         /// <summary>
@@ -179,7 +190,7 @@ namespace DeckParty
             if (State.IsGameOver) return;
             State.Cash += cashBanked;
             State.Influence += influence;
-            if (m_Persist) SaveSystem.Save(State, m_VenueChoice);
+            if (m_Persist) SaveSystem.Save(m_SaveSlot, State, m_VenueChoice);
             m_Events.Clear();
             StateChanged?.Invoke(State, m_Events);
         }

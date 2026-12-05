@@ -2264,6 +2264,64 @@ MonoBehaviour:
     m_Localized: '{count}: {value}'
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675683508224
+    m_Localized: "Seu pr\xF3ximo espectador j\xE1 est\xE1 de gra\xE7a: compre um
+      primeiro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868352
+    m_Localized: "Desconto de estudante! Seu pr\xF3ximo espectador sai de gra\xE7a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868353
+    m_Localized: "DE GRA\xC7A! Economizou {cash}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868354
+    m_Localized: REACT! {values}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868355
+    m_Localized: 'O clipe do ban de {viewer} viralizou: {cash}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868356
+    m_Localized: QUEIMADA! {influence}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868357
+    m_Localized: "Desconto de estudante: o pr\xF3ximo espectador que voc\xEA comprar
+      sai de gra\xE7a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868358
+    m_Localized: "{viewer} entra de gra\xE7a (o desconto de estudante economizou
+      {cash})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868359
+    m_Localized: "Conte\xFAdo de react ativado: quando esta live pagar, o \xFAltimo
+      espectador a entrar no chat pontua de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868360
+    m_Localized: "Conte\xFAdo de react! {viewer} pontua de novo: {values}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868361
+    m_Localized: 'Sinfonia de collab ativada: cada comunidade com um espectador no
+      chat conta {count} {count:plural:espectador diferente|espectadores diferentes}
+      a mais.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868362
+    m_Localized: 'O clipe do ban de {viewer} viraliza: {cash}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868363
+    m_Localized: "{viewer} queima a conta e deixa sua audi\xEAncia de vez: {influence}."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

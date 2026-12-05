@@ -1279,6 +1279,28 @@ MonoBehaviour:
       a little {icon:cash} and a lot of {icon:influence}.'
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675129860096
+    m_Localized: Ban Speedrunner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220224
+    m_Localized: 'Remove them with Remove a Viewer in the shop and the ban clip goes
+      viral: you get what the removal cost back as {icon:cash}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220225
+    m_Localized: Burner Account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220226
+    m_Localized: 'Action: burn the account. It leaves your Audience for good and
+      you bank its cost (10) as {icon:influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220227
+    m_Localized: Burn It
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

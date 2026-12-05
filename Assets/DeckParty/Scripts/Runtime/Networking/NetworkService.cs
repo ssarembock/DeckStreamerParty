@@ -121,8 +121,11 @@ namespace DeckParty.Networking
         /// back, the Marketing Manager is a Hype Man; state format v18 (2026-11-26).
         /// deckparty-33: the Power User's stack is 4 per player in the match instead of unlimited (2026-11-29).
         /// deckparty-34: the custom character set (2026-11-29): MatchSettings carries the host's viewers (GuestSetMask, 32 bytes).
+        /// deckparty-35: streamers xQueue and Ludwig van Streamhoven (React Content, Collab Symphony) and the tutorial's The
+        /// Student, viewers Ban Speedrunner and Burner Account (Burn It), Palmane's Pal Sphere without a price cap, events 96-102;
+        /// state format v19 (2026-12-05).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-34";
+        public const string ProtocolVersion = "deckparty-35";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

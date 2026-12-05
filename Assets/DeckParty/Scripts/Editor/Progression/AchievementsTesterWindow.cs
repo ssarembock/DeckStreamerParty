@@ -21,8 +21,18 @@ namespace DeckParty.EditorTools
     /// Works in Play Mode (live) and Edit Mode (changes this PC's saved progress, used the next time you press Play).
     /// Overrides only ever apply in the Editor and development builds.
     /// </summary>
-    internal sealed class AchievementsTesterWindow : EditorWindow
+    internal sealed partial class AchievementsTesterWindow : EditorWindow
     {
+        /// <summary>The window's two pages (2026-12-05): the Puzzles progression, and achievements and unlocks.</summary>
+        enum Page
+        {
+            Puzzles = 0,
+            Achievements = 1,
+        }
+
+        static readonly string[] s_PageNames = { "Puzzles", "Achievements & Unlocks" };
+
+        [SerializeField] Page m_Page = Page.Achievements;
         Vector2 m_Scroll;
         bool m_ShowSimulate = true;
         bool m_ShowAchievements = true;
@@ -34,22 +44,31 @@ namespace DeckParty.EditorTools
         GUIStyle m_Wrap;
 
         [MenuItem("Deck Party/Achievements and Unlocks Tester", priority = 45)]
-        static void Open()
+        static void Open() => OpenOn(Page.Achievements);
+
+        [MenuItem("Deck Party/Puzzle Progression Tester", priority = 46)]
+        static void OpenPuzzles() => OpenOn(Page.Puzzles);
+
+        static void OpenOn(Page page)
         {
-            var window = GetWindow<AchievementsTesterWindow>("Achievements & Unlocks");
-            window.minSize = new Vector2(560, 420);
+            var window = GetWindow<AchievementsTesterWindow>("Progression Tester");
+            window.minSize = new Vector2(600, 440);
+            window.m_Page = page;
             window.Show();
         }
 
         void OnEnable()
         {
+            titleContent = new GUIContent("Progression Tester");
             Achievements.Changed += Repaint;
+            PuzzleProgress.Changed += Repaint;
             EditorApplication.playModeStateChanged += OnPlayModeChanged;
         }
 
         void OnDisable()
         {
             Achievements.Changed -= Repaint;
+            PuzzleProgress.Changed -= Repaint;
             EditorApplication.playModeStateChanged -= OnPlayModeChanged;
         }
 
@@ -60,6 +79,8 @@ namespace DeckParty.EditorTools
             {
                 Achievements.Changed -= Repaint;
                 Achievements.Changed += Repaint;
+                PuzzleProgress.Changed -= Repaint;
+                PuzzleProgress.Changed += Repaint;
                 ReloadFromDisk();
             }
         }
@@ -73,12 +94,23 @@ namespace DeckParty.EditorTools
         {
             Achievements.Reload();
             Unlocks.ReloadOverrides();
+            ProgressStore.Reload();
+            PuzzleProgress.Reload();
         }
 
         void OnGUI()
         {
             m_Wrap ??= new GUIStyle(EditorStyles.wordWrappedLabel) { richText = true };
+            EditorGUILayout.Space(4);
+            m_Page = (Page)GUILayout.Toolbar((int)m_Page, s_PageNames, GUILayout.Height(26));
             m_Scroll = EditorGUILayout.BeginScrollView(m_Scroll);
+
+            if (m_Page == Page.Puzzles)
+            {
+                DrawPuzzlesPage();
+                EditorGUILayout.EndScrollView();
+                return;
+            }
 
             DrawHeader();
             Section(ref m_ShowSimulate, "Simulate finished games", DrawSimulate);

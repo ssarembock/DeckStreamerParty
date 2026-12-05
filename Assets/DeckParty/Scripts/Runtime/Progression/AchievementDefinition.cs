@@ -21,6 +21,10 @@ namespace DeckParty
         StreamersUnlocked = 4,
         /// <summary>Emotes unlocked (a locked emote's unlock condition was met).</summary>
         EmotesUnlocked = 5,
+        /// <summary>Puzzles levels done (2026-12-05; the tutorial isn't counted): set to the number done, never lowered by play.</summary>
+        PuzzleLevelsCleared = 6,
+        /// <summary>The Puzzles tutorial finished (1 once it has been).</summary>
+        TutorialsCompleted = 7,
     }
 
     /// <summary>

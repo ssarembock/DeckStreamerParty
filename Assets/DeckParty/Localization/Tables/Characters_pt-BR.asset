@@ -1289,6 +1289,28 @@ MonoBehaviour:
       O favorito de todos: um pouco de {icon:cash} e muita {icon:influence}."
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675129860096
+    m_Localized: Speedrunner de ban
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220224
+    m_Localized: "Tire-o com \xABRemover um espectador\xBB na loja e o clipe do ban
+      viraliza: voc\xEA ganha em {icon:cash} o que a remo\xE7\xE3o custou."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220225
+    m_Localized: "Conta descart\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220226
+    m_Localized: "A\xE7\xE3o: queime a conta. Ela sai da sua audi\xEAncia de vez
+      e voc\xEA ganha o custo dela (10) em {icon:influence}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675159220227
+    m_Localized: Queimar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

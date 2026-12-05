@@ -3409,6 +3409,538 @@ MonoBehaviour:
     m_Localized: Seguir mirando cierra esto, se abre de nuevo con los resultados.
     m_Metadata:
       m_Items: []
+  - m_Id: 12587537395826688
+    m_Localized: "Desaf\xEDos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935552
+    m_Localized: Completa un nivel para abrir el siguiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935553
+    m_Localized: "Todos los niveles est\xE1n abiertos: ju\xE9galos en el orden que
+      quieras"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935554
+    m_Localized: '{done}/{count} niveles completados'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935555
+    m_Localized: Nivel {number}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935556
+    m_Localized: Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935557
+    m_Localized: Nivel extra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935558
+    m_Localized: Bloqueado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935559
+    m_Localized: Completa {level} para abrir este nivel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935560
+    m_Localized: NUEVO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935561
+    m_Localized: Jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935562
+    m_Localized: Bloqueado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935563
+    m_Localized: Jugar otra vez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935564
+    m_Localized: Saltar tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935565
+    m_Localized: "El tutorial te ense\xF1a lo b\xE1sico mientras juegas. Si lo saltas,
+      el primer nivel se abre ya; puedes jugar el tutorial cuando quieras."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935566
+    m_Localized: 'Tu primer stream, paso a paso: trae espectadores, esquiva el {icon:risk}
+      riesgo y el cupo del chat, compra y vuelve a empezar el stream. Toma unos minutos
+      y puedes saltarlo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935567
+    m_Localized: Tutorial completado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935568
+    m_Localized: "Tutorial saltado. Ju\xE9galo cuando quieras."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935569
+    m_Localized: Estrellas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935570
+    m_Localized: 'Gana: {trophies} espectadores Trofeo {icon:plays} en un stream'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935571
+    m_Localized: "Gana a m\xE1s tardar en el stream {stream}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935572
+    m_Localized: Gana sin que te desplataformen ni se caiga el servidor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935573
+    m_Localized: 'Mejor victoria: stream {stream}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935574
+    m_Localized: Jugado {count} {count:plural:vez|veces}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935575
+    m_Localized: Juego libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935576
+    m_Localized: Juega cualquier elenco que hayas abierto en el mapa, Lobby abierto
+      o tu elenco personalizado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935577
+    m_Localized: "Flechas para elegir \xB7 Enter para jugar \xB7 Esc para volver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935578
+    m_Localized: "{done}/{count} niveles \xB7 {stars}/{max} estrellas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935579
+    m_Localized: Paso {step} de {count}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935580
+    m_Localized: Siguiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935581
+    m_Localized: "\xA1Vamos!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935582
+    m_Localized: Saltar tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935583
+    m_Localized: Ahora no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935584
+    m_Localized: Seguir jugando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935585
+    m_Localized: Volver al mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935586
+    m_Localized: "\xBFSaltar el tutorial?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935587
+    m_Localized: "Puedes volver a jugarlo cuando quieras desde el mapa de Desaf\xEDos.
+      El siguiente nivel se abre de todos modos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935588
+    m_Localized: Saltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935589
+    m_Localized: Seguir aprendiendo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935590
+    m_Localized: "\xA1Bienvenido a tu primer stream!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935591
+    m_Localized: "\xA1Est\xE1s en vivo! Trae espectadores a tu chat, termina el stream
+      antes de que algo salga mal y gasta lo que ganes en nuevos espectadores. Re\xFAne
+      {trophies} espectadores Trofeo {icon:plays} en un stream para ganar. Tienes
+      {streams} streams."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935592
+    m_Localized: Trae a un espectador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935593
+    m_Localized: "\xABDejar entrar a un espectador\xBB trae al siguiente espectador
+      de tu audiencia al chat. \xA1Nunca sabes qui\xE9n viene!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935594
+    m_Localized: "Haz clic en \xABDejar entrar a un espectador\xBB (o pulsa Espacio)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935595
+    m_Localized: Tu chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935596
+    m_Localized: "Cuando termina el stream, todos en el chat suman: la {icon:cash}
+      plata compra nuevos espectadores y la {icon:influence} influencia compra mejoras.
+      Pasa el cursor sobre un espectador para ver qu\xE9 hace; algunos tienen una
+      acci\xF3n que puedes pulsar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935597
+    m_Localized: Cuidado con el riesgo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935598
+    m_Localized: 'Algunos espectadores traen riesgo {icon:risk}. Si el chat llega
+      a {risk} de riesgo, te desplataforman: el stream termina y nada suma.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935599
+    m_Localized: Ojo con el cupo del chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935600
+    m_Localized: "Tu chat tiene lugar para {cap} espectadores. Uno m\xE1s y se cae
+      el servidor: el stream termina y nada suma."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935601
+    m_Localized: "Sigue as\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935602
+    m_Localized: "Trae a un espectador m\xE1s. Cada espectador pertenece a comunidades,
+      y la mezcla correcta da premio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935603
+    m_Localized: "Trae a un espectador m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935604
+    m_Localized: Estoy listo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935605
+    m_Localized: Termina el stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935606
+    m_Localized: "\xA1Para mientras vas ganando! \xABTerminar el stream\xBB suma
+      a todos los del chat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935607
+    m_Localized: "Haz clic en \xABTerminar el stream\xBB (o pulsa E)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935608
+    m_Localized: "\xA1Desplataformado!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935609
+    m_Localized: "El chat lleg\xF3 a {risk} de riesgo {icon:risk}, as\xED que este
+      stream no sum\xF3 nada. Le pasa a todo el mundo, y tus espectadores siguen
+      en tu audiencia. La pr\xF3xima vez, termina el stream un poco antes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935610
+    m_Localized: "\xA1Servidor ca\xEDdo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935611
+    m_Localized: "M\xE1s de {cap} espectadores tumbaron el servidor, as\xED que este
+      stream no sum\xF3 nada. Tus espectadores siguen en tu audiencia. La pr\xF3xima
+      vez, termina el stream antes de que el chat se llene de m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935612
+    m_Localized: Baneo temporal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935613
+    m_Localized: "Elige a uno de los espectadores con riesgo para un baneo temporal:
+      no estar\xE1 en el pr\xF3ximo stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935614
+    m_Localized: Elige a un espectador para banear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935615
+    m_Localized: La tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935616
+    m_Localized: "Entre streams vas de compras. Los espectadores cuestan {icon:cash}
+      plata y se unen a tu audiencia para siempre, as\xED que pueden aparecer en
+      cualquier stream posterior."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935617
+    m_Localized: Compra un espectador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935618
+    m_Localized: "Elige un espectador que puedas pagar. Pasa el cursor sobre una
+      carta para ver qu\xE9 suma y qu\xE9 hace."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935619
+    m_Localized: Haz clic en la carta de un espectador para comprarlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935620
+    m_Localized: "Todav\xEDa no te alcanza para nadie, y est\xE1 bien. Haz otro stream
+      para ganar m\xE1s {icon:cash} plata."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935621
+    m_Localized: "Ampl\xEDa el cupo del chat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935622
+    m_Localized: "La {icon:influence} influencia ampl\xEDa el cupo del chat (m\xE1s
+      lugar) y paga la habilidad de tu streamer. M\xE1s lugar significa streams m\xE1s
+      grandes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935623
+    m_Localized: Los espectadores Trofeo dan la victoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935624
+    m_Localized: "Los espectadores Trofeo {icon:plays} cuestan mucho, pero re\xFAne
+      {trophies} en un stream que termine bien y ganas el elenco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935625
+    m_Localized: Vuelve a empezar el stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935626
+    m_Localized: "\xBFListo? \xABEmpezar stream\xBB inicia tu pr\xF3ximo stream,
+      con tus nuevos espectadores en tu audiencia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935627
+    m_Localized: "Haz clic en \xABEmpezar stream\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935628
+    m_Localized: "\xA1Ya eres streamer!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935629
+    m_Localized: "Eso es lo b\xE1sico: haz crecer tu audiencia, tienta a la suerte
+      y para antes de que salga mal. Sigue jugando este elenco o vuelve al mapa para
+      tu primer nivel de verdad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935630
+    m_Localized: DESPLATAFORMADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935631
+    m_Localized: "SERVIDOR CA\xCDDO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935632
+    m_Localized: A {player} lo desplataformaron en el stream {night}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935633
+    m_Localized: "A {player} se le cay\xF3 el servidor en el stream {night}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935634
+    m_Localized: Escuela de streaming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935635
+    m_Localized: "Completa el tutorial de Desaf\xEDos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935636
+    m_Localized: "M\xE1quina de contenido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12587537462935637
+    m_Localized: "Supera todos los niveles de Desaf\xEDos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677235400704
+    m_Localized: Quemarla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677268955136
+    m_Localized: '{viewer} deja tu audiencia para siempre y recibes {influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315264
+    m_Localized: Triplete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315265
+    m_Localized: "Supera tres niveles de Desaf\xEDos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315266
+    m_Localized: Jugar el tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315267
+    m_Localized: 'Partida en curso: stream {night}/{total}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315268
+    m_Localized: Nueva partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315269
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315270
+    m_Localized: 'En curso: {save}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315271
+    m_Localized: Reiniciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315272
+    m_Localized: "\xBFReiniciar este elenco?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315273
+    m_Localized: "Tu temporada en curso en {set} ser\xE1 reemplazada por una nueva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315274
+    m_Localized: "\xBFEmpezar una nueva partida Infinita?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315275
+    m_Localized: Tienes una partida en curso ({save}). Empezar una nueva la reemplaza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315276
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315277
+    m_Localized: 'En curso: {save}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315278
+    m_Localized: Reiniciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315279
+    m_Localized: "\xBFReiniciar este nivel?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315280
+    m_Localized: "Tu temporada en curso en {level} ser\xE1 reemplazada por una nueva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315281
+    m_Localized: Invitar de nuevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315282
+    m_Localized: Invitado ({seconds})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315283
+    m_Localized: "Invitaci\xF3n reenviada a {name}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315284
+    m_Localized: Comunidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315285
+    m_Localized: "Cada espectador pertenece a comunidades: los \xEDconos de su carta.
+      Cada comunidad da un bono que crece con la cantidad de espectadores distintos
+      de ella en el chat (las copias del mismo espectador cuentan una sola vez).
+      Pasa el cursor sobre una para ver su bono."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315286
+    m_Localized: "\xA1Tu primer punto de comunidad!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315287
+    m_Localized: "Fan incondicional y Pececito son dos espectadores distintos del
+      N\xFAcleo de fans: ese es el primer punto de la comunidad. Ahora cada espectador
+      del N\xFAcleo de fans en el chat puede puntuar dos veces, y cada uno distinto
+      que agregues sube la probabilidad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315288
+    m_Localized: Llena el chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315289
+    m_Localized: "Sigue trayendo espectadores hasta tener {cap} en el chat. Mira
+      c\xF3mo crecen las comunidades y vigila el riesgo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315290
+    m_Localized: Trae espectadores hasta llenar el chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315291
+    m_Localized: "Ya no traigo m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315292
+    m_Localized: "Tu chat est\xE1 lleno: un espectador m\xE1s tirar\xEDa el servidor.
+      Termina el stream ahora para que todos los del chat sumen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315293
+    m_Localized: La habilidad de tu streamer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315294
+    m_Localized: "Cada streamer tiene una habilidad que se paga con {icon:influence}.
+      El Descuento de estudiante del Estudiante hace gratis a tu pr\xF3ximo espectador.
+      La primera vez no cuesta nada; despu\xE9s, 5 m\xE1s cada vez, una vez por tienda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315295
+    m_Localized: Haz clic en tu habilidad para usar el Descuento de estudiante.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690677298315296
+    m_Localized: "\xA1Tu pr\xF3ximo espectador es gratis! Elige cualquier carta,
+      incluso una cara. Pasa el cursor sobre una carta para ver qu\xE9 punt\xFAa
+      y qu\xE9 hace."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

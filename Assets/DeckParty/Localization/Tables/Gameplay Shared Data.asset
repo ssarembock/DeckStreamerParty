@@ -2079,6 +2079,58 @@ MonoBehaviour:
     m_Key: card.group_step
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675683508224
+    m_Key: err.power_free_pending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868352
+    m_Key: game.free_buy_armed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868353
+    m_Key: game.free_buy_used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868354
+    m_Key: game.react_scored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868355
+    m_Key: game.ban_clip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868356
+    m_Key: game.account_burned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868357
+    m_Key: log.free_buy_armed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868358
+    m_Key: log.free_buy_used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868359
+    m_Key: log.react_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868360
+    m_Key: log.react_scored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868361
+    m_Key: log.symphony_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868362
+    m_Key: log.ban_clip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868363
+    m_Key: log.account_burned
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

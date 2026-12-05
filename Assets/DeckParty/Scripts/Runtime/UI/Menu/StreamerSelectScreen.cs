@@ -68,6 +68,8 @@ namespace DeckParty.UI
         [SerializeField] internal TMP_Text vsLabel;
 
         [Header("Buttons and effects")]
+        [Tooltip("The old Go Live button (removed 2026-12-05: picking a streamer moves on by itself). Scenes built before still " +
+                 "have it; it's hidden at start.")]
         [SerializeField] internal Button confirmButton;
         [SerializeField] internal TMP_Text confirmLabel;
         [SerializeField] internal Button backButton;
@@ -98,7 +100,8 @@ namespace DeckParty.UI
 
         void Awake()
         {
-            if (confirmButton != null) confirmButton.onClick.AddListener(Confirm);
+            // No Go Live button any more (2026-12-05): a click on a streamer (hover highlights it), Enter or the pad's A picks it.
+            if (confirmButton != null) confirmButton.gameObject.SetActive(false);
             if (backButton != null) backButton.onClick.AddListener(Back);
             // The grid moves with the D-pad itself (MenuPressed), so the general selector stands aside here.
             if (GetComponent<PadSelfNavigation>() == null) gameObject.AddComponent<PadSelfNavigation>();

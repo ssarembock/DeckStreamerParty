@@ -2250,6 +2250,60 @@ MonoBehaviour:
     m_Localized: "{count} \u4F4D\uFF1A{value}"
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675683508224
+    m_Localized: "\u4F60\u7684\u4E0B\u4E00\u4F4D\u89C2\u4F17\u5DF2\u7ECF\u514D\u8D39\u4E86\uFF1A\u5148\u4E70\u4E00\u4F4D\u5427\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868352
+    m_Localized: "\u5B66\u751F\u6298\u6263\uFF01\u4F60\u7684\u4E0B\u4E00\u4F4D\u89C2\u4F17\u514D\u8D39\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868353
+    m_Localized: "\u514D\u8D39\uFF01\u7701\u4E0B {cash}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868354
+    m_Localized: "\u53CD\u5E94\uFF01{values}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868355
+    m_Localized: "{viewer} \u7684\u5C01\u53F7\u5207\u7247\u7206\u706B\u4E86\uFF1A{cash}\uFF01"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868356
+    m_Localized: "\u70E7\u53F7\uFF01{influence}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868357
+    m_Localized: "\u5B66\u751F\u6298\u6263\uFF1A\u4F60\u4E70\u7684\u4E0B\u4E00\u4F4D\u89C2\u4F17\u514D\u8D39\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868358
+    m_Localized: "{viewer} \u514D\u8D39\u52A0\u5165\uFF08\u5B66\u751F\u6298\u6263\u7701\u4E0B
+      {cash}\uFF09\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868359
+    m_Localized: "\u53CD\u5E94\u89C6\u9891\u5DF2\u5F00\u542F\uFF1A\u8FD9\u573A\u76F4\u64AD\u6210\u529F\u7ED3\u7B97\u65F6\uFF0C\u6700\u540E\u8FDB\u5165\u76F4\u64AD\u95F4\u7684\u89C2\u4F17\u4F1A\u518D\u8BA1\u5206\u4E00\u6B21\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868360
+    m_Localized: "\u53CD\u5E94\u89C6\u9891\uFF01{viewer} \u518D\u6B21\u8BA1\u5206\uFF1A{values}\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868361
+    m_Localized: "\u8054\u52A8\u4EA4\u54CD\u66F2\u5DF2\u5F00\u542F\uFF1A\u76F4\u64AD\u95F4\u91CC\u6BCF\u4E2A\u6709\u89C2\u4F17\u7684\u793E\u7FA4\u90FD\u591A\u7B97
+      {count} \u4F4D\u4E0D\u540C\u7684\u89C2\u4F17\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868362
+    m_Localized: "{viewer} \u7684\u5C01\u53F7\u5207\u7247\u7206\u706B\uFF1A{cash}\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868363
+    m_Localized: "{viewer} \u70E7\u6389\u4E86\u8FD9\u4E2A\u53F7\uFF0C\u6C38\u4E45\u79BB\u5F00\u4F60\u7684\u89C2\u4F17\u7FA4\uFF1A{influence}\u3002"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

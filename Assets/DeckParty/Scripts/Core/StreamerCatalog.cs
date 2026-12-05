@@ -24,6 +24,17 @@ namespace DeckParty.Core
         KaiSonnet = 12,
         /// <summary>The High Roller (parody of a gambling streamer): Double or Nothing.</summary>
         TrainWrex = 13,
+
+        // --- 2026-12-05 (second batch) ---
+        /// <summary>
+        /// The tutorial's streamer, never on the select screen (not in <see cref="Roster"/>): Student Discount makes the next
+        /// viewer bought from the shop free. Art in the Game Database like any streamer.
+        /// </summary>
+        TheStudent = 14,
+        /// <summary>The React Andy (parody of a react streamer): React Content, the newest viewer in chat scores twice.</summary>
+        XQueue = 15,
+        /// <summary>The Maestro (parody of an event-hosting streamer): Collab Symphony, every community in chat counts one more viewer.</summary>
+        Streamhoven = 16,
     }
 
     public enum PowerKind : byte
@@ -81,8 +92,12 @@ namespace DeckParty.Core
         public const int SmokeBombShield = 1;
         public const int GiveawayBonus = 1;
         public const int WealthTaxAmount = 2;
-        public const int PalSphereMaxCost = 6;
+        // Pal Sphere (Palmane) has had no price limit since 2026-12-05 (it was 6 or less); it still never gives a Trophy viewer.
         public const int XRayCount = 3;
+        /// <summary>Student Discount (The Student): viewers made free per use.</summary>
+        public const int StudentFreeBuys = 1;
+        /// <summary>Collab Symphony (Streamhoven): extra viewers every community with one in chat counts.</summary>
+        public const int SymphonyExtraMembers = 1;
         /// <summary>Beautiful Sequence (Manim Maketh Man): Cash per great stream in a row, up to this much.</summary>
         public const int StreakMaxBonus = 5;
         /// <summary>Three-Hour Episode (Bro Jogan): extra Sub Cap for the next stream only.</summary>
@@ -110,15 +125,36 @@ namespace DeckParty.Core
             new StreamerInfo(StreamerType.RudeRadiologist, PowerKind.NextStream, influence: 1, influenceStep: 1),
             new StreamerInfo(StreamerType.KaiSonnet, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.TrainWrex, PowerKind.NextStream, influence: 1, influenceStep: 1, cooldown: 2),
+            // Student Discount: 0, 5, 10, 15... Influence; cooldown 0 = once per shop, so it's back in the next shop.
+            new StreamerInfo(StreamerType.TheStudent, PowerKind.Instant, influence: 0, influenceStep: 5),
+            new StreamerInfo(StreamerType.XQueue, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
+            new StreamerInfo(StreamerType.Streamhoven, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
         };
 
-        /// <summary>Real streamers in select-screen order (None and Random are extra tiles).</summary>
+        /// <summary>Real streamers in select-screen order (None and Random are extra tiles). The Student isn't one.</summary>
         public static readonly StreamerType[] Roster =
         {
             StreamerType.Fate, StreamerType.BroJogan, StreamerType.Shinobi, StreamerType.IRunFast,
             StreamerType.MrShark, StreamerType.EthicalFboi, StreamerType.SoftHardBodyMan, StreamerType.StrategicAbomination,
             StreamerType.Palmane, StreamerType.ManimMakethMan, StreamerType.RudeRadiologist, StreamerType.KaiSonnet, StreamerType.TrainWrex,
+            StreamerType.XQueue, StreamerType.Streamhoven,
         };
+
+        /// <summary>
+        /// Every streamer with art in the Game Database: the <see cref="Roster"/> plus the tutorial's Student (who can't be
+        /// picked, so random picks, unlocks and the select screen use <see cref="Roster"/>).
+        /// </summary>
+        public static readonly StreamerType[] WithArt = BuildWithArt();
+
+        static StreamerType[] BuildWithArt()
+        {
+            var list = new List<StreamerType>(Roster) { StreamerType.TheStudent };
+            list.Sort();
+            return list.ToArray();
+        }
+
+        /// <summary>A streamer only the tutorial uses (never on the select screen, never a random pick).</summary>
+        public static bool IsTutorialOnly(StreamerType type) => type == StreamerType.TheStudent;
 
         public static IReadOnlyList<StreamerInfo> All => s_All;
 

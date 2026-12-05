@@ -280,6 +280,14 @@ namespace DeckParty.Core
         public bool PartySoftLanding;  // A deplatformed stream still banks half its Cash (Soft Landing).
         public bool PartySubathon;     // The first viewer who would crash the server goes back to the queue instead (Subathon).
         public bool PartyDoubleDown;   // Scored: Cash again (capped); failed: lose Influence (Double or Nothing).
+        public bool PartyReact;        // The newest viewer in chat scores again when the stream is scored (React Content, 2026-12-05).
+        public bool PartySymphony;     // Every community with a viewer in chat counts one more (Collab Symphony, 2026-12-05).
+
+        /// <summary>
+        /// The Student's Student Discount (2026-12-05): the next viewers bought from the shop cost nothing. Kept until used
+        /// (state format v19).
+        /// </summary>
+        public int FreeBuys;
 
         // Game mode (2026-11-16)
         public GameMode Mode;

@@ -97,8 +97,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 433274896
     m_Localized: Fans incondicionales, Pececitos, trece espectadores al azar (al
-      menos tres con {icon:risk}) y tres Trofeos al azar. Gana cinco seguidas para
-      conseguir la Cereza.
+      menos tres con {icon:risk}) y tres Trofeos al azar.
     m_Metadata:
       m_Items: []
   - m_Id: 433274897
@@ -281,18 +280,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904194
-    m_Localized: Invierno cripto
+    m_Localized: Tutorial
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904195
-    m_Localized: Cobra antes de que se caiga
+    m_Localized: "Aprende lo b\xE1sico"
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904196
-    m_Localized: "{icon:FinanceBros} Finance Bros puede duplicar cada recompensa
-      de {icon:cash}. Haz un rug pull con el Entusiasta cripto, acumula c\xF3digos,
-      haz crecer a tu Centennial con trabajo y deja que el Esc\xE1ndalo en l\xEDnea
-      llene la sala."
+    m_Localized: "Un elenco peque\xF1o para tus primeros streams: unos espectadores
+      baratos, uno que cancela el riesgo, otro que lo trae y un espectador Trofeo
+      como meta."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197
@@ -325,6 +323,33 @@ MonoBehaviour:
   - m_Id: 6388739007406082
     m_Localized: "Tragamonedas de ne\xF3n, un cord\xF3n de terciopelo y un contador
       muy comprensivo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674089672704
+    m_Localized: Escritorio del dormitorio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032832
+    m_Localized: "Una webcam prestada, una pila de libros y fideos instant\xE1neos
+      por tercera noche seguida."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032833
+    m_Localized: Trono de reacciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032834
+    m_Localized: "Una silla gamer con la forma de su due\xF1o y un segundo monitor
+      con el video de otra persona."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032835
+    m_Localized: Stream de sala de conciertos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032836
+    m_Localized: "Un piano de cola, un tel\xF3n de terciopelo y un chat que lleva
+      el comp\xE1s."
     m_Metadata:
       m_Items: []
   references:

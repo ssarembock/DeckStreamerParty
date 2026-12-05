@@ -35,6 +35,9 @@ namespace DeckParty.UI
         [SerializeField] internal Image venuePreview;
         [SerializeField] internal TMP_Text venueDescription;
         [SerializeField] internal Button startButton;
+        [Tooltip("Restart (2026-12-05): shown beside Start while the set has a season in progress (Start then says Continue). " +
+                 "Scenes built before get a copy of Back.")]
+        [SerializeField] internal Button restartButton;
         [SerializeField] internal Button backButton;
 
         MainMenuController m_Menu;
@@ -50,12 +53,27 @@ namespace DeckParty.UI
         /// <summary>Puzzles (the usual character sets), Endless, Versus the AI or Couch Competitive (picked on a mode screen).</summary>
         public SinglePlayerMode Mode { get; set; }
 
+        /// <summary>
+        /// The puzzle map's Free Play (2026-12-05): only the sets opened on the map are listed (plus Open Lobby and the Custom
+        /// Set, which aren't levels); Back goes back to the map, and so does the season when it ends.
+        /// </summary>
+        public bool FreePlay { get; set; }
+
+        /// <summary>Free Play hides the sets whose level on the map is still locked.</summary>
+        bool Listed(ScenarioDefinition scenario)
+        {
+            if (!FreePlay) return true;
+            int level = PuzzleLibrary.Current.IndexOfScenario(scenario.Id);
+            return level < 0 || PuzzleProgress.IsUnlocked(level);
+        }
+
         void Awake()
         {
-            startButton.onClick.AddListener(StartSeason);
+            startButton.onClick.AddListener(StartOrContinue);
             backButton.onClick.AddListener(() => m_Menu.ShowCharacterSetsBack());
             HideStreamSetup();
             EnsureEditButton();
+            EnsureRestartButton();
             PadDefaultFocus.Mark(startButton, 1);
             Loc.Changed += () =>
             {
@@ -109,6 +127,7 @@ namespace DeckParty.UI
             for (int i = 0; i < m_Items.Count; i++)
             {
                 var scenario = ScenarioCatalog.All[i];
+                m_Items[i].gameObject.SetActive(Listed(scenario));
                 // The buttons show each set's name and tagline only (2026-11-21: no "streak" note); the streak is in the
                 // details. The custom set says how many viewers it has, and is never "cleared" (it doesn't count).
                 string extra = scenario.IsCustom && m_Custom != null ? Loc.Get("single.custom_count", "count", m_Custom.Count) : null;
@@ -136,6 +155,14 @@ namespace DeckParty.UI
         void Select(int scenarioId)
         {
             var scenario = ScenarioCatalog.Get(scenarioId);
+            // Free Play: a set still locked on the map isn't listed, so the first listed one instead.
+            if (!Listed(scenario))
+                foreach (var listed in ScenarioCatalog.All)
+                    if (Listed(listed))
+                    {
+                        scenario = listed;
+                        break;
+                    }
             m_Selected = scenario.Id;
             foreach (var item in m_Items) item.SetSelected(item.ScenarioId == m_Selected);
 
@@ -162,15 +189,18 @@ namespace DeckParty.UI
                 progress.Append($"<color=#6BE38B>{Loc.Get("modes.couch")}</color>    ");
                 progress.Append(Loc.Get("single.couch_line"));
             }
-            else if (scenario.IsPreset) progress.Append(ProgressStore.IsCleared(scenario.Id) ? $"<color=#6BE38B>{Loc.Get("single.cleared")}</color>" : $"<color=#B9AED6>{Loc.Get("single.not_cleared")}</color>");
-            else if (scenario.IsRandom)
-                progress.Append(Loc.Get("single.streak", ("streak", $"<color=#3DDBD9>{ProgressStore.RandomStreak}</color>"), ("goal", ProgressStore.CherryStreak), ("best", ProgressStore.BestRandomStreak)));
+            // Streaks are gone (2026-12-05): Random Mix is cleared or not, like the preset sets.
+            else if (scenario.IsPreset || scenario.IsRandom) progress.Append(ProgressStore.IsCleared(scenario.Id) ? $"<color=#6BE38B>{Loc.Get("single.cleared")}</color>" : $"<color=#B9AED6>{Loc.Get("single.not_cleared")}</color>");
             else if (scenario.IsCustom) progress.Append($"<color=#B9AED6>{Loc.Get("single.custom_progress")}</color>");
             else progress.Append($"<color=#B9AED6>{Loc.Get("single.sandbox")}</color>");
             progress.Append("    ").Append(Loc.Get(Mode == SinglePlayerMode.Endless ? "single.endless_streams" : "single.nights", "count",
                 Mode == SinglePlayerMode.Couch ? GameRules.CompetitiveStreams : GameRules.DefaultNights));
             // The streamer is picked last, after Start (like a fighting game), so it isn't shown here.
+            // A season in progress for this choice (its own save, 2026-12-05): Start says Continue, and Restart shows.
+            string saved = SaveSystem.Describe(SlotFor(scenario.Id));
+            if (saved != null) progress.Append('\n').Append($"<color=#6BE38B>{Loc.Get("single.in_progress", "save", saved)}</color>");
             progressLabel.text = progress.ToString();
+            ShowSaveButtons(saved != null);
 
             if (editSetButton != null) editSetButton.gameObject.SetActive(scenario.IsCustom);
             if (scenario.IsRandom)
@@ -286,6 +316,82 @@ namespace DeckParty.UI
             editSetButton.gameObject.SetActive(false);
         }
 
+        // ------------------------------------------------------------------ saves (2026-12-05: one per set in Free Play)
+
+        /// <summary>
+        /// The save a set carries on with here: its Free Play save. Endless has one run (continued straight from the mode
+        /// screen, so this screen only starts new ones); Versus the AI and couch play aren't saved.
+        /// </summary>
+        string SlotFor(int scenarioId) => Mode == SinglePlayerMode.Puzzles ? SaveSlots.FreePlay(scenarioId) : null;
+
+        /// <summary>Start says Continue while the set has a season in progress, with Restart beside it.</summary>
+        void ShowSaveButtons(bool inProgress)
+        {
+            var label = startButton.GetComponentInChildren<LocalizedLabel>(true);
+            if (label != null) label.SetKey(inProgress ? "single.continue" : "single.start");
+            else
+            {
+                var text = startButton.GetComponentInChildren<TMP_Text>(true);
+                if (text != null) text.text = Loc.Get(inProgress ? "single.continue" : "single.start");
+            }
+            if (restartButton != null) restartButton.gameObject.SetActive(inProgress);
+        }
+
+        /// <summary>Restart beside Start. Scenes built before 2026-12-05 have none: it's a copy of Back, put there.</summary>
+        void EnsureRestartButton()
+        {
+            if (restartButton == null && backButton != null && startButton != null)
+            {
+                var copy = Instantiate(backButton.gameObject, startButton.transform.parent, false);
+                copy.name = "Restart";
+                foreach (var label in copy.GetComponentsInChildren<LocalizedLabel>(true)) DestroyImmediate(label);
+                foreach (var shortcut in copy.GetComponentsInChildren<PadShortcut>(true)) DestroyImmediate(shortcut);
+                restartButton = copy.GetComponent<Button>();
+                restartButton.onClick = new Button.ButtonClickedEvent();
+                var rect = (RectTransform)copy.transform;
+                var start = (RectTransform)startButton.transform;
+                rect.anchorMin = rect.anchorMax = start.anchorMin;
+                rect.pivot = start.pivot;
+                rect.sizeDelta = new Vector2(260f, start.sizeDelta.y);
+                rect.anchoredPosition = start.anchoredPosition - new Vector2(start.sizeDelta.x * start.pivot.x + 16f + rect.sizeDelta.x * (1f - rect.pivot.x), 0f);
+                var text = copy.GetComponentInChildren<TMP_Text>(true);
+                if (text != null) text.gameObject.AddComponent<LocalizedLabel>().SetKey("single.restart");
+            }
+            if (restartButton == null) return;
+            restartButton.onClick.AddListener(AskRestart);
+            restartButton.gameObject.SetActive(false);
+        }
+
+        /// <summary>Start, or Continue the set's season in progress.</summary>
+        void StartOrContinue()
+        {
+            string slot = SlotFor(m_Selected);
+            if (slot != null && SaveSystem.HasSave(slot))
+            {
+                AppSettings.LastScenario = m_Selected;
+                var level = PuzzleLibrary.Current.At(PuzzleLibrary.Current.IndexOfScenario(m_Selected));
+                SceneFlow.StartSinglePlayer(new SinglePlayerLaunch
+                {
+                    ContinueSave = true,
+                    SaveSlot = slot,
+                    ScenarioId = m_Selected,
+                    Mode = GameMode.Classic,
+                    // Free Play ends back on the map, counting for its level if it is one.
+                    PuzzleLevel = !FreePlay ? null : level != null ? level.id : PuzzleLibrary.FreePlayId,
+                });
+                return;
+            }
+            StartSeason();
+        }
+
+        /// <summary>Restart: a new season of the set, in place of the one in progress (replaced once the new one starts).</summary>
+        void AskRestart()
+        {
+            if (ModalDialog.IsOpen) return;
+            ModalDialog.Show(Loc.Get("single.restart_title"), Loc.Get("single.restart_body", "set", $"<b>{ContentText.ScenarioName(m_Selected)}</b>"),
+                StartSeason, Loc.Get("single.restart"), Loc.Get("common.cancel"));
+        }
+
         void StartSeason()
         {
             bool custom = m_Selected == ScenarioCatalog.CustomScenarioId;
@@ -301,20 +407,29 @@ namespace DeckParty.UI
                 Couch = Mode == SinglePlayerMode.Couch,
                 CustomSet = custom ? CustomSets.Sanitise(m_Custom) : null,
             };
+            // Free Play: the season counts for its level on the map (if it is one), and ends back on the map.
+            if (FreePlay && Mode == SinglePlayerMode.Puzzles)
+            {
+                var level = PuzzleLibrary.Current.At(PuzzleLibrary.Current.IndexOfScenario(m_Selected));
+                launch.PuzzleLevel = level != null ? level.id : PuzzleLibrary.FreePlayId;
+            }
             AppSettings.LastScenario = m_Selected;
             // The custom set played is the one the pop-up opens on next time.
             if (custom) CustomSetStore.Save(launch.CustomSet);
 
-            // Versus the AI and couch play aren't saved, so an unfinished solo season stays where it is.
+            // Versus the AI and couch play aren't saved, so every season in progress stays where it is.
             if (launch.VersusAi || launch.Couch)
             {
                 m_Menu.PickStreamersAndStart(launch);
                 return;
             }
 
-            if (SaveSystem.HasSave && SaveSystem.Describe() != null)
+            // Each choice saves into its own slot (2026-12-05): Free Play per set, Endless one run.
+            launch.SaveSlot = launch.Mode == GameMode.Endless ? SaveSlots.Endless : SlotFor(m_Selected);
+            // A new Endless run replaces the one in progress: ask first.
+            if (launch.Mode == GameMode.Endless && SaveSystem.HasSave(SaveSlots.Endless))
             {
-                ModalDialog.Show(Loc.Get("single.replace_title"), Loc.Get("single.replace_body"),
+                ModalDialog.Show(Loc.Get("single.replace_endless_title"), Loc.Get("single.replace_endless_body", "save", SaveSystem.Describe(SaveSlots.Endless)),
                     () => m_Menu.PickStreamersAndStart(launch), Loc.Get("single.start_new"));
                 return;
             }

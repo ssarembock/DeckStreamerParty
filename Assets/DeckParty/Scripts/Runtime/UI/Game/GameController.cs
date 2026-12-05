@@ -146,6 +146,7 @@ namespace DeckParty.UI
                 TrackRecap(LocalId, State, null);
                 ApplyVenue(true);
                 RenderAll();
+                SetupTutorial();
                 IntroBanner();
             }
             else
@@ -163,20 +164,24 @@ namespace DeckParty.UI
             // Stream setups aren't picked any more (2026-11-17): the streamer's own setup, or the default.
             string venue = AppSettings.VenueAuto;
 
-            if (launch != null && launch.ContinueSave && SaveSystem.TryLoad(out var saved, out var savedVenue))
+            // Each way into a season has its own save (2026-12-05): the launch names the slot it carries on with.
+            if (launch != null && launch.ContinueSave && SaveSystem.TryLoad(launch.SaveSlot, out var saved, out var savedVenue))
             {
                 state = saved;
                 venue = savedVenue;
                 log.Add(Loc.Get("game.welcome_back", "set", $"<b>{ContentText.ScenarioName(state.ScenarioId)}</b>", "night", state.Night));
             }
 
+            // The puzzle map's tutorial (2026-12-05): its own small set, always dealt the same way.
+            bool tutorial = launch != null && launch.Tutorial;
             if (state == null)
             {
-                int scenarioId = launch != null ? launch.ScenarioId : AppSettings.LastScenario;
-                uint seed = launch != null && launch.Seed != 0 ? launch.Seed : NewSeed();
+                int scenarioId = tutorial ? ScenarioCatalog.TutorialScenarioId : launch != null ? launch.ScenarioId : AppSettings.LastScenario;
+                uint seed = tutorial ? ScenarioCatalog.TutorialSeed : launch != null && launch.Seed != 0 ? launch.Seed : NewSeed();
                 if (launch != null && !string.IsNullOrEmpty(launch.VenueChoice)) venue = launch.VenueChoice;
                 byte pick = launch != null ? launch.Streamer : AppSettings.LastStreamer;
-                var streamer = StreamerCatalog.Resolve(pick, new System.Random((int)seed), Unlocks.StreamerMask());
+                // The tutorial is always played by The Student (2026-12-05), a streamer no one can pick.
+                var streamer = tutorial ? StreamerType.TheStudent : StreamerCatalog.Resolve(pick, new System.Random((int)seed), Unlocks.StreamerMask());
                 var mode = launch != null ? launch.Mode : GameMode.Classic;
                 // Couch play is competitive multiplayer: 20 streams and 3 Trophies to win, like an online match (2026-11-18).
                 bool couchMatch = launch != null && launch.Couch;
@@ -198,7 +203,11 @@ namespace DeckParty.UI
             // Versus the AI and couch play aren't saved (the second season couldn't be resumed), so any saved season stays.
             bool versus = launch != null && launch.VersusAi && !launch.ContinueSave;
             bool couch = launch != null && launch.Couch && !launch.ContinueSave;
-            m_Local = new LocalGameSession(state, venue, !versus && !couch);
+            // The tutorial isn't saved either. Everything else saves into its own slot: its Puzzles level, its Free Play set or
+            // the Endless run (2026-12-05), so other seasons in progress stay where they are.
+            string saveSlot = versus || couch || tutorial ? null : SaveSlots.ForLaunch(launch, state);
+            m_Local = new LocalGameSession(state, venue, saveSlot);
+            NotePuzzleLaunch(launch, state);
             m_Session = m_Local;
             opponents.gameObject.SetActive(false);
             if (emotes != null) SetEmotesVisible(false);
@@ -297,6 +306,7 @@ namespace DeckParty.UI
         void OnDestroy()
         {
             UnhookAuction();
+            TeardownTutorial();
             Loc.Changed -= OnLanguageChanged;
             AppSettings.Changed -= UpdateFeedVisibility;
             EventText.PlayerName = null;
@@ -376,6 +386,9 @@ namespace DeckParty.UI
                     Loc.Get("couch.turn_sub", "night", s.Night, "total", s.TotalNights), UIPalette.PlayerColor(m_Local.ActiveSeat), 1.4f);
                 return;
             }
+            // The tutorial opens with its own panel (the count would sit under it).
+            if (TutorialActive) return;
+            if (ShowStreamCount(s.Night, s.TotalNights, null)) return;
             banner.Show(Loc.Get("game.night_banner", "night", s.Night),
                 Loc.Get("game.night_sub", "set", ContentText.ScenarioName(s.ScenarioId), "count", s.NightsRemaining), UIPalette.Purple, 1.2f);
         }
@@ -421,6 +434,8 @@ namespace DeckParty.UI
 
             if (own)
             {
+                // The Puzzles tutorial follows what happens in your stream.
+                TutorialOnState(s, events);
                 if (!partner) m_AttractionSubmitted = false;
                 if (m_TargetActor >= 0 && (s.Phase != GamePhase.Party || PartyEngine.GetAbilityBlocker(s, m_TargetActor) != null)) CancelTargeting(false);
                 if (m_AttractionChoice >= 0 && (!s.AttractionPending || !s.AttractionCandidates.Contains(m_AttractionChoice))) CancelTargeting(false);
@@ -854,7 +869,8 @@ namespace DeckParty.UI
             if (roundSummary != null) roundSummary.Close();
 
             if (IsCouch) ShowCouchGameOver();
-            else if (m_Net == null) gameOver.ShowSingle(State, PlayAgain, () => SceneFlow.GoToMainMenu(), LocalRival, m_RivalName);
+            // Puzzle seasons go back to the map (it plays the next level's unlock).
+            else if (m_Net == null) gameOver.ShowSingle(State, PlayAgain, GoHome, LocalRival, m_RivalName, IsPuzzleRun ? Loc.Get("tutorial.back_to_map") : null);
             else ShowMultiplayerResults();
         }
 
@@ -893,6 +909,11 @@ namespace DeckParty.UI
                 Mode = s != null ? s.Mode : m_LaunchMode,
                 VersusAi = m_LaunchVersus,
                 OpponentStreamer = m_LaunchOpponent,
+                // The same puzzle level (or the tutorial) again.
+                PuzzleLevel = m_PuzzleLevel,
+                Tutorial = m_TutorialRun,
+                // Into the same save slot (its level, its Free Play set or the Endless run).
+                SaveSlot = m_Local != null ? m_Local.SaveSlot : null,
             });
         }
 
@@ -1185,6 +1206,15 @@ namespace DeckParty.UI
                         ConfirmEarlyRetirement(s, guest, title, () => Submit(GameCommand.UseAbility(actorId, option: option)));
                         break;
                     }
+                    // Burn It (Burner Account, 2026-12-05) loses the card for good: ask first too.
+                    if (info.Ability == AbilityKind.BurnAccount)
+                    {
+                        string burnBody = Loc.Get("confirm.burn_account_body", ("viewer", GuestVisuals.NameTag(guest.Kind)),
+                            ("influence", GuestVisuals.InfluenceText(Mathf.Max(0, info.Cost))));
+                        ModalDialog.Show(title, burnBody, () => Submit(GameCommand.UseAbility(actorId, option: option)), Loc.Get("confirm.burn_account"), Loc.Get("common.cancel"));
+                        TrackActionDialog();
+                        break;
+                    }
                     Submit(GameCommand.UseAbility(actorId, option: option));
                     break;
 
@@ -1450,7 +1480,7 @@ namespace DeckParty.UI
                 return;
             }
             pauseMenu.Close();
-            SceneFlow.GoToMainMenu();
+            GoHome();
         }
 
         void LeaveGame()
@@ -1469,6 +1499,7 @@ namespace DeckParty.UI
             CloseStaleActionDialog();
             UpdateShopGate();
             UpdateRecap();
+            UpdateTutorial();
             if (State == null || InputHelper.IsTyping) return;
 
             // The hidden auction (special event): its pop-up takes the keyboard and the pad while it's up.
@@ -1496,6 +1527,8 @@ namespace DeckParty.UI
 
             UpdateCouch();
             if (UpdatePad()) return;
+            // The tutorial's Next takes Enter / Space first (Space would otherwise add a viewer).
+            if (TutorialInput()) return;
 
             if (InputHelper.Pressed(HotKey.Escape))
             {

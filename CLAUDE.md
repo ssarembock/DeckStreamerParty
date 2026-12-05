@@ -38,4 +38,10 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   everything that doesn't follow the dark stream / shop Site Colours, grouped by UI Skin / card prefab / builder / code; the hidden auction pop-up now in UI Skin > Hidden auction pop-up), `CustomSets_Guide.md` (29 November: the character set screen's
   viewer cards, the Custom Set pop-up and its UI Skin section, the lobby's custom set, Audience community names and title icon), `MatchFixes_Guide.md` (30 November: Free For All by default, Custom Set pop-up captions
   and tick, team columns in the Temporary Ban picker, every copy in viewer pickers, the waiting screen before match results,
-  per-player random seeds)).
+  per-player random seeds), `PuzzlesAndUI_Guide.md` (5 December: the Puzzles level-select map with unlocks and stars, the
+  Puzzle Library asset, the interactive tutorial and its UI Skin section, the Puzzle Progression Tester, Free Play, no Go
+  Live on the streamer select, Deplatformed / Server Down alerts in the Players panel, the rolling next-stream pop-up)),
+  `TutorialSavesAndStreamers_Guide.md` (5 December, second batch: The Student and the reworked tutorial steps, Play the
+  Tutorial in How to Play, one save per Puzzles level / Free Play set / Endless run with Continue and Restart, no main menu
+  Continue or streaks, Ban Speedrunner and Burner Account, Palmane without a price cap, invite resend, xQueue and Ludwig van
+  Streamhoven, Puzzles level icons in the UI Skin).

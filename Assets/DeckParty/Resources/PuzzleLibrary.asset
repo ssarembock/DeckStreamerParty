@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26fe184c1bb84d844bd9f27d57eac979, type: 3}
+  m_Name: PuzzleLibrary
+  m_EditorClassIdentifier: 
+  lockProgression: 1
+  levels:
+  - id: tutorial
+    scenarioId: 8
+    tutorial: 1
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 0.24, g: 0.86, b: 0.85, a: 1}
+    mapPosition: {x: 0.08, y: 0.24}
+    fastWinStream: 0
+    cleanRunStar: 0
+  - id: going_live
+    scenarioId: 0
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 0.42, g: 0.89, b: 0.55, a: 1}
+    mapPosition: {x: 0.22, y: 0.58}
+    fastWinStream: 20
+    cleanRunStar: 1
+  - id: clickbait_roulette
+    scenarioId: 1
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 1, g: 0.31, b: 0.55, a: 1}
+    mapPosition: {x: 0.37, y: 0.3}
+    fastWinStream: 18
+    cleanRunStar: 1
+  - id: brand_deal_wishlist
+    scenarioId: 2
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 0.73, g: 0.55, b: 1, a: 1}
+    mapPosition: {x: 0.52, y: 0.66}
+    fastWinStream: 18
+    cleanRunStar: 1
+  - id: monetization_meeting
+    scenarioId: 3
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 1, g: 0.6, b: 0.2, a: 1}
+    mapPosition: {x: 0.67, y: 0.34}
+    fastWinStream: 17
+    cleanRunStar: 1
+  - id: algorithm_magic
+    scenarioId: 4
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 0.36, g: 0.6, b: 1, a: 1}
+    mapPosition: {x: 0.8, y: 0.7}
+    fastWinStream: 16
+    cleanRunStar: 1
+  - id: random_mix
+    scenarioId: 5
+    tutorial: 0
+    bonus: 1
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 1, g: 0.79, b: 0.29, a: 1}
+    mapPosition: {x: 0.93, y: 0.36}
+    fastWinStream: 16
+    cleanRunStar: 1

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab204480c86566540b91b06faaa369a4, type: 3}
+  m_Name: Venue_stage_xqueue
+  m_EditorClassIdentifier: 
+  id: stage_xqueue
+  displayName: Reaction Throne
+  description: A gaming chair worn to the shape of its owner, and a second monitor
+    playing someone else's video.
+  background: {fileID: 0}
+  foreground: {fileID: 0}
+  thumbnail: {fileID: 0}
+  chatTailPosition: 0.5
+  header: {fileID: 0}
+  skyTop: {r: 0.015686275, g: 0.101960786, b: 0.13333334, a: 1}
+  skyBottom: {r: 0.05490196, g: 0.2901961, b: 0.3529412, a: 1}
+  wallColor: {r: 0.03137255, g: 0.16470589, b: 0.20392157, a: 1}
+  floorColor: {r: 0.047058824, g: 0.101960786, b: 0.13333334, a: 1}
+  accentA: {r: 0, g: 0.78431374, b: 0.8627451, a: 1}
+  accentB: {r: 1, g: 0.7882353, b: 0.2901961, a: 1}
+  style: 6
+  partyLights: 1
+  music: {fileID: 0}

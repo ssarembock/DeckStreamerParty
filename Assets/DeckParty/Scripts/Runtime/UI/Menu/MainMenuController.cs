@@ -23,6 +23,8 @@ namespace DeckParty.UI
         [Tooltip("The built-in shop card (set by the builder): the character set screen and the Custom Set pop-up show viewers as it " +
                  "when UI Skin > Shop has no card prefab of yours. Scenes built before 2026-11-29 have none (they show rows then).")]
         [SerializeField] internal ShopItemView builtInCard;
+        [Tooltip("Single Player > Puzzles: the level map (2026-12-05). Optional: made at runtime when the scene has none.")]
+        [SerializeField] internal PuzzleMapScreen puzzleMapScreen;
 
         UIScreen m_Current;
 
@@ -43,8 +45,11 @@ namespace DeckParty.UI
             if (singlePlayerModeScreen != null) singlePlayerModeScreen.Init(this);
             if (multiplayerModeScreen != null) multiplayerModeScreen.Init(this);
             if (controllerScreen != null) controllerScreen.Init(this);
+            // The Puzzles map is built at runtime (no Rebuild), beside the other screens.
+            if (puzzleMapScreen == null && mainScreen != null) puzzleMapScreen = PuzzleMapScreen.Create(mainScreen.transform.parent);
+            if (puzzleMapScreen != null) puzzleMapScreen.Init(this);
 
-            foreach (var screen in new UIScreen[] { mainScreen, singlePlayerScreen, multiplayerScreen, lobbyScreen, settingsScreen, howToPlayScreen, streamerSelectScreen, singlePlayerModeScreen, multiplayerModeScreen, controllerScreen })
+            foreach (var screen in new UIScreen[] { mainScreen, singlePlayerScreen, multiplayerScreen, lobbyScreen, settingsScreen, howToPlayScreen, streamerSelectScreen, singlePlayerModeScreen, multiplayerModeScreen, controllerScreen, puzzleMapScreen })
                 if (screen != null) screen.gameObject.SetActive(false);
 
             AudioService.PlayMusic(AudioService.MenuMusic());
@@ -53,8 +58,11 @@ namespace DeckParty.UI
 
             if (NetworkService.Instance.IsActive && DeckPartyNetSession.Instance != null) ShowLobby();
             else if (SceneFlow.OpenMultiplayerOnMenu) ShowMultiplayerConnect();
+            // Back from a puzzle level: the map (it plays what the season earned).
+            else if (SceneFlow.OpenPuzzleMapOnMenu && puzzleMapScreen != null) ShowPuzzleMap();
             else ShowMain();
             SceneFlow.OpenMultiplayerOnMenu = false;
+            SceneFlow.OpenPuzzleMapOnMenu = false;
 
             var message = SceneFlow.TakePendingMessage();
             if (!string.IsNullOrEmpty(message)) ModalDialog.Show(Loc.Get("menu.heads_up"), Loc.Error(message), null, Loc.Get("common.ok"), null);
@@ -150,17 +158,49 @@ namespace DeckParty.UI
             else StartSinglePlayerMode(SinglePlayerMode.Puzzles);
         }
 
-        /// <summary>A mode was picked on the single-player mode screen (or Couch on the multiplayer one): on to the character sets.</summary>
+        /// <summary>
+        /// A mode was picked on the single-player mode screen (or Couch on the multiplayer one): on to the character sets.
+        /// Puzzles opens the level map instead (2026-12-05); its Free Play leads to the character sets.
+        /// </summary>
         public void StartSinglePlayerMode(SinglePlayerMode mode)
         {
+            if (mode == SinglePlayerMode.Puzzles && puzzleMapScreen != null)
+            {
+                ShowPuzzleMap();
+                return;
+            }
             singlePlayerScreen.Mode = mode;
+            singlePlayerScreen.FreePlay = false;
             Switch(singlePlayerScreen);
         }
 
-        /// <summary>Back from the character sets: to the mode screen it came from (couch play: the multiplayer one).</summary>
+        /// <summary>Single Player > Puzzles: the level map.</summary>
+        public void ShowPuzzleMap()
+        {
+            if (puzzleMapScreen == null)
+            {
+                StartSinglePlayerMode(SinglePlayerMode.Endless);
+                return;
+            }
+            // Shown afresh (it plays any new progress as it opens).
+            if (m_Current != null) m_Current.Hide();
+            m_Current = null;
+            Switch(puzzleMapScreen);
+        }
+
+        /// <summary>The map's Free Play: the character set screen with the sets opened on the map, Open Lobby and the Custom Set.</summary>
+        public void ShowFreePlay()
+        {
+            singlePlayerScreen.Mode = SinglePlayerMode.Puzzles;
+            singlePlayerScreen.FreePlay = true;
+            Switch(singlePlayerScreen);
+        }
+
+        /// <summary>Back from the character sets: to the screen it came from (the map, or the mode screen; couch play: the multiplayer one).</summary>
         void BackFromCharacterSets()
         {
-            if (singlePlayerScreen.Mode == SinglePlayerMode.Couch && multiplayerModeScreen != null) Switch(multiplayerModeScreen);
+            if (singlePlayerScreen.FreePlay && puzzleMapScreen != null) ShowPuzzleMap();
+            else if (singlePlayerScreen.Mode == SinglePlayerMode.Couch && multiplayerModeScreen != null) Switch(multiplayerModeScreen);
             else if (singlePlayerModeScreen != null) Switch(singlePlayerModeScreen);
             else ShowMain();
         }
@@ -170,14 +210,18 @@ namespace DeckParty.UI
 
         /// <summary>The season waiting for its streamer pick (single player): set by the character set screen's Start.</summary>
         SinglePlayerLaunch m_PendingLaunch;
+        /// <summary>The pending season was started from the puzzle map's Play (Back on the streamer select goes back there).</summary>
+        bool m_PendingFromMap;
 
         /// <summary>
         /// Start on the character set screen: everything else is chosen, so now the streamer (versus the AI: the AI's too;
         /// couch play: Player 1's, then Player 2's), then the season starts.
         /// </summary>
-        public void PickStreamersAndStart(SinglePlayerLaunch launch)
+        /// <param name="fromMap">Started from the puzzle map (2026-12-05): Back on the streamer select returns to it.</param>
+        public void PickStreamersAndStart(SinglePlayerLaunch launch, bool fromMap = false)
         {
             m_PendingLaunch = launch;
+            m_PendingFromMap = fromMap;
             if (streamerSelectScreen == null)
             {
                 // Scenes built before the select screen existed: the last streamer played.
@@ -269,6 +313,10 @@ namespace DeckParty.UI
                 {
                     case StreamerSelectMode.Opponent: ShowStreamerSelect(StreamerSelectMode.VersusAi); break;
                     case StreamerSelectMode.SinglePlayer:
+                        // A puzzle level picked on the map: back to the map.
+                        if (m_PendingFromMap && puzzleMapScreen != null) ShowPuzzleMap();
+                        else Switch(singlePlayerScreen);
+                        break;
                     case StreamerSelectMode.VersusAi: Switch(singlePlayerScreen); break;
                     // The pick was called off (someone left): back to the lobby.
                     case StreamerSelectMode.MatchPick:

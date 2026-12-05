@@ -125,6 +125,8 @@ namespace DeckParty.UI
                     Streamer = s.Streamer,
                     IsLocal = active,
                     Done = s.IsGameOver,
+                    Outcome = OpponentsView.StreamOutcomeOf(s.Phase, s.LastOutcome),
+                    Night = s.Night,
                 });
             }
             opponents.RenderLocal(Loc.Get("players.title_couch"), rows);

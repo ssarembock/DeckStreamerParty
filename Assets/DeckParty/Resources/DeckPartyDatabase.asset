@@ -1357,6 +1357,34 @@ MonoBehaviour:
     framingZoom: 1
     framingOffset: {x: 0, y: 0}
     displayNameOverride: 
+  - name: Ban Speedrunner
+    key: BanSpeedrunner
+    type: 96
+    portrait: {fileID: 1011047178, guid: c9f6acc4a02c18c4f84ac1697e66d4e4, type: 3}
+    avatar: {fileID: 0}
+    avatarZoom: 1.8
+    avatarOffset: {x: 0, y: -0.32}
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    communities: 32
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    framingZoom: 1
+    framingOffset: {x: 0, y: 0}
+    displayNameOverride: 
+  - name: Burner Account
+    key: BurnerAccount
+    type: 97
+    portrait: {fileID: -3202931570647246046, guid: c9f6acc4a02c18c4f84ac1697e66d4e4, type: 3}
+    avatar: {fileID: 0}
+    avatarZoom: 1.8
+    avatarOffset: {x: 0, y: -0.32}
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    communities: 8388640
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    framingZoom: 1
+    framingOffset: {x: 0, y: 0}
+    displayNameOverride: 
   streamers:
   - name: Fate
     type: 1
@@ -1514,7 +1542,7 @@ MonoBehaviour:
     unlockSeeded: 1
   - name: KaiSonnet
     type: 12
-    portrait: {fileID: 0}
+    portrait: {fileID: -8798998492890153957, guid: 7eaced1b525339d4880e84f1efc00c9b, type: 3}
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
     platform: 1
@@ -1528,7 +1556,7 @@ MonoBehaviour:
     unlockSeeded: 1
   - name: TrainWrex
     type: 13
-    portrait: {fileID: 0}
+    portrait: {fileID: -2030529316772262718, guid: 7eaced1b525339d4880e84f1efc00c9b, type: 3}
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
     platform: 3
@@ -1539,6 +1567,48 @@ MonoBehaviour:
     - Let it ride, chat.
     quotesSeeded: 1
     unlockAchievement: first_single_player
+    unlockSeeded: 1
+  - name: TheStudent
+    type: 14
+    portrait: {fileID: 3358006625760359733, guid: 88137679a5731e140a4d44b10073e09b, type: 3}
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    platform: 1
+    platformSeeded: 1
+    venue: {fileID: 11400000, guid: 9a7be54990dfd9140978c19dc8fa1e9a, type: 2}
+    color: {r: 1, g: 1, b: 1, a: 0}
+    quotes:
+    - Okay chat, I read the rules twice. Let's go!
+    quotesSeeded: 1
+    unlockAchievement: 
+    unlockSeeded: 1
+  - name: XQueue
+    type: 15
+    portrait: {fileID: -4484541203246914677, guid: 7eaced1b525339d4880e84f1efc00c9b, type: 3}
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    platform: 3
+    platformSeeded: 1
+    venue: {fileID: 11400000, guid: 32f2e6d514b35b8449e9b81bb4ab5fae, type: 2}
+    color: {r: 1, g: 1, b: 1, a: 0}
+    quotes:
+    - Wait wait wait, pause it. PAUSE IT.
+    quotesSeeded: 1
+    unlockAchievement: tutorial_complete
+    unlockSeeded: 1
+  - name: Streamhoven
+    type: 16
+    portrait: {fileID: 7324792535857356166, guid: 88137679a5731e140a4d44b10073e09b, type: 3}
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    platform: 0
+    platformSeeded: 1
+    venue: {fileID: 11400000, guid: 6090cf8e71940c0438229810918f8fcb, type: 2}
+    color: {r: 1, g: 1, b: 1, a: 0}
+    quotes:
+    - Chat, from the top. And-a one, and-a two...
+    quotesSeeded: 1
+    unlockAchievement: three_puzzles
     unlockSeeded: 1
   venues:
   - {fileID: 11400000, guid: 9002b8f75c284d545a1546e75e1faf38, type: 2}
@@ -1561,6 +1631,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 672b7d3c34c954f4689f74de010f836b, type: 2}
   - {fileID: 11400000, guid: f31af2f67c02ad44ca2c09337c6c08a6, type: 2}
   - {fileID: 11400000, guid: 559f40e46dca75649abc856828dcc186, type: 2}
+  - {fileID: 11400000, guid: 9a7be54990dfd9140978c19dc8fa1e9a, type: 2}
+  - {fileID: 11400000, guid: 32f2e6d514b35b8449e9b81bb4ab5fae, type: 2}
+  - {fileID: 11400000, guid: 6090cf8e71940c0438229810918f8fcb, type: 2}
   evolvingVenue:
   - minCapacity: 0
     venue: {fileID: 11400000, guid: 9002b8f75c284d545a1546e75e1faf38, type: 2}

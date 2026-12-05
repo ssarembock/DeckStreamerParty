@@ -237,8 +237,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189492
-    m_Localized: Catch a random viewer from the shop (cost 6 or less, not a Trophy)
-      for free.
+    m_Localized: Catch a random viewer from the shop (any price, not a Trophy) for
+      free.
     m_Metadata:
       m_Items: []
   - m_Id: 496189493
@@ -371,8 +371,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189525
-    m_Localized: "Arrow keys or click to choose \xB7 Enter to go live \xB7 Esc to
-      go back"
+    m_Localized: "Arrow keys or point to choose \xB7 Click or Enter to go live \xB7
+      Esc to go back"
     m_Metadata:
       m_Items: []
   - m_Id: 496189526
@@ -585,6 +585,76 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6478702021533696
     m_Localized: Your teammate {player} picked this streamer. Choose another.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674538463232
+    m_Localized: The Student
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794880
+    m_Localized: Learning on Stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794881
+    m_Localized: Student Discount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794882
+    m_Localized: Your next viewer from the shop is free.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794883
+    m_Localized: Okay chat, I read the rules twice. Let's go!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794884
+    m_Localized: xQueue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794885
+    m_Localized: Professional Reactor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794886
+    m_Localized: React Content
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794887
+    m_Localized: In your next stream, the last viewer to join the chat scores again
+      when the stream pays out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794888
+    m_Localized: Wait wait wait, pause it. PAUSE IT.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794889
+    m_Localized: Ludwig van Streamhoven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794890
+    m_Localized: The Maestro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794891
+    m_Localized: Collab Symphony
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794892
+    m_Localized: In your next stream, every community with a viewer in chat counts
+      one more different viewer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794893
+    m_Localized: Chat, from the top. And-a one, and-a two...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794894
+    m_Localized: 0 the first time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794895
+    m_Localized: Free
     m_Metadata:
       m_Items: []
   references:

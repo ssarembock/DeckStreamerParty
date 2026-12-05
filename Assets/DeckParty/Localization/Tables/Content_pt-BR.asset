@@ -97,8 +97,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 433274896
     m_Localized: "F\xE3s de carteirinha, Peixinhos, treze espectadores aleat\xF3rios
-      (pelo menos tr\xEAs com {icon:risk}) e tr\xEAs Trof\xE9us aleat\xF3rios. Ven\xE7a
-      cinco seguidas pra ganhar a Cereja."
+      (pelo menos tr\xEAs com {icon:risk}) e tr\xEAs Trof\xE9us aleat\xF3rios."
     m_Metadata:
       m_Items: []
   - m_Id: 433274897
@@ -281,18 +280,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904194
-    m_Localized: Inverno cripto
+    m_Localized: Tutorial
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904195
-    m_Localized: Saque antes que despenque
+    m_Localized: "Aprenda o b\xE1sico"
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904196
-    m_Localized: "{icon:FinanceBros} Finance Bros pode dobrar cada recompensa de
-      {icon:cash}. D\xEA um rug pull com o Entusiasta de cripto, acumule cupons,
-      fa\xE7a seu Gera\xE7\xE3o Z empregado crescer e deixe o Esc\xE2ndalo online
-      lotar a sala."
+    m_Localized: "Um elenco pequeno para suas primeiras lives: alguns espectadores
+      baratos, um que cancela o risco, um que traz risco e um espectador Trof\xE9u
+      como meta."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197
@@ -325,6 +323,32 @@ MonoBehaviour:
   - m_Id: 6388739007406082
     m_Localized: "Ca\xE7a-n\xEDqueis de neon, uma corda de veludo e um contador muito
       compreensivo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674089672704
+    m_Localized: "Mesa do dormit\xF3rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032832
+    m_Localized: Uma webcam emprestada, uma pilha de livros e miojo pela terceira
+      noite seguida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032833
+    m_Localized: Trono do react
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032834
+    m_Localized: "Uma cadeira gamer com o formato do dono e um segundo monitor passando
+      o v\xEDdeo de outra pessoa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032835
+    m_Localized: Live na sala de concertos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032836
+    m_Localized: Um piano de cauda, uma cortina de veludo e um chat que marca o compasso.
     m_Metadata:
       m_Items: []
   references:

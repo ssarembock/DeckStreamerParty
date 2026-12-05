@@ -140,7 +140,7 @@ namespace DeckParty.UI
 
             if (useButton == null) return;
             useButton.gameObject.SetActive(true);
-            string useWords = Loc.Get("power.use", "cost", StreamerVisuals.CostText(StreamerCatalog.Cost(s, m_Member)));
+            string useWords = Loc.Get("power.use", "cost", StreamerVisuals.PriceText(StreamerCatalog.Cost(s, m_Member)));
             // Boomers made the active cheaper for this shop (as they do Sub Cap upgrades).
             if (s.ExpansionDiscount > 0 && StreamerCatalog.BaseCost(s, m_Member) > 0)
                 useWords += "\n" + GameIcons.Tag(Community.Boomer) + " " + Loc.Get("log.perk_boomer", "value", s.ExpansionDiscount);
@@ -153,12 +153,12 @@ namespace DeckParty.UI
                 useSkin.SetCaption(string.Empty);
                 if (useCost != null)
                 {
-                    useCost.text = StreamerVisuals.CostText(cost);
+                    useCost.text = StreamerVisuals.PriceText(cost);
                     useCost.color = ShopLook.CostColour(s.Influence >= cost, SiteColours.Get(SiteColourRole.Text, useCost.transform));
                 }
             }
             // Older scenes: just the price next to the icon; the words are in the tooltip.
-            else if (useLabel != null) useLabel.text = infoTooltip != null ? StreamerVisuals.CostText(cost) : useWords;
+            else if (useLabel != null) useLabel.text = infoTooltip != null ? StreamerVisuals.PriceText(cost) : useWords;
             useButton.interactable = blocker == null && lockReason == null;
             if (useTooltip != null)
             {

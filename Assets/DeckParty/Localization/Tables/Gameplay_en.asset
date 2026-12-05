@@ -2247,6 +2247,60 @@ MonoBehaviour:
     m_Localized: '{count}: {value}'
     m_Metadata:
       m_Items: []
+  - m_Id: 12690675683508224
+    m_Localized: 'Your next viewer is already free: buy one first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868352
+    m_Localized: Student Discount! Your next viewer is free.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868353
+    m_Localized: FREE! Saved {cash}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868354
+    m_Localized: REACT! {values}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868355
+    m_Localized: '{viewer}''s ban clip went viral: {cash}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868356
+    m_Localized: BURNED! {influence}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868357
+    m_Localized: 'Student Discount: the next viewer you buy is free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868358
+    m_Localized: '{viewer} joins for free (Student Discount saved {cash}).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868359
+    m_Localized: 'React Content is on: when this stream pays out, the last viewer
+      to join the chat scores again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868360
+    m_Localized: 'React Content! {viewer} scores again: {values}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868361
+    m_Localized: 'Collab Symphony is on: every community with a viewer in chat counts
+      {count} more different {count:plural:viewer|viewers}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868362
+    m_Localized: '{viewer}''s ban clip goes viral: {cash}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690675712868363
+    m_Localized: '{viewer} burns the account and leaves your Audience for good: {influence}.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

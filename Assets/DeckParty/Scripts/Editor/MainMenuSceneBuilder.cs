@@ -279,11 +279,10 @@ namespace DeckParty.EditorTools
             tagline.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -292), new Vector2(1500, 50), new Vector2(0.5f, 1));
 
             var column = EditorUI.Panel(screen, "Buttons", UIPalette.Panel.WithAlpha(0.75f));
-            column.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0, -120), new Vector2(640, 600));
+            // No Continue button (2026-12-05): each game choice carries on with its own save.
+            column.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0, -120), new Vector2(640, 516));
             EditorUI.VLayout(column, 16, EditorUI.Pad(36, 32), TextAnchor.UpperCenter, true, true, true, false);
 
-            var continueButton = EditorUI.Button(column.transform, "Continue", "-", ButtonStyle.Gold, 30, out var continueLabel);
-            EditorUI.Layout(continueButton, -1, 86);
             var singleButton = EditorUI.Button(column.transform, "SinglePlayer", "menu.single_player", ButtonStyle.Primary, 34);
             EditorUI.Layout(singleButton, -1, 86);
             var multiButton = EditorUI.Button(column.transform, "Multiplayer", "menu.multiplayer", ButtonStyle.Secondary, 34);
@@ -295,8 +294,7 @@ namespace DeckParty.EditorTools
             var quitButton = EditorUI.Button(column.transform, "Quit", "menu.quit", ButtonStyle.Ghost, 28);
             EditorUI.Layout(quitButton, -1, 66);
 
-            var progress = EditorUI.Text(screen, "Progress", string.Empty, 24, UIPalette.Text, TextAlignmentOptions.Center, false, false, false);
-            progress.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(1700, 40), new Vector2(0.5f, 0));
+            // No sets cleared / streak line at the bottom any more (2026-12-05).
             var version = EditorUI.Text(screen, "Version", "v", 20, UIPalette.TextDim, TextAlignmentOptions.BottomRight, false, false, false);
             version.rectTransform.Place(new Vector2(1, 0), new Vector2(-24, 16), new Vector2(300, 30), new Vector2(1, 0));
 
@@ -305,14 +303,11 @@ namespace DeckParty.EditorTools
             view.logoImage = logo;
             view.titleGroup = titleGroup.gameObject;
             view.taglineLabel = tagline;
-            view.continueButton = continueButton;
-            view.continueLabel = continueLabel;
             view.singlePlayerButton = singleButton;
             view.multiplayerButton = multiButton;
             view.howToPlayButton = howButton;
             view.settingsButton = settingsButton;
             view.quitButton = quitButton;
-            view.progressLabel = progress;
             view.versionLabel = version;
             return view;
         }
@@ -360,6 +355,10 @@ namespace DeckParty.EditorTools
 
             var start = EditorUI.Button(screen, "Start", "single.start", ButtonStyle.Primary, 34);
             start.GetComponent<RectTransform>().Place(new Vector2(1, 0), new Vector2(-60, 34), new Vector2(340, 88), new Vector2(1, 0));
+            // Restart (2026-12-05): beside Start, which says Continue while the set has a season in progress (each set has its own save).
+            var restart = EditorUI.Button(screen, "Restart", "single.restart", ButtonStyle.Normal, 28);
+            restart.GetComponent<RectTransform>().Place(new Vector2(1, 0), new Vector2(-416, 34), new Vector2(260, 88), new Vector2(1, 0));
+            restart.gameObject.SetActive(false);
 
             var view = screen.gameObject.AddComponent<SinglePlayerScreen>();
             view.scenarioList = scenarioList;
@@ -373,6 +372,7 @@ namespace DeckParty.EditorTools
             view.guestRowPrefab = prefabs.GuestRow;
             view.editSetButton = editSet;
             view.startButton = start;
+            view.restartButton = restart;
             view.backButton = back;
             return view;
         }
@@ -809,8 +809,12 @@ namespace DeckParty.EditorTools
             communitiesPanel.gameObject.SetActive(false);
 
             var back = SceneCommon.BackButton(screen);
+            // Play the Tutorial (2026-12-05): the Puzzles map's interactive tutorial, bottom right.
+            var tutorial = EditorUI.Button(screen, "PlayTutorial", "howto.play_tutorial", ButtonStyle.Primary, 28);
+            tutorial.GetComponent<RectTransform>().Place(new Vector2(1, 0), new Vector2(-60, 40), new Vector2(HowToPlayScreen.TutorialButtonWidth, 80), new Vector2(1, 0));
 
             var view = screen.gameObject.AddComponent<HowToPlayScreen>();
+            view.tutorialButton = tutorial;
             view.rulesTab = rulesTab;
             view.guestsTab = guestsTab;
             view.rulesTabImage = rulesTab.GetComponent<Image>();

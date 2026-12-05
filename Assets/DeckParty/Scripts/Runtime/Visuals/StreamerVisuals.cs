@@ -78,6 +78,9 @@ namespace DeckParty
                 case StreamerType.RudeRadiologist: return new Color32(210, 30, 50, 255);
                 case StreamerType.KaiSonnet: return new Color32(255, 176, 32, 255);
                 case StreamerType.TrainWrex: return new Color32(46, 204, 113, 255);
+                case StreamerType.TheStudent: return new Color32(255, 140, 90, 255);
+                case StreamerType.XQueue: return new Color32(0, 200, 220, 255);
+                case StreamerType.Streamhoven: return new Color32(214, 168, 64, 255);
                 default: return UIPalette.TextDim;
             }
         }
@@ -101,6 +104,9 @@ namespace DeckParty
                 case StreamerType.RudeRadiologist: return "RR";
                 case StreamerType.KaiSonnet: return "KS";
                 case StreamerType.TrainWrex: return "TW";
+                case StreamerType.TheStudent: return "ST";
+                case StreamerType.XQueue: return "XQ";
+                case StreamerType.Streamhoven: return "LV";
                 default: return "?";
             }
         }
@@ -123,7 +129,8 @@ namespace DeckParty
         {
             var info = StreamerCatalog.Get(type);
             if (!info.IsActive) return string.Empty;
-            string cost = CostText(info.InfluenceCost);
+            // A first use that costs nothing (The Student's Student Discount) says so.
+            string cost = info.InfluenceCost > 0 ? CostText(info.InfluenceCost) : Loc.Get("streamer.cost_free_first");
             string step = CostText(info.InfluenceStep);
             string text = step.Length > 0 ? Loc.Get("streamer.cost_growing", "cost", cost, "step", step) : Loc.Get("streamer.cost_flat", "cost", cost);
             text += "   " + (info.Cooldown > 0 ? Loc.Get("streamer.cooldown", "count", info.Cooldown) : Loc.Get("streamer.once_per_turn"));
@@ -131,6 +138,9 @@ namespace DeckParty
         }
 
         public static string CostText(int influence) => influence > 0 ? GameIcons.Amount(ResourceIcon.Influence, influence) : string.Empty;
+
+        /// <summary>A price to pay now: the Influence amount, or "Free" when it costs nothing (The Student's first Student Discount).</summary>
+        public static string PriceText(int influence) => influence > 0 ? CostText(influence) : Loc.Get("streamer.free");
 
         /// <summary>The background (stream setup) used while this streamer is live, or null for the player's own choice.</summary>
         public static VenueDefinition Venue(StreamerType type) => GameDatabase.Instance.GetStreamerArt(type)?.venue;
@@ -151,12 +161,14 @@ namespace DeckParty
             {
                 case StreamerType.MrShark:
                 case StreamerType.IRunFast:
+                case StreamerType.Streamhoven:
                     return StreamPlatform.Cough;
                 case StreamerType.BroJogan:
                     return StreamPlatform.Tunes;
                 case StreamerType.RudeRadiologist:
                 case StreamerType.EthicalFboi:
                 case StreamerType.TrainWrex:
+                case StreamerType.XQueue:
                     return StreamPlatform.Stomp;
                 case StreamerType.ManimMakethMan:
                 case StreamerType.StrategicAbomination:

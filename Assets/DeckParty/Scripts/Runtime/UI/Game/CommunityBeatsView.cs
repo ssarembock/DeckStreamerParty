@@ -68,6 +68,15 @@ namespace DeckParty.UI
                 cursedTooltip.Provider = () => m_State == null ? null : Loc.Get("community.cursed_tip", "value", Communities.DoomChance(m_State.PartyDoom));
         }
 
+        /// <summary>One community's chip while it shows (the tutorial points at the Core Fanbase's), else null.</summary>
+        public RectTransform ChipRect(Community community)
+        {
+            if (chips == null) return null;
+            foreach (var chip in chips)
+                if (chip != null && chip.root != null && chip.community == community && chip.root.gameObject.activeInHierarchy) return chip.root;
+            return null;
+        }
+
         public void Render(PlayerState s)
         {
             Hook();

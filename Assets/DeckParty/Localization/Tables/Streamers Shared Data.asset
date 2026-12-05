@@ -575,6 +575,74 @@ MonoBehaviour:
     m_Key: select.taken_by
     m_Metadata:
       m_Items: []
+  - m_Id: 12690674538463232
+    m_Key: streamer.TheStudent.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794880
+    m_Key: streamer.TheStudent.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794881
+    m_Key: streamer.TheStudent.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794882
+    m_Key: streamer.TheStudent.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794883
+    m_Key: streamer.TheStudent.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794884
+    m_Key: streamer.XQueue.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794885
+    m_Key: streamer.XQueue.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794886
+    m_Key: streamer.XQueue.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794887
+    m_Key: streamer.XQueue.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794888
+    m_Key: streamer.XQueue.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794889
+    m_Key: streamer.Streamhoven.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794890
+    m_Key: streamer.Streamhoven.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794891
+    m_Key: streamer.Streamhoven.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794892
+    m_Key: streamer.Streamhoven.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794893
+    m_Key: streamer.Streamhoven.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794894
+    m_Key: streamer.cost_free_first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674588794895
+    m_Key: streamer.free
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -23,9 +23,10 @@ namespace DeckParty.Core
         /// v15: the season's Trophy goal (3 in competitive multiplayer). v16: each team member's own streamer, active uses,
         /// cooldown and armed power (2026-11-18). v17: cards gone for good per type (removed or retired viewers don't go
         /// back to the shop, 2026-11-18). v18: the hidden auction's Risk and Shield (streams to come and this
-        /// stream's), and the one-per-shop cards bought in this shop (the Power User, 2026-11-26).
+        /// stream's), and the one-per-shop cards bought in this shop (the Power User, 2026-11-26). v19: the Student's free
+        /// buys and the React Content / Collab Symphony actives armed for this stream (2026-12-05).
         /// </summary>
-        const byte FormatVersion = 18;
+        const byte FormatVersion = 19;
         const byte OldestReadableVersion = 2;
         const int MaxListLength = 4096;
 
@@ -176,6 +177,11 @@ namespace DeckParty.Core
                 w.Write((byte)Math.Min(255, Math.Max(0, s.PartyAuctionShield)));
                 w.Write((ushort)s.BoughtThisShop.Count);
                 for (int i = 0; i < s.BoughtThisShop.Count; i++) w.Write((ushort)Math.Min(ushort.MaxValue, Math.Max(0, s.BoughtThisShop[i])));
+
+                // v19: the Student's free buys, xQueue's React Content and Streamhoven's Collab Symphony (2026-12-05)
+                w.Write((byte)Math.Min(255, Math.Max(0, s.FreeBuys)));
+                w.Write(s.PartyReact);
+                w.Write(s.PartySymphony);
 
                 int eventCount = events != null ? events.Count : 0;
                 w.Write((ushort)eventCount);
@@ -399,6 +405,14 @@ namespace DeckParty.Core
                     s.PartyAuctionShield = r.ReadByte();
                     int bought = ReadCount(r);
                     for (int i = 0; i < bought; i++) s.BoughtThisShop.Add(r.ReadUInt16());
+                }
+
+                // v18 and older: no free buy waiting, nothing armed by the 2026-12-05 streamers.
+                if (version >= 19)
+                {
+                    s.FreeBuys = r.ReadByte();
+                    s.PartyReact = r.ReadBoolean();
+                    s.PartySymphony = r.ReadBoolean();
                 }
 
                 int eventCount = ReadCount(r);

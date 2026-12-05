@@ -97,7 +97,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 433274896
     m_Localized: Loyal Fans, Fish, thirteen random viewers (at least three carrying
-      {icon:risk}) and three random Trophies. Win five in a row to earn the Cherry.
+      {icon:risk}) and three random Trophies.
     m_Metadata:
       m_Items: []
   - m_Id: 433274897
@@ -274,17 +274,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904194
-    m_Localized: Crypto Winter
+    m_Localized: Tutorial
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904195
-    m_Localized: Cash out before it crashes
+    m_Localized: Learn the ropes
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904196
-    m_Localized: '{icon:FinanceBros} Finance Bros may double every {icon:cash} reward.
-      Rug pull with the Crypto Enthusiast, stack Checkout Codes, grow your Gen Z
-      with Job and let the Online Scandal fill the room.'
+    m_Localized: 'A small set for your first streams: a few cheap viewers, one that
+      cancels Risk, one that carries it, and a Trophy viewer to aim for.'
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197
@@ -316,6 +315,32 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6388739007406082
     m_Localized: Neon slot machines, a velvet rope and a very understanding accountant.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674089672704
+    m_Localized: Dorm Room Desk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032832
+    m_Localized: A borrowed webcam, a stack of textbooks and instant noodles for
+      the third night running.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032833
+    m_Localized: Reaction Throne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032834
+    m_Localized: A gaming chair worn to the shape of its owner, and a second monitor
+      playing someone else's video.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032835
+    m_Localized: Concert Hall Stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12690674119032836
+    m_Localized: A grand piano, a velvet curtain and a chat that keeps time.
     m_Metadata:
       m_Items: []
   references:

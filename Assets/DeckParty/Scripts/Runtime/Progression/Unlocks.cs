@@ -58,7 +58,8 @@ namespace DeckParty
 
         /// <summary>
         /// The condition a streamer has before the Game Database is set up (Build Everything copies it in once; after that the
-        /// Database rules). The two streamers added on 2026-11-18 start locked.
+        /// Database rules). The two streamers added on 2026-11-18 start locked, and so do the two of 2026-12-05 (xQueue after
+        /// the Puzzles tutorial, Ludwig van Streamhoven after three puzzle levels). The tutorial's Student has none.
         /// </summary>
         public static string DefaultStreamerCondition(StreamerType type)
         {
@@ -66,6 +67,8 @@ namespace DeckParty
             {
                 case StreamerType.KaiSonnet: return AchievementLibrary.FirstEndless;
                 case StreamerType.TrainWrex: return AchievementLibrary.FirstSinglePlayer;
+                case StreamerType.XQueue: return AchievementLibrary.TutorialComplete;
+                case StreamerType.Streamhoven: return AchievementLibrary.ThreePuzzles;
                 default: return string.Empty;
             }
         }

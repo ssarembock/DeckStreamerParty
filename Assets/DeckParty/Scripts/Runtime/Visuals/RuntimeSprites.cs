@@ -155,6 +155,91 @@ namespace DeckParty
             return Mathf.Clamp01(0.5f - (Mathf.Min(a, b) - 4.5f));
         }));
 
+        // ------------------------------------------------------------------ 2026-12-05: Puzzles map, tutorial, Players panel alerts
+
+        static Sprite s_Star;
+        static Vector2[] s_StarOutline;
+
+        /// <summary>A five-pointed star with softly rounded points (puzzle level stars).</summary>
+        public static Sprite Star => s_Star != null ? s_Star : (s_Star = Build("dp_star", 128, Vector4.zero, (x, y) =>
+        {
+            if (s_StarOutline == null)
+            {
+                s_StarOutline = new Vector2[10];
+                for (int i = 0; i < 10; i++)
+                {
+                    float angle = Mathf.PI * 0.5f + i * Mathf.PI / 5f;
+                    float radius = i % 2 == 0 ? 60f : 26f;
+                    s_StarOutline[i] = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                }
+            }
+            var p = new Vector2(x, y - 0.06f) * 64f;
+            return Mathf.Clamp01(0.5f - (SdPolygon(p, s_StarOutline) - 2.5f));
+        }));
+
+        static Sprite s_Ring;
+
+        /// <summary>A round ring (node rings, the tutorial's pointer ring around round targets).</summary>
+        public static Sprite Ring => s_Ring != null ? s_Ring : (s_Ring = Build("dp_ring", 256, Vector4.zero, (x, y) =>
+        {
+            float d = Mathf.Sqrt(x * x + y * y);
+            return Mathf.Clamp01((0.07f - Mathf.Abs(d - 0.9f)) * 128f);
+        }));
+
+        static Sprite s_Padlock;
+
+        /// <summary>A padlock: shackle on a rounded body with a keyhole (locked puzzle levels).</summary>
+        public static Sprite Padlock => s_Padlock != null ? s_Padlock : (s_Padlock = Build("dp_padlock", 128, Vector4.zero, (x, y) =>
+        {
+            var p = new Vector2(x, y) * 64f;
+            // Body: a rounded box in the lower part.
+            var q = new Vector2(Mathf.Abs(p.x) - 30f, Mathf.Abs(p.y + 16f) - 24f);
+            float body = new Vector2(Mathf.Max(q.x, 0f), Mathf.Max(q.y, 0f)).magnitude + Mathf.Min(Mathf.Max(q.x, q.y), 0f) - 8f;
+            // Shackle: a half ring above the body, its legs running down into it.
+            var c = p - new Vector2(0f, 10f);
+            float arc = c.y >= 0f ? Mathf.Abs(c.magnitude - 20f) - 6f : 99f;
+            float legs = Mathf.Max(Mathf.Abs(Mathf.Abs(p.x) - 20f) - 6f, Mathf.Abs(p.y - 2f) - 8f);
+            float shape = Mathf.Min(body, Mathf.Min(arc, legs));
+            // Keyhole cut out of the body.
+            float hole = Mathf.Min((p - new Vector2(0f, -10f)).magnitude - 7f, Mathf.Max(Mathf.Abs(p.x) - 3.5f, Mathf.Abs(p.y + 22f) - 10f));
+            shape = Mathf.Max(shape, -hole);
+            return Mathf.Clamp01(0.5f - shape);
+        }));
+
+        static Sprite s_Plug;
+
+        /// <summary>An unplugged plug with a spark gap (Server Down badges while the UI Skin has no art).</summary>
+        public static Sprite Plug => s_Plug != null ? s_Plug : (s_Plug = Build("dp_plug", 128, Vector4.zero, (x, y) =>
+        {
+            var p = new Vector2(x, y) * 64f;
+            // The plug's head: a rounded box with two prongs, and its cable going down-left.
+            var q = new Vector2(Mathf.Abs(p.x - 12f) - 16f, Mathf.Abs(p.y - 8f) - 14f);
+            float head = new Vector2(Mathf.Max(q.x, 0f), Mathf.Max(q.y, 0f)).magnitude + Mathf.Min(Mathf.Max(q.x, q.y), 0f) - 6f;
+            float prongA = Mathf.Max(Mathf.Abs(p.x - 4f) - 3.5f, Mathf.Abs(p.y - 34f) - 9f);
+            float prongB = Mathf.Max(Mathf.Abs(p.x - 20f) - 3.5f, Mathf.Abs(p.y - 34f) - 9f);
+            float cable = Segment(p, new Vector2(12f, -12f), new Vector2(-8f, -44f)) - 5f;
+            float spark1 = Segment(p, new Vector2(-30f, 30f), new Vector2(-18f, 22f)) - 3.5f;
+            float spark2 = Segment(p, new Vector2(-38f, 8f), new Vector2(-24f, 8f)) - 3.5f;
+            float spark3 = Segment(p, new Vector2(-14f, 48f), new Vector2(-10f, 36f)) - 3.5f;
+            float shape = Mathf.Min(Mathf.Min(Mathf.Min(head, prongA), Mathf.Min(prongB, cable)), Mathf.Min(spark1, Mathf.Min(spark2, spark3)));
+            return Mathf.Clamp01(0.5f - shape);
+        }));
+
+        static Sprite s_Mortarboard;
+        static readonly Vector2[] s_BoardOutline = { new Vector2(-54, 18), new Vector2(0, 40), new Vector2(54, 18), new Vector2(0, -4) };
+
+        /// <summary>A graduation cap (the tutorial's node on the Puzzles map).</summary>
+        public static Sprite Mortarboard => s_Mortarboard != null ? s_Mortarboard : (s_Mortarboard = Build("dp_mortarboard", 128, Vector4.zero, (x, y) =>
+        {
+            var p = new Vector2(x, y) * 64f;
+            float board = SdPolygon(p, s_BoardOutline) - 2f;
+            var q = new Vector2(Mathf.Abs(p.x) - 26f, Mathf.Abs(p.y + 16f) - 14f);
+            float cap = new Vector2(Mathf.Max(q.x, 0f), Mathf.Max(q.y, 0f)).magnitude + Mathf.Min(Mathf.Max(q.x, q.y), 0f) - 5f;
+            float tassel = Segment(p, new Vector2(40f, 14f), new Vector2(42f, -26f)) - 3f;
+            float knot = (p - new Vector2(42f, -30f)).magnitude - 6f;
+            return Mathf.Clamp01(0.5f - Mathf.Min(Mathf.Min(board, cap), Mathf.Min(tassel, knot)));
+        }));
+
         /// <summary>Signed distance to a simple polygon (any winding, convex or not), in the polygon's units.</summary>
         static float SdPolygon(Vector2 p, Vector2[] v)
         {

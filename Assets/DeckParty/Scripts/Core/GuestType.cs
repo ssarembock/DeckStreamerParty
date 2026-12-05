@@ -148,6 +148,15 @@ namespace DeckParty.Core
         AngelInvestor = 94,
         /// <summary>Special event card (the hidden auction only, never in a shop): +1 Cash, +8 Influence.</summary>
         InternetDarling = 95,
+
+        // --- 2026-12-05 (second batch): two advanced cards for the later sets ---
+        /// <summary>
+        /// Wants to get banned on stream: +1 Influence and Risk. Removed with the shop's Remove a Viewer, the ban clip goes
+        /// viral: you get the Influence the removal cost back as Cash.
+        /// </summary>
+        BanSpeedrunner = 96,
+        /// <summary>A throwaway account: +1 Cash and Risk. Action: burn it (it leaves your Audience for good) and bank its cost as Influence.</summary>
+        BurnerAccount = 97,
     }
 
     /// <summary>
@@ -199,6 +208,7 @@ namespace DeckParty.Core
         Style,      // Affiliate: a guest permanently earns +1 Influence.
         SendBack,   // Junior PR Manager (1, 2, 3... random viewers, growing per use) / Gatekeepers like the PR Manager (3, 6 or all, by the community's level): random viewers back to the queue.
         EarlyRetirement, // Every Boomer without an action of its own (2026-11-18): the whole chat scores now (banked, the stream goes on), then the Boomer may retire for good.
+        BurnAccount,     // Burner Account (2026-12-05): the card leaves your Audience for good and you bank its cost as Influence.
     }
 
     /// <summary>Effect families for actions. Dancing Baby rewards two in a row from the same family.</summary>

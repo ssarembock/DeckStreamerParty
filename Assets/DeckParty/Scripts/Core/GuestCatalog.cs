@@ -239,6 +239,9 @@ namespace DeckParty.Core
             { GuestType.LegacyMediaMogul, Boomer },
             // 2026-11-26: the Power User. The special event cards (Angel Investor, Internet Darling) have no community.
             { GuestType.PowerUser, Core },
+            // 2026-12-05: the two advanced Risk cards (both Trolls; the throwaway account also lurks).
+            { GuestType.BanSpeedrunner, Trolls },
+            { GuestType.BurnerAccount, Trolls | Lurkers },
         };
 
         /// <summary>The communities the put-aside cards had when they left the roster, ready for when they come back.</summary>
@@ -641,6 +644,16 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.InternetDarling, "Internet Darling", 0, Tbd,
                     "Special event: won at a hidden auction. Everyone's favourite: a little Cash and a lot of Influence.",
                     cash: 1, influence: 8, purchasable: false),
+
+                // --- 2026-12-05 (second batch): two advanced cards for the later sets ---
+                // Removing it with the shop's Remove a Viewer pays the removal's price back as Cash (PartyEngine.Dismiss).
+                new GuestInfo(GuestType.BanSpeedrunner, "Ban Speedrunner", 4, Tbd,
+                    "Any% Ban: remove them with the shop's Remove a Viewer and the clip goes viral: you get what the removal cost back as Cash.",
+                    influence: 1, trouble: true),
+                // Action: leaves the Audience for good and banks its printed cost as Influence (PartyEngine.BurnAccount).
+                new GuestInfo(GuestType.BurnerAccount, "Burner Account", 10, Tbd,
+                    "Action: burn the account. It leaves your Audience for good and you bank its cost (10) as Influence.",
+                    cash: 1, trouble: true, ability: AbilityKind.BurnAccount, abilityName: "Burn It"),
             };
 
             // Guard against an entry being out of order relative to the enum.
