@@ -34,6 +34,10 @@ namespace DeckParty.UI
                  "of Back, bottom right.")]
         [SerializeField] internal Button tutorialButton;
 
+        [Tooltip("The shop's filter above the Viewers list (2026-12-06; look: UI Skin > How to Play viewer filter). Scenes built " +
+                 "before get one at start.")]
+        [SerializeField] internal ShopFilterView filter;
+
         /// <summary>Width of the tab row with three tabs.</summary>
         public const float TabsWidth = 960f;
         /// <summary>Width of the Play the Tutorial button.</summary>
@@ -44,6 +48,11 @@ namespace DeckParty.UI
         MainMenuController m_Menu;
         readonly List<GuestRowView> m_Rows = new List<GuestRowView>();
         TMP_Text m_GuestsTabLabel;
+        /// <summary>Every viewer in the list, for the filter's counts.</summary>
+        readonly List<GuestType> m_RosterTypes = new List<GuestType>();
+        /// <summary>The Viewers list's scroll view (it starts under the filter's band).</summary>
+        RectTransform m_GuestScroll;
+        SiteAreaTag m_FilterArea;
 
         public void Init(MainMenuController menu) => m_Menu = menu;
 
@@ -60,17 +69,98 @@ namespace DeckParty.UI
             backButton.onClick.AddListener(() => m_Menu.ShowMain());
             EnsureTutorialButton();
             if (tutorialButton != null) tutorialButton.onClick.AddListener(PlayTutorial);
+            EnsureFilter();
             Loc.Changed += () =>
             {
                 if (IsVisible) Refresh();
             };
         }
 
-        /// <summary>The interactive tutorial (the Puzzles map's first level; finishing it opens the next level there too).</summary>
+        protected override void OnHide() => UISkin.SkinChanged -= OnSkinChanged;
+
+        protected override void OnUnloaded() => UISkin.SkinChanged -= OnSkinChanged;
+
+        void OnSkinChanged()
+        {
+            if (this == null || !IsVisible) return;
+            ApplyFilterLook();
+            ApplyFilter();
+        }
+
+        // ------------------------------------------------------------------ the Viewers filter (2026-12-06)
+
+        /// <summary>
+        /// The shop's filter at the top of the Viewers tab: scenes built before 2026-12-06 get the band here (the list moves
+        /// down under it). Its texts name the whole game ("12 in the game") rather than a shop.
+        /// </summary>
+        void EnsureFilter()
+        {
+            if (guestsPanel == null) return;
+            var scroll = guestsPanel.GetComponentInChildren<ScrollRect>(true);
+            m_GuestScroll = scroll != null ? (RectTransform)scroll.transform : null;
+            if (filter == null)
+            {
+                var band = new GameObject("Filter", typeof(RectTransform));
+                // Built inactive so the sizes below are in place before the filter builds itself.
+                band.SetActive(false);
+                var rect = (RectTransform)band.transform;
+                rect.SetParent(guestsPanel.transform, false);
+                rect.anchorMin = new Vector2(0f, 1f);
+                rect.anchorMax = new Vector2(1f, 1f);
+                rect.pivot = new Vector2(0.5f, 1f);
+                rect.anchoredPosition = Vector2.zero;
+                rect.sizeDelta = new Vector2(0f, ViewerFilterLook.BandHeight);
+                band.AddComponent<SiteAreaTag>();
+                filter = band.AddComponent<ShopFilterView>();
+                var look = ViewerFilterLook.OrDefault;
+                filter.ApplySizes(look.height, look.buttonWidth, look.optionSize);
+                band.SetActive(true);
+            }
+            m_FilterArea = filter.GetComponent<SiteAreaTag>();
+            if (m_FilterArea == null) m_FilterArea = filter.gameObject.AddComponent<SiteAreaTag>();
+            filter.TitleKey = "howto.filter_title";
+            filter.CountKey = "howto.filter_count";
+            filter.AllTipKey = "howto.filter_all_tip";
+            filter.Changed += _ => ApplyFilter();
+        }
+
+        /// <summary>UI Skin > How to Play viewer filter: shown or not, its Site Colours panel, its sizes, and the list under it.</summary>
+        void ApplyFilterLook()
+        {
+            if (filter == null) return;
+            var look = ViewerFilterLook.OrDefault;
+            if (filter.gameObject.activeSelf != look.show) filter.gameObject.SetActive(look.show);
+            if (m_FilterArea != null && m_FilterArea.Area != look.coloursFrom)
+            {
+                m_FilterArea.Area = look.coloursFrom;
+                filter.Repaint();
+            }
+            filter.ApplySizes(look.height, look.buttonWidth, look.optionSize);
+            if (m_GuestScroll != null)
+            {
+                float top = look.show ? ViewerFilterLook.BandHeight + look.gap : 0f;
+                m_GuestScroll.offsetMax = new Vector2(m_GuestScroll.offsetMax.x, -top);
+            }
+        }
+
+        /// <summary>Shows the viewers the filter keeps (all of them with the filter hidden).</summary>
+        void ApplyFilter()
+        {
+            bool filtering = filter != null && filter.gameObject.activeSelf;
+            foreach (var row in m_Rows)
+                if (row != null) row.gameObject.SetActive(!filtering || filter.Matches(row.Type));
+        }
+
+        /// <summary>
+        /// The interactive tutorial (the Puzzles map's first level; finishing it opens the next level there too). Since
+        /// 2026-12-06 quitting or finishing it comes back here, not to the Puzzles map.
+        /// </summary>
         static void PlayTutorial()
         {
             if (ModalDialog.IsOpen) return;
-            SceneFlow.StartSinglePlayer(PuzzleMapScreen.TutorialLaunch());
+            var launch = PuzzleMapScreen.TutorialLaunch();
+            launch.FromHowToPlay = true;
+            SceneFlow.StartSinglePlayer(launch);
         }
 
         /// <summary>Scenes built before 2026-12-05: Play the Tutorial is a copy of Back, bottom right.</summary>
@@ -101,6 +191,9 @@ namespace DeckParty.UI
 
         protected override void OnShow()
         {
+            UISkin.SkinChanged -= OnSkinChanged;
+            UISkin.SkinChanged += OnSkinChanged;
+            ApplyFilterLook();
             Refresh();
             ShowTab(Tab.Rules);
         }
@@ -126,6 +219,12 @@ namespace DeckParty.UI
             {
                 foreach (var row in m_Rows) row.Bind(row.Type, false);
             }
+            // The filter counts every viewer in the list.
+            m_RosterTypes.Clear();
+            foreach (var row in m_Rows)
+                if (row != null) m_RosterTypes.Add(row.Type);
+            if (filter != null) filter.Refresh(m_RosterTypes);
+            ApplyFilter();
         }
 
         void ShowTab(Tab tab)

@@ -75,6 +75,20 @@ namespace DeckParty
         [Tooltip("Optional arrow picture, pointing right (empty: a built-in arrow).")]
         public Sprite arrowArt;
 
+        [Header("Marked cards (the Hype Men step)")]
+        [Tooltip("Rings round every card a step singles out inside the spotlight (the Hype Men in the shop).")]
+        public bool markCards = true;
+        [Tooltip("Ticked: this colour. Unticked: the marked cards' community colour (Hype Men).")]
+        public OptionalColour markColour = new OptionalColour(new Color(1f, 0.87f, 0.3f));
+        [Range(1f, 12f)] public float markWidth = 4f;
+        [Tooltip("Extra room round each marked card inside its ring.")]
+        [Range(0f, 30f)] public float markPadding = 6f;
+        [Tooltip("How fast the marks pulse (pulses a second, 0 = still).")]
+        [Range(0f, 4f)] public float markPulse = 1.6f;
+        [Tooltip("The community's icon on each mark's top-left corner.")]
+        public bool markIcon = true;
+        [Range(20f, 96f)] public float markIconSize = 46f;
+
         [Header("Buttons")]
         public PopUpButtonLook nextButton = new PopUpButtonLook(new Color(0.24f, 0.86f, 0.85f), new Color(0.06f, 0.05f, 0.1f));
         public PopUpButtonLook skipButton = new PopUpButtonLook(new Color(1f, 1f, 1f, 0.08f), new Color(0.72f, 0.68f, 0.84f));

@@ -292,11 +292,12 @@ namespace DeckParty.UI
             Hook();
             InCollection = true;
             Instance = guest;
-            Type = guest.Type;
+            // A Copy Pasta card that copied a viewer for good shows (and filters as) that viewer.
+            Type = guest.Identity;
             var info = guest.BaseInfo;
             var look = ShopLook.Current;
             ApplyShape(look);
-            ShowFace(guest.Type, info, guest.BonusCash, guest.BonusInfluence, look);
+            ShowFace(guest.Identity, info, guest.BonusCash, guest.BonusInfluence, look);
             ShowPurchaseParts(false);
             // The holder grows and tilts it (CardTilt3D): the card's own hover growth would double it.
             if (m_Feedback != null) m_Feedback.hoverScale = 1f;
@@ -319,7 +320,7 @@ namespace DeckParty.UI
                 // With the season: what it scores now while it's in chat, and whether it's banned.
                 var owned = guest;
                 var season = state;
-                tooltip.Provider = () => GuestVisuals.Tooltip(owned.Type, owned, season);
+                tooltip.Provider = () => GuestVisuals.Tooltip(owned.Identity, owned, season);
             }
         }
 

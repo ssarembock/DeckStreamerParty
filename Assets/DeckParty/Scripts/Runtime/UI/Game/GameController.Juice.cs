@@ -407,6 +407,19 @@ namespace DeckParty.UI
                         }
                         Consider(Sfx.Boot, 6);
                         break;
+                    case GameEventType.CopyPasted:
+                    {
+                        // Copy Paste: the card glitches into its new face; a copy for good says so.
+                        m_Pulses.Add(e.GuestId);
+                        if (who == null && partner == null)
+                        {
+                            string key = e.B != 0 ? "game.copy_pasted_good" : "game.copy_pasted";
+                            effects.FloatText(GuestVisuals.Colored(Loc.Get(key, "viewer", GuestVisuals.NameTag((Core.GuestType)e.A)),
+                                CommunityVisuals.Color(Core.Community.CopyPasta)), new Vector2(0f, -120f), 40f);
+                        }
+                        Consider(Sfx.Ability, e.B != 0 ? 6 : 4);
+                        break;
+                    }
                     // --- Game modes (2026-11-16) ---
                     case GameEventType.TrophiesBanked:
                         // Endless: Trophies bank like the other resources.

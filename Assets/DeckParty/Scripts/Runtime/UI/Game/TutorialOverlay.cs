@@ -35,6 +35,15 @@ namespace DeckParty.UI
             public bool Corner;
             /// <summary>No Skip Tutorial button (the last step: its own two buttons end the tutorial).</summary>
             public bool HideSkip;
+            /// <summary>
+            /// Cards to ring as well as the spotlight's target (2026-12-06: the Hype Men in the shop), or null. Marks outside
+            /// the spotlight's hole (a card scrolled out of the shop) aren't drawn.
+            /// </summary>
+            public RectTransform[] Marks;
+            /// <summary>The marks' colour when UI Skin > Tutorial doesn't set one (the community's colour).</summary>
+            public Color MarkColour;
+            /// <summary>An icon on each mark's corner (the community's icon), or null.</summary>
+            public Sprite MarkIcon;
             public int Index;
             public int Count;
         }
@@ -51,6 +60,10 @@ namespace DeckParty.UI
         CanvasGroup m_Group;
         readonly Image[] m_Dim = new Image[4];
         Image m_Ring;
+        /// <summary>The marked cards' rings (pooled under <see cref="m_MarkLayer"/>) and their corner icons.</summary>
+        RectTransform m_MarkLayer;
+        readonly System.Collections.Generic.List<Image> m_Marks = new System.Collections.Generic.List<Image>();
+        readonly System.Collections.Generic.List<Image> m_MarkIcons = new System.Collections.Generic.List<Image>();
         Image m_Arrow;
         RectTransform m_Panel;
         Image m_PanelFill, m_PanelBorder, m_Stripe;
@@ -109,6 +122,10 @@ namespace DeckParty.UI
             m_Ring = UiFactory.Image("Ring", m_Root, Color.white, RuntimeSprites.RoundedFrame, true);
             m_Ring.raycastTarget = false;
             m_Ring.rectTransform.anchorMin = m_Ring.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+
+            // The marked cards' rings: above the dim, under the arrow and the panel.
+            m_MarkLayer = UiFactory.Rect("Marks", m_Root);
+            UiFactory.Stretch(m_MarkLayer);
 
             m_Arrow = UiFactory.Image("Arrow", m_Root, Color.white, RuntimeSprites.Arrow);
             m_Arrow.raycastTarget = false;
@@ -467,6 +484,8 @@ namespace DeckParty.UI
                 m_Ring.color = new Color(c.r, c.g, c.b, c.a * Mathf.Lerp(1f, 0.55f, pulse));
             }
 
+            UpdateMarks(look, hasTarget);
+
             // The arrow, bouncing towards the target from the screen's middle side.
             m_Arrow.gameObject.SetActive(hasTarget && look.arrow);
             if (hasTarget && look.arrow)
@@ -481,6 +500,76 @@ namespace DeckParty.UI
             }
 
             PlacePanel(look, hasTarget);
+        }
+
+        /// <summary>
+        /// A pulsing ring (and the community's icon) round every card the step marks, fading in once the spotlight has
+        /// arrived. A card outside the hole (scrolled out of the shop) gets none.
+        /// </summary>
+        void UpdateMarks(TutorialLook look, bool hasTarget)
+        {
+            int shown = 0;
+            var marks = m_Step.Marks;
+            if (look.markCards && marks != null && marks.Length > 0)
+            {
+                float since = Time.unscaledTime - Mathf.Max(m_StepStart, m_HoleMoveStart) - UITween.Scaled(look.spotlightMoveSeconds);
+                float appear = Mathf.Clamp01(since / 0.3f);
+                float pulse = look.markPulse > 0f ? (Mathf.Sin((Time.unscaledTime - m_StepStart) * look.markPulse * Mathf.PI * 2f) + 1f) * 0.5f : 0f;
+                var colour = look.markColour.Or(m_Step.MarkColour);
+                foreach (var target in marks)
+                {
+                    if (target == null || !target.gameObject.activeInHierarchy) continue;
+                    var card = TargetRect(target);
+                    if (card.width < 1f || card.height < 1f) continue;
+                    if (hasTarget && !m_Hole.Overlaps(card)) continue;
+                    var rect = Expand(card, look.markPadding + pulse * 5f);
+                    var ring = MarkAt(shown);
+                    ring.rectTransform.anchoredPosition = rect.center;
+                    ring.rectTransform.sizeDelta = rect.size;
+                    ring.pixelsPerUnitMultiplier = Mathf.Max(0.4f, 6.4f / Mathf.Max(0.5f, look.markWidth));
+                    ring.color = new Color(colour.r, colour.g, colour.b, colour.a * Mathf.Lerp(1f, 0.6f, pulse) * appear);
+
+                    var icon = m_MarkIcons[shown];
+                    bool showIcon = look.markIcon && m_Step.MarkIcon != null;
+                    if (icon.gameObject.activeSelf != showIcon) icon.gameObject.SetActive(showIcon);
+                    if (showIcon)
+                    {
+                        icon.sprite = m_Step.MarkIcon;
+                        icon.rectTransform.sizeDelta = new Vector2(look.markIconSize, look.markIconSize);
+                        icon.color = new Color(1f, 1f, 1f, appear);
+                        // A little pop as it appears.
+                        float pop = 1f + (1f - appear) * 0.6f;
+                        icon.rectTransform.localScale = new Vector3(pop, pop, 1f);
+                    }
+                    shown++;
+                }
+            }
+            for (int i = shown; i < m_Marks.Count; i++)
+                if (m_Marks[i].gameObject.activeSelf) m_Marks[i].gameObject.SetActive(false);
+        }
+
+        /// <summary>The pooled ring for mark <paramref name="index"/> (made on first use), switched on.</summary>
+        Image MarkAt(int index)
+        {
+            while (m_Marks.Count <= index)
+            {
+                var ring = UiFactory.Image("Mark" + m_Marks.Count, m_MarkLayer, Color.white, RuntimeSprites.RoundedFrame, true);
+                ring.raycastTarget = false;
+                ring.rectTransform.anchorMin = ring.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                var icon = UiFactory.Image("Icon", ring.rectTransform, Color.white);
+                icon.raycastTarget = false;
+                icon.preserveAspect = true;
+                icon.type = Image.Type.Simple;
+                // On the ring's top-left corner.
+                icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = new Vector2(0f, 1f);
+                icon.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                icon.rectTransform.anchoredPosition = new Vector2(8f, -8f);
+                m_Marks.Add(ring);
+                m_MarkIcons.Add(icon);
+            }
+            var mark = m_Marks[index];
+            if (!mark.gameObject.activeSelf) mark.gameObject.SetActive(true);
+            return mark;
         }
 
         void PlaceDim(bool dim, bool hasTarget, Color colour)

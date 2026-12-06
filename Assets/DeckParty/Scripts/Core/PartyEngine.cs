@@ -922,6 +922,8 @@ namespace DeckParty.Core
                     return !self && (target.StrikeCount < 2 || !IsProtected(s, target));
                 case AbilityKind.Rickroll:
                     return !self && !target.Info.IsDiamond && RickrollChoices(s, target).Count > 0;
+                case AbilityKind.CopyPaste:
+                    return !self && CanCopy(actor, target);
                 case AbilityKind.Convert:
                 case AbilityKind.Immunity:
                     return true;
@@ -1049,6 +1051,30 @@ namespace DeckParty.Core
             if (s.LastRandomArrival < 0 || !s.House.Contains(s.LastRandomArrival) || s.Pool.Count == 0) return false;
             var g = s.Find(s.LastRandomArrival);
             return g != null && !g.Immune && !IsProtected(s, g);
+        }
+
+        /// <summary>
+        /// Copy Paste (2026-12-06): whether a Copy Pasta card can become <paramref name="target"/>: another viewer in chat
+        /// (Trophy viewers too), not another Copy Pasta viewer, not what it already is, one seat wide, not a token.
+        /// </summary>
+        public static bool CanCopy(GuestInstance actor, GuestInstance target)
+        {
+            if (actor == null || target == null || target == actor) return false;
+            var into = target.Kind;
+            if (into == actor.Kind || GuestCatalog.IsToken(into) || GuestCatalog.InCommunity(into, Community.CopyPasta)) return false;
+            return target.Info.Size == 1;
+        }
+
+        /// <summary>
+        /// Whether a Copy Paste onto <paramref name="target"/> would be for good: Copy Pasta has its point right now (two
+        /// different Copy Pasta viewers in chat, the actor included), the card isn't a temporary one, and the target isn't a
+        /// Trophy viewer (unless <see cref="Communities.CopyPastaKeepsTrophies"/>).
+        /// </summary>
+        public static bool CopiesForGood(PlayerState s, GuestInstance actor, GuestInstance target)
+        {
+            if (s == null || actor == null || target == null || actor.Temporary) return false;
+            if (!Communities.CopiesForGood(CommunityScore(s, Community.CopyPasta))) return false;
+            return Communities.CopyPastaKeepsTrophies || !target.Info.IsDiamond;
         }
 
         /// <summary>Character types Rickroll could turn <paramref name="target"/> into (from the waiting line).</summary>
@@ -1198,7 +1224,7 @@ namespace DeckParty.Core
             LeaveForGood(s, g);
             Emit(ev, GameEventType.GuestDismissed, g, cost);
             // Ban Speedrunner (2026-12-05): the ban clip goes viral, and what the removal cost comes back as Cash.
-            if (GuestCatalog.BehavesAs(g.Type) == GuestType.BanSpeedrunner && cost > 0)
+            if (GuestCatalog.BehavesAs(g.Identity) == GuestType.BanSpeedrunner && cost > 0)
             {
                 s.Cash += cost;
                 s.TotalCashEarned += cost;
@@ -1426,23 +1452,36 @@ namespace DeckParty.Core
             }
             if (CheckRaid(s, ev)) return false;
 
-            // Viewers who bring others take them from their own queue (teams: their member's queue, onto that side).
+            // Viewers who bring others take them from their own queue (teams: their member's queue, onto that side). A Hype
+            // Man's guests score once right away as well (2026-12-06), banked, and again when the stream is scored.
+            bool hypes = IsHypeMan(g);
             for (int i = 0; i < g.Info.Brings; i++)
             {
                 int next = s.NextInPool(g.Owner);
                 if (next < 0) break;
                 if (!Arrive(s, next, -1, id, true, ev)) return false;
+                if (hypes) ScoreBroughtIn(s, next, id, ev);
             }
 
-            // Generous Donator: brings in the next viewer and scores them once right away.
+            // Generous Donator: brings in the next viewer and scores them once right away (Hype Man or not).
             if (g.Kind == GuestType.GenerousDonator && s.NextInPool(g.Owner) >= 0)
             {
                 int greeted = s.NextInPool(g.Owner);
                 if (!Arrive(s, greeted, -1, id, true, ev)) return false;
-                var guest = s.Find(greeted);
-                if (guest != null && s.House.Contains(greeted)) ScoreNow(s, guest, id, ev);
+                ScoreBroughtIn(s, greeted, id, ev);
             }
             return s.Phase == GamePhase.Party;
+        }
+
+        /// <summary>
+        /// A viewer brought in by a Hype Man (or the Generous Donator) scores once right away, banked, if they're still in
+        /// chat after their own arrival (their own chained arrivals included). They score again at the end of the stream.
+        /// </summary>
+        static void ScoreBroughtIn(PlayerState s, int id, int bringerId, List<GameEvent> ev)
+        {
+            if (s.Phase != GamePhase.Party || !s.House.Contains(id)) return;
+            var guest = s.Find(id);
+            if (guest != null) ScoreNow(s, guest, bringerId, ev);
         }
 
         /// <summary>
@@ -1822,7 +1861,7 @@ namespace DeckParty.Core
             for (int i = 0; i < s.House.Count && dog == null; i++)
             {
                 var g = s.Find(s.House[i]);
-                if (g != null && g.Type == GuestType.ThisIsFineDog && !g.IsDisguised) dog = g;
+                if (g != null && g.Identity == GuestType.ThisIsFineDog && !g.IsDisguised) dog = g;
             }
             if (dog != null)
             {
@@ -1902,6 +1941,8 @@ namespace DeckParty.Core
             // Gatekeepers / Marketers / Voyeurs: decided before the action, while the actor still counts for its community.
             var extraCommunity = ExtraUseCommunity(actor);
             bool extraUse = extraCommunity.HasValue && ExtraUsesLeft(s, extraCommunity.Value) > 0;
+            // Copy Pasta: for good or for this stream, decided while the actor still counts for its community.
+            bool copyForGood = kind == AbilityKind.CopyPaste && CopiesForGood(s, actor, s.Find(a));
             s.UsedAbilities.Add(actorId);
             Emit(ev, GameEventType.AbilityUsed, actor, a, b, cmd.Option);
             OnActionUsed(s, actor, ev);
@@ -1909,7 +1950,8 @@ namespace DeckParty.Core
             switch (kind)
             {
                 case AbilityKind.Fetch:
-                    Arrive(s, a, -1, actorId, false, ev);
+                    // A Hype Man's fetch (the Evangelist) scores the viewer right away too (2026-12-06).
+                    if (Arrive(s, a, -1, actorId, false, ev) && IsHypeMan(actor)) ScoreBroughtIn(s, a, actorId, ev);
                     break;
 
                 case AbilityKind.Boot:
@@ -2234,6 +2276,10 @@ namespace DeckParty.Core
                     BurnAccount(s, actor, ev);
                     break;
 
+                case AbilityKind.CopyPaste:
+                    CopyPaste(s, actor, s.Find(a), copyForGood, ev);
+                    break;
+
                 case AbilityKind.Style:
                 {
                     var target = s.Find(a);
@@ -2263,7 +2309,8 @@ namespace DeckParty.Core
                 }
             }
 
-            actor.ActionUses++;
+            // A Copy Paste changed the card's action, so it doesn't count as a use of the new one (Junior PR Manager growth).
+            if (kind != AbilityKind.CopyPaste) actor.ActionUses++;
 
             if (extraUse && s.Phase == GamePhase.Party && s.House.Contains(actorId) && s.UsedAbilities.Remove(actorId))
             {
@@ -2437,7 +2484,7 @@ namespace DeckParty.Core
                 foreach (var id in s.House)
                 {
                     var g = s.Find(id);
-                    if (g == null || g.Temporary || !GuestCatalog.InCommunity(g.Type, Community.GenZ)) continue;
+                    if (g == null || g.Temporary || !GuestCatalog.InCommunity(g.Identity, Community.GenZ)) continue;
                     int cash = 0, influence = 0;
                     for (int k = 0; k < growth; k++)
                     {
@@ -2562,6 +2609,38 @@ namespace DeckParty.Core
         }
 
         /// <summary>
+        /// Copy Paste (2026-12-06, every Copy Pasta viewer): the card becomes <paramref name="target"/>'s viewer. For this
+        /// stream it's a disguise (gone when it leaves chat or the stream ends); <paramref name="forGood"/> (Copy Pasta had its
+        /// point) makes it that viewer from now on (<see cref="GuestInstance.Mimic"/>), while its <see cref="GuestInstance.Type"/>
+        /// stays for the shop's stock. Either way it's no longer Copy Pasta, so the community loses a member. The new form's
+        /// action, if it has one, is ready to use this stream.
+        /// </summary>
+        static void CopyPaste(PlayerState s, GuestInstance card, GuestInstance target, bool forGood, List<GameEvent> ev)
+        {
+            if (card == null || target == null) return;
+            var into = target.Kind;
+            int riskBefore = GuestTrouble(s, card);
+            Emit(ev, GameEventType.CopyPasted, card, (int)into, forGood ? 1 : 0, target.Id);
+
+            if (forGood)
+            {
+                card.Mimic = (byte)into;
+                card.Disguise = GuestInstance.NoDisguise;
+            }
+            else
+            {
+                card.Disguise = (byte)into;
+            }
+            card.HasCopy = false;
+            s.UsedAbilities.Remove(card.Id);
+
+            int riskAfter = GuestTrouble(s, card);
+            if (riskAfter > riskBefore) NotifyTroubleAdded(s, card, ev);
+            else if (riskAfter < riskBefore) NotifyTroubleRemoved(s, card, riskBefore - riskAfter, ev);
+            CheckRaid(s, ev);
+        }
+
+        /// <summary>
         /// The viewers a Boomer's Early Retirement retires (2026-11-19): the Boomer that used it, then every other copy of the
         /// exact same card in chat (in a team, on both sides), in joining order. Other Boomers, and a risky variant of the card,
         /// stay. Copies in the queue or not drawn this stream stay too.
@@ -2574,7 +2653,7 @@ namespace DeckParty.Core
             for (int i = 0; i < s.House.Count; i++)
             {
                 var g = s.Find(s.House[i]);
-                if (g != null && g != boomer && g.Type == boomer.Type) group.Add(g);
+                if (g != null && g != boomer && g.Kind == boomer.Kind) group.Add(g);
             }
             return group;
         }
@@ -2609,7 +2688,7 @@ namespace DeckParty.Core
 
             var heirs = new List<GuestInstance>();
             foreach (var g in s.Rolodex)
-                if (!g.Temporary && GuestCatalog.InCommunity(g.Type, Community.Millennial) && g.BaseInfo.Cash + g.BonusCash < GameRules.PermanentInfluenceCap)
+                if (!g.Temporary && GuestCatalog.InCommunity(g.Identity, Community.Millennial) && g.BaseInfo.Cash + g.BonusCash < GameRules.PermanentInfluenceCap)
                     heirs.Add(g);
             if (heirs.Count == 0) return;
             var heir = heirs[DeterministicRandom.Range(ref s.RngState, heirs.Count)];

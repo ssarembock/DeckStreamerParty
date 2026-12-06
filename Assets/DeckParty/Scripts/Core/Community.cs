@@ -41,6 +41,9 @@ namespace DeckParty.Core
 
         // --- 2026-11-18 ---
         Lurkers = 23,           // +1 Cash per empty space per point when the stream is scored
+
+        // --- 2026-12-06 ---
+        CopyPasta = 24,         // Copy Paste action: become another viewer for this stream; for good at its one point
     }
 
     /// <summary>A set of communities (one bit per <see cref="Community"/>). Shown as a multi-select in the Game Database.</summary>
@@ -72,6 +75,7 @@ namespace DeckParty.Core
         ShopControl = 1 << 21,
         Voyeurs = 1 << 22,
         Lurkers = 1 << 23,
+        CopyPasta = 1 << 24,
     }
 
     /// <summary>
@@ -94,6 +98,9 @@ namespace DeckParty.Core
     /// <item>Troll Army (Trolls): +2 Cash per point of Risk in the stream when it's scored, cancelled Risk included.</item>
     /// <item>Voyeurs: each point (max 1) gives one more use of a Voyeur's peek action this stream.</item>
     /// <item>Lurkers (2026-11-18): +1 Cash per empty space in chat per point (max 2) when the stream is scored.</item>
+    /// <item>Copy Pasta (2026-12-06): every member has the Copy Paste action (become another viewer in chat for this stream).
+    /// At its one point (two different Copy Pasta viewers in chat) the copy is for good instead. A copy is no longer Copy
+    /// Pasta, so the first copy takes the point away.</item>
     /// </list>
     /// Retired 2026-11-10 (still in the code, nobody belongs): Content, Full Stream, Marketers, Shop Control and Saboteurs
     /// (and the old Mods rule, a chance to cancel 1 Risk next stream); retired in V5: Techspertise, Finance Bros,
@@ -109,7 +116,7 @@ namespace DeckParty.Core
         public const int MembersForFirstPoint = 2;
 
         /// <summary>Number of <see cref="Community"/> values (array size for scores). Not all of them are in the game.</summary>
-        public const int Count = 24;
+        public const int Count = 25;
 
         // --- V5 communities ---
         // Viewer card edits (2026-11-08, Communities.csv): Core Fanbase 20% a point up to 4, Staff and Content 30% up to 3.
@@ -161,6 +168,13 @@ namespace DeckParty.Core
         public const int LurkersMaxPoints = 2;
         /// <summary>Marketers: extra recruit uses this stream, at most (Communities.csv, 2026-11-08).</summary>
         public const int MarketersMaxPoints = 3;
+        /// <summary>Copy Pasta (2026-12-06): one point, at which a Copy Paste is for good instead of for this stream.</summary>
+        public const int CopyPastaMaxPoints = 1;
+        /// <summary>
+        /// Copy Pasta: whether a copy made for good may be a Trophy viewer. Off: copying a Trophy viewer is always for this
+        /// stream only (it still counts towards the win while it lasts), so two cheap cards can't mint a permanent Trophy.
+        /// </summary>
+        public const bool CopyPastaKeepsTrophies = false;
 
         // --- retired communities (kept for when they come back) ---
         public const int CoreFanbasePointsPerCancel = 3;
@@ -195,6 +209,7 @@ namespace DeckParty.Core
         {
             Community.CoreFanbase, Community.Staff, Community.Boomer, Community.Millennial, Community.GenZ,
             Community.Mods, Community.Gatekeepers, Community.HypeMen, Community.Lurkers, Community.Trolls, Community.Voyeurs,
+            Community.CopyPasta,
         };
 
         /// <summary>Every community value, retired ones included (art slots, saved masks).</summary>
@@ -260,6 +275,7 @@ namespace DeckParty.Core
                 case Community.Voyeurs: return VoyeursMaxPoints;
                 case Community.Lurkers: return LurkersMaxPoints;
                 case Community.Marketers: return MarketersMaxPoints;
+                case Community.CopyPasta: return CopyPastaMaxPoints;
                 // Retired.
                 case Community.Techspertise: return TechspertiseMaxPoints;
                 case Community.FinanceBros: return FinanceMaxPoints;
@@ -338,6 +354,9 @@ namespace DeckParty.Core
         /// <summary>Lurkers: Cash a scored stream earns with this many empty spaces in chat.</summary>
         public static int LurkersCash(int points, int emptySpaces) => LurkersPerSpace(points) * Math.Max(0, emptySpaces);
 
+        /// <summary>Copy Pasta: whether a Copy Paste at this score is for good (the community's one point).</summary>
+        public static bool CopiesForGood(int points) => points >= CopyPastaMaxPoints;
+
         /// <summary>The Mods' old rule (retired 2026-11-16): the chance to cancel 1 Risk next stream. Nothing rolls it any more.</summary>
         public static int ModsShieldChance(int points) => Clamp(points, ModsShieldMaxPoints) * ModsPercentPerPoint;
 
@@ -404,6 +423,7 @@ namespace DeckParty.Core
                 case Community.HypeMen: return HypeSeats(points);
                 case Community.Lurkers: return LurkersPerSpace(points);
                 case Community.Trolls: return points > 0 ? TrollArmyCashPerRisk : 0;
+                case Community.CopyPasta: return CopiesForGood(points) ? 1 : 0;
                 case Community.FullStream: return FullStreamSlack(points);
                 case Community.Saboteurs: return SabotageAmount(points);
                 case Community.ShopControl: return ShopControlDiscount(points);

@@ -1680,12 +1680,15 @@ MonoBehaviour:
       mais uma expuls\xE3o por ponto nesta live.\\n{icon:Gatekeepers} <b>Porteiros</b>:
       a a\xE7\xE3o de um Porteiro manda 3 espectadores aleat\xF3rios de volta pra
       fila, 6 com 1 ponto e todos os outros com 2.\\n{icon:HypeMen} <b>Animadores</b>:
-      1 lugar extra acima do limite por ponto (at\xE9 2) pros espectadores que eles
-      trazem.\\n{icon:Lurkers} <b>Fantasmas</b>: quando a live pontua, +1 {icon:cash}
-      por vaga livre por ponto (at\xE9 2).\\n{icon:Trolls} <b>Ex\xE9rcito troll</b>:
-      quando a live pontua, +2 {icon:cash} por cada ponto de {icon:risk} nela ({icon:risk}
-      anulado conta).\\n{icon:Voyeurs} <b>Bisbilhoteiros</b>: mais uma espiada por
-      ponto nesta live (at\xE9 1)."
+      cada espectador que eles trazem pontua uma vez na hora; 1 lugar extra acima
+      do limite por ponto (at\xE9 2) pra esses espectadores.\\n{icon:Lurkers} <b>Fantasmas</b>:
+      quando a live pontua, +1 {icon:cash} por vaga livre por ponto (at\xE9 2).\\n{icon:Trolls}
+      <b>Ex\xE9rcito troll</b>: quando a live pontua, +2 {icon:cash} por cada ponto
+      de {icon:risk} nela ({icon:risk} anulado conta).\\n{icon:Voyeurs} <b>Bisbilhoteiros</b>:
+      mais uma espiada por ponto nesta live (at\xE9 1).\\n{icon:CopyPasta} <b>Copypasta</b>:
+      cada um tem a a\xE7\xE3o <b>Copiar e colar</b> (virar outro espectador do chat
+      nesta live); com 1 ponto (o m\xE1ximo) a c\xF3pia \xE9 pra sempre, mas um Trof\xE9u
+      copiado continua durando s\xF3 uma live."
     m_Metadata:
       m_Items: []
   - m_Id: 736682300358656
@@ -1791,10 +1794,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570118
-    m_Localized: "Trazem amigos. Com {first} Animadores diferentes no chat voc\xEA
-      tem {per} {per:plural:lugar extra|lugares extras} acima do seu limite, +{per}
-      por cada um a mais ({top} com {maxv}). S\xF3 espectadores trazidos por um Animador
-      podem ocup\xE1-los; voc\xEA n\xE3o pode adicionar num chat cheio."
+    m_Localized: "Trazem amigos, e cada espectador trazido por um Animador pontua
+      uma vez na hora (e de novo com a live). Com {first} Animadores diferentes no
+      chat voc\xEA tem {per} {per:plural:lugar extra|lugares extras} acima do seu
+      limite, +{per} por cada um a mais ({top} com {maxv}). S\xF3 espectadores trazidos
+      por um Animador podem ocup\xE1-los; voc\xEA n\xE3o pode adicionar num chat
+      cheio."
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570119
@@ -2320,6 +2325,63 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675712868363
     m_Localized: "{viewer} queima a conta e deixa sua audi\xEAncia de vez: {influence}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560645844992
+    m_Localized: Copypasta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205120
+    m_Localized: "Imitadores. Cada espectador Copypasta tem a a\xE7\xE3o <b>Copiar
+      e colar</b>: vira outro espectador do chat nesta live, pontua e age como ele,
+      e deixa de contar como Copypasta. Com {first} espectadores Copypasta diferentes
+      no chat, a c\xF3pia \xE9 pra sempre (um Trof\xE9u copiado continua durando
+      s\xF3 uma live)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205121
+    m_Localized: "Agora: o pr\xF3ximo Copiar e colar \xE9 pra sempre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205122
+    m_Localized: Copiar e colar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205123
+    m_Localized: "Vire outro espectador do chat nesta live. Com {members} espectadores
+      Copypasta diferentes no chat, pra sempre (um Trof\xE9u: s\xF3 nesta live)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205124
+    m_Localized: Pra sempre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205125
+    m_Localized: 1 live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205126
+    m_Localized: 'COPIADO: {viewer}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205127
+    m_Localized: 'COPIADO PRA SEMPRE: {viewer}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205128
+    m_Localized: '{viewer} copia e cola {other} nesta live.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205129
+    m_Localized: '{viewer} copia e cola {other} pra sempre.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205130
+    m_Localized: "Copypasta: na verdade \xE9 {viewer} (c\xF3pia nesta live)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205131
+    m_Localized: 'Copiado pra sempre: esta carta era {viewer}.'
     m_Metadata:
       m_Items: []
   references:

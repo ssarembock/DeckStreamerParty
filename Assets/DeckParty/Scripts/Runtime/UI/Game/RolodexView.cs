@@ -158,8 +158,8 @@ namespace DeckParty.UI
             var types = new int[Communities.Count];
             foreach (var g in s.Rolodex)
             {
-                if (g.Temporary || !seen.Add(g.Type)) continue;
-                var mask = GuestCatalog.CommunitiesOf(g.Type);
+                if (g.Temporary || !seen.Add(g.Identity)) continue;
+                var mask = GuestCatalog.CommunitiesOf(g.Identity);
                 foreach (var community in Communities.All)
                     if (Communities.Has(mask, community)) types[(int)community]++;
             }

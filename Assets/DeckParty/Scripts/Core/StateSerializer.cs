@@ -24,9 +24,10 @@ namespace DeckParty.Core
         /// cooldown and armed power (2026-11-18). v17: cards gone for good per type (removed or retired viewers don't go
         /// back to the shop, 2026-11-18). v18: the hidden auction's Risk and Shield (streams to come and this
         /// stream's), and the one-per-shop cards bought in this shop (the Power User, 2026-11-26). v19: the Student's free
-        /// buys and the React Content / Collab Symphony actives armed for this stream (2026-12-05).
+        /// buys and the React Content / Collab Symphony actives armed for this stream (2026-12-05). v20: the viewer each Copy
+        /// Pasta card copied for good (2026-12-06).
         /// </summary>
-        const byte FormatVersion = 19;
+        const byte FormatVersion = 20;
         const byte OldestReadableVersion = 2;
         const int MaxListLength = 4096;
 
@@ -182,6 +183,9 @@ namespace DeckParty.Core
                 w.Write((byte)Math.Min(255, Math.Max(0, s.FreeBuys)));
                 w.Write(s.PartyReact);
                 w.Write(s.PartySymphony);
+
+                // v20: each Audience card's permanent copy (Copy Pasta, 2026-12-06), in Audience order
+                for (int i = 0; i < s.Rolodex.Count; i++) w.Write(s.Rolodex[i].Mimic);
 
                 int eventCount = events != null ? events.Count : 0;
                 w.Write((ushort)eventCount);
@@ -413,6 +417,18 @@ namespace DeckParty.Core
                     s.FreeBuys = r.ReadByte();
                     s.PartyReact = r.ReadBoolean();
                     s.PartySymphony = r.ReadBoolean();
+                }
+
+                // v19 and older: no Copy Pasta card has copied anyone for good.
+                if (version >= 20)
+                {
+                    for (int i = 0; i < s.Rolodex.Count; i++)
+                    {
+                        byte mimic = r.ReadByte();
+                        if (mimic != GuestInstance.NoDisguise && !GuestCatalog.IsValid((GuestType)mimic))
+                            throw new InvalidDataException($"Unknown copied viewer {mimic} in state data.");
+                        s.Rolodex[i].Mimic = mimic;
+                    }
                 }
 
                 int eventCount = ReadCount(r);

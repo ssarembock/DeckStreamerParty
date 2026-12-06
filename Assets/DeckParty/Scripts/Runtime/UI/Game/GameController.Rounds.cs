@@ -233,6 +233,7 @@ namespace DeckParty.UI
                 case GameEventType.SymphonyReady:
                 case GameEventType.BanClipViral:
                 case GameEventType.AccountBurned:
+                case GameEventType.CopyPasted:
                 case GameEventType.AuctionWon:
                 case GameEventType.AuctionRiskReceived:
                 case GameEventType.AuctionRiskApplied:

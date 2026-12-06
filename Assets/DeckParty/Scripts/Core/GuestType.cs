@@ -157,6 +157,12 @@ namespace DeckParty.Core
         BanSpeedrunner = 96,
         /// <summary>A throwaway account: +1 Cash and Risk. Action: burn it (it leaves your Audience for good) and bank its cost as Influence.</summary>
         BurnerAccount = 97,
+
+        // --- 2026-12-06: the Copy Pasta community (both get the community's Copy Paste action) ---
+        /// <summary>Copy Pasta, Risk: +1 Cash +2 Influence. Copy Paste: becomes another viewer in chat for this stream (for good at Copy Pasta 1).</summary>
+        ParodyAccount = 98,
+        /// <summary>Copy Pasta, Risk: +2 Cash. Copy Paste: becomes another viewer in chat for this stream (for good at Copy Pasta 1).</summary>
+        ClipReuploader = 99,
     }
 
     /// <summary>
@@ -209,6 +215,7 @@ namespace DeckParty.Core
         SendBack,   // Junior PR Manager (1, 2, 3... random viewers, growing per use) / Gatekeepers like the PR Manager (3, 6 or all, by the community's level): random viewers back to the queue.
         EarlyRetirement, // Every Boomer without an action of its own (2026-11-18): the whole chat scores now (banked, the stream goes on), then the Boomer may retire for good.
         BurnAccount,     // Burner Account (2026-12-05): the card leaves your Audience for good and you bank its cost as Influence.
+        CopyPaste,       // Every Copy Pasta viewer (2026-12-06): becomes another viewer in chat for this stream; for good while Copy Pasta has its point.
     }
 
     /// <summary>Effect families for actions. Dancing Baby rewards two in a row from the same family.</summary>

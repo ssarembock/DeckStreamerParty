@@ -30,6 +30,9 @@ namespace DeckParty
         public static string CommunityActionText(GuestInfo info)
         {
             if (info == null || !info.HasCommunityAbility) return null;
+            // Copy Pasta (2026-12-06): every member's Copy Paste.
+            if (info.Ability == AbilityKind.CopyPaste)
+                return Loc.Get("ability.CopyPaste.desc", "members", Communities.MembersForPoint(Community.CopyPasta, 1));
             if (info.Ability != AbilityKind.EarlyRetirement) return null;
             return Loc.Get("ability.EarlyRetirement.desc",
                 ("m1", Communities.MembersForPoint(Community.Boomer, 1)), ("r1", Communities.BoomerRetireChance(1)),
@@ -320,7 +323,16 @@ namespace DeckParty
             if (instance != null)
             {
                 tip.Section();
-                if (instance.IsDisguised) tip.Line(Colored(Loc.Get("card.rickrolled", "viewer", DisplayName(instance.Type)), UIPalette.Pink));
+                // A disguise for this stream: a Copy Pasta card's copy (2026-12-06), or the old Rickroll.
+                if (instance.IsDisguised)
+                {
+                    bool copy = GuestCatalog.InCommunity(instance.Identity, Community.CopyPasta);
+                    tip.Line(Colored(Loc.Get(copy ? "card.copied_now" : "card.rickrolled", "viewer", DisplayName(instance.Identity)),
+                        copy ? CommunityVisuals.Color(Community.CopyPasta) : UIPalette.Pink));
+                }
+                // A Copy Pasta card that copied this viewer for good: what it was bought as.
+                if (instance.IsMimic)
+                    tip.Line(Colored(Loc.Get("card.copied_for_good", "viewer", DisplayName(instance.Type)), CommunityVisuals.Color(Community.CopyPasta)));
                 // Permanent bonuses (Checkout Code, Gen Z with Job, the Power User...): only here since 2026-11-27, as one line
                 // (the viewer in chat shows just its total score).
                 if (instance.BonusCash != 0 || instance.BonusInfluence != 0)
@@ -329,7 +341,7 @@ namespace DeckParty
                         instance.BonusInfluence != 0 ? InfluenceText(instance.BonusInfluence) : null);
                     tip.Line(Colored(Loc.Get("card.permanent", "value", values), UIPalette.Pink));
                 }
-                if (instance.Type == GuestType.HateWatcher)
+                if (instance.Identity == GuestType.HateWatcher)
                     tip.Line(Colored(Loc.Get(instance.Wolf ? "card.hate_watching" : "card.next_hate_watch"), UIPalette.Red));
                 if (instance.StrikeCount > 0) tip.Line(Colored(Loc.Get("card.strikes", "count", instance.StrikeCount), UIPalette.Orange));
                 if (instance.TrolledCount > 0) tip.Detail(Loc.Get("card.trolled", "count", instance.TrolledCount));

@@ -86,6 +86,8 @@ namespace DeckParty.Core
         // Affiliate's Checkout Codes, and a strong Core Fanbase). Random Mix can draw it like any regular viewer.
         // 2026-12-05: the two advanced cards, the Ban Speedrunner (Remove a Viewer pays back as Cash) and the Burner Account
         // (burns itself for its cost in Influence), join the two later puzzle sets, Monetization Meeting and Algorithm Magic.
+        // 2026-12-06: the Copy Pasta pair (Parody Account, Clip Reuploader: Copy Paste into another viewer, for good when both
+        // are in chat) joins Brand Deal Wishlist (two very different Trophies to fake) and Algorithm Magic (one perfect stream).
         // Ids are kept (progress is stored per id); the old sets 7-9 are gone.
         static readonly ScenarioDefinition[] s_All =
         {
@@ -111,7 +113,7 @@ namespace DeckParty.Core
                     GuestType.MainstreamCelebrity, GuestType.BiggerStar,
                 }),
             new ScenarioDefinition(2, "Brand Deal Wishlist", "Be careful what you wish for",
-                "Crypto hype, checkout codes and PR spin. Hype Men keep the chat packed, a Degen Dog chases every community, and two very different Trophies wait at the top.",
+                "Crypto hype, checkout codes and PR spin. Hype Men keep the chat packed, a Degen Dog chases every community, Copy Pasta accounts fake whoever's hot, and two very different Trophies wait at the top.",
                 "content_house", new[]
                 {
                     GuestType.MildlyRiskyCollaborator, GuestType.Affiliate, GuestType.ChatArbitrator, GuestType.PrManager, GuestType.CryptoEnthusiast,
@@ -119,6 +121,7 @@ namespace DeckParty.Core
                     GuestType.GenerousDonator, GuestType.BoomerTroll, GuestType.DegenDog,
                     GuestType.PaidSponsorship,
                     GuestType.PowerUser,
+                    GuestType.ParodyAccount, GuestType.ClipReuploader,
                     GuestType.Evangelist, GuestType.BigBoomer,
                 }),
             new ScenarioDefinition(3, "Monetization Meeting", "Every cent accounted for",
@@ -133,7 +136,7 @@ namespace DeckParty.Core
                     GuestType.ClippoTheClanker, GuestType.SeniorMarketingManager,
                 }),
             new ScenarioDefinition(4, "Algorithm Magic", "One perfect stream",
-                "Mods kick, Gatekeepers clear the room and the Isolationists profit from every empty seat. Hype Men refill the chat for two rare Trophies.",
+                "Mods kick, Gatekeepers clear the room and the Isolationists profit from every empty seat. Hype Men refill the chat for two rare Trophies, and Copy Pasta accounts can pose as one for that perfect stream.",
                 "cursed_stream", new[]
                 {
                     GuestType.BillionaireBenefactor, GuestType.OnlineJournalist, GuestType.GenerousDonator, GuestType.BotDetector, GuestType.InfluentialIsolationist,
@@ -141,6 +144,7 @@ namespace DeckParty.Core
                     GuestType.TechAdmin, GuestType.DistraughtCat, GuestType.ForeverAlone,
                     GuestType.RiskyOrbiter,
                     GuestType.BanSpeedrunner, GuestType.BurnerAccount,
+                    GuestType.ParodyAccount, GuestType.ClipReuploader,
                     GuestType.PlatformOwner, GuestType.InternetStarpower,
                 }),
             new ScenarioDefinition(RandomScenarioId, "Random Mix", "A fresh character set every time",
@@ -171,10 +175,12 @@ namespace DeckParty.Core
         static readonly ScenarioDefinition[] s_Hidden =
         {
             new ScenarioDefinition(TutorialScenarioId, "Tutorial", "Learn the ropes",
-                "A small set for your first streams: a few cheap viewers, one that cancels Risk, one that carries it, and a Trophy viewer to aim for.",
+                "A small set for your first streams: a few cheap viewers, two Hype Men who bring friends, one that cancels Risk, one that carries it, and a Trophy viewer to aim for.",
                 "bedroom", new[]
                 {
-                    GuestType.Producer, GuestType.Normie, GuestType.ChatAdmin, GuestType.MarketingManager, GuestType.DieHardFan,
+                    // 2026-12-06: the Online Journalist (a second Hype Man, so the Hype Men can score their spare seat) replaced
+                    // the Producer, and the Binge Bunny (Core Fanbase) the Chat Admin.
+                    GuestType.OnlineJournalist, GuestType.Normie, GuestType.BingeBunny, GuestType.MarketingManager, GuestType.DieHardFan,
                     GuestType.MildlyRiskyCollaborator,
                     GuestType.PrecociousYouth,
                 }, isTutorial: true),

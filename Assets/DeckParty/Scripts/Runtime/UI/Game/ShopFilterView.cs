@@ -102,7 +102,9 @@ namespace DeckParty.UI
         GameObject m_Blocker;
         Coroutine m_Motion;
         float m_TrayWidth;
-        PlayerState m_State;
+        /// <summary>The viewers the counts were last made from (the shop's, or the roster in How to Play).</summary>
+        IReadOnlyList<GuestType> m_Types;
+        RectTransform m_ButtonRect;
 
         void Awake()
         {
@@ -125,16 +127,26 @@ namespace DeckParty.UI
         {
             if (this == null || !m_Built) return;
             Paint();
-            if (m_State != null) Refresh(m_State);
+            if (m_Types != null) Refresh(m_Types);
         }
 
         void OnLanguageChanged()
         {
-            if (m_State != null) Refresh(m_State);
+            if (m_Types != null) Refresh(m_Types);
         }
 
         /// <summary>Whether the shop keeps this viewer on show.</summary>
         public bool Matches(GuestType type) => Current.Matches(type);
+
+        // The texts that name what is being filtered (2026-12-06: How to Play's Viewers tab uses the same filter over every
+        // viewer in the game, so it sets its own: "Filter the viewers", "12 in the game"...). Not serialized: set in code.
+
+        /// <summary>The button's tooltip title.</summary>
+        public string TitleKey { get; set; } = "shop.filter_title";
+        /// <summary>Each filter's count line ({count}).</summary>
+        public string CountKey { get; set; } = "shop.filter_count";
+        /// <summary>The All filter's description.</summary>
+        public string AllTipKey { get; set; } = "shop.filter_all_tip";
 
         /// <summary>
         /// Counts what each filter would keep in this shop (and greys out the ones that keep nothing), and writes the button's
@@ -142,13 +154,22 @@ namespace DeckParty.UI
         /// </summary>
         public void Refresh(PlayerState s)
         {
+            Refresh(s != null ? (IReadOnlyList<GuestType>)s.Shop : Array.Empty<GuestType>());
+        }
+
+        /// <summary>
+        /// The same for any list of viewers (2026-12-06: How to Play's Viewers tab counts the whole roster): each filter's count,
+        /// the ones that keep nothing greyed out, the button's name and the tooltips.
+        /// </summary>
+        public void Refresh(IReadOnlyList<GuestType> types)
+        {
             Build();
-            m_State = s;
+            m_Types = types;
             foreach (var option in m_Options)
             {
                 int matches = 0;
-                if (s != null)
-                    foreach (var type in s.Shop)
+                if (types != null)
+                    foreach (var type in types)
                         if (option.Filter.Matches(type)) matches++;
                 option.Matches = matches;
                 bool usable = matches > 0 || option.Filter.IsAll;
@@ -156,9 +177,30 @@ namespace DeckParty.UI
                 option.Group.alpha = usable ? 1f : 0.32f;
                 option.Count.text = option.Filter.IsAll || matches == 0 ? string.Empty : matches.ToString();
                 option.Selected.enabled = option.Filter == Current;
-                option.Tooltip.Text = TipText.Titled(NameOf(option.Filter), Loc.Get("shop.filter_count", "count", matches)).Line(DescriptionOf(option.Filter));
+                option.Tooltip.Text = TipText.Titled(NameOf(option.Filter), Loc.Get(CountKey, "count", matches)).Line(DescriptionOf(option.Filter, AllTipKey));
             }
             PaintButton();
+        }
+
+        /// <summary>Paints the colours and icons again (after its Site Colours panel changed).</summary>
+        public void Repaint()
+        {
+            if (m_Built) Paint();
+        }
+
+        /// <summary>
+        /// New sizes for the button and the tray (How to Play takes them from UI Skin > How to Play viewer filter). Built
+        /// already: the button and the tray move to fit.
+        /// </summary>
+        public void ApplySizes(float barHeight, float width, float filterSize)
+        {
+            height = barHeight;
+            buttonWidth = width;
+            optionSize = filterSize;
+            if (!m_Built) return;
+            PlaceButton();
+            Layout();
+            SetOpenness(m_Openness);
         }
 
         // ------------------------------------------------------------------ open and close
@@ -308,7 +350,7 @@ namespace DeckParty.UI
 
             // The button: [funnel or the chosen filter's icon] [its name] [>]
             var buttonRect = UiFactory.Rect("FilterButton", m_Root);
-            UiFactory.Place(buttonRect, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, -BarHeight * 0.5f), new Vector2(buttonWidth, BarHeight * 0.5f));
+            m_ButtonRect = buttonRect;
             m_ButtonFill = UiFactory.Image("Fill", buttonRect, Color.white, RuntimeSprites.Rounded, true);
             UiFactory.Stretch(m_ButtonFill.rectTransform);
             m_ButtonFill.raycastTarget = true;
@@ -317,12 +359,9 @@ namespace DeckParty.UI
             UiFactory.Stretch(m_ButtonBorder.rectTransform);
             m_ButtonIcon = UiFactory.Image("Icon", buttonRect, Color.black);
             m_ButtonIcon.preserveAspect = true;
-            float icon = BarHeight * 0.56f;
-            UiFactory.Place(m_ButtonIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(16f, -icon * 0.5f), new Vector2(16f + icon, icon * 0.5f));
             m_ButtonLabel = UiFactory.Text("Label", buttonRect, 24f, Color.black, TextAlignmentOptions.MidlineLeft);
             m_ButtonLabel.fontStyle = FontStyles.Bold;
             m_ButtonLabel.overflowMode = TextOverflowModes.Ellipsis;
-            UiFactory.Place(m_ButtonLabel.rectTransform, Vector2.zero, Vector2.one, new Vector2(16f + icon + 10f, 4f), new Vector2(-40f, -4f));
             var chevron = UiFactory.Image("Arrow", buttonRect, Color.black, RuntimeSprites.Chevron);
             m_Chevron = chevron.rectTransform;
             UiFactory.Place(m_Chevron, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-34f, -10f), new Vector2(-14f, 10f));
@@ -337,7 +376,6 @@ namespace DeckParty.UI
             m_Tray = UiFactory.Rect("Tray", m_Root);
             m_Tray.anchorMin = m_Tray.anchorMax = new Vector2(0f, 0.5f);
             m_Tray.pivot = new Vector2(0f, 0.5f);
-            m_Tray.anchoredPosition = new Vector2(buttonWidth + TrayGap, 0f);
             m_TrayFill = UiFactory.Image("Fill", m_Tray, Color.white, RuntimeSprites.Rounded, true);
             UiFactory.Stretch(m_TrayFill.rectTransform);
             m_TrayFill.raycastTarget = true;
@@ -359,9 +397,21 @@ namespace DeckParty.UI
             AddOption(new ShopFilter(ShopFilterKind.Shield));
             AddOption(new ShopFilter(ShopFilterKind.Trophies));
 
+            PlaceButton();
             Paint();
             m_Tray.gameObject.SetActive(false);
             m_Canvas.overrideSorting = false;
+        }
+
+        /// <summary>The button's size and parts, and where the tray starts (from the sizes above).</summary>
+        void PlaceButton()
+        {
+            float bar = BarHeight;
+            UiFactory.Place(m_ButtonRect, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, -bar * 0.5f), new Vector2(buttonWidth, bar * 0.5f));
+            float icon = bar * 0.56f;
+            UiFactory.Place(m_ButtonIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(16f, -icon * 0.5f), new Vector2(16f + icon, icon * 0.5f));
+            UiFactory.Place(m_ButtonLabel.rectTransform, Vector2.zero, Vector2.one, new Vector2(16f + icon + 10f, 4f), new Vector2(-40f, -4f));
+            m_Tray.anchoredPosition = new Vector2(buttonWidth + TrayGap, 0f);
         }
 
         void AddOption(ShopFilter filter)
@@ -478,7 +528,7 @@ namespace DeckParty.UI
             m_ButtonBorder.color = Current.IsAll ? SiteColours.Get(SiteColourRole.PanelBorder, transform) : SiteTheme.Accent;
             SetIcon(m_ButtonIcon, Current, text);
             m_ButtonLabel.text = NameOf(Current);
-            m_ButtonTooltip.Text = TipText.Titled(Loc.Get("shop.filter_title"), Current.IsAll ? null : NameOf(Current)).Line(Loc.Get("shop.filter_tip"));
+            m_ButtonTooltip.Text = TipText.Titled(Loc.Get(TitleKey), Current.IsAll ? null : NameOf(Current)).Line(Loc.Get("shop.filter_tip"));
         }
 
         static void SetIcon(Image image, ShopFilter filter, Color textColour)
@@ -527,7 +577,7 @@ namespace DeckParty.UI
             }
         }
 
-        static string DescriptionOf(ShopFilter filter)
+        static string DescriptionOf(ShopFilter filter, string allTipKey)
         {
             switch (filter.Kind)
             {
@@ -535,7 +585,7 @@ namespace DeckParty.UI
                 case ShopFilterKind.Risk: return Loc.Get("shop.filter_risk_tip");
                 case ShopFilterKind.Shield: return Loc.Get("shop.filter_shield_tip");
                 case ShopFilterKind.Trophies: return Loc.Get("shop.filter_trophies_tip");
-                default: return Loc.Get("shop.filter_all_tip");
+                default: return Loc.Get(allTipKey);
             }
         }
     }

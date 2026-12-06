@@ -60,9 +60,12 @@ namespace DeckParty.UI
             else if (SceneFlow.OpenMultiplayerOnMenu) ShowMultiplayerConnect();
             // Back from a puzzle level: the map (it plays what the season earned).
             else if (SceneFlow.OpenPuzzleMapOnMenu && puzzleMapScreen != null) ShowPuzzleMap();
+            // Back from the tutorial played from How to Play (2026-12-06): How to Play again.
+            else if (SceneFlow.OpenHowToPlayOnMenu && howToPlayScreen != null) ShowHowToPlay();
             else ShowMain();
             SceneFlow.OpenMultiplayerOnMenu = false;
             SceneFlow.OpenPuzzleMapOnMenu = false;
+            SceneFlow.OpenHowToPlayOnMenu = false;
 
             var message = SceneFlow.TakePendingMessage();
             if (!string.IsNullOrEmpty(message)) ModalDialog.Show(Loc.Get("menu.heads_up"), Loc.Error(message), null, Loc.Get("common.ok"), null);

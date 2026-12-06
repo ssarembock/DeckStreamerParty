@@ -3747,6 +3747,50 @@ MonoBehaviour:
     m_Key: tutorial.buy.body_free
     m_Metadata:
       m_Items: []
+  - m_Id: 12761562151600128
+    m_Key: tutorial.hype_men.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737472
+    m_Key: tutorial.hype_men.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737473
+    m_Key: tutorial.hype_men.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737474
+    m_Key: tutorial.back_to_howto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737475
+    m_Key: howto.filter_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737476
+    m_Key: howto.filter_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737477
+    m_Key: howto.filter_all_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652032
+    m_Key: target.copy_paste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652033
+    m_Key: target.copy_paste_good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652034
+    m_Key: confirm.copy_paste_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652035
+    m_Key: confirm.copy_paste
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -89,6 +89,9 @@ namespace DeckParty
         [Header("Marker (your streamer)")]
         [Tooltip("Show your streamer above the selected node, walking along the road when you move.")]
         public bool showMarker = true;
+        [Tooltip("Ticked (2026-12-06): the marker shows The Student on the tutorial and, on any other level, the streamer who last " +
+                 "played it (your last-picked streamer on a level nobody has played yet). Unticked: always your last-picked streamer.")]
+        public bool markerFollowsLevel = true;
         [Range(50f, 200f)] public float markerSize = 96f;
         [Tooltip("The ring round the marker's portrait.")]
         public Color markerRing = Color.white;

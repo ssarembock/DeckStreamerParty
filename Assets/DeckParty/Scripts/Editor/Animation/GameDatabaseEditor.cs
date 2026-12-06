@@ -68,6 +68,7 @@ namespace DeckParty.EditorTools
             SkinSlot.IconAction,
             SkinSlot.IconCheck,
             SkinSlot.IconClose,
+            SkinSlot.IconCopied,
             SkinSlot.IconGoLive,
             SkinSlot.IconGoLiveReady,
             SkinSlot.IconRemoveViewer,

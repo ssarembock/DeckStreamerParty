@@ -44,4 +44,6 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   `TutorialSavesAndStreamers_Guide.md` (5 December, second batch: The Student and the reworked tutorial steps, Play the
   Tutorial in How to Play, one save per Puzzles level / Free Play set / Endless run with Continue and Restart, no main menu
   Continue or streaks, Ban Speedrunner and Burner Account, Palmane without a price cap, invite resend, xQueue and Ludwig van
-  Streamhoven, Puzzles level icons in the UI Skin).
+  Streamhoven, Puzzles level icons in the UI Skin), `CopyPastaAndHypeMen_Guide.md` (6 December: the Copy Pasta community
+  and its two cards, Hype Men guests score on arrival, the tutorial's Hype Men step and set swap, the tutorial returning to
+  How to Play, the Puzzles map marker per level, the How to Play viewer filter).

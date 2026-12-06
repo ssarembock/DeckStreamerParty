@@ -762,8 +762,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262481
-    m_Localized: "Momento viral: ao entrar traz um espectador aleat\xF3rio junto.
-      Pode fazer o chat passar do limite."
+    m_Localized: "Momento viral: ao entrar traz um espectador aleat\xF3rio junto,
+      que pontua uma vez na hora. Pode fazer o chat passar do limite."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262482
@@ -789,7 +789,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262487
     m_Localized: "{icon:plays} Inspirador: ao entrar traz um espectador aleat\xF3rio
-      junto."
+      junto, que pontua uma vez na hora."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262488
@@ -1103,7 +1103,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 736681969008644
     m_Localized: "{icon:plays} A\xE7\xE3o: invoque qualquer espectador da fila, at\xE9
-      outro Trof\xE9u."
+      outro Trof\xE9u, que pontua uma vez na hora."
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008645
@@ -1169,7 +1169,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3526868751441921
     m_Localized: "Convidados indesejados: ao entrar traz dois espectadores aleat\xF3rios
-      junto. Pode fazer o chat passar do limite."
+      junto, que pontuam uma vez na hora cada um. Pode fazer o chat passar do limite."
     m_Metadata:
       m_Items: []
   - m_Id: 5740693806473216
@@ -1248,7 +1248,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6380295365943306
     m_Localized: "Furo exclusivo: ao entrar traz dois espectadores aleat\xF3rios
-      junto. Pode fazer o chat passar do limite."
+      junto, que pontuam uma vez na hora cada um. Pode fazer o chat passar do limite."
     m_Metadata:
       m_Items: []
   - m_Id: 6526835229286400
@@ -1309,6 +1309,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675159220227
     m_Localized: Queimar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560121556992
+    m_Localized: "Conta par\xF3dia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111424
+    m_Localized: "Copiar e colar: vira outro espectador do chat nesta live. Com 2
+      espectadores {icon:CopyPasta} Copypasta diferentes no chat, \xE9 pra sempre
+      (um Trof\xE9u copiado dura s\xF3 uma live)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111425
+    m_Localized: Repostador de clipes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111426
+    m_Localized: "Copiar e colar: vira outro espectador do chat nesta live. Com 2
+      espectadores {icon:CopyPasta} Copypasta diferentes no chat, \xE9 pra sempre
+      (um Trof\xE9u copiado dura s\xF3 uma live)."
     m_Metadata:
       m_Items: []
   references:

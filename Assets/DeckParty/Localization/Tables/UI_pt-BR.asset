@@ -3608,8 +3608,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935600
-    m_Localized: 'Seu chat comporta {cap} espectadores. Um a mais e o servidor cai:
-      a live acaba e nada pontua.'
+    m_Localized: "Seu chat comporta {cap} espectadores e, quando lota, voc\xEA n\xE3o
+      pode adicionar mais ningu\xE9m. Mas os {icon:HypeMen} Animadores trazem amigos,
+      mesmo num chat lotado: passou de {cap}, o servidor cai e nada pontua."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935601
@@ -3657,9 +3658,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935611
-    m_Localized: "Mais de {cap} espectadores derrubaram o servidor, ent\xE3o esta
-      live n\xE3o pontuou nada. Seus espectadores continuam na sua audi\xEAncia.
-      Da pr\xF3xima vez, encerre a live antes de o chat lotar."
+    m_Localized: "Os {icon:HypeMen} Animadores trouxeram amigos al\xE9m de {cap}
+      espectadores e o servidor caiu, ent\xE3o esta live n\xE3o pontuou nada. Seus
+      espectadores continuam na sua audi\xEAncia. Da pr\xF3xima vez, encerre antes
+      ou junte {first} Animadores diferentes no chat: os lugares extras deles seguram
+      quem sobrar."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935612
@@ -3875,7 +3878,8 @@ MonoBehaviour:
     m_Localized: "Cada espectador pertence a comunidades: os \xEDcones na carta dele.
       Cada comunidade d\xE1 um b\xF4nus que cresce com o n\xFAmero de espectadores
       diferentes dela no chat (c\xF3pias do mesmo espectador contam uma vez s\xF3).
-      Passe o mouse sobre uma para ver o b\xF4nus."
+      Passe o mouse sobre uma para ver o b\xF4nus. Fique de olho nos {icon:HypeMen}
+      Animadores da loja: eles trazem amigos pro chat."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315286
@@ -3907,8 +3911,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315292
-    m_Localized: "Seu chat est\xE1 cheio: mais um espectador derrubaria o servidor.
-      Encerre a live agora para todo mundo no chat pontuar."
+    m_Localized: "Seu chat est\xE1 cheio, ent\xE3o voc\xEA n\xE3o pode adicionar
+      mais ningu\xE9m. S\xF3 um espectador que traz amigos (um {icon:HypeMen} Animador)
+      ainda poderia lotar demais e derrubar o servidor. Encerre a live agora para
+      todo mundo no chat pontuar."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315293
@@ -3916,9 +3922,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315294
-    m_Localized: "Todo streamer tem uma habilidade paga com {icon:influence}. O Desconto
-      de estudante do Estudante deixa seu pr\xF3ximo espectador de gra\xE7a. A primeira
-      vez n\xE3o custa nada; depois, 5 a mais a cada uso, uma vez por loja."
+    m_Localized: "Todo streamer tem sua pr\xF3pria habilidade \xFAnica, paga com
+      {icon:influence}: outro streamer, outro poder. O Desconto de estudante do Estudante
+      deixa seu pr\xF3ximo espectador de gra\xE7a. A primeira vez n\xE3o custa nada;
+      depois, 5 a mais a cada uso, uma vez por loja."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315295
@@ -3929,6 +3936,57 @@ MonoBehaviour:
     m_Localized: "Seu pr\xF3ximo espectador \xE9 de gra\xE7a! Escolha qualquer carta,
       at\xE9 uma cara. Passe o mouse sobre uma carta para ver o que ela pontua e
       faz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562151600128
+    m_Localized: "Conhe\xE7a os Animadores"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737472
+    m_Localized: "Os espectadores marcados s\xE3o {icon:HypeMen} Animadores. Eles
+      trazem amigos pro chat e cada amigo pontua uma vez na hora, mas podem passar
+      do seu limite e derrubar o servidor. Junte {first} Animadores diferentes no
+      chat: os pontos da comunidade d\xE3o lugares extras acima do limite (at\xE9
+      {seats}), seu seguro contra a queda do servidor. Cuidado: alguns trazem mais
+      de um ({two} traz dois)!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737473
+    m_Localized: "Procure o \xEDcone {icon:HypeMen} nas cartas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737474
+    m_Localized: Voltar a Como jogar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737475
+    m_Localized: Filtrar espectadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737476
+    m_Localized: '{count} no jogo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737477
+    m_Localized: Todos os espectadores do jogo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652032
+    m_Localized: '{actor}: escolha um espectador do chat pra copiar nesta live.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652033
+    m_Localized: "{actor}: escolha um espectador do chat pra copiar pra sempre (um
+      Trof\xE9u: s\xF3 nesta live)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652034
+    m_Localized: "{viewer} vira {into} pra sempre, nesta live e em todas as seguintes.
+      Deixa de ser Copypasta, ent\xE3o n\xE3o conta mais pra comunidade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652035
+    m_Localized: Copiar pra sempre
     m_Metadata:
       m_Items: []
   references:

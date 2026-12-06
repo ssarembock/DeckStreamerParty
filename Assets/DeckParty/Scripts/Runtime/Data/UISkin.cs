@@ -127,6 +127,13 @@ namespace DeckParty
         IconDeplatformed = 73,
         /// <summary>The badge icon on a player's row whose stream ended Server Down. Empty: a built-in plug icon.</summary>
         IconServerDown = 74,
+
+        // --- 2026-12-06: the Copy Pasta community ---
+        /// <summary>
+        /// The badge on a Copy Pasta card that became another viewer (in chat: for this stream or for good; in the Audience:
+        /// for good). Empty: the Copy Pasta community icon.
+        /// </summary>
+        IconCopied = 75,
     }
 
     [Serializable]
@@ -228,6 +235,10 @@ namespace DeckParty
         [Tooltip("Multiplayer's Players panel (2026-12-05): the alert and the row badge when someone's stream ends Deplatformed " +
                  "or Server Down.")]
         public StreamAlertLook streamAlerts = new StreamAlertLook();
+
+        [Tooltip("How to Play's Viewers tab (2026-12-06): the shop's filter above the list of every viewer (its colours, sizes, " +
+                 "or hide it).")]
+        public ViewerFilterLook viewerFilter = new ViewerFilterLook();
 
         [NonSerialized] Dictionary<SkinSlot, SkinEntry> m_Lookup;
         [NonSerialized] Dictionary<string, TextColourEntry> m_TextLookup;

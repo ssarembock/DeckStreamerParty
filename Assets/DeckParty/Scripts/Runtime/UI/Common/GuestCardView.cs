@@ -382,8 +382,9 @@ namespace DeckParty.UI
             GuestType = guest.Type;
             live = live && state != null;
 
-            // In chat a Rickrolled viewer looks like the character they've become.
-            var shown = live ? guest.Kind : guest.Type;
+            // In chat a disguised viewer (a Copy Pasta's copy for this stream) looks like the character they've become; a
+            // Copy Pasta card that copied someone for good always looks like them.
+            var shown = live ? guest.Kind : guest.Identity;
             ShownType = shown;
             var info = GuestCatalog.Get(shown);
 
@@ -419,6 +420,8 @@ namespace DeckParty.UI
             if (troubleIcon != null)
                 troubleIcon.color = trouble && live && !PartyEngine.HasTroubleProperty(state, guest) ? UIPalette.TextDim.WithAlpha(0.6f) : GameIcons.Tint(ResourceIcon.Risk);
             if (cancelBadge != null) cancelBadge.SetActive(live ? PartyEngine.CancelsTroubleNow(state, guest) : info.CancelsTrouble);
+            // Copy Pasta (2026-12-06): a card wearing another viewer's face says so (for this stream in chat, or for good).
+            ShowCopyBadge(guest.IsMimic || (live && guest.IsDisguised && GuestCatalog.InCommunity(guest.Identity, Community.CopyPasta)));
 
             // Permanent upgrades (Checkout Code, Gen Z with Job, the Power User...) have no tag of their own any more (2026-11-27):
             // the score under the viewer already includes them, and the hover pop-up lists them. Older prefabs keep the badge, hidden.
@@ -455,6 +458,45 @@ namespace DeckParty.UI
             if (tooltip != null) tooltip.Provider = () => GuestVisuals.Tooltip(shown, guest, state);
             if (countBadge != null) countBadge.SetActive(false);
             HideAbility();
+        }
+
+        Image m_CopyBadge;
+
+        /// <summary>
+        /// Copy Pasta (2026-12-06): a small badge at the top left of a card that is really a Copy Pasta card (it used Copy Paste
+        /// to become this viewer). Built on first use, so older prefabs get it without a Rebuild. Art: UI Skin > Copy Pasta copy
+        /// badge (IconCopied), else the Copy Pasta community icon.
+        /// </summary>
+        void ShowCopyBadge(bool show)
+        {
+            if (!show)
+            {
+                if (m_CopyBadge != null) m_CopyBadge.gameObject.SetActive(false);
+                return;
+            }
+            if (m_CopyBadge == null)
+            {
+                var parent = content != null ? content.transform : AnimRoot;
+                var go = new GameObject("CopyBadge", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                var rect = (RectTransform)go.transform;
+                rect.SetParent(parent, false);
+                var design = DesignSize;
+                float size = Mathf.Round(design.x * (avatarMode ? 0.3f : 0.22f));
+                rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+                rect.pivot = new Vector2(0f, 1f);
+                rect.sizeDelta = new Vector2(size, size);
+                rect.anchoredPosition = avatarMode ? new Vector2(design.x * 0.04f, -design.x * 0.02f) : new Vector2(8f, -8f);
+                m_CopyBadge = go.GetComponent<Image>();
+                m_CopyBadge.raycastTarget = false;
+            }
+            var skin = GameDatabase.Instance.skin;
+            var art = skin != null ? skin.GetSprite(SkinSlot.IconCopied) : null;
+            m_CopyBadge.sprite = art != null ? art : GameIcons.Sprite(Community.CopyPasta);
+            m_CopyBadge.color = art != null ? GameIcons.SlotTint(SkinSlot.IconCopied, Color.white) : Color.white;
+            m_CopyBadge.type = Image.Type.Simple;
+            m_CopyBadge.preserveAspect = true;
+            m_CopyBadge.transform.SetAsLastSibling();
+            m_CopyBadge.gameObject.SetActive(true);
         }
 
         /// <summary>

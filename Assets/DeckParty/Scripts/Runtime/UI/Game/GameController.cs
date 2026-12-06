@@ -870,7 +870,7 @@ namespace DeckParty.UI
 
             if (IsCouch) ShowCouchGameOver();
             // Puzzle seasons go back to the map (it plays the next level's unlock).
-            else if (m_Net == null) gameOver.ShowSingle(State, PlayAgain, GoHome, LocalRival, m_RivalName, IsPuzzleRun ? Loc.Get("tutorial.back_to_map") : null);
+            else if (m_Net == null) gameOver.ShowSingle(State, PlayAgain, GoHome, LocalRival, m_RivalName, IsPuzzleRun ? BackHomeCaption : null);
             else ShowMultiplayerResults();
         }
 
@@ -1099,7 +1099,7 @@ namespace DeckParty.UI
                 var chosen = State?.Find(pick);
                 if (chosen == null) return;
                 ModalDialog.Show(Loc.Get("pick.remove_confirm_title"),
-                    Loc.Get("pick.remove_confirm_body", "viewer", GuestVisuals.NameTag(chosen.Type), "cost", price),
+                    Loc.Get("pick.remove_confirm_body", "viewer", GuestVisuals.NameTag(chosen.Identity), "cost", price),
                     () => Submit(GameCommand.RemoveGuest(pick)), Loc.Get("pick.remove_confirm"), Loc.Get("common.cancel"));
                 TrackActionDialog();
             });
@@ -1323,6 +1323,11 @@ namespace DeckParty.UI
                 case AbilityKind.Arson: return Loc.Get("target.arson", "actor", who);
                 case AbilityKind.Strike: return Loc.Get("target.strike", "actor", who);
                 case AbilityKind.Rickroll: return Loc.Get("target.rickroll", "actor", who);
+                case AbilityKind.CopyPaste:
+                    // For good while Copy Pasta has its point (a Trophy viewer is only ever copied for this stream).
+                    return Communities.CopiesForGood(PartyEngine.CommunityScore(s, Community.CopyPasta)) && !actor.Temporary
+                        ? Loc.Get("target.copy_paste_good", "actor", who)
+                        : Loc.Get("target.copy_paste", "actor", who);
                 case AbilityKind.Convert: return Loc.Get("target.convert", "actor", who, "option", GuestVisuals.OptionLabel(actor.Kind, m_Option));
                 case AbilityKind.Immunity: return Loc.Get("target.immunity", "actor", who);
                 case AbilityKind.SwapOrder:
@@ -1408,7 +1413,18 @@ namespace DeckParty.UI
                 m_Picks.Count > 1 ? m_Picks[1] : -1,
                 m_Picks.Count > 2 ? m_Picks[2] : -1,
                 m_Option);
+            var copied = m_Picks.Count > 0 ? s.Find(m_Picks[0]) : null;
             CancelTargeting(false);
+
+            // Copy Paste for good (Copy Pasta has its point) changes the card from now on: ask first.
+            if (actor.Info.Ability == AbilityKind.CopyPaste && PartyEngine.CopiesForGood(s, actor, copied))
+            {
+                string title = $"{GuestVisuals.DisplayName(actor.Kind)}: {GuestVisuals.ActionName(actor.Kind)}";
+                string body = Loc.Get("confirm.copy_paste_body", ("viewer", GuestVisuals.NameTag(actor.Kind)), ("into", GuestVisuals.NameTag(copied.Kind)));
+                ModalDialog.Show(title, body, () => Submit(command), Loc.Get("confirm.copy_paste"), Loc.Get("common.cancel"));
+                TrackActionDialog();
+                return;
+            }
             Submit(command);
         }
 

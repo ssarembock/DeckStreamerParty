@@ -47,6 +47,11 @@ namespace DeckParty
         public string PuzzleLevel;
         /// <summary>The interactive tutorial (the map's first level): the tutorial set, its fixed seed, not saved.</summary>
         public bool Tutorial;
+        /// <summary>
+        /// The tutorial was started from How to Play's Play the Tutorial (2026-12-06): quitting or finishing goes back to How to
+        /// Play instead of the Puzzles map.
+        /// </summary>
+        public bool FromHowToPlay;
     }
 
     /// <summary>Local (non-networked) scene transitions plus hand-off data between scenes.</summary>
@@ -64,11 +69,21 @@ namespace DeckParty
         /// <summary>When true the main menu opens straight on the Puzzles map (back from a puzzle level, 2026-12-05).</summary>
         public static bool OpenPuzzleMapOnMenu;
 
+        /// <summary>When true the main menu opens straight on How to Play (back from the tutorial started there, 2026-12-06).</summary>
+        public static bool OpenHowToPlayOnMenu;
+
         /// <summary>Back to the main menu, opening on the Puzzles map (it plays any unlock the season just earned).</summary>
         public static void GoToPuzzleMap()
         {
             GoToMainMenu();
             OpenPuzzleMapOnMenu = true;
+        }
+
+        /// <summary>Back to the main menu, opening on How to Play (the tutorial played from there).</summary>
+        public static void GoToHowToPlay()
+        {
+            GoToMainMenu();
+            OpenHowToPlayOnMenu = true;
         }
 
         public static void StartSinglePlayer(SinglePlayerLaunch launch)

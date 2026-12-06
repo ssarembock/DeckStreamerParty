@@ -148,7 +148,8 @@ namespace DeckParty.Core
                 case AbilityKind.Strike:
                 case AbilityKind.Refund:
                 case AbilityKind.Rickroll:
-                case AbilityKind.Photograph: return TargetMode.OtherAttendee;
+                case AbilityKind.Photograph:
+                case AbilityKind.CopyPaste: return TargetMode.OtherAttendee;
                 case AbilityKind.SwapOrder:
                 case AbilityKind.Pirouette:
                 case AbilityKind.Drake: return TargetMode.TwoAttendees;
@@ -182,7 +183,8 @@ namespace DeckParty.Core
                 case AbilityKind.Reset:
                 case AbilityKind.SendBack:
                 case AbilityKind.SwapOrder:
-                case AbilityKind.Rickroll: return ActionCategory.Shuffle;
+                case AbilityKind.Rickroll:
+                case AbilityKind.CopyPaste: return ActionCategory.Shuffle;
                 case AbilityKind.Inspect:
                 case AbilityKind.Reroll:
                 case AbilityKind.SideEye:

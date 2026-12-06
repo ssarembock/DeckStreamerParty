@@ -63,6 +63,12 @@ namespace DeckParty.Core
         public int ActionUses;      // Times this card's action has been used, ever (Junior PR Manager sends one more viewer each time).
         /// <summary>Teams (2v2, co-op): which team member's Audience this card is in (0 or 1). Always 0 for a solo season.</summary>
         public byte Owner;
+        /// <summary>
+        /// Copy Pasta (2026-12-06): the viewer this card copied for good (<see cref="NoDisguise"/> = none). The card then plays,
+        /// scores and belongs to communities as that viewer; <see cref="Type"/> stays what was bought, so the shop's stock is
+        /// unchanged.
+        /// </summary>
+        public byte Mimic = NoDisguise;
 
         // Tonight only (cleared when the party ends)
         public int PartyCash;               // Cash this guest gained tonight.
@@ -70,7 +76,7 @@ namespace DeckParty.Core
         public int PartyTrouble;           // Extra Deplatform Risk added tonight.
         public bool TroubleCleared;        // Printed Deplatform Risk removed for the rest of the party.
         public bool CashMuted;             // Billionaire Benefactor's Softball Interview: earns 0 Cash tonight.
-        public byte Disguise = NoDisguise; // Rickroll: the character this guest is pretending to be.
+        public byte Disguise = NoDisguise; // Rickroll / a Copy Pasta's temporary copy: the character this guest is tonight.
         public bool HasCopy;               // NPC Wojak copied stats.
         public int CopyCash;
         public int CopyInfluence;
@@ -88,16 +94,28 @@ namespace DeckParty.Core
         public bool ShieldUsed;            // Bad Luck Brian's once-per-party shield.
         public bool HypeSeat;              // Hype Men: sits in a spare seat past the Sub Cap (a Hype Man brought them in).
 
-        /// <summary>The character this guest acts as tonight (differs from <see cref="Type"/> while Rickrolled).</summary>
-        public GuestType Kind => Disguise != NoDisguise ? (GuestType)Disguise : Type;
+        /// <summary>
+        /// The character this guest acts as right now: a disguise for this stream (Rickroll, a Copy Pasta's temporary copy),
+        /// else the viewer it copied for good, else its own card.
+        /// </summary>
+        public GuestType Kind => Disguise != NoDisguise ? (GuestType)Disguise : Identity;
 
-        /// <summary>Rules for how this guest behaves right now (follows a Rickroll disguise).</summary>
+        /// <summary>What the card is between streams: the viewer a Copy Pasta copied for good, else its own card.</summary>
+        public GuestType Identity => Mimic != NoDisguise ? (GuestType)Mimic : Type;
+
+        /// <summary>Rules for how this guest behaves right now (follows a disguise or a copy).</summary>
         public GuestInfo Info => GuestCatalog.Get(Kind);
 
-        /// <summary>The card's real identity, used for ownership, shop limits and refunds.</summary>
-        public GuestInfo BaseInfo => GuestCatalog.Get(Type);
+        /// <summary>
+        /// The card's rules between streams (a permanent copy counts, a disguise doesn't): its printed stats, refunds,
+        /// Trophy status. Shop stock and ownership counts use <see cref="Type"/>.
+        /// </summary>
+        public GuestInfo BaseInfo => GuestCatalog.Get(Identity);
 
         public bool IsDisguised => Disguise != NoDisguise;
+
+        /// <summary>A Copy Pasta card that became another viewer for good.</summary>
+        public bool IsMimic => Mimic != NoDisguise;
 
         public void ResetParty()
         {

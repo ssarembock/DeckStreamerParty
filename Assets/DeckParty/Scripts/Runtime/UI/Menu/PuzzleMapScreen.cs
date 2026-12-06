@@ -1011,11 +1011,42 @@ namespace DeckParty.UI
             shadow.anchorMin = shadow.anchorMax = new Vector2(0.5f, 0.5f);
             shadow.sizeDelta = new Vector2(size * 1.4f, size * 1.4f);
 
-            byte last = AppSettings.LastStreamer;
-            var streamer = last == StreamerCatalog.RandomPick || last == 0 ? StreamerType.None : (StreamerType)last;
+            // A full repaint (skin change, opening the map) always sets the picture again.
+            m_MarkerStreamer = (StreamerType)255;
+            PaintMarkerPortrait(look, false);
+        }
+
+        /// <summary>The streamer the marker shows now (255 = not painted yet).</summary>
+        StreamerType m_MarkerStreamer = (StreamerType)255;
+
+        /// <summary>
+        /// The marker's portrait for the level it's on or heading to (2026-12-06): The Student on the tutorial, else whoever
+        /// last played that level, else your last-picked streamer. A change pops the portrait.
+        /// </summary>
+        void PaintMarkerPortrait(PuzzleMapLook look, bool pop)
+        {
+            if (m_MarkerPortrait == null) return;
+            int index = Count > 0 && ShownUnlocked(Mathf.Clamp(m_Selected, 0, Count - 1)) ? m_Selected : m_MarkerAt;
+            var streamer = MarkerStreamer(look, index);
+            if (streamer == m_MarkerStreamer && m_MarkerPortrait.sprite != null) return;
+            m_MarkerStreamer = streamer;
             var portrait = streamer != StreamerType.None ? StreamerVisuals.Portrait(streamer) : null;
             m_MarkerPortrait.sprite = portrait != null ? portrait : RuntimeSprites.Star;
             m_MarkerPortrait.color = portrait != null ? Color.white : look.starColour;
+            if (pop && isActiveAndEnabled) UITween.Punch(this, m_MarkerPortrait.rectTransform, 0.18f, 0.3f);
+        }
+
+        /// <summary>Who the marker shows on level <paramref name="index"/> (see <see cref="PaintMarkerPortrait"/>).</summary>
+        StreamerType MarkerStreamer(PuzzleMapLook look, int index)
+        {
+            if (look.markerFollowsLevel)
+            {
+                var level = index >= 0 && index < Count ? Library.At(index) : null;
+                if (level != null && level.tutorial) return StreamerType.TheStudent;
+                if (index >= 0 && PuzzleProgress.TryLastStreamer(index, out var played) && !StreamerCatalog.IsTutorialOnly(played)) return played;
+            }
+            byte last = AppSettings.LastStreamer;
+            return last == StreamerCatalog.RandomPick || last == 0 ? StreamerType.None : (StreamerType)last;
         }
 
         void PaintCard(PuzzleMapLook look)
@@ -1325,6 +1356,8 @@ namespace DeckParty.UI
             AudioService.Play(Sfx.Click);
             PaintCard(PuzzleMapLook.OrDefault);
             UITween.Punch(this, m_Card, 0.035f, 0.22f);
+            // The marker turns into the streamer for this level (The Student on the tutorial).
+            PaintMarkerPortrait(PuzzleMapLook.OrDefault, true);
             if (walk) WalkTo(index);
         }
 
@@ -1525,6 +1558,7 @@ namespace DeckParty.UI
                 m_Selected = lastRevealed;
                 PuzzleProgress.LastSelected = lastRevealed;
                 PaintCard(look);
+                PaintMarkerPortrait(look, true);
                 WalkTo(lastRevealed);
             }
         }
@@ -1619,6 +1653,7 @@ namespace DeckParty.UI
             m_Selected = to;
             PuzzleProgress.LastSelected = to;
             PaintCard(look);
+            PaintMarkerPortrait(look, true);
             WalkTo(to);
             while (m_Walk != null && !m_SkipCelebration) yield return null;
             if (!m_SkipCelebration) yield return Wait(0.25f);

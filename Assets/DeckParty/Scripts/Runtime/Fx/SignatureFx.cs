@@ -57,6 +57,9 @@ namespace DeckParty
             { GuestType.RollSafe, S(CardPulse.Frozen, null, 0f, UIPalette.Teal) },
             { GuestType.PlatformOwner, S(CardPulse.Burn, null, 10f, UIPalette.Red) },
             { GuestType.Evangelist, S(CardPulse.GlowIn, CardPulse.Shine, 0f, UIPalette.Gold) },
+            // Copy Pasta (2026-12-06): the copied viewer flickers like a hologram, the copier glitches into its face.
+            { GuestType.ParodyAccount, S(CardPulse.Hologram, CardPulse.Glitch, 2f, UIPalette.Teal) },
+            { GuestType.ClipReuploader, S(CardPulse.Hologram, CardPulse.Glitch, 2f, UIPalette.Teal) },
             // Arrival specials (no action button)
             { GuestType.GenerousDonator, S(CardPulse.Shine, CardPulse.Shine, 0f, UIPalette.Gold) },
             { GuestType.HateWatcher, S(null, CardPulse.Burn, 2f, UIPalette.Red) },
@@ -112,9 +115,11 @@ namespace DeckParty
                     break;
                 case GameEventType.ScoredNow:
                 {
-                    // Generous Donator scoring the viewer it brought in (Crypto Guy's own action already played).
+                    // A Hype Man (or the Generous Donator) scoring the viewer it brought in, 2026-12-06 (Crypto's own action
+                    // already played). Every Hype Man uses the Generous Donator's shine.
                     var source = e.C >= 0 ? house.FindCard(e.C) : null;
-                    if (source == null || source.ShownType != GuestType.GenerousDonator) return;
+                    if (source == null) return;
+                    if (source.ShownType != GuestType.GenerousDonator && !GuestCatalog.InCommunity(source.ShownType, Community.HypeMen)) return;
                     actorType = GuestType.GenerousDonator;
                     actorId = e.C;
                     targets.Add(e.GuestId);

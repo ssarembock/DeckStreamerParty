@@ -2131,6 +2131,58 @@ MonoBehaviour:
     m_Key: log.account_burned
     m_Metadata:
       m_Items: []
+  - m_Id: 12761560645844992
+    m_Key: community.CopyPasta.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205120
+    m_Key: community.CopyPasta.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205121
+    m_Key: community.CopyPasta.now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205122
+    m_Key: ability.CopyPaste.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205123
+    m_Key: ability.CopyPaste.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205124
+    m_Key: beats.copy_good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205125
+    m_Key: beats.copy_stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205126
+    m_Key: game.copy_pasted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205127
+    m_Key: game.copy_pasted_good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205128
+    m_Key: log.copy_pasted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205129
+    m_Key: log.copy_pasted_good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205130
+    m_Key: card.copied_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205131
+    m_Key: card.copied_for_good
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

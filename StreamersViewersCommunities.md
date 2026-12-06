@@ -20,7 +20,11 @@ and the shop's stacks are shared with **no copy limit per player** (online, Couc
 communities are the built-in ones: the Game Database takes them once after the next
 Setup, and your edits there rule after that. On **5 December**: two new locked streamers (**xQueue** and **Ludwig van
 Streamhoven**) and the tutorial-only **The Student** (section 2), two new viewers (**Ban Speedrunner** and **Burner
-Account**, in Monetization Meeting and Algorithm Magic), and Palmane's Pal Sphere without a price limit.
+Account**, in Monetization Meeting and Algorithm Magic), and Palmane's Pal Sphere without a price limit. On **6
+December**: a new community, **Copy Pasta** (section 4), with two new viewers (**Parody Account** and **Clip
+Reuploader**, section 3.2, in Brand Deal Wishlist and Algorithm Magic); every Hype Man's brought-in viewers now **score
+once right away** as well as at the end of the stream; and the tutorial set swaps the Producer for the Online Journalist
+and the Chat Admin for the Binge Bunny.
 
 **Changing it:**
 - Rewrite any rule, number, community list or name directly.
@@ -264,7 +268,7 @@ Kai Sonnet, Train Wrex, xQueue and Ludwig van Streamhoven start locked; every ot
 
 ---
 
-## 3. Viewers (59 cards in the game, plus 2 special event cards)
+## 3. Viewers (61 cards in the game, plus 2 special event cards)
 
 Each block lists:
 
@@ -392,11 +396,11 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Marketing Manager · `MarketingManager`
 - **Cost** 5 · **Scores** +4 Cash, −1 Influence
-- **Effect · Viral Moment:** brings the next viewer from the queue along when joining. This can push chat over the
-  Sub Cap.
+- **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores once right away
+  (banked; since 6 December, every Hype Man's guests do) and again with the stream. This can push chat over the Sub Cap.
 - **Communities:** Staff, Hype Men (since 26 November: every viewer that brings others in is a Hype Man; the viewer it
   brings can take a spare seat)
-- **Sets:** Going Live
+- **Sets:** Going Live, Tutorial
 
 #### Promo Code User · `PromoCodeUser`
 - **Cost** 5 · **Scores** +1 Cash, and +3 Influence only if chat is full when scored
@@ -565,10 +569,11 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Online Journalist · `OnlineJournalist`
 - **Cost** 11 · **Scores** +2 Cash, +3 Influence
-- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining. This can push chat over
-  the Sub Cap, unless they can take Hype Men spare seats. (Called Online Scandal until 10 November.)
+- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score once
+  right away (since 6 December) and again with the stream. This can push chat over the Sub Cap, unless they can take
+  Hype Men spare seats. (Called Online Scandal until 10 November.)
 - **Communities:** Hype Men
-- **Sets:** Brand Deal Wishlist, Algorithm Magic
+- **Sets:** Brand Deal Wishlist, Algorithm Magic, Tutorial (since 6 December, in the Producer's place)
 
 #### Executive PR · `ExecutivePr`
 - **Cost** 15 (11 until 19 November) · **Scores** +1 Cash, −1 Influence
@@ -604,6 +609,20 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Communities:** Troll Army, Lurkers
 - **Sets:** Monetization Meeting, Algorithm Magic
 
+#### Clip Reuploader · `ClipReuploader` (NEW 6 December)
+- **Cost** 10 · **Scores** +2 Cash · **Risk** 1
+- **Action · Copy Paste** (every Copy Pasta viewer has it, from the community): see Copy Pasta in section 4. It turns
+  into another viewer in chat for this stream, or for good while Copy Pasta has its point.
+- **Communities:** Copy Pasta
+- **Sets:** Brand Deal Wishlist, Algorithm Magic
+
+#### Parody Account · `ParodyAccount` (NEW 6 December)
+- **Cost** 12 · **Scores** +1 Cash, +2 Influence · **Risk** 1
+- **Action · Copy Paste** (every Copy Pasta viewer has it): as the Clip Reuploader.
+- **Communities:** Copy Pasta
+- **Sets:** Brand Deal Wishlist, Algorithm Magic
+- *Prices:* at least 10 because a copy can be a Trophy viewer for one stream, which may be the fourth Trophy that wins.
+
 ### 3.3 Trophy viewers
 
 Four of these in one stream that gets scored wins the season. There's no copy limit, and the shop never runs out of
@@ -629,7 +648,8 @@ them.
 
 #### Bigger Star · `BiggerStar`
 - **Cost** 35 · **Scores** nothing
-- **Effect · Uplifting:** brings the next viewer from the queue along when joining (it can take a Hype Men spare seat).
+- **Effect · Uplifting:** brings the next viewer from the queue along when joining (it can take a Hype Men spare seat),
+  who scores once right away (since 6 December) and again with the stream.
 - **Communities:** Hype Men
 - **Sets:** Clickbait Roulette
 
@@ -668,8 +688,9 @@ them.
 
 #### Evangelist · `Evangelist`
 - **Cost** 55 · **Scores** nothing
-- **Action · 2-for-1!:** choose any viewer in the queue to join chat, even another Trophy viewer. With chat at the Sub
-  Cap it still works while a Hype Men spare seat is free (the viewer takes it).
+- **Action · 2-for-1!:** choose any viewer in the queue to join chat, even another Trophy viewer; they score once right
+  away (since 6 December, as a Hype Man's guest) and again with the stream. With chat at the Sub Cap it still works while
+  a Hype Men spare seat is free (the viewer takes it).
 - **Communities:** Hype Men
 - **Sets:** Brand Deal Wishlist
 
@@ -717,8 +738,9 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 #### Tabloid Reporter · `TabloidReporter`
 - **Variant of** Online Journalist
 - **Cost** 8 · **Scores** +2 Cash, +3 Influence · **Risk** 1
-- **Effect · Exclusive Scoop:** brings the next two viewers from the queue along when joining. This can push chat over
-  the Sub Cap, unless they can take Hype Men spare seats.
+- **Effect · Exclusive Scoop:** brings the next two viewers from the queue along when joining, who each score once right
+  away (since 6 December) and again with the stream. This can push chat over the Sub Cap, unless they can take Hype Men
+  spare seats.
 - **Communities:** Hype Men
 - **Sets:** Clickbait Roulette (since 18 November); also Open Lobby and Random Mix
 
@@ -752,7 +774,7 @@ to win it at the **hidden auction**, a special event of competitive multiplayer 
 
 ---
 
-## 4. Communities (11 in the game)
+## 4. Communities (12 in the game)
 
 **Points:** the number of different members in chat, minus 1, up to the cap.
 
@@ -842,6 +864,10 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **What counts as "brought in by a Hype Man":** the viewers Marketing Manager (since 26 November), Online Journalist,
   Tabloid Reporter and Bigger Star bring along, the viewer Generous Donator brings in, and the viewer the Evangelist's 2-for-1! fetches (it still works in a
   full chat while a spare seat is free).
+- **Brought-in viewers score right away (6 December):** every viewer a Hype Man brings in scores **once on arrival**
+  (banked straight away, so it's kept even if the stream then fails) and **again when the stream is scored**. Until now
+  only the Generous Donator did this. A guest who isn't still in chat once its own arrival is over (it crashed the
+  server, for example) doesn't score. `PartyEngine.ScoreBroughtIn`; it follows the Hype Men membership in the Game Database.
 - **What it doesn't change:** once the Sub Cap is full you can't Add Viewer yourself, even with spare seats free, and
   a viewer pushing chat over the Sub Cap that no Hype Man brought in still crashes the server. Every viewer that
   brings others in as it joins is a Hype Man (26 November; `GuestCatalog.BringsOnJoin`, Game Database communities
@@ -874,6 +900,27 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   Peek and Harvest Data.
 - **Cap:** 1 point.
 - **Members (3):** Cybersecurity Engineer, Social Media Manager, Data Broker.
+
+### Copy Pasta · `CopyPasta` (NEW 6 December)
+- **Rule:** every Copy Pasta viewer has the action **Copy Paste**: pick another viewer in chat and the Copy Pasta card
+  **turns into that viewer** for this stream. It scores, acts (its new action is ready to use straight away) and counts
+  for communities as that viewer, carries that viewer's Risk, and **stops being Copy Pasta**. It turns back when it
+  leaves chat or the stream ends.
+- **With its point (2 different Copy Pasta viewers in chat):** the copy is **for good**: the card stays that viewer in
+  every later stream (the game asks first). Because the copier stops counting for Copy Pasta, the community drops back
+  to 0 points at once, so **only one of the two** can copy for good; the other copies for this stream only (unless a
+  third different Copy Pasta viewer keeps the point). Decided while the copier still counts.
+- **Trophy viewers:** can be copied (a fourth Trophy for one stream can win the season), but a copy of a Trophy viewer
+  **always lasts one stream**, even with the point, so two cheap cards can't mint a permanent Trophy
+  (`Communities.CopyPastaKeepsTrophies = false`).
+- **Can't copy:** another Copy Pasta viewer, a viewer it already is, a viewer wider than one seat, or a temporary token.
+  A temporary card (a token) never copies for good.
+- **Under the hood:** a copy for good is `GuestInstance.Mimic` (the card's bought `Type` stays, so the shop's stock and
+  "gone for good" are right); a copy for this stream is the same `Disguise` the Rickroll uses. A permanent copy's card
+  shows a small **copy badge** (UI Skin > Copy Pasta copy badge, `IconCopied`), and its hover pop-up names what it was
+  bought as. Collab Symphony (+1 member per community present) gives a lone Copy Pasta viewer the point too.
+- **Cap:** 1 point.
+- **Members (2):** Parody Account, Clip Reuploader.
 
 **No community:** Affiliate, Degen Dog, Internet Starpower.
 
@@ -982,10 +1029,15 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 |---|---|---|
 | **Going Live** (0) | Producer, Chat Admin, Normie, Junior PR Manager, Paid Sponsorship, Mildly Risky Collaborator, Marketing Manager, Promo Code User, Dancing Jen, Billionaire Benefactor, Influential Troll, Whale, **Data Broker** | Precocious Youth |
 | **Clickbait Roulette** (1) | Risky Orbiter, Die Hard Fan, Social Media Manager, Junior PR Manager, Cybersecurity Engineer, Master of Currency, Gen Z with Job, Boomer Troll, Highly Risky Collaborator, Hate-Watcher, Influential Troll, Doomer, **Tabloid Reporter**, **Power User** | Mainstream Celebrity, Bigger Star |
-| **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Bro, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User** | Evangelist, Big Boomer |
+| **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Bro, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User**, **Parody Account**, **Clip Reuploader** | Evangelist, Big Boomer |
 | **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Bro, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator**, **Ban Speedrunner**, **Burner Account** | Clippo The Clanker, Senior Marketing Manager |
-| **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter**, **Ban Speedrunner**, **Burner Account** | Platform Owner, Internet Starpower |
-| *Tutorial* (8, hidden) | The Puzzles tutorial's own set (not listed anywhere). Its first stream's queue is fixed: Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan, then the rest shuffled. | |
+| **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter**, **Ban Speedrunner**, **Burner Account**, **Parody Account**, **Clip Reuploader** | Platform Owner, Internet Starpower |
+| *Tutorial* (8, hidden) | Online Journalist, Normie, Binge Bunny, Marketing Manager, Die Hard Fan, Mildly Risky Collaborator. The Puzzles tutorial's own set (not listed anywhere). Its first stream's queue is fixed: Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan, then the rest shuffled. Two Hype Men (the Marketing Manager brings one, the Online Journalist two) for the tutorial's Hype Men step. | Precocious Youth |
+
+**What changed on 6 December:** the **Parody Account** and the **Clip Reuploader** (Copy Pasta) joined **Brand Deal
+Wishlist** and **Algorithm Magic**, the two sets with two Trophy viewers worth copying for a stream (Evangelist / Big
+Boomer, Platform Owner / Internet Starpower), and with Hype Men to bring them in. The tutorial set lost the Producer
+(for the **Online Journalist**, a second Hype Man that brings two) and the Chat Admin (for the **Binge Bunny**).
 
 **What changed on 5 December:** the **Ban Speedrunner** and the **Burner Account** joined the last two preset sets
 (the latest Puzzles levels), because both turn the economy around (Remove a Viewer that pays you back in Cash, and a
@@ -1071,6 +1123,14 @@ These are how the game behaves today. They look unintended or unfinished:
 18. **Hidden auction: a bid of 0 is a pass**, so if nobody bids the reward goes to nobody (the rule said only that the
     highest bid wins). Say if you'd rather a 0-0 tie went to a coin toss for free.
 19. **The special event cards have no community.** Give them one in Game Database > Special Event if you like.
+20. **Copy Pasta and Trophy viewers (6 December):** a copy of a Trophy viewer always lasts one stream, even when Copy
+    Pasta has its point, so two Copy Pasta cards can't turn into a permanent Trophy. Say if you want permanent Trophy
+    copies (`Communities.CopyPastaKeepsTrophies`).
+21. **Copy Pasta's new action is ready straight away:** a Copy Pasta card that copies a viewer with an action (a Chat
+    Admin, a Boomer's Early Retirement...) can use it the same stream, as a Rickrolled viewer can. Using Copy Paste
+    doesn't count as a use for cards that grow with uses (Junior PR Manager).
+22. **Copy Pasta has no icon yet** (the placeholder is two overlapping pages). Give it one in Game Database >
+    Communities, and the copy badge one in UI Skin > Copy Pasta copy badge.
 
 ---
 

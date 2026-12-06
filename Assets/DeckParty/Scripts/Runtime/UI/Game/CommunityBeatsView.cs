@@ -173,7 +173,7 @@ namespace DeckParty.UI
             var mask = CommunityMask.None;
             if (s == null) return mask;
             foreach (var g in s.Rolodex)
-                if (g != null) mask |= GuestCatalog.CommunitiesOf(g.Type);
+                if (g != null) mask |= GuestCatalog.CommunitiesOf(g.Identity);
             foreach (var id in s.House)
             {
                 var g = s.Find(id);

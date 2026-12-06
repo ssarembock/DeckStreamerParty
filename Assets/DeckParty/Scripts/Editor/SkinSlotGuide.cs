@@ -137,6 +137,9 @@ namespace DeckParty.EditorTools
                 "Approve on the waiting-viewer panel, Confirm on the targeting bar, the ready tick in player rows, the tick on an armed streamer power, and the cleared tick on character sets. Also the confirm button of the Custom Set pop-up (unless UI Skin > Custom set pop-up > Tick picture is set; since 2026-11-30)."),
             new Info(SkinSlot.IconClose, Area.Stream, "Cross icon (Deny, Cancel, Sold out)", Kind.Icon,
                 "Deny on the waiting-viewer panel, Cancel on the targeting bar, and the red cross over sold-out shop tiles."),
+            new Info(SkinSlot.IconCopied, Area.Stream, "Copy Pasta copy badge", Kind.Icon,
+                "The small badge on the top-left of a chat avatar or viewer card that is a Copy Pasta card in disguise: it used Copy Paste to become " +
+                "another viewer (for this stream, or for good; since 2026-12-06). Override Colour tints it. Without art: the Copy Pasta community icon."),
 
             // --- Shop ---
             new Info(SkinSlot.IconGoLive, Area.Shop, "Go Live button icon", Kind.Icon,

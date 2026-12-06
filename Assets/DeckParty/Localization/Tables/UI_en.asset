@@ -3579,8 +3579,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935600
-    m_Localized: 'Your chat holds {cap} viewers. One more than that and the server
-      goes down: the stream ends and nothing scores.'
+    m_Localized: 'Your chat holds {cap} viewers, and once it''s full you can''t add
+      anyone else. But {icon:HypeMen} Hype Men bring friends with them, even into
+      a full chat: go past {cap} and the server goes down, and nothing scores.'
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935601
@@ -3627,9 +3628,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935611
-    m_Localized: More than {cap} viewers crashed the server, so this stream scored
-      nothing. Your viewers stay in your Audience. Next time, end the stream before
-      the chat is over-full.
+    m_Localized: '{icon:HypeMen} Hype Men brought friends in past {cap} viewers and
+      the server crashed, so this stream scored nothing. Your viewers stay in your
+      Audience. Next time, end the stream sooner, or have {first} different Hype
+      Men in chat: their spare seats catch the extra viewers.'
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935612
@@ -3842,7 +3844,8 @@ MonoBehaviour:
     m_Localized: 'Every viewer belongs to communities: the icons on their card. Each
       community gives a bonus that grows with the number of different viewers from
       it in chat (copies of the same viewer only count once). Hover one to see its
-      bonus.'
+      bonus. Watch for the {icon:HypeMen} Hype Men in the shop: they bring friends
+      into chat.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315286
@@ -3873,8 +3876,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315292
-    m_Localized: 'Your chat is full: one more viewer would bring the server down.
-      End the Stream now to score everyone in chat.'
+    m_Localized: Your chat is full, so you can't add anyone else. Only a viewer who
+      brings friends (a {icon:HypeMen} Hype Man) could still push it over and crash
+      the server. End the Stream now to score everyone in chat.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315293
@@ -3882,9 +3886,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315294
-    m_Localized: Every streamer has an active, paid in {icon:influence}. The Student's
-      Student Discount makes your next viewer free. The first use costs nothing,
-      then 5 more each time, once per shop.
+    m_Localized: 'Every streamer has their own unique active, paid in {icon:influence}:
+      a different streamer means a different power. The Student''s Student Discount
+      makes your next viewer free. The first use costs nothing, then 5 more each
+      time, once per shop.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315295
@@ -3894,6 +3899,57 @@ MonoBehaviour:
   - m_Id: 12690677298315296
     m_Localized: Your next viewer is free! Pick any card, even a pricey one. Hover
       a card to see what they score and do.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562151600128
+    m_Localized: Meet the Hype Men
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737472
+    m_Localized: 'The ringed viewers are {icon:HypeMen} Hype Men. They bring friends
+      into chat, and each friend scores once right away, but they can bring them
+      past your Sub Cap and crash the server. Get {first} different Hype Men in chat:
+      their community points add spare seats past the Sub Cap (up to {seats}), your
+      insurance against Server Down. Careful: some bring more than one ({two} brings
+      two)!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737473
+    m_Localized: Look for the {icon:HypeMen} icon on a card.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737474
+    m_Localized: Back to How to Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737475
+    m_Localized: Filter the viewers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737476
+    m_Localized: '{count} in the game'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562197737477
+    m_Localized: Every viewer in the game.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652032
+    m_Localized: '{actor}: choose a viewer in chat to copy for this stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652033
+    m_Localized: '{actor}: choose a viewer in chat to copy for good (a Trophy viewer:
+      this stream only).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652034
+    m_Localized: '{viewer} becomes {into} for good, in this stream and every one
+      after. It stops being Copy Pasta, so it no longer counts for the community.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761562260652035
+    m_Localized: Copy for Good
     m_Metadata:
       m_Items: []
   references:

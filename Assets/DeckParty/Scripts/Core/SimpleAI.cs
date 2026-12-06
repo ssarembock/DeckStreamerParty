@@ -138,7 +138,8 @@ namespace DeckParty.Core
                 case TargetMode.OtherAttendee:
                 case TargetMode.UpToThree:
                 {
-                    int target = RandomTarget(s, actorId, s.House, null);
+                    // Copy Paste: the viewer worth the most (a Trophy first), not a random one.
+                    int target = info.Ability == AbilityKind.CopyPaste ? BestCopyTarget(s, actorId) : RandomTarget(s, actorId, s.House, null);
                     return target >= 0 ? GameCommand.UseAbility(actorId, target, option: option) : (GameCommand?)null;
                 }
 
@@ -161,6 +162,24 @@ namespace DeckParty.Core
                     // Look-ahead pickers (put-aside viewers) are left alone.
                     return null;
             }
+        }
+
+        /// <summary>Copy Paste (2026-12-06): the copyable viewer in chat worth the most: a Trophy viewer, else the best printed scores.</summary>
+        static int BestCopyTarget(PlayerState s, int actorId)
+        {
+            int best = -1, bestScore = int.MinValue;
+            foreach (var id in s.House)
+            {
+                if (!PartyEngine.IsValidTarget(s, actorId, id, null)) continue;
+                var g = s.Find(id);
+                int score = (g.Info.IsDiamond ? 1000 : 0) + PartyEngine.PrintedCash(g) + 2 * PartyEngine.PrintedInfluence(g);
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    best = id;
+                }
+            }
+            return best;
         }
 
         int RandomTarget(PlayerState s, int actorId, List<int> from, List<int> chosen)

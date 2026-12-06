@@ -540,6 +540,13 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+  - name: IconCopied
+    slot: 75
+    sprite: {fileID: 0}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
   siteColours:
     page: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
     panelFill: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
@@ -1097,6 +1104,22 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 1}
   - id: Game/GameCanvas/Root/MainArea/Party/Channel/CommunityPanel/Fill/CommunityBeats/Beat_Voyeurs/Effect
     label: Community Beats > Beat_Voyeurs > Effect
+    group: Stream
+    sample: '-'
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 0.7305882, g: 0.7305882, b: 0.7352941, a: 1}
+  - id: Game/GameCanvas/Root/MainArea/Party/Channel/CommunityPanel/Fill/CommunityBeats/Beat_CopyPasta/Points
+    label: Community Beats > Beat_Copy Pasta > Points
+    group: Stream
+    sample: 0
+    source: Game scene
+    missing: 0
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - id: Game/GameCanvas/Root/MainArea/Party/Channel/CommunityPanel/Fill/CommunityBeats/Beat_CopyPasta/Effect
+    label: Community Beats > Beat_Copy Pasta > Effect
     group: Stream
     sample: '-'
     source: Game scene
@@ -2421,6 +2444,7 @@ MonoBehaviour:
     selectedScale: 1.18
     newPulse: 0.08
     showMarker: 1
+    markerFollowsLevel: 1
     markerSize: 96
     markerRing: {r: 1, g: 1, b: 1, a: 1}
     markerHopSeconds: 0.42
@@ -2506,6 +2530,15 @@ MonoBehaviour:
     arrowColour: {r: 1, g: 0.87, b: 0.3, a: 1}
     arrowSize: 64
     arrowArt: {fileID: 0}
+    markCards: 1
+    markColour:
+      use: 0
+      colour: {r: 1, g: 0.87, b: 0.3, a: 1}
+    markWidth: 4
+    markPadding: 6
+    markPulse: 1.6
+    markIcon: 1
+    markIconSize: 46
     nextButton:
       fill:
         use: 0
@@ -2579,3 +2612,10 @@ MonoBehaviour:
     badgeWords: 1
     rowFlash: 1
     shake: 10
+  viewerFilter:
+    show: 1
+    coloursFrom: 5
+    height: 64
+    buttonWidth: 210
+    optionSize: 46
+    gap: 10

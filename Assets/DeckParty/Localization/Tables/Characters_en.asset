@@ -757,8 +757,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262481
-    m_Localized: 'Viral Moment: brings one random viewer along when joining. Can
-      push chat over the Sub Cap.'
+    m_Localized: 'Viral Moment: brings one random viewer along when joining, who
+      scores once right away. Can push chat over the Sub Cap.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262482
@@ -783,7 +783,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262487
-    m_Localized: '{icon:plays} Uplifting: brings one random viewer along when joining.'
+    m_Localized: '{icon:plays} Uplifting: brings one random viewer along when joining,
+      who scores once right away.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262488
@@ -1096,7 +1097,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 736681969008644
     m_Localized: '{icon:plays} Action: summon any viewer from the queue, even another
-      Trophy.'
+      Trophy. They score once right away.'
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008645
@@ -1159,8 +1160,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441921
-    m_Localized: 'Unwanted Guests: brings two random viewers along when joining.
-      Can push chat over the Sub Cap.'
+    m_Localized: 'Unwanted Guests: brings two random viewers along when joining,
+      who each score once right away. Can push chat over the Sub Cap.'
     m_Metadata:
       m_Items: []
   - m_Id: 5740693806473216
@@ -1238,8 +1239,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943306
-    m_Localized: 'Exclusive Scoop: brings two random viewers along when joining.
-      Can push chat over the Sub Cap.'
+    m_Localized: 'Exclusive Scoop: brings two random viewers along when joining,
+      who each score once right away. Can push chat over the Sub Cap.'
     m_Metadata:
       m_Items: []
   - m_Id: 6526835229286400
@@ -1299,6 +1300,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675159220227
     m_Localized: Burn It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560121556992
+    m_Localized: Parody Account
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111424
+    m_Localized: 'Copy Paste: turns into another viewer in chat for this stream.
+      With 2 different {icon:CopyPasta} Copy Pasta viewers in chat it''s for good
+      (a copied Trophy viewer lasts one stream).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111425
+    m_Localized: Clip Reuploader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111426
+    m_Localized: 'Copy Paste: turns into another viewer in chat for this stream.
+      With 2 different {icon:CopyPasta} Copy Pasta viewers in chat it''s for good
+      (a copied Trophy viewer lasts one stream).'
     m_Metadata:
       m_Items: []
   references:

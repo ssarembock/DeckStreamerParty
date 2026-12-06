@@ -55,8 +55,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 433274887
     m_Localized: "Hype de cripto, cupons e jogadas de PR. Os {icon:HypeMen} Animadores
-      lotam o chat, um Cachorro Degen corre atr\xE1s de toda comunidade e l\xE1 no
-      topo esperam dois {icon:plays} bem diferentes."
+      lotam o chat, os {icon:CopyPasta} Copypasta copiam quem estiver em alta, um
+      Cachorro Degen corre atr\xE1s de toda comunidade e l\xE1 no topo esperam dois
+      {icon:plays} bem diferentes."
     m_Metadata:
       m_Items: []
   - m_Id: 433274888
@@ -84,7 +85,8 @@ MonoBehaviour:
   - m_Id: 433274893
     m_Localized: '{icon:Mods} Os Mods expulsam, {icon:Gatekeepers} os Porteiros esvaziam
       a sala e os Isolacionistas lucram com cada vaga livre. {icon:HypeMen} Os Animadores
-      enchem o chat de novo para dois {icon:plays} raros.'
+      enchem o chat de novo e os {icon:CopyPasta} Copypasta podem virar qualquer
+      um dos dois {icon:plays} raros por uma live.'
     m_Metadata:
       m_Items: []
   - m_Id: 433274894
@@ -289,8 +291,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416590672904196
     m_Localized: "Um elenco pequeno para suas primeiras lives: alguns espectadores
-      baratos, um que cancela o risco, um que traz risco e um espectador Trof\xE9u
-      como meta."
+      baratos, dois que cancelam o risco, um que traz risco, dois {icon:HypeMen}
+      Animadores que trazem amigos e um espectador Trof\xE9u como meta."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197

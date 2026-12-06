@@ -1195,6 +1195,22 @@ MonoBehaviour:
     m_Key: char.BurnerAccount.action
     m_Metadata:
       m_Items: []
+  - m_Id: 12761560121556992
+    m_Key: char.ParodyAccount.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111424
+    m_Key: char.ParodyAccount.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111425
+    m_Key: char.ClipReuploader.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560155111426
+    m_Key: char.ClipReuploader.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

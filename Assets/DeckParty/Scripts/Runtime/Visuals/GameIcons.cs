@@ -143,6 +143,7 @@ namespace DeckParty
                 case Community.ShopControl: return new Color(0.56f, 0.46f, 0.96f);
                 case Community.Voyeurs: return new Color(0.95f, 0.55f, 0.85f);
                 case Community.Lurkers: return new Color(0.50f, 0.54f, 0.70f);
+                case Community.CopyPasta: return new Color(0.42f, 0.92f, 0.80f);
                 default: return UIPalette.Red;
             }
         }
@@ -587,6 +588,16 @@ namespace DeckParty
                     bool leftEye = lx * lx + ey * ey < 0.17f * 0.17f && !(lx * lx + (ey + 0.04f) * (ey + 0.04f) < 0.07f * 0.07f);
                     bool rightEye = rx * rx + ey * ey < 0.17f * 0.17f && !(rx * rx + (ey + 0.04f) * (ey + 0.04f) < 0.07f * 0.07f);
                     return wall || leftEye || rightEye;
+                }
+                case Community.CopyPasta:
+                {
+                    // Copy: two overlapping pages, the back one an outline, the front one solid with a cut line.
+                    bool back = Mathf.Abs(x + 0.14f) < 0.36f && Mathf.Abs(y - 0.14f) < 0.42f;
+                    bool backHole = Mathf.Abs(x + 0.14f) < 0.24f && Mathf.Abs(y - 0.14f) < 0.30f;
+                    bool front = Mathf.Abs(x - 0.14f) < 0.36f && Mathf.Abs(y + 0.14f) < 0.42f;
+                    bool frontMargin = Mathf.Abs(x - 0.14f) < 0.44f && Mathf.Abs(y + 0.14f) < 0.50f;
+                    bool line = Mathf.Abs(x - 0.14f) < 0.2f && Mathf.Abs(y + 0.04f) < 0.035f;
+                    return (front && !line) || (back && !backHole && !frontMargin);
                 }
                 default:
                 {

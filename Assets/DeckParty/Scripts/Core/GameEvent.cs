@@ -134,6 +134,8 @@ namespace DeckParty.Core
         SymphonyReady = 100,   // Collab Symphony is on for this stream (every community in chat counts A more viewer)
         BanClipViral = 101,    // Ban Speedrunner: removed with Remove a Viewer, the clip paid back the removal. Guest = the card, A = Cash gained
         AccountBurned = 102,   // Burner Account: burned for good and banked its cost. GuestId/Guest = the card, A = Influence banked
+        // --- 2026-12-06 ---
+        CopyPasted = 103,      // Copy Paste: a Copy Pasta card became another viewer. GuestId = the card, Guest = what it was (its kind before), A = the viewer it became, B = 1 for good / 0 this stream, C = the viewer copied (id)
     }
 
     public struct GameEvent

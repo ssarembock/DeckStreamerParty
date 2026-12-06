@@ -18,7 +18,13 @@ namespace DeckParty.EditorTools
 
         const string TutorialHelp =
             "The Puzzles tutorial's guidance in the Game scene: the panel explaining each step, the spotlight dimming everything but " +
-            "what to press, the pulsing ring and arrow, and the Next / Skip buttons. The words are in the strings CSV (tutorial.*).";
+            "what to press, the pulsing ring and arrow, and the Next / Skip buttons. Marked cards are the extra rings (with the " +
+            "community icon) round every Hype Man in the shop on the Hype Men step. The words are in the strings CSV (tutorial.*).";
+
+        const string ViewerFilterHelp =
+            "Main menu > How to Play > Viewers: the shop's filter (All, each community, Risk, Shield, Trophies) above the list of " +
+            "every viewer. It is the same control as in the shop and takes the shop's colours (Site Colours > Shop) unless you pick " +
+            "another panel here. The funnel icon is the Shop Filter entry (Shop section). Changes show the next time the tab opens.";
 
         const string StreamPopUpHelp =
             "The pop-up when a stream starts: the menu bar's stream icon and the count rolling over (\"9/20\" then the 9 slides up " +
@@ -33,6 +39,7 @@ namespace DeckParty.EditorTools
         bool m_ShowTutorial;
         bool m_ShowStreamPopUp;
         bool m_ShowStreamAlerts;
+        bool m_ShowViewerFilter;
 
         void DrawPuzzleSections()
         {
@@ -50,6 +57,9 @@ namespace DeckParty.EditorTools
             EditorGUILayout.Space(6);
             DrawLook(ref m_ShowStreamAlerts, "streamAlerts", "Players panel alerts (Deplatformed / Server Down)", StreamAlertHelp,
                 skin => skin.streamAlerts = new StreamAlertLook());
+            EditorGUILayout.Space(6);
+            DrawLook(ref m_ShowViewerFilter, "viewerFilter", "How to Play viewer filter", ViewerFilterHelp,
+                skin => skin.viewerFilter = new ViewerFilterLook());
         }
 
         /// <summary>

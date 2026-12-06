@@ -102,6 +102,7 @@ namespace DeckParty
                 // Hype Men: spare seats still free.
                 else if (community == Community.HypeMen)
                     value = PartyEngine.FreeHypeSeats(state);
+                // Copy Pasta: the next Copy Paste is for good ({value} unused).
                 // Staff also pays Cash ({cash}; 2026-11-18).
                 now = Loc.Get($"community.{community}.now", ("value", value), ("cash", community == Community.Staff ? Communities.StaffCash(points) : 0));
             }
@@ -159,6 +160,8 @@ namespace DeckParty
                 }
                 // Spare seats (per point while nobody's here).
                 case Community.HypeMen: return "+" + Loc.Get("beats.seats", "count", Communities.HypeSeats(Mathf.Max(1, points)));
+                // Copy Pasta (2026-12-06): a copy lasts this stream, or is for good at the point.
+                case Community.CopyPasta: return Loc.Get(Communities.CopiesForGood(points) ? "beats.copy_good" : "beats.copy_stream");
                 case Community.FullStream: return $"-{effect}";
                 default: return "+" + effect;
             }

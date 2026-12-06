@@ -47,6 +47,11 @@ namespace DeckParty
             public bool revealed;
             /// <summary>The tutorial was skipped rather than finished.</summary>
             public bool skipped;
+            /// <summary>
+            /// The streamer who last played this level, as StreamerType + 1 (0 = never played; 2026-12-06). The map's marker
+            /// shows them while the level is selected.
+            /// </summary>
+            public int streamer;
         }
 
         [Serializable]
@@ -168,6 +173,15 @@ namespace DeckParty
 
         public static int BestWin(int index) => Record(index)?.bestWin ?? 0;
         public static int Plays(int index) => Record(index)?.plays ?? 0;
+
+        /// <summary>The streamer who last played this level, or false when nobody has yet (2026-12-06).</summary>
+        public static bool TryLastStreamer(int index, out StreamerType streamer)
+        {
+            var record = Record(index);
+            int stored = record != null ? record.streamer - 1 : -1;
+            streamer = stored >= 0 ? (StreamerType)stored : StreamerType.None;
+            return stored > 0 && StreamerCatalog.IsValid(streamer);
+        }
 
         public static int TotalStars
         {
@@ -309,6 +323,20 @@ namespace DeckParty
                 if (s.WinNight > 0 && (record.bestWin == 0 || s.WinNight < record.bestWin)) record.bestWin = s.WinNight;
             }
             Persist(true);
+        }
+
+        /// <summary>
+        /// A season of this level started (or carried on) with this streamer: the map's marker shows them on the level from now
+        /// on (2026-12-06). The tutorial isn't noted (it's always The Student).
+        /// </summary>
+        public static void NoteStreamer(string levelId, StreamerType streamer)
+        {
+            if (string.IsNullOrEmpty(levelId) || streamer == StreamerType.None || !StreamerCatalog.IsValid(streamer)) return;
+            var record = Find(levelId, true);
+            int stored = (int)streamer + 1;
+            if (record.streamer == stored) return;
+            record.streamer = stored;
+            Persist(false);
         }
 
         /// <summary>The tutorial's last step was reached: the level is done (and the next one opens).</summary>

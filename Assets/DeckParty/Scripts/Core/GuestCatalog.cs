@@ -165,6 +165,7 @@ namespace DeckParty.Core
         const CommunityMask Mods = CommunityMask.Mods;
         const CommunityMask Voyeurs = CommunityMask.Voyeurs;
         const CommunityMask Lurkers = CommunityMask.Lurkers;
+        const CommunityMask CopyPasta = CommunityMask.CopyPasta;
 
         /// <summary>
         /// The communities each roster card starts with (2026-11-16: the viewer blocks of StreamersViewersCommunities.md;
@@ -242,6 +243,9 @@ namespace DeckParty.Core
             // 2026-12-05: the two advanced Risk cards (both Trolls; the throwaway account also lurks).
             { GuestType.BanSpeedrunner, Trolls },
             { GuestType.BurnerAccount, Trolls | Lurkers },
+            // 2026-12-06: the Copy Pasta community (their action comes from the community: Copy Paste).
+            { GuestType.ParodyAccount, CopyPasta },
+            { GuestType.ClipReuploader, CopyPasta },
         };
 
         /// <summary>The communities the put-aside cards had when they left the roster, ready for when they come back.</summary>
@@ -306,13 +310,24 @@ namespace DeckParty.Core
 
         /// <summary>
         /// The action a viewer's community gives a card that has none of its own (<see cref="GuestInfo.Ability"/>): every
-        /// Boomer has Early Retirement. None for everyone else.
+        /// Copy Pasta viewer has Copy Paste (2026-12-06), every Boomer has Early Retirement. None for everyone else.
         /// </summary>
-        public static AbilityKind CommunityAbility(GuestType type) =>
-            InCommunity(type, Community.Boomer) ? AbilityKind.EarlyRetirement : AbilityKind.None;
+        public static AbilityKind CommunityAbility(GuestType type)
+        {
+            if (InCommunity(type, Community.CopyPasta)) return AbilityKind.CopyPaste;
+            return InCommunity(type, Community.Boomer) ? AbilityKind.EarlyRetirement : AbilityKind.None;
+        }
 
         /// <summary>The English name of a community's action (players see the CSV's ability.&lt;kind&gt;.name).</summary>
-        public static string CommunityAbilityName(AbilityKind kind) => kind == AbilityKind.EarlyRetirement ? "Early Retirement" : kind.ToString();
+        public static string CommunityAbilityName(AbilityKind kind)
+        {
+            switch (kind)
+            {
+                case AbilityKind.EarlyRetirement: return "Early Retirement";
+                case AbilityKind.CopyPaste: return "Copy Paste";
+                default: return kind.ToString();
+            }
+        }
 
         /// <summary>
         /// The 2026-11-18 Boomers rule for a card's communities: a Boomer with an action of its own (which would hide Early
@@ -406,7 +421,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.DieHardFan, "Die Hard Fan", 7, Tbd,
                     "Uncancellable: cancels 1 Deplatform Risk while in chat.", cash: 2, influence: 1, cancels: true),
                 new GuestInfo(GuestType.MarketingManager, "Marketing Manager", 5, Tbd,
-                    "Viral Moment: brings one random viewer along when joining. Can push chat over the Sub Cap.", cash: 4, influence: -1, brings: 1),
+                    "Viral Moment: brings one random viewer along when joining, who scores once right away. Can push chat over the Sub Cap.", cash: 4, influence: -1, brings: 1),
 
                 // --- Meme guests 1-10 ---
                 new GuestInfo(GuestType.DegenDog, "Degen Dog", 7, Animal,
@@ -521,7 +536,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.ClippoTheClanker, "Clippo The Clanker", 25, Tbd,
                     "DIAMOND. Market Collapse: costs 1 Influence and 2 Cash when scored.", cash: -2, influence: -1, diamond: true),
                 new GuestInfo(GuestType.BiggerStar, "Bigger Star", 35, Tbd,
-                    "DIAMOND. Uplifting: brings one random viewer along when joining.", diamond: true, brings: 1),
+                    "DIAMOND. Uplifting: brings one random viewer along when joining, who scores once right away.", diamond: true, brings: 1),
                 new GuestInfo(GuestType.PrecociousYouth, "Precocious Youth", 35, Tbd,
                     "DIAMOND. No extra effect.", diamond: true),
                 new GuestInfo(GuestType.InternetStarpower, "Internet Starpower", 45, Tbd,
@@ -533,7 +548,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.SeniorMarketingManager, "Senior Marketing Manager", 50, Tbd,
                     "DIAMOND. Product Placement.", cash: 5, influence: -1, diamond: true),
                 new GuestInfo(GuestType.Evangelist, "Evangelist", 55, Tbd,
-                    "DIAMOND. Action: summon any viewer from the queue, even another Diamond.", diamond: true, ability: AbilityKind.Fetch, abilityName: "2-for-1!"),
+                    "DIAMOND. Action: summon any viewer from the queue, even another Diamond. They score once right away.", diamond: true, ability: AbilityKind.Fetch, abilityName: "2-for-1!"),
 
                 // --- V3: the rest of the audience classics ---
                 new GuestInfo(GuestType.InfluentialTroll, "Influential Troll", 5, Tbd,
@@ -576,7 +591,7 @@ namespace DeckParty.Core
                     "Action: remove one viewer for the rest of the stream (even the Tech Admin).",
                     cash: 2, ability: AbilityKind.Boot, abilityName: "Admin Rights"),
                 new GuestInfo(GuestType.OnlineJournalist, "Online Journalist", 11, Tbd,
-                    "Unwanted Guests: brings two random viewers along when joining. Can push chat over the Sub Cap.", cash: 2, influence: 3, brings: 2),
+                    "Unwanted Guests: brings two random viewers along when joining, who each score once right away. Can push chat over the Sub Cap.", cash: 2, influence: 3, brings: 2),
                 new GuestInfo(GuestType.InfluentialIsolationist, "Influential Isolationist", 7, Tbd,
                     "You Shall Not Watch!: +1 Influence for every empty space in chat when scored.", influence: 1),
                 new GuestInfo(GuestType.BingeBunny, "Binge Bunny", 5, Tbd,
@@ -624,7 +639,7 @@ namespace DeckParty.Core
                     "Action: look at the next viewer in the queue, then let them in or deny them for the rest of the stream.",
                     cash: 3, influence: -1, trouble: true, ability: AbilityKind.Peek, abilityName: "Harvest Data"),
                 new GuestInfo(GuestType.TabloidReporter, "Tabloid Reporter", 11 - VariantDiscount, Tbd,
-                    "Exclusive Scoop: brings two random viewers along when joining. Can push chat over the Sub Cap.", cash: 2, influence: 3, trouble: true, brings: 2),
+                    "Exclusive Scoop: brings two random viewers along when joining, who each score once right away. Can push chat over the Sub Cap.", cash: 2, influence: 3, trouble: true, brings: 2),
 
                 // --- Community updates (2026-11-18): a strong Boomer (its action, Early Retirement, comes from the Boomers) ---
                 new GuestInfo(GuestType.LegacyMediaMogul, "Legacy Media Mogul", 16, Tbd,
@@ -654,6 +669,16 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.BurnerAccount, "Burner Account", 10, Tbd,
                     "Action: burn the account. It leaves your Audience for good and you bank its cost (10) as Influence.",
                     cash: 1, trouble: true, ability: AbilityKind.BurnAccount, abilityName: "Burn It"),
+
+                // --- 2026-12-06: the Copy Pasta community. No action of their own: Copy Paste comes from the community
+                //     (GuestCatalog.CommunityAbility, PartyEngine.CopyPaste). Priced at 10+ because a copy can be a Trophy
+                //     viewer for one stream, which may be the win. ---
+                new GuestInfo(GuestType.ParodyAccount, "Parody Account", 12, Tbd,
+                    "Copy Paste: becomes another viewer in chat for this stream. With two different Copy Pasta viewers in chat, the copy is for good.",
+                    cash: 1, influence: 2, trouble: true),
+                new GuestInfo(GuestType.ClipReuploader, "Clip Reuploader", 10, Tbd,
+                    "Copy Paste: becomes another viewer in chat for this stream. With two different Copy Pasta viewers in chat, the copy is for good.",
+                    cash: 2, trouble: true),
             };
 
             // Guard against an entry being out of order relative to the enum.

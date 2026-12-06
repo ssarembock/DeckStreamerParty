@@ -124,8 +124,11 @@ namespace DeckParty.Networking
         /// deckparty-35: streamers xQueue and Ludwig van Streamhoven (React Content, Collab Symphony) and the tutorial's The
         /// Student, viewers Ban Speedrunner and Burner Account (Burn It), Palmane's Pal Sphere without a price cap, events 96-102;
         /// state format v19 (2026-12-05).
+        /// deckparty-36: the Copy Pasta community (Parody Account, Clip Reuploader, AbilityKind.CopyPaste, GuestInstance.Mimic /
+        /// Disguise copies, event CopyPasted 103), every Hype Man's brought-in viewers score once on arrival; state format v20
+        /// (2026-12-06).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-35";
+        public const string ProtocolVersion = "deckparty-36";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

@@ -1684,13 +1684,17 @@ MonoBehaviour:
       (hasta 2).\\n{icon:Mods} <b>Mods</b>: una expulsi\xF3n m\xE1s por punto en
       este stream.\\n{icon:Gatekeepers} <b>Guardianes</b>: la acci\xF3n de un Guardi\xE1n
       manda a 3 espectadores al azar de vuelta a la fila, a 6 con 1 punto y a todos
-      los dem\xE1s con 2.\\n{icon:HypeMen} <b>Animadores</b>: 1 asiento extra por
-      encima del cupo por punto (hasta 2) para los espectadores que traen.\\n{icon:Lurkers}
-      <b>Fantasmas</b>: cuando el stream punt\xFAa, +1 {icon:cash} por lugar libre
-      por punto (hasta 2).\\n{icon:Trolls} <b>Ej\xE9rcito troll</b>: cuando el stream
-      punt\xFAa, +2 {icon:cash} por cada punto de {icon:risk} en \xE9l (el {icon:risk}
-      anulado cuenta).\\n{icon:Voyeurs} <b>Mirones</b>: un espionaje m\xE1s por punto
-      en este stream (hasta 1)."
+      los dem\xE1s con 2.\\n{icon:HypeMen} <b>Animadores</b>: cada espectador que
+      traen punt\xFAa una vez al instante; 1 asiento extra por encima del cupo por
+      punto (hasta 2) para esos espectadores.\\n{icon:Lurkers} <b>Fantasmas</b>:
+      cuando el stream punt\xFAa, +1 {icon:cash} por lugar libre por punto (hasta
+      2).\\n{icon:Trolls} <b>Ej\xE9rcito troll</b>: cuando el stream punt\xFAa, +2
+      {icon:cash} por cada punto de {icon:risk} en \xE9l (el {icon:risk} anulado
+      cuenta).\\n{icon:Voyeurs} <b>Mirones</b>: un espionaje m\xE1s por punto en
+      este stream (hasta 1).\\n{icon:CopyPasta} <b>Copypasta</b>: cada uno tiene
+      la acci\xF3n <b>Copiar y pegar</b> (volverse otro espectador del chat durante
+      este stream); con 1 punto (el m\xE1ximo) la copia es para siempre, aunque un
+      Trofeo copiado sigue durando un solo stream."
     m_Metadata:
       m_Items: []
   - m_Id: 736682300358656
@@ -1798,10 +1802,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570118
-    m_Localized: "Traen amigos. Con {first} Animadores distintos en el chat tienes
-      {per} {per:plural:asiento extra|asientos extra} por encima de tu cupo, +{per}
-      por cada uno m\xE1s ({top} con {maxv}). Solo pueden ocuparlos los espectadores
-      que trae un Animador; t\xFA no puedes sumar a un chat lleno."
+    m_Localized: "Traen amigos, y cada espectador que trae un Animador punt\xFAa
+      una vez al instante (y otra vez con el stream). Con {first} Animadores distintos
+      en el chat tienes {per} {per:plural:asiento extra|asientos extra} por encima
+      de tu cupo, +{per} por cada uno m\xE1s ({top} con {maxv}). Solo pueden ocuparlos
+      los espectadores que trae un Animador; t\xFA no puedes sumar a un chat lleno."
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570119
@@ -2329,6 +2334,64 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675712868363
     m_Localized: '{viewer} quema la cuenta y deja tu audiencia para siempre: {influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560645844992
+    m_Localized: Copypasta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205120
+    m_Localized: "Imitadores. Cada espectador Copypasta tiene la acci\xF3n <b>Copiar
+      y pegar</b>: se convierte en otro espectador del chat durante este stream,
+      punt\xFAa y act\xFAa como \xE9l, y deja de contar como Copypasta. Con {first}
+      espectadores Copypasta distintos en el chat, la copia es para siempre (un Trofeo
+      copiado sigue durando un solo stream)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205121
+    m_Localized: "Ahora: el pr\xF3ximo Copiar y pegar es para siempre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205122
+    m_Localized: Copiar y pegar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205123
+    m_Localized: "Convi\xE9rtete en otro espectador del chat durante este stream.
+      Con {members} espectadores Copypasta distintos en el chat, para siempre (un
+      Trofeo: solo este stream)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205124
+    m_Localized: Para siempre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205125
+    m_Localized: 1 stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205126
+    m_Localized: 'COPIADO: {viewer}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205127
+    m_Localized: 'COPIADO PARA SIEMPRE: {viewer}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205128
+    m_Localized: '{viewer} copia y pega a {other} durante este stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205129
+    m_Localized: '{viewer} copia y pega a {other} para siempre.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205130
+    m_Localized: 'Copypasta: en realidad es {viewer} (copia por este stream).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12761560675205131
+    m_Localized: 'Copiado para siempre: esta carta era {viewer}.'
     m_Metadata:
       m_Items: []
   references:

@@ -799,7 +799,22 @@ namespace DeckParty.EditorTools
             var rulesText = EditorUI.Text(rulesContent, "Text", string.Empty, 25, UIPalette.Text, TextAlignmentOptions.TopLeft);
 
             var guestsPanel = EditorUI.Rect(content.transform, "Guests").Stretch(20, 18, 20, 18);
-            EditorUI.Scroll(guestsPanel, "Scroll", out var guestList, 10, EditorUI.Pad(6)).GetComponent<RectTransform>().Stretch();
+            // The shop's filter above the list (2026-12-06): same control, the shop's Site Colours (UI Skin > How to Play viewer
+            // filter changes the panel, sizes and gap at runtime).
+            var filterLook = new ViewerFilterLook();
+            var filterBand = EditorUI.Rect(guestsPanel, "Filter");
+            filterBand.anchorMin = new Vector2(0, 1);
+            filterBand.anchorMax = new Vector2(1, 1);
+            filterBand.pivot = new Vector2(0.5f, 1);
+            filterBand.anchoredPosition = Vector2.zero;
+            filterBand.sizeDelta = new Vector2(0, ViewerFilterLook.BandHeight);
+            filterBand.gameObject.AddComponent<SiteAreaTag>().Area = SiteArea.Shop;
+            var guestFilter = filterBand.gameObject.AddComponent<ShopFilterView>();
+            guestFilter.height = filterLook.height;
+            guestFilter.buttonWidth = filterLook.buttonWidth;
+            guestFilter.optionSize = filterLook.optionSize;
+            EditorUI.Scroll(guestsPanel, "Scroll", out var guestList, 10, EditorUI.Pad(6)).GetComponent<RectTransform>()
+                .Stretch(0, ViewerFilterLook.BandHeight + filterLook.gap, 0, 0);
             guestsPanel.gameObject.SetActive(false);
 
             // Communities: how they score, each one's rule and the viewers in it (HowToPlayScreen fills it from the live data).
@@ -824,6 +839,7 @@ namespace DeckParty.EditorTools
             view.rulesText = rulesText;
             view.guestList = guestList;
             view.guestRowPrefab = prefabs.GuestRow;
+            view.filter = guestFilter;
             view.communitiesTab = communitiesTab;
             view.communitiesTabImage = communitiesTab.GetComponent<Image>();
             view.communitiesPanel = communitiesPanel.gameObject;

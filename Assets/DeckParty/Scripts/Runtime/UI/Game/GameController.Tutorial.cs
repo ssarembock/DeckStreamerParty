@@ -38,6 +38,11 @@ namespace DeckParty.UI
             EndedBadly,
             Ban,
             Shop,
+            /// <summary>
+            /// 2026-12-06: the Hype Men in the shop, ringed: they bring viewers who score straight away, their points are
+            /// spare seats (insurance against Server Down), and some bring more than one.
+            /// </summary>
+            HypeMen,
             /// <summary>The Student's active: the next viewer bought is free.</summary>
             StudentDiscount,
             Buy,
@@ -47,13 +52,13 @@ namespace DeckParty.UI
             Done,
         }
 
-        /// <summary>The steps counted in "3 / 16" (the branch for a stream that went wrong isn't counted).</summary>
+        /// <summary>The steps counted in "3 / 17" (the branch for a stream that went wrong isn't counted).</summary>
         static readonly TutorialStep[] s_CountedSteps =
         {
             TutorialStep.Welcome, TutorialStep.AddViewer, TutorialStep.YourChat, TutorialStep.Risk, TutorialStep.SubCap,
             TutorialStep.AddMore, TutorialStep.Communities, TutorialStep.CoreFanbase, TutorialStep.FillChat, TutorialStep.EndStream,
-            TutorialStep.Shop, TutorialStep.StudentDiscount, TutorialStep.Buy, TutorialStep.Influence, TutorialStep.Trophies,
-            TutorialStep.GoLive,
+            TutorialStep.Shop, TutorialStep.HypeMen, TutorialStep.StudentDiscount, TutorialStep.Buy, TutorialStep.Influence,
+            TutorialStep.Trophies, TutorialStep.GoLive,
         };
 
         /// <summary>AddMore moves on after this many arrivals even if Core Fanbase has no point yet (a different queue).</summary>
@@ -89,17 +94,28 @@ namespace DeckParty.UI
         void NotePuzzleLaunch(SinglePlayerLaunch launch, PlayerState state)
         {
             m_TutorialRun = launch != null && launch.Tutorial;
+            m_TutorialFromHowToPlay = m_TutorialRun && launch.FromHowToPlay;
             m_PuzzleLevel = launch != null ? launch.PuzzleLevel : null;
             // A season continued from a Puzzles level's save goes back to the map too (its launch names the level and its slot).
             m_PuzzleRun = m_TutorialRun || !string.IsNullOrEmpty(m_PuzzleLevel) || (launch != null && SaveSlots.IsPuzzle(launch.SaveSlot));
+            // The map's marker shows who last played each level (2026-12-06); the tutorial is always The Student's.
+            if (!m_TutorialRun && !string.IsNullOrEmpty(m_PuzzleLevel) && m_PuzzleLevel != PuzzleLibrary.FreePlayId && state != null)
+                PuzzleProgress.NoteStreamer(m_PuzzleLevel, state.StreamerOf(0));
         }
 
-        /// <summary>Back to the menus: the puzzle map after a puzzle season, else the main menu.</summary>
+        /// <summary>The tutorial was started from How to Play (2026-12-06): its exits lead back there, not to the Puzzles map.</summary>
+        bool m_TutorialFromHowToPlay;
+
+        /// <summary>Back to the menus: How to Play after the tutorial started there, the puzzle map after a puzzle season, else the main menu.</summary>
         void GoHome()
         {
-            if (IsPuzzleRun) SceneFlow.GoToPuzzleMap();
+            if (IsPuzzleRun && m_TutorialFromHowToPlay) SceneFlow.GoToHowToPlay();
+            else if (IsPuzzleRun) SceneFlow.GoToPuzzleMap();
             else SceneFlow.GoToMainMenu();
         }
+
+        /// <summary>The caption of the button that leaves a puzzle season: Back to How to Play or Back to the Map.</summary>
+        string BackHomeCaption => m_TutorialFromHowToPlay ? Loc.Get("tutorial.back_to_howto") : Loc.Get("tutorial.back_to_map");
 
         // ================================================================== starting
 
@@ -208,6 +224,7 @@ namespace DeckParty.UI
                     break;
 
                 case TutorialStep.Shop:
+                case TutorialStep.HypeMen:
                 case TutorialStep.StudentDiscount:
                 case TutorialStep.Buy:
                 case TutorialStep.Influence:
@@ -244,7 +261,9 @@ namespace DeckParty.UI
                 case TutorialStep.EndedBadly:
                     EnterTutorial(s != null && s.Phase == GamePhase.RaidBlame ? TutorialStep.Ban : TutorialStep.Shop);
                     break;
-                case TutorialStep.Shop: EnterTutorial(AfterShop(s)); break;
+                // The Hype Men in the shop next (the tutorial set has two; skipped if none are on sale).
+                case TutorialStep.Shop: EnterTutorial(HypeMenOnSale(s).Count > 0 ? TutorialStep.HypeMen : AfterShop(s)); break;
+                case TutorialStep.HypeMen: EnterTutorial(AfterShop(s)); break;
                 // Buy shows Next only when nothing is affordable.
                 case TutorialStep.Buy: EnterTutorial(TutorialStep.Influence); break;
                 case TutorialStep.Influence: EnterTutorial(TutorialStep.Trophies); break;
@@ -269,11 +288,11 @@ namespace DeckParty.UI
                 case TutorialStep.FillChat:
                     EnterTutorial(TutorialStep.EndStream);
                     break;
-                // Done: Back to the Map (the held pop-up is dropped with the scene).
+                // Done: Back to the Map, or to How to Play (the held pop-up is dropped with the scene).
                 case TutorialStep.Done:
                     m_TutorialHeldNight = 0;
                     EnterTutorial(TutorialStep.Off);
-                    SceneFlow.GoToPuzzleMap();
+                    GoHome();
                     break;
             }
         }
@@ -283,6 +302,16 @@ namespace DeckParty.UI
         {
             if (StudentDiscountReady(s)) return TutorialStep.StudentDiscount;
             return AnyAffordable(s) ? TutorialStep.Buy : TutorialStep.Influence;
+        }
+
+        /// <summary>The Hype Men on sale in the shop (shop order, still in stock), for the Hype Men step.</summary>
+        List<GuestType> HypeMenOnSale(PlayerState s)
+        {
+            var list = new List<GuestType>();
+            if (s == null) return list;
+            foreach (var type in s.Shop)
+                if (GuestCatalog.InCommunity(type, Community.HypeMen) && PartyEngine.ShopLeft(s, type) > 0 && !list.Contains(type)) list.Add(type);
+            return list;
         }
 
         bool StudentDiscountReady(PlayerState s) =>
@@ -297,7 +326,7 @@ namespace DeckParty.UI
                 PuzzleProgress.SkipTutorial();
                 m_TutorialHeldNight = 0;
                 EnterTutorial(TutorialStep.Off);
-                SceneFlow.GoToPuzzleMap();
+                GoHome();
             }, Loc.Get("tutorial.skip_confirm"), Loc.Get("tutorial.skip_cancel"));
         }
 
@@ -416,7 +445,7 @@ namespace DeckParty.UI
                 case TutorialStep.EndedBadly:
                     step.Title = Loc.Get(s.LastOutcome == PartyOutcome.FireMarshal ? "tutorial.server_down.title" : "tutorial.deplatformed.title");
                     step.Body = Loc.Get(s.LastOutcome == PartyOutcome.FireMarshal ? "tutorial.server_down.body" : "tutorial.deplatformed.body",
-                        ("cap", capacity), ("risk", PartyEngine.RiskLimit(s)));
+                        ("cap", capacity), ("risk", PartyEngine.RiskLimit(s)), ("first", Communities.MembersForFirstPoint));
                     step.Next = next;
                     // The Temporary Ban picker may be open in the middle: out of its way.
                     step.Corner = true;
@@ -431,6 +460,28 @@ namespace DeckParty.UI
                     step.Dim = true;
                     step.Next = next;
                     break;
+                case TutorialStep.HypeMen:
+                {
+                    // The shop, with a ring and the Hype Men icon on every Hype Man for sale.
+                    step.Target = ShopTarget();
+                    step.Dim = true;
+                    step.Next = next;
+                    var marks = new List<RectTransform>();
+                    foreach (var type in HypeMenOnSale(s))
+                    {
+                        var item = planning != null ? planning.FindItem(type) : null;
+                        if (item != null) marks.Add(item.transform as RectTransform);
+                    }
+                    step.Marks = marks.ToArray();
+                    step.MarkColour = GameIcons.CommunityColor(Community.HypeMen);
+                    step.MarkIcon = GameIcons.Sprite(Community.HypeMen);
+                    // {two}: the Online Journalist, who brings two at once (the tutorial set's warning example).
+                    step.Body = Loc.Get("tutorial.hype_men.body", ("first", Communities.MembersForFirstPoint),
+                        ("seats", Communities.HypeSeats(Communities.MaxPoints(Community.HypeMen))), ("cap", capacity),
+                        ("two", $"<b>{GuestVisuals.DisplayName(GuestType.OnlineJournalist)}</b>"));
+                    step.Hint = Loc.Get("tutorial.hype_men.hint");
+                    break;
+                }
                 case TutorialStep.StudentDiscount:
                     step.Target = planning != null ? planning.PowerButtonRect : null;
                     step.Dim = true;
@@ -473,7 +524,7 @@ namespace DeckParty.UI
                     step.Dim = true;
                     step.HideSkip = true;
                     step.Next = Loc.Get("tutorial.keep_playing");
-                    step.Extra = Loc.Get("tutorial.back_to_map");
+                    step.Extra = BackHomeCaption;
                     AudioService.Play(Sfx.Victory);
                     break;
             }
@@ -506,6 +557,7 @@ namespace DeckParty.UI
                 case TutorialStep.EndedBadly: return "deplatformed";
                 case TutorialStep.Ban: return "ban";
                 case TutorialStep.Shop: return "shop";
+                case TutorialStep.HypeMen: return "hype_men";
                 case TutorialStep.StudentDiscount: return "student_discount";
                 case TutorialStep.Buy: return "buy";
                 case TutorialStep.Influence: return "influence";

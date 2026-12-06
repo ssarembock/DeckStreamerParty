@@ -1385,6 +1385,34 @@ MonoBehaviour:
     framingZoom: 1
     framingOffset: {x: 0, y: 0}
     displayNameOverride: 
+  - name: Parody Account
+    key: ParodyAccount
+    type: 98
+    portrait: {fileID: 0}
+    avatar: {fileID: 0}
+    avatarZoom: 1.8
+    avatarOffset: {x: 0, y: -0.32}
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    communities: 16777216
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    framingZoom: 1
+    framingOffset: {x: 0, y: 0}
+    displayNameOverride: 
+  - name: Clip Reuploader
+    key: ClipReuploader
+    type: 99
+    portrait: {fileID: 0}
+    avatar: {fileID: 0}
+    avatarZoom: 1.8
+    avatarOffset: {x: 0, y: -0.32}
+    tint: {r: 1, g: 1, b: 1, a: 0}
+    communities: 16777216
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    framingZoom: 1
+    framingOffset: {x: 0, y: 0}
+    displayNameOverride: 
   streamers:
   - name: Fate
     type: 1
@@ -1780,6 +1808,9 @@ MonoBehaviour:
     icon: {fileID: -2151912229828221906, guid: a5896d5a3c96ee24fa609bf21ba88a80, type: 3}
   - name: Lurkers
     community: 23
+    icon: {fileID: 0}
+  - name: CopyPasta
+    community: 24
     icon: {fileID: 0}
   platforms:
   - name: Cough

@@ -92,6 +92,9 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Tutorial, Saves and New Streamers Guide", priority = 70)]
         public static void OpenTutorialSavesGuide() => OpenDoc("TutorialSavesAndStreamers_Guide.md");
 
+        [MenuItem("Deck Party/Open Copy Pasta, Hype Men and Tutorial Guide", priority = 71)]
+        public static void OpenCopyPastaGuide() => OpenDoc("CopyPastaAndHypeMen_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

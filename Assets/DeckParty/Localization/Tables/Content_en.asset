@@ -55,8 +55,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 433274887
     m_Localized: Crypto hype, checkout codes and PR spin. {icon:HypeMen} Hype Men
-      keep the chat packed, a Degen Dog chases every community, and two very different
-      {icon:plays} wait at the top.
+      keep the chat packed, {icon:CopyPasta} Copy Pasta copies whoever's hot, a Degen
+      Dog chases every community, and two very different {icon:plays} wait at the
+      top.
     m_Metadata:
       m_Items: []
   - m_Id: 433274888
@@ -84,7 +85,8 @@ MonoBehaviour:
   - m_Id: 433274893
     m_Localized: '{icon:Mods} Mods kick, {icon:Gatekeepers} Gatekeepers clear the
       room and the Isolationists profit from every empty seat. {icon:HypeMen} Hype
-      Men refill the chat for two rare {icon:plays}.'
+      Men refill the chat, and {icon:CopyPasta} Copy Pasta can become either of the
+      two rare {icon:plays} for a stream.'
     m_Metadata:
       m_Items: []
   - m_Id: 433274894
@@ -282,8 +284,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904196
-    m_Localized: 'A small set for your first streams: a few cheap viewers, one that
-      cancels Risk, one that carries it, and a Trophy viewer to aim for.'
+    m_Localized: 'A small set for your first streams: a few cheap viewers, two that
+      cancel Risk, one that carries it, two {icon:HypeMen} Hype Men who bring friends,
+      and a Trophy viewer to aim for.'
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197

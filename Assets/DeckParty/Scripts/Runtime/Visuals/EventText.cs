@@ -244,6 +244,10 @@ namespace DeckParty
                     return GuestVisuals.Colored(Loc.Get("log.ban_clip", "viewer", GuestVisuals.NameTag(e.Guest), "cash", GuestVisuals.CashText(e.A)), UIPalette.Green);
                 case GameEventType.AccountBurned:
                     return GuestVisuals.Colored(Loc.Get("log.account_burned", "viewer", GuestVisuals.NameTag(e.Guest), "influence", GuestVisuals.InfluenceText(e.A)), UIPalette.Orange);
+                // --- 2026-12-06 ---
+                case GameEventType.CopyPasted:
+                    return GameIcons.Tag(Community.CopyPasta) + " " + Loc.Get(e.B != 0 ? "log.copy_pasted_good" : "log.copy_pasted",
+                        "viewer", GuestVisuals.NameTag(e.Guest), "other", GuestVisuals.NameTag((GuestType)e.A));
                 // --- Game modes (2026-11-16) ---
                 case GameEventType.StreamBought:
                     return GuestVisuals.Colored(Loc.Get("log.stream_bought", "cost", GameIcons.Amount(ResourceIcon.Plays, e.A), "total", e.B), UIPalette.Teal);
