@@ -648,6 +648,11 @@ MonoBehaviour:
     m_Localized: "Nadie puj\xF3: la subasta secreta termina sin ganador."
     m_Metadata:
       m_Items: []
+  - m_Id: 13108558641184768
+    m_Localized: "\xA1{0} us\xF3 Desordenar el cuarto! Los espectadores quitados
+      de todos vuelven en su pr\xF3ximo stream."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

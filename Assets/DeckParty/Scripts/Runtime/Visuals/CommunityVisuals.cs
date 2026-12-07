@@ -26,7 +26,7 @@ namespace DeckParty
                 case Community.Staff: per = Communities.StaffInfluencePerPoint; break;
                 case Community.Trolls: per = Communities.TrollArmyCashPerRisk; break;
                 case Community.Content: per = Communities.ContentPercentPerPoint; break;
-                case Community.HypeMen: per = Communities.HypeMenSeatsPerPoint; break;
+                case Community.HypeMen: per = Communities.HypeMenScoringsPerPoint; break;
                 case Community.Lurkers: per = Communities.LurkersCashPerSpace; break;
                 case Community.Millennial: per = Communities.InheritanceCashPerPoint; break;
                 // Retired.
@@ -99,9 +99,9 @@ namespace DeckParty
                 // Lurkers: the Cash this stream's empty spaces would bring right now.
                 else if (community == Community.Lurkers)
                     value = PartyEngine.LurkersCash(state);
-                // Hype Men: spare seats still free.
+                // Hype Men (2026-12-07): how many times a viewer they bring in scores on arrival right now.
                 else if (community == Community.HypeMen)
-                    value = PartyEngine.FreeHypeSeats(state);
+                    value = Communities.HypeArrivalScorings(points);
                 // Copy Pasta: the next Copy Paste is for good ({value} unused).
                 // Staff also pays Cash ({cash}; 2026-11-18).
                 now = Loc.Get($"community.{community}.now", ("value", value), ("cash", community == Community.Staff ? Communities.StaffCash(points) : 0));
@@ -158,8 +158,8 @@ namespace DeckParty
                     int sent = Communities.GatekeeperSendBack(points);
                     return sent == int.MaxValue ? Loc.Get("beats.gatekeepers_all") : "x" + sent;
                 }
-                // Spare seats (per point while nobody's here).
-                case Community.HypeMen: return "+" + Loc.Get("beats.seats", "count", Communities.HypeSeats(Mathf.Max(1, points)));
+                // Hype Men (2026-12-07): times a brought-in viewer scores on arrival (x2 at the first point, up to x4).
+                case Community.HypeMen: return "x" + Communities.HypeArrivalScorings(Mathf.Max(1, points));
                 // Copy Pasta (2026-12-06): a copy lasts this stream, or is for good at the point.
                 case Community.CopyPasta: return Loc.Get(Communities.CopiesForGood(points) ? "beats.copy_good" : "beats.copy_stream");
                 case Community.FullStream: return $"-{effect}";

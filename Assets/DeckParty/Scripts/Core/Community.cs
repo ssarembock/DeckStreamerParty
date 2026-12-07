@@ -92,8 +92,9 @@ namespace DeckParty.Core
     /// <item>Gen-Z: after a scored stream, each Gen-Z viewer in chat permanently gains +1 Cash or +1 Influence (random) per point.</item>
     /// <item>Gatekeepers: a Gatekeeper's action sends random other viewers back to the queue: 3 at 0 points, 6 at 1 point,
     /// everyone else at 2 points.</item>
-    /// <item>Hype Men: each point (max 2) is a spare seat past the Sub Cap that only viewers brought in by a Hype Man can
-    /// take, so they don't crash the server.</item>
+    /// <item>Hype Men (2026-12-07): a viewer a Hype Man brings in scores right away, once plus once more per point (max 3,
+    /// so up to four times), banked, and again with the stream. (From 2026-11-16 the points were spare seats past the Sub
+    /// Cap instead.)</item>
     /// <item>Mods: each point gives one more use of a Mod's removal action this stream (the old Gatekeepers rule).</item>
     /// <item>Troll Army (Trolls): +2 Cash per point of Risk in the stream when it's scored, cancelled Risk included.</item>
     /// <item>Voyeurs: each point (max 1) gives one more use of a Voyeur's peek action this stream.</item>
@@ -148,9 +149,12 @@ namespace DeckParty.Core
         public const int InheritanceCashPerPoint = 1;
         public const int MillennialMaxPoints = 2;
         public const int GenZMaxPoints = 2;
-        /// <summary>Hype Men (2026-11-16): spare seats past the Sub Cap per point, for viewers a Hype Man brings in.</summary>
-        public const int HypeMenSeatsPerPoint = 1;
-        public const int HypeMenMaxPoints = 2;
+        /// <summary>
+        /// Hype Men (2026-12-07): extra scorings, per point, of every viewer a Hype Man brings in (on top of the one they always
+        /// get on arrival). The spare seats past the Sub Cap the points gave from 2026-11-16 are gone.
+        /// </summary>
+        public const int HypeMenScoringsPerPoint = 1;
+        public const int HypeMenMaxPoints = 3;
         /// <summary>Gatekeepers (2026-11-16): random viewers a Gatekeeper's action sends back at 0 and 1 points; at 2 points, everyone else.</summary>
         static readonly int[] s_GatekeeperSendBack = { 3, 6 };
         public const int GatekeepersMaxPoints = 2;
@@ -329,8 +333,14 @@ namespace DeckParty.Core
         /// <summary>Extra uses of a member's action this stream (Mods, Marketers, Voyeurs).</summary>
         public static int ExtraUses(Community community, int points) => Capped(community, points);
 
-        /// <summary>Hype Men: spare seats past the Sub Cap for viewers a Hype Man brings in (1 per point, at most 2).</summary>
-        public static int HypeSeats(int points) => Clamp(points, HypeMenMaxPoints) * HypeMenSeatsPerPoint;
+        /// <summary>
+        /// Hype Men (2026-12-07): extra times a viewer a Hype Man brings in scores on arrival, on top of the first (1 per point,
+        /// at most 3).
+        /// </summary>
+        public static int HypeExtraScorings(int points) => Clamp(points, HypeMenMaxPoints) * HypeMenScoringsPerPoint;
+
+        /// <summary>Hype Men: every time a viewer a Hype Man brings in scores on arrival at this score (1 + 1 per point: 1 to 4).</summary>
+        public static int HypeArrivalScorings(int points) => 1 + HypeExtraScorings(points);
 
         /// <summary>
         /// Gatekeepers: how many random other viewers a Gatekeeper's action sends back: 3 at 0 points, 6 at 1 point, and
@@ -399,7 +409,7 @@ namespace DeckParty.Core
 
         /// <summary>
         /// The headline number for a score: the chance in percent, or for counting communities the amount (Influence off
-        /// upgrades, extra uses, spare seats, viewers sent back (0 = everyone), spaces of slack, Cash on/off a recruit,
+        /// upgrades, extra uses, extra scorings, viewers sent back (0 = everyone), spaces of slack, Cash on/off a recruit,
         /// inheritances, growth).
         /// </summary>
         public static int Effect(Community community, int points)
@@ -420,7 +430,7 @@ namespace DeckParty.Core
                     int sent = GatekeeperSendBack(points);
                     return sent == int.MaxValue ? 0 : sent;
                 }
-                case Community.HypeMen: return HypeSeats(points);
+                case Community.HypeMen: return HypeExtraScorings(points);
                 case Community.Lurkers: return LurkersPerSpace(points);
                 case Community.Trolls: return points > 0 ? TrollArmyCashPerRisk : 0;
                 case Community.CopyPasta: return CopiesForGood(points) ? 1 : 0;

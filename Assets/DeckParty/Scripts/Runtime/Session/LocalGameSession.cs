@@ -104,6 +104,9 @@ namespace DeckParty
                 return;
             }
 
+            // AsmonPyrite's Unclean The Room reaches the AI's season too.
+            if (HasRival && ReachesEveryone(State, command)) PartyEngine.ReceiveUncleanRoom(Rival, 0, m_RivalEvents);
+
             // Versus the AI: once your stream is over (scored, deplatformed or down), the AI plays the same stream.
             if (HasRival && wasStreaming && State.Phase != GamePhase.Party) PlayRivalTurn();
             SyncSharedShop();
@@ -121,6 +124,13 @@ namespace DeckParty
             StateChanged?.Invoke(State, m_Events);
             if (HasRival && m_RivalEvents.Count > 0) RivalChanged?.Invoke(Rival, m_RivalEvents);
         }
+
+        /// <summary>
+        /// A streamer active that reaches every season in the match (AsmonPyrite's Unclean The Room) was just used: the session
+        /// passes it on to the other season, as the multiplayer host does.
+        /// </summary>
+        static bool ReachesEveryone(PlayerState user, GameCommand command) =>
+            command.Type == CommandType.UseStreamerPower && StreamerCatalog.ReachesEveryone(user.StreamerOf(command.Member));
 
         /// <summary>Versus the AI and couch play: both seasons buy from one shop, so each learns what the other took.</summary>
         void SyncSharedShop()
@@ -177,6 +187,7 @@ namespace DeckParty
                     ? PartyEngine.UseRivalPower(Rival, 1, State, 0, m_RivalEvents, m_Events).Ok
                     : PartyEngine.Execute(Rival, move.Value, m_RivalEvents).Ok;
                 if (!ok) break;
+                if (ReachesEveryone(Rival, move.Value)) PartyEngine.ReceiveUncleanRoom(State, 1, m_Events);
             }
             if (!Rival.IsFinalNight) PartyEngine.Execute(Rival, GameCommand.StartNextNight(), m_RivalEvents);
         }

@@ -25,9 +25,10 @@ namespace DeckParty.Core
         /// back to the shop, 2026-11-18). v18: the hidden auction's Risk and Shield (streams to come and this
         /// stream's), and the one-per-shop cards bought in this shop (the Power User, 2026-11-26). v19: the Student's free
         /// buys and the React Content / Collab Symphony actives armed for this stream (2026-12-05). v20: the viewer each Copy
-        /// Pasta card copied for good (2026-12-06).
+        /// Pasta card copied for good (2026-12-06). v21: the cards taken out with Remove a Viewer and Unclean The Room waiting
+        /// for the next stream (AsmonPyrite, 2026-12-07).
         /// </summary>
-        const byte FormatVersion = 20;
+        const byte FormatVersion = 21;
         const byte OldestReadableVersion = 2;
         const int MaxListLength = 4096;
 
@@ -186,6 +187,21 @@ namespace DeckParty.Core
 
                 // v20: each Audience card's permanent copy (Copy Pasta, 2026-12-06), in Audience order
                 for (int i = 0; i < s.Rolodex.Count; i++) w.Write(s.Rolodex[i].Mimic);
+
+                // v21: cards taken out with Remove a Viewer, and Unclean The Room waiting (AsmonPyrite, 2026-12-07)
+                w.Write((ushort)Math.Min(MaxListLength, s.ShopRemoved.Count));
+                for (int i = 0; i < s.ShopRemoved.Count && i < MaxListLength; i++)
+                {
+                    var card = s.ShopRemoved[i];
+                    w.Write((byte)card.Type);
+                    w.Write(card.Mimic);
+                    w.Write(card.Owner);
+                    w.Write((short)Math.Max(short.MinValue, Math.Min(short.MaxValue, card.BonusCash)));
+                    w.Write((short)Math.Max(short.MinValue, Math.Min(short.MaxValue, card.BonusInfluence)));
+                    w.Write((short)Math.Min(short.MaxValue, Math.Max(0, card.ActionUses)));
+                    w.Write(card.Wolf);
+                }
+                w.Write(s.IncomingUnclean);
 
                 int eventCount = events != null ? events.Count : 0;
                 w.Write((ushort)eventCount);
@@ -429,6 +445,29 @@ namespace DeckParty.Core
                             throw new InvalidDataException($"Unknown copied viewer {mimic} in state data.");
                         s.Rolodex[i].Mimic = mimic;
                     }
+                }
+
+                // v20 and older: no removed card is known, so Unclean The Room has nothing to bring back.
+                if (version >= 21)
+                {
+                    int removed = ReadCount(r);
+                    for (int i = 0; i < removed; i++)
+                    {
+                        var card = new RemovedCard
+                        {
+                            Type = ReadType(r),
+                            Mimic = r.ReadByte(),
+                            Owner = r.ReadByte(),
+                            BonusCash = r.ReadInt16(),
+                            BonusInfluence = r.ReadInt16(),
+                            ActionUses = r.ReadInt16(),
+                            Wolf = r.ReadBoolean(),
+                        };
+                        if (card.Mimic != GuestInstance.NoDisguise && !GuestCatalog.IsValid((GuestType)card.Mimic))
+                            throw new InvalidDataException($"Unknown copied viewer {card.Mimic} in state data.");
+                        s.ShopRemoved.Add(card);
+                    }
+                    s.IncomingUnclean = r.ReadBoolean();
                 }
 
                 int eventCount = ReadCount(r);

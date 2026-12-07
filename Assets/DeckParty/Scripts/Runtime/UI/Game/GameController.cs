@@ -349,6 +349,9 @@ namespace DeckParty.UI
             planning.BuyClicked += type => Submit(GameCommand.Buy(type));
             planning.ExpandClicked += () => Submit(GameCommand.ExpandHouse());
             planning.RemoveClicked += OpenRemovePicker;
+            // The tutorial explains Remove a Viewer the first time it's hovered, focused or pressed (after the guided part).
+            planning.RemoveClicked += TutorialRemoveViewerTouched;
+            planning.RemoveHovered += TutorialRemoveViewerTouched;
             planning.RolodexClicked += ToggleRolodex;
             planning.NextNightClicked += NextNight;
             planning.PowerClicked += UseStreamerPower;
@@ -978,6 +981,12 @@ namespace DeckParty.UI
         void Submit(GameCommand command)
         {
             if (State == null || !CanAct || m_Scoring) return;
+            // The guided tutorial (2026-12-07): only the move its step asks for.
+            if (TutorialBlocks(command))
+            {
+                NudgeTutorial();
+                return;
+            }
             // Teams: say which member sends it (the host checks it against the sender anyway).
             command.Member = m_Member;
             m_Session.Submit(command);

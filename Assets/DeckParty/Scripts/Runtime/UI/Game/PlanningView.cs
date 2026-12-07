@@ -118,6 +118,8 @@ namespace DeckParty.UI
         public event Action ExpandClicked;
         /// <summary>Remove a Viewer was pressed (the game screen opens the viewer picker).</summary>
         public event Action RemoveClicked;
+        /// <summary>The pointer or the gamepad selector went over Remove a Viewer (the tutorial's one-time pop-up).</summary>
+        public event Action RemoveHovered;
         public event Action RolodexClicked;
         public event Action NextNightClicked;
         public event Action PowerClicked;
@@ -153,6 +155,7 @@ namespace DeckParty.UI
         int m_DefaultTopPadding = 30;
 
         public RectTransform ExpandButtonRect => (RectTransform)expandButton.transform;
+        public RectTransform RemoveButtonRect => removeButton != null ? (RectTransform)removeButton.transform : null;
         public RectTransform NextNightButtonRect => (RectTransform)nextNightButton.transform;
         /// <summary>The shop's own Audience button, or null (scenes built since 2026-11-15 use the menu bar's).</summary>
         public RectTransform RolodexButtonRect => rolodexButton != null ? (RectTransform)rolodexButton.transform : null;
@@ -185,7 +188,11 @@ namespace DeckParty.UI
         void Awake()
         {
             expandButton.onClick.AddListener(() => ExpandClicked?.Invoke());
-            if (removeButton != null) removeButton.onClick.AddListener(() => RemoveClicked?.Invoke());
+            if (removeButton != null)
+            {
+                removeButton.onClick.AddListener(() => RemoveClicked?.Invoke());
+                PointerEnterSignal.On(removeButton.gameObject).Entered += () => RemoveHovered?.Invoke();
+            }
             if (rolodexButton != null) rolodexButton.onClick.AddListener(() => RolodexClicked?.Invoke());
             nextNightButton.onClick.AddListener(() => NextNightClicked?.Invoke());
             // Gamepad: each shop button has its own pad button (Settings > Controller).

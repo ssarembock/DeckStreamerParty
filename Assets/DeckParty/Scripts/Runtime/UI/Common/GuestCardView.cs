@@ -80,6 +80,9 @@ namespace DeckParty.UI
         public GuestType ShownType { get; private set; }
         public bool IsEmpty => GuestId < 0;
         public RectTransform AnimRoot => animRoot != null ? animRoot : (RectTransform)transform;
+        /// <summary>The Cash / Influence this viewer earns, under it (the tutorial rings it), or null when it isn't shown.</summary>
+        public RectTransform StatsRect =>
+            statsLabel != null && statsLabel.gameObject.activeInHierarchy && !string.IsNullOrEmpty(statsLabel.text) ? statsLabel.rectTransform : null;
         public CharacterPortrait Portrait => characterPortrait;
         public CardFx Fx => m_Fx;
         public bool IsAvatar => avatarMode;

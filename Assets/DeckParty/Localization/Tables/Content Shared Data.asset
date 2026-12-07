@@ -319,6 +319,14 @@ MonoBehaviour:
     m_Key: venue.stage_streamhoven.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 13108559010283520
+    m_Key: venue.stage_asmonpyrite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559043837952
+    m_Key: venue.stage_asmonpyrite.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

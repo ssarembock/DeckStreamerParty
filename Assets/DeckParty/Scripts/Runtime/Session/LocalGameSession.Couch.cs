@@ -88,6 +88,8 @@ namespace DeckParty
                 CommandRejected?.Invoke(result.Error);
                 return;
             }
+            // AsmonPyrite's Unclean The Room reaches the other player's season too.
+            if (ReachesEveryone(s, command)) PartyEngine.ReceiveUncleanRoom(other, seat, m_RivalEvents);
 
             // A season that ended this turn (4 Trophies, or the last stream) hands over straight after its summary.
             if (s.IsGameOver) TurnPending = true;

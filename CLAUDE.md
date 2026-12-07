@@ -46,4 +46,8 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   Continue or streaks, Ban Speedrunner and Burner Account, Palmane without a price cap, invite resend, xQueue and Ludwig van
   Streamhoven, Puzzles level icons in the UI Skin), `CopyPastaAndHypeMen_Guide.md` (6 December: the Copy Pasta community
   and its two cards, Hype Men guests score on arrival, the tutorial's Hype Men step and set swap, the tutorial returning to
-  How to Play, the Puzzles map marker per level, the How to Play viewer filter).
+  How to Play, the Puzzles map marker per level, the How to Play viewer filter), `TutorialHypeMenAsmonPyrite_Guide.md`
+  (7 December: Hype Men points give extra arrival scorings instead of spare seats, the tutorial spread over three streams
+  with forced moves, communities and the Hype Men in the second shop, the Sub Cap in the third stream, one-time pop-ups
+  for Core Fanbase / first Trophy / Remove a Viewer / Deplatform / Server Down, struck-out prices under Student
+  Discount, the new streamer AsmonPyrite and Unclean The Room).

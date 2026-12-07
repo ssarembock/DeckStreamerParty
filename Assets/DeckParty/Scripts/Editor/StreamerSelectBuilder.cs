@@ -97,11 +97,12 @@ namespace DeckParty.EditorTools
             rosterPanel.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, 118), new Vector2(1300, 300), new Vector2(0.5f, 0));
             var grid = EditorUI.Rect(rosterPanel.transform, "Grid").Stretch(20, 16, 20, 16);
             var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            layout.cellSize = new Vector2(128, 128);
+            // 16 streamers + No Streamer + Random in two rows of 10 (2026-12-07: AsmonPyrite). 10 x 116 + 9 x 10 fits the 1260 inside.
+            layout.cellSize = new Vector2(116, 128);
             layout.spacing = new Vector2(10, 12);
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = 9; // 15 streamers + No Streamer + Random in two rows (2026-12-05)
+            layout.constraintCount = 10;
 
             var tile = BuildTile(screen);
 

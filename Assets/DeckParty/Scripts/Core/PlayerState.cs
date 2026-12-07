@@ -92,7 +92,7 @@ namespace DeckParty.Core
         public int Counter;                // Nyan chain / Bongo beat / Pop Cat action count.
         public int Gained;                 // Dancing Baby combo Cash so far.
         public bool ShieldUsed;            // Bad Luck Brian's once-per-party shield.
-        public bool HypeSeat;              // Hype Men: sits in a spare seat past the Sub Cap (a Hype Man brought them in).
+        public bool HypeSeat;              // Hype Men's old spare seat past the Sub Cap (2026-11-16 to 2026-12-07). Never set now; kept in the save format.
 
         /// <summary>
         /// The character this guest acts as right now: a disguise for this stream (Rickroll, a Copy Pasta's temporary copy),
@@ -145,6 +145,34 @@ namespace DeckParty.Core
     }
 
     /// <summary>
+    /// A viewer card taken out of the Audience with the shop's Remove a Viewer (2026-12-07, state format v21): what AsmonPyrite's
+    /// Unclean The Room brings back for one stream, as it was when it left (its permanent bonuses, copy and growth).
+    /// </summary>
+    public sealed class RemovedCard
+    {
+        public GuestType Type;
+        /// <summary>The viewer a Copy Pasta card had copied for good (<see cref="GuestInstance.NoDisguise"/> = none).</summary>
+        public byte Mimic = GuestInstance.NoDisguise;
+        /// <summary>Teams: whose Audience it was removed from.</summary>
+        public byte Owner;
+        public int BonusCash;
+        public int BonusInfluence;
+        public int ActionUses;
+        public bool Wolf;
+
+        public static RemovedCard Of(GuestInstance g) => new RemovedCard
+        {
+            Type = g.Type,
+            Mimic = g.Mimic,
+            Owner = g.Owner,
+            BonusCash = g.BonusCash,
+            BonusInfluence = g.BonusInfluence,
+            ActionUses = g.ActionUses,
+            Wolf = g.Wolf,
+        };
+    }
+
+    /// <summary>
     /// Complete state of one player's season. Everything needed to resume (including RNG) is here;
     /// the PartyEngine is the only thing that mutates it.
     /// </summary>
@@ -169,6 +197,19 @@ namespace DeckParty.Core
         public int Expansions;
         /// <summary>Viewers removed for good with Remove a Viewer (each one makes the next cost 1 Influence more).</summary>
         public int Removals;
+
+        /// <summary>
+        /// Every card taken out with the shop's Remove a Viewer, in the order removed (2026-12-07; state format v21; cards
+        /// removed before then aren't known). AsmonPyrite's Unclean The Room brings them back for one stream. Other ways out
+        /// (a retired Boomer, This Is Fine Dog, Burn It) aren't listed.
+        /// </summary>
+        public readonly List<RemovedCard> ShopRemoved = new List<RemovedCard>();
+
+        /// <summary>
+        /// Unclean The Room (AsmonPyrite) reached this season: the cards in <see cref="ShopRemoved"/> join the Audience as the
+        /// next stream starts, and leave again when it ends.
+        /// </summary>
+        public bool IncomingUnclean;
 
         // Collection
         public readonly List<GuestInstance> Rolodex = new List<GuestInstance>();

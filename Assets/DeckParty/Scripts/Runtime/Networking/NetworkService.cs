@@ -127,8 +127,11 @@ namespace DeckParty.Networking
         /// deckparty-36: the Copy Pasta community (Parody Account, Clip Reuploader, AbilityKind.CopyPaste, GuestInstance.Mimic /
         /// Disguise copies, event CopyPasted 103), every Hype Man's brought-in viewers score once on arrival; state format v20
         /// (2026-12-06).
+        /// deckparty-37: Hype Men score their brought-in viewers once more per point (max 3; no spare seats), streamer
+        /// AsmonPyrite (Unclean The Room: PlayerState.ShopRemoved / IncomingUnclean, events 104-105), the tutorial's second
+        /// stream order; state format v21 (2026-12-07).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-36";
+        public const string ProtocolVersion = "deckparty-37";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

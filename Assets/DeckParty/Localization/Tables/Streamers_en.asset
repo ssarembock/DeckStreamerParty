@@ -657,6 +657,28 @@ MonoBehaviour:
     m_Localized: Free
     m_Metadata:
       m_Items: []
+  - m_Id: 13108559484239872
+    m_Localized: AsmonPyrite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405696
+    m_Localized: Lord of the Messy Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405697
+    m_Localized: Unclean The Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405698
+    m_Localized: Everyone's viewers removed with Remove a Viewer, yours included,
+      come back to their Audience for their next stream, then leave again when it
+      ends.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405699
+    m_Localized: I'm not cleaning it. It's a lifestyle.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

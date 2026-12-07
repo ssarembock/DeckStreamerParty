@@ -3579,9 +3579,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935600
-    m_Localized: 'Your chat holds {cap} viewers, and once it''s full you can''t add
-      anyone else. But {icon:HypeMen} Hype Men bring friends with them, even into
-      a full chat: go past {cap} and the server goes down, and nothing scores.'
+    m_Localized: 'Your chat holds {cap} viewers: that''s your Sub Cap. Once it''s
+      full you can''t add anyone yourself, but Hype Men still bring their friends
+      in. If the chat goes past the Sub Cap, the server crashes and the stream scores
+      nothing. Leave room, or end the stream in time.'
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935601
@@ -3628,10 +3629,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935611
-    m_Localized: '{icon:HypeMen} Hype Men brought friends in past {cap} viewers and
-      the server crashed, so this stream scored nothing. Your viewers stay in your
-      Audience. Next time, end the stream sooner, or have {first} different Hype
-      Men in chat: their spare seats catch the extra viewers.'
+    m_Localized: The chat went past {cap} viewers and the server crashed, so this
+      stream scored nothing. Your viewers stay in your Audience. Next time, end the
+      stream before a viewer who brings friends pushes it over.
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935612
@@ -3711,8 +3711,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935629
     m_Localized: 'That''s the basics: build your Audience, push your luck, and stop
-      before it goes wrong. Keep playing this set, or head back to the map for your
-      first real level.'
+      before it goes wrong. The rest of this stream is yours, and so is the shop.
+      Keep playing this set, or head back to the map for your first real level.'
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935630
@@ -3841,11 +3841,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315285
-    m_Localized: 'Every viewer belongs to communities: the icons on their card. Each
-      community gives a bonus that grows with the number of different viewers from
-      it in chat (copies of the same viewer only count once). Hover one to see its
-      bonus. Watch for the {icon:HypeMen} Hype Men in the shop: they bring friends
-      into chat.'
+    m_Localized: 'Every viewer belongs to one or more communities: the icons on their
+      card. The more different viewers from the same community are in your chat,
+      the bigger that community''s bonus (copies of the same viewer count once).
+      In a stream, the Communities panel beside the chat shows how each one is doing.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315286
@@ -3853,9 +3852,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315287
-    m_Localized: 'Loyal Fan and Fish are two different Core Fanbase viewers: that''s
-      the community''s first point. Now each Core Fanbase viewer in chat has a chance
-      to score twice, and every different one you add raises it.'
+    m_Localized: 'Two different {icon:CoreFanbase} Core Fanbase viewers are in your
+      chat: that''s the community''s first point. Now each Core Fanbase viewer has
+      a chance to score twice, and every different one you add raises it.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315288
@@ -3863,8 +3862,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315289
-    m_Localized: Keep adding viewers until your chat holds {cap}. Watch the communities
-      grow, and keep an eye on the Risk.
+    m_Localized: Keep adding viewers until all {cap} seats are taken, and keep an
+      eye on the Risk.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315290
@@ -3876,9 +3875,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315292
-    m_Localized: Your chat is full, so you can't add anyone else. Only a viewer who
-      brings friends (a {icon:HypeMen} Hype Man) could still push it over and crash
-      the server. End the Stream now to score everyone in chat.
+    m_Localized: Your chat is full, so you can't add anyone else. End the Stream
+      now to score everyone in chat.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315293
@@ -3906,12 +3904,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761562197737472
-    m_Localized: 'The ringed viewers are {icon:HypeMen} Hype Men. They bring friends
-      into chat, and each friend scores once right away, but they can bring them
-      past your Sub Cap and crash the server. Get {first} different Hype Men in chat:
-      their community points add spare seats past the Sub Cap (up to {seats}), your
-      insurance against Server Down. Careful: some bring more than one ({two} brings
-      two)!'
+    m_Localized: The ringed viewers are {icon:HypeMen} Hype Men, a community that
+      loves your stream so much they bring in extra viewers and score them immediately.
+      The more different Hype Men in chat, the more those viewers score.
     m_Metadata:
       m_Items: []
   - m_Id: 12761562197737473
@@ -3950,6 +3945,186 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761562260652035
     m_Localized: Copy for Good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562005016576
+    m_Localized: Your first purchase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125440
+    m_Localized: 'Let''s buy one. The {admin} costs {cost} and has an action: once
+      per stream, it can remove a viewer from chat. Hover the card to read it, then
+      buy it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125441
+    m_Localized: Click the {admin} to buy it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125442
+    m_Localized: Raise your Sub Cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125443
+    m_Localized: Your Sub Cap is how many viewers fit in your chat. {icon:influence}
+      Influence raises it by one seat, for every stream from now on. Raise it now
+      for {cost}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125444
+    m_Localized: Click Sub Cap +1.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125445
+    m_Localized: Back on air
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125446
+    m_Localized: Your new {admin} is first in line this time. Bring it into the chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125447
+    m_Localized: Viewers with actions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125448
+    m_Localized: 'The {admin} has an action: {action}. A viewer with an action pulses
+      in chat until it''s used, and you click the viewer to use it, once per stream.
+      Hold on to it for now.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125449
+    m_Localized: Who's next?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125450
+    m_Localized: Let's see who else turns up. Bring in two more viewers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125451
+    m_Localized: Add two more viewers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125452
+    m_Localized: Too risky!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125453
+    m_Localized: 'Two of them are {troll}: that''s {now} Risk {icon:risk}, and at
+      {risk} you''re Deplatformed. Use your {admin} to remove one {troll} from chat,
+      and its Risk leaves with it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125454
+    m_Localized: Click your {admin}, then a {troll}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125455
+    m_Localized: Fill it up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125456
+    m_Localized: 'Much safer. Now fill your chat: your bigger Sub Cap holds {cap}
+      viewers.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125457
+    m_Localized: Buy a Hype Man
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125458
+    m_Localized: The {manager} costs {cost} and brings a friend into chat. Buy one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125459
+    m_Localized: Click the {manager} to buy it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125460
+    m_Localized: Everything is free!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125461
+    m_Localized: 'Look at the prices: every card costs 0 now, until your next purchase.
+      Grab the {journalist}, a Hype Man who brings two friends at once.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125462
+    m_Localized: Click the {journalist} to buy it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125463
+    m_Localized: Deplatformed!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125464
+    m_Localized: 'The chat reached {risk} Risk {icon:risk}, so this stream doesn''t
+      score. Now pick one of the viewers who carried Risk for a Temporary Ban: they
+      sit out your next stream, then come back. The rest of your Audience is safe.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125465
+    m_Localized: Server Down!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125466
+    m_Localized: The chat went past your Sub Cap of {cap} and the server crashed,
+      so this stream doesn't score. It happens when a {icon:HypeMen} Hype Man brings
+      friends into a full chat. Your viewers stay in your Audience; next time, end
+      the stream before it overflows.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125467
+    m_Localized: Got It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125468
+    m_Localized: 'Follow the tutorial for now: everything unlocks at the end.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233922351104
+    m_Localized: What they earn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682752
+    m_Localized: 'The numbers under each viewer are what they''ll earn when the stream
+      is scored: {icon:cash} Cash and {icon:influence} Influence. A minus means that
+      viewer costs you some.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682753
+    m_Localized: You don't have to wait for a full chat, though. When a stream starts
+      looking too risky, bank what you've got and end it early.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682754
+    m_Localized: Hype Men, live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682755
+    m_Localized: Your {manager} is first in line. Bring it in and watch who it brings
+      along.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682756
+    m_Localized: Your first Trophy viewer!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682757
+    m_Localized: Congratulations! {trophy} is a Trophy viewer {icon:plays}. Get {trophies}
+      Trophy viewers into the same stream and end it without being Deplatformed or
+      crashing the server, and you win the set.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682758
+    m_Localized: Remove a Viewer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682759
+    m_Localized: 'Remove a Viewer takes one viewer card out of your Audience for
+      good, so it never turns up in your streams again: handy for weak or risky viewers.
+      It costs {cost} now and {step} {icon:influence} more each time after that,
+      and your Audience always keeps at least {min} viewers.'
     m_Metadata:
       m_Items: []
   references:

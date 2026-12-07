@@ -660,6 +660,28 @@ MonoBehaviour:
     m_Localized: Gratis
     m_Metadata:
       m_Items: []
+  - m_Id: 13108559484239872
+    m_Localized: AsmonPyrite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405696
+    m_Localized: "Se\xF1or del Cuarto Sucio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405697
+    m_Localized: Desordenar el cuarto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405698
+    m_Localized: "Los espectadores que cualquier jugador (t\xFA tambi\xE9n) quit\xF3
+      con \xABQuitar un espectador\xBB vuelven a su audiencia para su pr\xF3ximo
+      stream, y se van otra vez cuando termina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405699
+    m_Localized: No voy a limpiar. Es un estilo de vida.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

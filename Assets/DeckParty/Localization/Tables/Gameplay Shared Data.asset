@@ -2183,6 +2183,38 @@ MonoBehaviour:
     m_Key: card.copied_for_good
     m_Metadata:
       m_Items: []
+  - m_Id: 13108560545398784
+    m_Key: log.unclean_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953216
+    m_Key: log.unclean_received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953217
+    m_Key: log.room_uncleaned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953218
+    m_Key: game.unclean_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953219
+    m_Key: game.unclean_ready_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953220
+    m_Key: game.unclean_received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953221
+    m_Key: game.unclean_received_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953222
+    m_Key: game.room_uncleaned
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

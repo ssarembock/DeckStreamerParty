@@ -136,6 +136,9 @@ namespace DeckParty.Core
         AccountBurned = 102,   // Burner Account: burned for good and banked its cost. GuestId/Guest = the card, A = Influence banked
         // --- 2026-12-06 ---
         CopyPasted = 103,      // Copy Paste: a Copy Pasta card became another viewer. GuestId = the card, Guest = what it was (its kind before), A = the viewer it became, B = 1 for good / 0 this stream, C = the viewer copied (id)
+        // --- 2026-12-07: AsmonPyrite's Unclean The Room ---
+        UncleanReceived = 104, // Unclean The Room reached this season (a rival's, or your own): your removed cards come back for your next stream. A = the user's player index (-1 = this season's own), B = cards that will come back
+        RoomUncleaned = 105,   // This stream started with the removed cards back in the Audience (they leave when it ends). A = cards back
     }
 
     public struct GameEvent

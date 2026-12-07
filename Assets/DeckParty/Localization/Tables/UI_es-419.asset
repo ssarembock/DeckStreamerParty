@@ -3620,9 +3620,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935600
-    m_Localized: 'Tu chat tiene lugar para {cap} espectadores y, cuando se llena,
-      ya no puedes agregar a nadie. Pero los {icon:HypeMen} Animadores traen amigos,
-      incluso a un chat lleno: si pasas de {cap}, se cae el servidor y nada suma.'
+    m_Localized: "Tu chat tiene lugar para {cap} espectadores: ese es tu cupo del
+      chat. Cuando se llena ya no puedes sumar a nadie t\xFA, pero los Animadores
+      siguen trayendo amigos. Si el chat pasa el cupo, se cae el servidor y el stream
+      no suma nada. Deja lugar o termina el stream a tiempo."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935601
@@ -3670,11 +3671,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935611
-    m_Localized: "Los {icon:HypeMen} Animadores trajeron amigos por encima de {cap}
-      espectadores y se cay\xF3 el servidor, as\xED que este stream no sum\xF3 nada.
-      Tus espectadores siguen en tu audiencia. La pr\xF3xima vez, termina antes o
-      junta a {first} Animadores distintos en el chat: sus asientos extra reciben
-      a los que sobran."
+    m_Localized: "El chat pas\xF3 de {cap} espectadores y se cay\xF3 el servidor,
+      as\xED que este stream no sum\xF3 nada. Tus espectadores siguen en tu audiencia.
+      La pr\xF3xima vez, termina el stream antes de que alguien que trae amigos lo
+      desborde."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935612
@@ -3756,8 +3756,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935629
     m_Localized: "Eso es lo b\xE1sico: haz crecer tu audiencia, tienta a la suerte
-      y para antes de que salga mal. Sigue jugando este elenco o vuelve al mapa para
-      tu primer nivel de verdad."
+      y para antes de que salga mal. El resto de este stream es tuyo, y la tienda
+      tambi\xE9n. Sigue jugando este elenco o vuelve al mapa para tu primer nivel
+      de verdad."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935630
@@ -3885,11 +3886,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315285
-    m_Localized: "Cada espectador pertenece a comunidades: los \xEDconos de su carta.
-      Cada comunidad da un bono que crece con la cantidad de espectadores distintos
-      de ella en el chat (las copias del mismo espectador cuentan una sola vez).
-      Pasa el cursor sobre una para ver su bono. F\xEDjate en los {icon:HypeMen}
-      Animadores de la tienda: traen amigos al chat."
+    m_Localized: "Cada espectador pertenece a una o m\xE1s comunidades: los \xEDconos
+      de su carta. Cuantos m\xE1s espectadores distintos de una misma comunidad haya
+      en tu chat, mayor es su bono (las copias del mismo espectador cuentan una sola
+      vez). Durante un stream, el panel de Comunidades junto al chat muestra c\xF3mo
+      va cada una."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315286
@@ -3897,10 +3898,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315287
-    m_Localized: "Fan incondicional y Pececito son dos espectadores distintos del
-      N\xFAcleo de fans: ese es el primer punto de la comunidad. Ahora cada espectador
-      del N\xFAcleo de fans en el chat puede puntuar dos veces, y cada uno distinto
-      que agregues sube la probabilidad."
+    m_Localized: "Hay dos espectadores distintos del {icon:CoreFanbase} N\xFAcleo
+      de fans en tu chat: ese es el primer punto de la comunidad. Ahora cada espectador
+      del N\xFAcleo de fans puede puntuar dos veces, y cada uno distinto que agregues
+      sube la probabilidad."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315288
@@ -3908,8 +3909,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315289
-    m_Localized: "Sigue trayendo espectadores hasta tener {cap} en el chat. Mira
-      c\xF3mo crecen las comunidades y vigila el riesgo."
+    m_Localized: Sigue trayendo espectadores hasta ocupar los {cap} lugares, y vigila
+      el riesgo.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315290
@@ -3922,8 +3923,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690677298315292
     m_Localized: "Tu chat est\xE1 lleno, as\xED que no puedes agregar a nadie m\xE1s.
-      Solo un espectador que trae amigos (un {icon:HypeMen} Animador) podr\xEDa desbordarlo
-      y tirar el servidor. Termina el stream ahora para que todos los del chat sumen."
+      Termina el stream ahora para que todos los del chat sumen."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315293
@@ -3952,12 +3952,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761562197737472
-    m_Localized: "Los espectadores marcados son {icon:HypeMen} Animadores. Traen
-      amigos al chat y cada amigo punt\xFAa una vez al instante, pero pueden pasarte
-      del cupo y tirar el servidor. Junta a {first} Animadores distintos en el chat:
-      sus puntos de comunidad suman asientos extra por encima del cupo (hasta {seats}),
-      tu seguro contra la ca\xEDda del servidor. Cuidado: algunos traen a m\xE1s
-      de uno (\xA1{two} trae a dos)!"
+    m_Localized: "Los espectadores marcados son {icon:HypeMen} Animadores, una comunidad
+      que ama tanto tu stream que trae espectadores extra y los hace puntuar al instante.
+      Cuantos m\xE1s Animadores distintos haya en el chat, m\xE1s punt\xFAan esos
+      espectadores."
     m_Metadata:
       m_Items: []
   - m_Id: 12761562197737473
@@ -3998,6 +3996,190 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761562260652035
     m_Localized: Copiar para siempre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562005016576
+    m_Localized: Tu primera compra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125440
+    m_Localized: "Compremos uno. {admin} cuesta {cost} y tiene una acci\xF3n: una
+      vez por stream puede sacar a un espectador del chat. Pasa el cursor sobre la
+      carta para leerla y c\xF3mprala."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125441
+    m_Localized: Haz clic en {admin} para comprarlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125442
+    m_Localized: "Ampl\xEDa el cupo del chat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125443
+    m_Localized: "Tu cupo del chat es cu\xE1ntos espectadores caben en tu chat. La
+      {icon:influence} Influencia le suma un lugar, para todos los streams desde
+      ahora. Ampl\xEDalo ahora por {cost}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125444
+    m_Localized: "Haz clic en \xABCupo +1\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125445
+    m_Localized: De nuevo en vivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125446
+    m_Localized: "Esta vez tu nuevo {admin} es el primero en la fila. Tr\xE1elo al
+      chat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125447
+    m_Localized: "Espectadores con acci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125448
+    m_Localized: "{admin} tiene una acci\xF3n: {action}. Un espectador con acci\xF3n
+      parpadea en el chat hasta que la usas, y haces clic en \xE9l para usarla, una
+      vez por stream. Gu\xE1rdala por ahora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125449
+    m_Localized: "\xBFQui\xE9n sigue?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125450
+    m_Localized: "A ver qui\xE9n m\xE1s llega. Trae a dos espectadores m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125451
+    m_Localized: "Trae a dos espectadores m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125452
+    m_Localized: "\xA1Demasiado riesgo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125453
+    m_Localized: "Dos de ellos son {troll}: eso ya es {now} de riesgo {icon:risk},
+      y con {risk} te desplataforman. Usa a {admin} para sacar a uno del chat: su
+      riesgo se va con \xE9l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125454
+    m_Localized: Haz clic en {admin} y luego en {troll}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125455
+    m_Localized: "Ll\xE9nalo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125456
+    m_Localized: "Mucho m\xE1s seguro. Ahora llena el chat: tu cupo ampliado tiene
+      lugar para {cap} espectadores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125457
+    m_Localized: Compra un Animador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125458
+    m_Localized: "{manager} cuesta {cost} y trae a un amigo al chat. C\xF3mpralo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125459
+    m_Localized: Haz clic en {manager} para comprarlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125460
+    m_Localized: "\xA1Todo gratis!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125461
+    m_Localized: "Mira los precios: hasta tu pr\xF3xima compra, todas las cartas
+      cuestan 0. Ll\xE9vate a {journalist}, un Animador que trae dos amigos a la
+      vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125462
+    m_Localized: Haz clic en {journalist} para comprarlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125463
+    m_Localized: "\xA1Desplataformado!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125464
+    m_Localized: "El chat lleg\xF3 a {risk} de riesgo {icon:risk}, as\xED que este
+      stream no suma. Ahora elige a uno de los espectadores con riesgo para un baneo
+      temporal: no estar\xE1 en tu pr\xF3ximo stream y luego vuelve. El resto de
+      tu audiencia est\xE1 a salvo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125465
+    m_Localized: "\xA1Servidor ca\xEDdo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125466
+    m_Localized: "El chat pas\xF3 tu cupo de {cap} y se cay\xF3 el servidor, as\xED
+      que este stream no suma. Pasa cuando un {icon:HypeMen} Animador trae amigos
+      a un chat lleno. Tus espectadores siguen en tu audiencia; la pr\xF3xima vez,
+      termina el stream antes de que se desborde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125467
+    m_Localized: Entendido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125468
+    m_Localized: 'Por ahora sigue el tutorial: al final se desbloquea todo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233922351104
+    m_Localized: Lo que ganan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682752
+    m_Localized: "Los n\xFAmeros debajo de cada espectador son lo que ganar\xE1 cuando
+      se punt\xFAe el stream: {icon:cash} Plata e {icon:influence} Influencia. Un
+      n\xFAmero negativo significa que ese espectador te cuesta algo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682753
+    m_Localized: "Pero no tienes que esperar a que el chat se llene. Si el stream
+      empieza a verse demasiado arriesgado, asegura lo que tienes y term\xEDnalo
+      antes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682754
+    m_Localized: Animadores en vivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682755
+    m_Localized: "Tu {manager} es el primero en la fila. Tr\xE1elo y mira a qui\xE9n
+      trae con \xE9l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682756
+    m_Localized: "\xA1Tu primer espectador Trofeo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682757
+    m_Localized: "\xA1Felicitaciones! {trophy} es un espectador Trofeo {icon:plays}.
+      Re\xFAne {trophies} espectadores Trofeo en el mismo stream y term\xEDnalo sin
+      que te desplataformen ni se caiga el servidor, y ganas el elenco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682758
+    m_Localized: Quitar un espectador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682759
+    m_Localized: "\xABQuitar un espectador\xBB saca para siempre una carta de tu
+      Audiencia, as\xED que no vuelve a aparecer en tus streams: \xFAtil para espectadores
+      flojos o riesgosos. Ahora cuesta {cost}, y cada vez {step} {icon:influence}
+      m\xE1s; tu Audiencia siempre conserva al menos {min} espectadores."
     m_Metadata:
       m_Items: []
   references:

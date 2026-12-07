@@ -35,6 +35,13 @@ namespace DeckParty.Core
         XQueue = 15,
         /// <summary>The Maestro (parody of an event-hosting streamer): Collab Symphony, every community in chat counts one more viewer.</summary>
         Streamhoven = 16,
+
+        // --- 2026-12-07 ---
+        /// <summary>
+        /// The Messy Room (parody of a reaction streamer famous for his room): Unclean The Room, every player's viewers removed
+        /// with Remove a Viewer are back in their Audience for their next stream (and gone again when it ends).
+        /// </summary>
+        AsmonPyrite = 17,
     }
 
     public enum PowerKind : byte
@@ -109,6 +116,12 @@ namespace DeckParty.Core
         /// <summary>Double or Nothing: Influence lost when the stream fails (deplatformed or Server Down).</summary>
         public const int DoubleDownLoss = 2;
 
+        /// <summary>
+        /// Unclean The Room (AsmonPyrite, 2026-12-07) reaches every season in the match, the user's own included: the session
+        /// passes it on (<see cref="PartyEngine.ReceiveUncleanRoom"/>), like the host does with rival powers.
+        /// </summary>
+        public static bool ReachesEveryone(StreamerType type) => type == StreamerType.AsmonPyrite;
+
         static readonly StreamerInfo[] s_All =
         {
             new StreamerInfo(StreamerType.None, PowerKind.None),
@@ -129,6 +142,8 @@ namespace DeckParty.Core
             new StreamerInfo(StreamerType.TheStudent, PowerKind.Instant, influence: 0, influenceStep: 5),
             new StreamerInfo(StreamerType.XQueue, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.Streamhoven, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
+            // Unclean The Room (2026-12-07, user request): 5, 10, 15... Influence, no cooldown (the rising price is the limit).
+            new StreamerInfo(StreamerType.AsmonPyrite, PowerKind.NextStream, influence: 5, influenceStep: 5),
         };
 
         /// <summary>Real streamers in select-screen order (None and Random are extra tiles). The Student isn't one.</summary>
@@ -137,7 +152,7 @@ namespace DeckParty.Core
             StreamerType.Fate, StreamerType.BroJogan, StreamerType.Shinobi, StreamerType.IRunFast,
             StreamerType.MrShark, StreamerType.EthicalFboi, StreamerType.SoftHardBodyMan, StreamerType.StrategicAbomination,
             StreamerType.Palmane, StreamerType.ManimMakethMan, StreamerType.RudeRadiologist, StreamerType.KaiSonnet, StreamerType.TrainWrex,
-            StreamerType.XQueue, StreamerType.Streamhoven,
+            StreamerType.XQueue, StreamerType.Streamhoven, StreamerType.AsmonPyrite,
         };
 
         /// <summary>

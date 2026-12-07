@@ -78,6 +78,9 @@ namespace DeckParty
                 Style = VenueStyle.Disco, SkyTop = 0x041A22, SkyBottom = 0x0E4A5A, Wall = 0x082A34, Floor = 0x0C1A22, AccentA = 0x00C8DC, AccentB = 0xFFC94A },
             new Preset { Id = "stage_streamhoven", Name = "Concert Hall Stream", Description = "A grand piano, a velvet curtain and a chat that keeps time.",
                 Style = VenueStyle.Mansion, SkyTop = 0x1A1206, SkyBottom = 0x4A3410, Wall = 0x2E200A, Floor = 0x3A2A14, AccentA = 0xD6A840, AccentB = 0xB0405A },
+            // 2026-12-07: AsmonPyrite.
+            new Preset { Id = "stage_asmonpyrite", Name = "The Messy Room", Description = "Takeout boxes, a sticky keyboard and a mouse nobody has seen since the last patch.",
+                Style = VenueStyle.Apartment, SkyTop = 0x14160A, SkyBottom = 0x3A4214, Wall = 0x262A10, Floor = 0x2A2418, AccentA = 0x849C3A, AccentB = 0xFFB020 },
         };
 
         /// <summary>The stage preset id for a streamer ("stage_fate"...), or null for no streamer.</summary>

@@ -1638,6 +1638,20 @@ MonoBehaviour:
     quotesSeeded: 1
     unlockAchievement: three_puzzles
     unlockSeeded: 1
+  - name: AsmonPyrite
+    type: 17
+    portrait: {fileID: 0}
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    platform: 1
+    platformSeeded: 1
+    venue: {fileID: 11400000, guid: e97bd86bbc43c8d468815533743e9ddd, type: 2}
+    color: {r: 1, g: 1, b: 1, a: 0}
+    quotes:
+    - I'm not cleaning it. It's a lifestyle.
+    quotesSeeded: 1
+    unlockAchievement: 
+    unlockSeeded: 1
   venues:
   - {fileID: 11400000, guid: 9002b8f75c284d545a1546e75e1faf38, type: 2}
   - {fileID: 11400000, guid: 57a97ba0bf6f2014090485abfa1141c0, type: 2}
@@ -1662,6 +1676,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9a7be54990dfd9140978c19dc8fa1e9a, type: 2}
   - {fileID: 11400000, guid: 32f2e6d514b35b8449e9b81bb4ab5fae, type: 2}
   - {fileID: 11400000, guid: 6090cf8e71940c0438229810918f8fcb, type: 2}
+  - {fileID: 11400000, guid: e97bd86bbc43c8d468815533743e9ddd, type: 2}
   evolvingVenue:
   - minCapacity: 0
     venue: {fileID: 11400000, guid: 9002b8f75c284d545a1546e75e1faf38, type: 2}

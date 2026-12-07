@@ -3791,6 +3791,162 @@ MonoBehaviour:
     m_Key: confirm.copy_paste
     m_Metadata:
       m_Items: []
+  - m_Id: 13108562005016576
+    m_Key: tutorial.buy_chat_admin.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125440
+    m_Key: tutorial.buy_chat_admin.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125441
+    m_Key: tutorial.buy_chat_admin.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125442
+    m_Key: tutorial.raise_sub_cap.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125443
+    m_Key: tutorial.raise_sub_cap.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125444
+    m_Key: tutorial.raise_sub_cap.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125445
+    m_Key: tutorial.second_stream.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125446
+    m_Key: tutorial.second_stream.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125447
+    m_Key: tutorial.chat_admin.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125448
+    m_Key: tutorial.chat_admin.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125449
+    m_Key: tutorial.add_trolls.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125450
+    m_Key: tutorial.add_trolls.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125451
+    m_Key: tutorial.add_trolls.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125452
+    m_Key: tutorial.remove_troll.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125453
+    m_Key: tutorial.remove_troll.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125454
+    m_Key: tutorial.remove_troll.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125455
+    m_Key: tutorial.fill_again.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125456
+    m_Key: tutorial.fill_again.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125457
+    m_Key: tutorial.buy_marketing.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125458
+    m_Key: tutorial.buy_marketing.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125459
+    m_Key: tutorial.buy_marketing.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125460
+    m_Key: tutorial.buy_free.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125461
+    m_Key: tutorial.buy_free.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125462
+    m_Key: tutorial.buy_free.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125463
+    m_Key: tutorial.info_deplatformed.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125464
+    m_Key: tutorial.info_deplatformed.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125465
+    m_Key: tutorial.info_server_down.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125466
+    m_Key: tutorial.info_server_down.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125467
+    m_Key: tutorial.got_it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108562072125468
+    m_Key: tutorial.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233922351104
+    m_Key: tutorial.score_values.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682752
+    m_Key: tutorial.score_values.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682753
+    m_Key: tutorial.end_stream.early
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682754
+    m_Key: tutorial.third_stream.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682755
+    m_Key: tutorial.third_stream.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682756
+    m_Key: tutorial.info_trophy.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682757
+    m_Key: tutorial.info_trophy.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682758
+    m_Key: tutorial.info_remove_viewer.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13127233972682759
+    m_Key: tutorial.info_remove_viewer.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

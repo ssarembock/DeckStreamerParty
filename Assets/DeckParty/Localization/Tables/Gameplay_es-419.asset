@@ -1197,8 +1197,7 @@ MonoBehaviour:
     m_Localized: "No puedes sumar espectadores cuando llegas a tu cupo, pero los
       que <b>traen</b> a otros (Gerente de marketing, Periodista digital, Estrella
       m\xE1s grande) pueden hacerte pasar. Si pasa, <b>se cae el servidor</b> y el
-      stream termina sin ganancias. \xA1Deja lugar libre! {icon:HypeMen} Los Animadores
-      dan asientos extra a los espectadores que traen."
+      stream termina sin ganancias. \xA1Deja lugar libre!"
     m_Metadata:
       m_Items: []
   - m_Id: 483606639
@@ -1685,13 +1684,12 @@ MonoBehaviour:
       este stream.\\n{icon:Gatekeepers} <b>Guardianes</b>: la acci\xF3n de un Guardi\xE1n
       manda a 3 espectadores al azar de vuelta a la fila, a 6 con 1 punto y a todos
       los dem\xE1s con 2.\\n{icon:HypeMen} <b>Animadores</b>: cada espectador que
-      traen punt\xFAa una vez al instante; 1 asiento extra por encima del cupo por
-      punto (hasta 2) para esos espectadores.\\n{icon:Lurkers} <b>Fantasmas</b>:
-      cuando el stream punt\xFAa, +1 {icon:cash} por lugar libre por punto (hasta
-      2).\\n{icon:Trolls} <b>Ej\xE9rcito troll</b>: cuando el stream punt\xFAa, +2
-      {icon:cash} por cada punto de {icon:risk} en \xE9l (el {icon:risk} anulado
-      cuenta).\\n{icon:Voyeurs} <b>Mirones</b>: un espionaje m\xE1s por punto en
-      este stream (hasta 1).\\n{icon:CopyPasta} <b>Copypasta</b>: cada uno tiene
+      traen punt\xFAa una vez al instante, y una vez m\xE1s por punto (hasta 3 m\xE1s).\\n{icon:Lurkers}
+      <b>Fantasmas</b>: cuando el stream punt\xFAa, +1 {icon:cash} por lugar libre
+      por punto (hasta 2).\\n{icon:Trolls} <b>Ej\xE9rcito troll</b>: cuando el stream
+      punt\xFAa, +2 {icon:cash} por cada punto de {icon:risk} en \xE9l (el {icon:risk}
+      anulado cuenta).\\n{icon:Voyeurs} <b>Mirones</b>: un espionaje m\xE1s por punto
+      en este stream (hasta 1).\\n{icon:CopyPasta} <b>Copypasta</b>: cada uno tiene
       la acci\xF3n <b>Copiar y pegar</b> (volverse otro espectador del chat durante
       este stream); con 1 punto (el m\xE1ximo) la copia es para siempre, aunque un
       Trofeo copiado sigue durando un solo stream."
@@ -1803,15 +1801,15 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1670123028570118
     m_Localized: "Traen amigos, y cada espectador que trae un Animador punt\xFAa
-      una vez al instante (y otra vez con el stream). Con {first} Animadores distintos
-      en el chat tienes {per} {per:plural:asiento extra|asientos extra} por encima
-      de tu cupo, +{per} por cada uno m\xE1s ({top} con {maxv}). Solo pueden ocuparlos
-      los espectadores que trae un Animador; t\xFA no puedes sumar a un chat lleno."
+      al instante (y otra vez con el stream). Con {first} Animadores distintos en
+      el chat, esos espectadores punt\xFAan {per} {per:plural:vez|veces} m\xE1s al
+      entrar, +{per} por cada Animador m\xE1s ({top} m\xE1s con {maxv}). Cuidado:
+      sus amigos a\xFAn pueden hacerte pasar el cupo."
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570119
-    m_Localized: 'Ahora: {value} {value:plural:asiento extra libre|asientos extra
-      libres}.'
+    m_Localized: "Ahora: los espectadores que traen punt\xFAan {value} {value:plural:vez|veces}
+      al entrar."
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570120
@@ -2392,6 +2390,47 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560675205131
     m_Localized: 'Copiado para siempre: esta carta era {viewer}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560545398784
+    m_Localized: "Desordenar el cuarto activado: {count} {count:plural:espectador
+      quitado vuelve|espectadores quitados vuelven} para tu pr\xF3ximo stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953216
+    m_Localized: "{user} us\xF3 Desordenar el cuarto: {count} de tus espectadores
+      quitados vuelven para tu pr\xF3ximo stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953217
+    m_Localized: "El cuarto vuelve a ser un desastre: {count} {count:plural:espectador
+      quitado volvi\xF3|espectadores quitados volvieron} a tu audiencia por este
+      stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953218
+    m_Localized: "\xA1Cuarto desordenado! {count} {count:plural:espectador quitado
+      vuelve|espectadores quitados vuelven} a tu audiencia para tu pr\xF3ximo stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953219
+    m_Localized: "\xA1Cuarto desordenado! No quitaste a nadie, as\xED que no vuelve
+      ninguno tuyo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953220
+    m_Localized: "{player} us\xF3 Desordenar el cuarto: {count} de tus espectadores
+      quitados vuelven para tu pr\xF3ximo stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953221
+    m_Localized: "{player} us\xF3 Desordenar el cuarto, pero t\xFA no quitaste a
+      nadie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953222
+    m_Localized: "El cuarto vuelve a ser un desastre: {count} {count:plural:espectador
+      quitado volvi\xF3|espectadores quitados volvieron} para este stream."
     m_Metadata:
       m_Items: []
   references:

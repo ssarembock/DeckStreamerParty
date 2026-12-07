@@ -219,14 +219,18 @@ namespace DeckParty.UI
         /// <summary>The shop's parts: price, copies left, pile, sold out, can't-buy look and the shop tooltip.</summary>
         void BindShopParts(GuestType type, GuestInfo info, PlayerState state, string blocker, int member, ShopLook look)
         {
-            // Shop Control's discount / rival Saboteurs' surcharge on the next recruit: the old price struck through.
+            // A price that isn't the printed one shows the old price struck through before it: Shop Control's discount, a
+            // rival's Saboteurs' surcharge, and The Student's Student Discount (every price 0 until the next buy; the struck
+            // price is what the card would cost without it).
             int cost = PartyEngine.RecruitCost(state, type);
+            int before = state.FreeBuys > 0 ? PartyEngine.FullRecruitCost(state, type) : info.Cost;
             bool affordable = state.Cash >= cost;
             if (priceLabel != null)
             {
-                // The icon and the number only: hovering the icon names the resource.
-                string was = cost != info.Cost ? $"<s><size=80%>{info.Cost}</size></s> " : string.Empty;
-                priceLabel.text = $"<size=125%>{GameIcons.Tag(ResourceIcon.Cash)}</size> {was}{cost}";
+                // The icon and the number only: hovering the icon names the resource. No line break inside, so a narrow price
+                // box (custom card prefabs) shrinks the text rather than pushing the new price onto a hidden second line.
+                string was = cost != before ? $"<alpha=#A6><s><size=90%>{before}</size></s><alpha=#FF> " : string.Empty;
+                priceLabel.text = $"<nobr><size=125%>{GameIcons.Tag(ResourceIcon.Cash)}</size> {was}{cost}</nobr>";
                 var canColour = siteStyle ? SiteColours.Get(SiteColourRole.Text, transform) : UIPalette.Gold;
                 var cannotColour = siteStyle ? SitePalette.Danger : UIPalette.Red;
                 priceLabel.color = affordable

@@ -248,6 +248,14 @@ namespace DeckParty
                 case GameEventType.CopyPasted:
                     return GameIcons.Tag(Community.CopyPasta) + " " + Loc.Get(e.B != 0 ? "log.copy_pasted_good" : "log.copy_pasted",
                         "viewer", GuestVisuals.NameTag(e.Guest), "other", GuestVisuals.NameTag((GuestType)e.A));
+                // --- 2026-12-07: AsmonPyrite's Unclean The Room ---
+                case GameEventType.UncleanReceived:
+                    return GuestVisuals.Colored(e.A < 0
+                            ? Loc.Get("log.unclean_ready", "count", e.B)
+                            : Loc.Get("log.unclean_received", "user", Player(e.A), "count", e.B),
+                        StreamerVisuals.Color(StreamerType.AsmonPyrite));
+                case GameEventType.RoomUncleaned:
+                    return GuestVisuals.Colored(Loc.Get("log.room_uncleaned", "count", e.A), StreamerVisuals.Color(StreamerType.AsmonPyrite));
                 // --- Game modes (2026-11-16) ---
                 case GameEventType.StreamBought:
                     return GuestVisuals.Colored(Loc.Get("log.stream_bought", "cost", GameIcons.Amount(ResourceIcon.Plays, e.A), "total", e.B), UIPalette.Teal);
@@ -357,6 +365,9 @@ namespace DeckParty
             influence > 0 ? "  " + GuestVisuals.Colored("(-" + influence + " " + GameIcons.Tag(ResourceIcon.Influence) + ")", UIPalette.TextDim) : string.Empty;
 
         static string Player(int index) => PlayerName != null ? PlayerName(index) : Loc.Get("common.rival");
+
+        /// <summary>A player's name by player index (multiplayer, couch), or "your rival" when names aren't known (Versus the AI).</summary>
+        public static string PlayerLabel(int index) => Player(index);
 
         static string Source(int guestId, PlayerState state)
         {

@@ -626,6 +626,11 @@ MonoBehaviour:
     m_Localized: 'Nobody bid: the hidden auction ends with no winner.'
     m_Metadata:
       m_Items: []
+  - m_Id: 13108558641184768
+    m_Localized: '{0} used Unclean The Room! Everyone''s removed viewers are back
+      for their next stream.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -234,6 +234,8 @@ namespace DeckParty.UI
                 case GameEventType.BanClipViral:
                 case GameEventType.AccountBurned:
                 case GameEventType.CopyPasted:
+                case GameEventType.UncleanReceived:
+                case GameEventType.RoomUncleaned:
                 case GameEventType.AuctionWon:
                 case GameEventType.AuctionRiskReceived:
                 case GameEventType.AuctionRiskApplied:

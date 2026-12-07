@@ -645,6 +645,11 @@ MonoBehaviour:
     m_Localized: "Ningu\xE9m deu lance: o leil\xE3o secreto termina sem vencedor."
     m_Metadata:
       m_Items: []
+  - m_Id: 13108558641184768
+    m_Localized: "{0} usou Bagun\xE7ar o quarto! Os espectadores removidos de todo
+      mundo voltam na pr\xF3xima live."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

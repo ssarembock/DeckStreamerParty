@@ -8,61 +8,123 @@ namespace DeckParty.UI
     /// Puzzles (2026-12-05): the interactive tutorial, the puzzle map's first level, and the way back to the map.
     /// <para>The tutorial is a normal season on the hidden tutorial set (<see cref="ScenarioCatalog.TutorialScenarioId"/>,
     /// fixed seed, not saved) streamed by The Student (<see cref="StreamerType.TheStudent"/>, a tutorial-only streamer), with
-    /// <see cref="TutorialOverlay"/> on top. Its first stream's queue is fixed (<see cref="PartyEngine.TutorialOpening"/>:
-    /// Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan), so the steps can promise what happens next:
-    /// the Fish after the Loyal Fan gives Core Fanbase its first point, and the six fill the chat with 2 Risk.</para>
-    /// <para>Each step explains one thing and either waits for Next or for the player to do it (add a viewer, end the stream,
-    /// use the active, buy, go live); the game's own events move it on, so it follows whatever really happens (a stream that
-    /// ends Deplatformed or Server Down gets its own step). Skip (any step but the last) asks first, then counts the tutorial
-    /// as skipped and goes back to the map, where the next level is open. The next stream pop-up waits for Keep Playing.</para>
-    /// <para>Text: CSV tutorial.*. Look: UI Skin > Tutorial.</para>
+    /// <see cref="TutorialOverlay"/> on top.</para>
+    /// <para>2026-12-07 (second batch): it is spread over three streams and two shops, and every step that asks for something
+    /// only lets that one move through (<see cref="TutorialBlocks"/>; anything else gets a "follow the tutorial" notice):</para>
+    /// <list type="bullet">
+    /// <item>Stream 1 (<see cref="PartyEngine.TutorialOpening"/>): adding viewers, the chat, Risk, fill the chat (End the
+    /// Stream waits until it's full), the Cash / Influence under each viewer, then End the Stream (and a word on ending early).</item>
+    /// <item>Shop 1: what the shop is, buy the Chat Admin, raise the Sub Cap, Trophy viewers, Go Live.</item>
+    /// <item>Stream 2 (<see cref="PartyEngine.TutorialSecondStream"/>): the Chat Admin's action, two Ineffective Trolls, the
+    /// Chat Admin removes one, fill the chat, end it.</item>
+    /// <item>Shop 2: communities (a gentle start, their icons on the cards ringed), the Hype Men, buy the Marketing Manager,
+    /// The Student's active (every price 0, the old ones struck through), buy the Online Journalist, Go Live.</item>
+    /// <item>Stream 3 (<see cref="PartyEngine.TutorialThirdStream"/>): bring in the Marketing Manager, who brings a viewer
+    /// that scores at once; then the Sub Cap (the seats spotlit) and the last panel: Keep Playing or Back to the Map.</item>
+    /// </list>
+    /// <para>After Keep Playing the controls are free, and five things get one pop-up each, the first time they happen
+    /// (queued when two come at once): Core Fanbase's first point, the first Trophy viewer in chat, Remove a Viewer (hovered,
+    /// focused or pressed), the first Deplatform and the first Server Down.</para>
+    /// <para>Skip (any guided step) asks first, then counts the tutorial as skipped and goes back to the map.
+    /// Text: CSV tutorial.*. Look: UI Skin > Tutorial.</para>
     /// </summary>
     public sealed partial class GameController
     {
         enum TutorialStep
         {
             Off,
+            // --- stream 1 ---
             Welcome,
             AddViewer,
             YourChat,
             Risk,
-            SubCap,
-            AddMore,
-            /// <summary>What communities are, and the rule: different viewers from one raise its bonus.</summary>
-            Communities,
-            /// <summary>Loyal Fan + Fish: Core Fanbase's first point, highlighted.</summary>
-            CoreFanbase,
-            /// <summary>Free play until the chat is full (or "I'm Done Adding").</summary>
+            /// <summary>Add viewers until the chat is full (End the Stream is locked until then).</summary>
             FillChat,
+            /// <summary>The Cash / Influence under each viewer, ringed: what they earn when the stream is scored.</summary>
+            ScoreValues,
+            /// <summary>End the Stream, and you don't have to wait for a full chat to do it.</summary>
             EndStream,
+            // --- a guided stream that went wrong anyway (a fallback: the fixed queues can't) ---
             EndedBadly,
             Ban,
+            // --- shop 1 ---
             Shop,
-            /// <summary>
-            /// 2026-12-06: the Hype Men in the shop, ringed: they bring viewers who score straight away, their points are
-            /// spare seats (insurance against Server Down), and some bring more than one.
-            /// </summary>
-            HypeMen,
-            /// <summary>The Student's active: the next viewer bought is free.</summary>
-            StudentDiscount,
-            Buy,
-            Influence,
+            /// <summary>Buy the Chat Admin (the only card that can be bought).</summary>
+            BuyChatAdmin,
+            /// <summary>Raise the Sub Cap with Influence.</summary>
+            RaiseSubCap,
             Trophies,
             GoLive,
+            // --- stream 2 ---
+            /// <summary>The Chat Admin is first in the queue: add it.</summary>
+            SecondStream,
+            /// <summary>The Chat Admin in chat, spotlit: viewers with actions.</summary>
+            ChatAdmin,
+            /// <summary>Two more viewers: two Ineffective Trolls, 2 Risk.</summary>
+            AddTrolls,
+            /// <summary>The Chat Admin removes one Ineffective Troll (the only action allowed).</summary>
+            RemoveTroll,
+            /// <summary>Fill the chat to the new Sub Cap.</summary>
+            FillAgain,
+            EndSecondStream,
+            // --- shop 2 ---
+            /// <summary>What communities are (a gentle start): every card's community icons ringed.</summary>
+            Communities,
+            /// <summary>The Hype Men in the shop, ringed: they bring viewers in and score them at once.</summary>
+            HypeMen,
+            /// <summary>Buy the Marketing Manager.</summary>
+            BuyMarketing,
+            /// <summary>The Student's active (first mention of streamer actives): the next viewer is free.</summary>
+            StudentDiscount,
+            /// <summary>Every price is 0: buy the Online Journalist.</summary>
+            BuyFree,
+            GoLiveAgain,
+            // --- stream 3 ---
+            /// <summary>The Marketing Manager is first in the queue: add it and watch who it brings.</summary>
+            ThirdStream,
+            /// <summary>The Sub Cap, the seats spotlit: a Hype Man's guests can push a full chat past it.</summary>
+            SubCap,
             Done,
+            // --- after Keep Playing: once each per run ---
+            InfoCoreFanbase,
+            InfoTrophy,
+            InfoRemoveViewer,
+            InfoDeplatformed,
+            InfoServerDown,
         }
 
-        /// <summary>The steps counted in "3 / 17" (the branch for a stream that went wrong isn't counted).</summary>
-        static readonly TutorialStep[] s_CountedSteps =
+        /// <summary>The guided steps in their five parts: "Step 3 of 7" counts within the part (the fallbacks aren't counted).</summary>
+        static readonly TutorialStep[][] s_TutorialParts =
         {
-            TutorialStep.Welcome, TutorialStep.AddViewer, TutorialStep.YourChat, TutorialStep.Risk, TutorialStep.SubCap,
-            TutorialStep.AddMore, TutorialStep.Communities, TutorialStep.CoreFanbase, TutorialStep.FillChat, TutorialStep.EndStream,
-            TutorialStep.Shop, TutorialStep.HypeMen, TutorialStep.StudentDiscount, TutorialStep.Buy, TutorialStep.Influence,
-            TutorialStep.Trophies, TutorialStep.GoLive,
+            new[]
+            {
+                TutorialStep.Welcome, TutorialStep.AddViewer, TutorialStep.YourChat, TutorialStep.Risk, TutorialStep.FillChat,
+                TutorialStep.ScoreValues, TutorialStep.EndStream,
+            },
+            new[] { TutorialStep.Shop, TutorialStep.BuyChatAdmin, TutorialStep.RaiseSubCap, TutorialStep.Trophies, TutorialStep.GoLive },
+            new[]
+            {
+                TutorialStep.SecondStream, TutorialStep.ChatAdmin, TutorialStep.AddTrolls, TutorialStep.RemoveTroll, TutorialStep.FillAgain,
+                TutorialStep.EndSecondStream,
+            },
+            new[]
+            {
+                TutorialStep.Communities, TutorialStep.HypeMen, TutorialStep.BuyMarketing, TutorialStep.StudentDiscount, TutorialStep.BuyFree,
+                TutorialStep.GoLiveAgain,
+            },
+            new[] { TutorialStep.ThirdStream, TutorialStep.SubCap },
         };
 
-        /// <summary>AddMore moves on after this many arrivals even if Core Fanbase has no point yet (a different queue).</summary>
-        const int AddMoreFallbackArrivals = 3;
+        /// <summary>AddTrolls: viewers to add before the Chat Admin's turn.</summary>
+        const int TutorialTrollArrivals = 2;
+        /// <summary>ThirdStream moves on after this many arrivals even without a Hype Man's guest (a different queue).</summary>
+        const int ThirdStreamFallbackArrivals = 3;
+        /// <summary>The "follow the tutorial" notice at most this often (seconds).</summary>
+        const float TutorialNudgeGap = 1.5f;
+        /// <summary>The Sub Cap waits this long after the Hype Man's guest arrives, so its arrival score can be seen first.</summary>
+        const float SubCapDelay = 1.6f;
+        /// <summary>A pop-up about a viewer who just joined (Core Fanbase, Trophy) waits for the arrival to play.</summary>
+        const float ArrivalPopUpDelay = 0.9f;
 
         /// <summary>This season was started from the puzzle map (a level, the tutorial or Free Play): its menus lead back there.</summary>
         string m_PuzzleLevel;
@@ -71,7 +133,7 @@ namespace DeckParty.UI
         TutorialStep m_Tutorial;
         bool m_TutorialDirty;
         TutorialOverlay m_TutorialOverlay;
-        /// <summary>Viewers that had joined the chat when the current step began (AddMore waits for one more).</summary>
+        /// <summary>Viewers that had joined the chat when the current step began (AddTrolls / ThirdStream count from it).</summary>
         int m_TutorialArrivals;
         int m_TutorialArrivalsAtStep;
         /// <summary>
@@ -80,8 +142,18 @@ namespace DeckParty.UI
         /// </summary>
         int m_TutorialHeldNight;
         string m_TutorialHeldWhose;
+        /// <summary>Keep Playing was pressed: the controls are free, only the one-time information pop-ups are left.</summary>
+        bool m_TutorialFree;
+        /// <summary>The one-time pop-ups this run has shown or queued (each shows once), and the ones waiting their turn.</summary>
+        readonly HashSet<TutorialStep> m_TutorialInfoSeen = new HashSet<TutorialStep>();
+        readonly List<TutorialStep> m_TutorialInfoQueue = new List<TutorialStep>();
+        /// <summary>The Trophy viewer the Trophy pop-up points at (-1 = none).</summary>
+        int m_TutorialTrophyId = -1;
+        /// <summary>The current step shows from this time on (a short pause after the event that started it).</summary>
+        float m_TutorialShowAt;
+        float m_TutorialNudgeAt = -10f;
 
-        /// <summary>The tutorial is guiding the player (its panel may be hidden for a moment by a pop-up).</summary>
+        /// <summary>The tutorial is showing a step (its panel may be hidden for a moment by a pop-up).</summary>
         bool TutorialActive => m_TutorialRun && m_Tutorial != TutorialStep.Off;
 
         /// <summary>
@@ -139,22 +211,25 @@ namespace DeckParty.UI
 
         // ================================================================== moving on
 
-        void EnterTutorial(TutorialStep step)
+        void EnterTutorial(TutorialStep step, float delay = 0f)
         {
             m_Tutorial = step;
             m_TutorialArrivalsAtStep = m_TutorialArrivals;
             m_TutorialDirty = true;
+            m_TutorialShowAt = Time.unscaledTime + Mathf.Max(0f, delay);
             if (step == TutorialStep.Done) PuzzleProgress.CompleteTutorial();
             if (step == TutorialStep.Off && m_TutorialOverlay != null) m_TutorialOverlay.Close();
         }
 
+        static bool IsTutorialInfo(TutorialStep step) => step >= TutorialStep.InfoCoreFanbase;
+
         /// <summary>
-        /// The next stream pop-up, while the tutorial is up: held until the last panel's Keep Playing (true = held, the
-        /// caller shows nothing now).
+        /// The next stream pop-up while the tutorial's last panel is up: held until its Keep Playing (true = held, the caller
+        /// shows nothing now). Other steps let it show; a step that starts with a stream waits for it to go (UpdateTutorial).
         /// </summary>
         bool HoldStreamCountForTutorial(int night, string whose)
         {
-            if (!TutorialActive) return false;
+            if (!m_TutorialRun || m_Tutorial != TutorialStep.Done) return false;
             m_TutorialHeldNight = night;
             m_TutorialHeldWhose = whose;
             return true;
@@ -173,7 +248,8 @@ namespace DeckParty.UI
         /// <summary>Every snapshot of your own season: the game's events move the steps on.</summary>
         void TutorialOnState(PlayerState s, IReadOnlyList<GameEvent> events)
         {
-            if (!TutorialActive || s == null) return;
+            if (!m_TutorialRun || s == null) return;
+            if (!TutorialActive && !m_TutorialFree) return;
             if (events != null)
                 foreach (var e in events)
                     if (e.Type == GameEventType.GuestArrived) m_TutorialArrivals++;
@@ -181,14 +257,26 @@ namespace DeckParty.UI
             // The season ended (unlikely in a tutorial): it's done.
             if (s.IsGameOver)
             {
-                if (m_Tutorial != TutorialStep.Done) PuzzleProgress.CompleteTutorial();
+                if (!m_TutorialFree && m_Tutorial != TutorialStep.Done) PuzzleProgress.CompleteTutorial();
+                m_TutorialFree = false;
+                m_TutorialInfoQueue.Clear();
                 EnterTutorial(TutorialStep.Off);
                 return;
             }
 
-            bool streamEnded = HasEvent(events, GameEventType.PartyEnded) || HasEvent(events, GameEventType.PoliceRaid) || HasEvent(events, GameEventType.FireMarshal);
-            bool wentBadly = HasEvent(events, GameEventType.PoliceRaid) || HasEvent(events, GameEventType.FireMarshal);
+            bool deplatformed = HasEvent(events, GameEventType.PoliceRaid);
+            bool serverDown = HasEvent(events, GameEventType.FireMarshal);
+            bool wentBadly = deplatformed || serverDown;
+            bool streamEnded = wentBadly || HasEvent(events, GameEventType.PartyEnded);
             bool newStream = HasEvent(events, GameEventType.NightStarted);
+
+            // After Keep Playing: the one-time pop-ups, each the first time its moment comes.
+            if (m_TutorialFree)
+            {
+                QueueTutorialInfos(s, events, deplatformed, serverDown);
+                if (!TutorialActive) ShowNextTutorialInfo();
+                return;
+            }
 
             switch (m_Tutorial)
             {
@@ -196,52 +284,199 @@ namespace DeckParty.UI
                 case TutorialStep.AddViewer:
                 case TutorialStep.YourChat:
                 case TutorialStep.Risk:
-                case TutorialStep.SubCap:
-                case TutorialStep.AddMore:
-                case TutorialStep.Communities:
-                case TutorialStep.CoreFanbase:
                 case TutorialStep.FillChat:
+                case TutorialStep.ScoreValues:
                 case TutorialStep.EndStream:
+                case TutorialStep.SecondStream:
+                case TutorialStep.ChatAdmin:
+                case TutorialStep.AddTrolls:
+                case TutorialStep.RemoveTroll:
+                case TutorialStep.FillAgain:
+                case TutorialStep.EndSecondStream:
+                case TutorialStep.ThirdStream:
+                case TutorialStep.SubCap:
                     if (streamEnded || s.Phase != GamePhase.Party)
                     {
-                        EnterTutorial(wentBadly || s.Phase == GamePhase.RaidBlame ? TutorialStep.EndedBadly : TutorialStep.Shop);
+                        EnterTutorial(wentBadly || s.Phase == GamePhase.RaidBlame ? TutorialStep.EndedBadly : ShopStepFor(s));
+                        NoteTutorialOutcomes(deplatformed, serverDown);
                         return;
                     }
-                    if (m_Tutorial == TutorialStep.AddViewer && HasEvent(events, GameEventType.GuestArrived)) EnterTutorial(TutorialStep.YourChat);
-                    // The Fish after the Loyal Fan: Core Fanbase's first point.
-                    else if (m_Tutorial == TutorialStep.AddMore && HasEvent(events, GameEventType.GuestArrived) &&
-                             (CoreFanbaseScored(s) || m_TutorialArrivals - m_TutorialArrivalsAtStep >= AddMoreFallbackArrivals))
-                        EnterTutorial(TutorialStep.Communities);
-                    // A full chat: one more would crash the server, so end the stream.
-                    else if (m_Tutorial == TutorialStep.FillChat && s.SideFull(m_Member)) EnterTutorial(TutorialStep.EndStream);
+                    TutorialStreamProgress(s, events);
                     break;
 
                 case TutorialStep.EndedBadly:
                 case TutorialStep.Ban:
-                    // The Temporary Ban was picked (or there was none): on to the shop.
-                    if (newStream || s.Phase == GamePhase.Party) EnterTutorial(TutorialStep.Done);
-                    else if (m_Tutorial == TutorialStep.Ban && s.Phase == GamePhase.Planning) EnterTutorial(TutorialStep.Shop);
+                    if (newStream || s.Phase == GamePhase.Party) EnterTutorial(StreamStepFor(s));
+                    else if (m_Tutorial == TutorialStep.Ban && s.Phase == GamePhase.Planning) EnterTutorial(ShopStepFor(s));
                     break;
 
                 case TutorialStep.Shop:
-                case TutorialStep.HypeMen:
-                case TutorialStep.StudentDiscount:
-                case TutorialStep.Buy:
-                case TutorialStep.Influence:
+                case TutorialStep.BuyChatAdmin:
+                case TutorialStep.RaiseSubCap:
                 case TutorialStep.Trophies:
                 case TutorialStep.GoLive:
                     if (newStream || s.Phase == GamePhase.Party)
                     {
-                        EnterTutorial(TutorialStep.Done);
+                        EnterTutorial(StreamStepFor(s));
                         return;
                     }
-                    // Student Discount used: the next viewer is free, so buy one.
-                    if (m_Tutorial == TutorialStep.StudentDiscount && HasEvent(events, GameEventType.FreeBuyArmed)) EnterTutorial(TutorialStep.Buy);
-                    else if (m_Tutorial == TutorialStep.Buy && HasEvent(events, GameEventType.GuestPurchased)) EnterTutorial(TutorialStep.Influence);
-                    // A purchase while the active step is up still counts as the buy.
-                    else if (m_Tutorial == TutorialStep.StudentDiscount && HasEvent(events, GameEventType.GuestPurchased)) EnterTutorial(TutorialStep.Influence);
+                    if (m_Tutorial == TutorialStep.BuyChatAdmin && HasEvent(events, GameEventType.GuestPurchased)) EnterTutorial(AfterChatAdmin(s));
+                    else if (m_Tutorial == TutorialStep.RaiseSubCap && HasEvent(events, GameEventType.HouseExpanded)) EnterTutorial(TutorialStep.Trophies);
+                    break;
+
+                case TutorialStep.Communities:
+                case TutorialStep.HypeMen:
+                case TutorialStep.BuyMarketing:
+                case TutorialStep.StudentDiscount:
+                case TutorialStep.BuyFree:
+                case TutorialStep.GoLiveAgain:
+                    if (newStream || s.Phase == GamePhase.Party)
+                    {
+                        EnterTutorial(StreamStepFor(s));
+                        return;
+                    }
+                    if (m_Tutorial == TutorialStep.BuyMarketing && HasEvent(events, GameEventType.GuestPurchased)) EnterTutorial(AfterMarketing(s));
+                    // Student Discount used: every price is 0, so buy the Online Journalist.
+                    else if (m_Tutorial == TutorialStep.StudentDiscount && HasEvent(events, GameEventType.FreeBuyArmed)) EnterTutorial(AfterDiscount(s));
+                    else if (m_Tutorial == TutorialStep.BuyFree && HasEvent(events, GameEventType.GuestPurchased)) EnterTutorial(TutorialStep.GoLiveAgain);
                     break;
             }
+        }
+
+        /// <summary>The stream steps that move on by themselves (arrivals, a full chat, the Chat Admin's action, a Hype Man's guest).</summary>
+        void TutorialStreamProgress(PlayerState s, IReadOnlyList<GameEvent> events)
+        {
+            bool arrived = HasEvent(events, GameEventType.GuestArrived);
+            bool full = s.SideFull(m_Member);
+            switch (m_Tutorial)
+            {
+                case TutorialStep.AddViewer:
+                    if (arrived) EnterTutorial(TutorialStep.YourChat);
+                    break;
+                case TutorialStep.FillChat:
+                    if (full) EnterTutorial(TutorialStep.ScoreValues);
+                    break;
+                case TutorialStep.SecondStream:
+                    // The Chat Admin came in first: its action. (Without one, just fill the chat.)
+                    if (arrived) EnterTutorial(TutorialChatAdmin(s) != null ? TutorialStep.ChatAdmin : TutorialStep.FillAgain);
+                    break;
+                case TutorialStep.AddTrolls:
+                    if (full) EnterTutorial(TutorialStep.EndSecondStream);
+                    else if (m_TutorialArrivals - m_TutorialArrivalsAtStep >= TutorialTrollArrivals)
+                        EnterTutorial(ChatAdminReady(s) && TutorialTrolls(s).Count > 0 ? TutorialStep.RemoveTroll : TutorialStep.FillAgain);
+                    break;
+                case TutorialStep.RemoveTroll:
+                    // The Chat Admin's action is used (or it's gone): fill the chat.
+                    if (!ChatAdminReady(s)) EnterTutorial(full ? TutorialStep.EndSecondStream : TutorialStep.FillAgain);
+                    break;
+                case TutorialStep.FillAgain:
+                    if (full) EnterTutorial(TutorialStep.EndSecondStream);
+                    break;
+                case TutorialStep.ThirdStream:
+                    // The Marketing Manager brought its friend in (who scored on arrival): now the Sub Cap, once that has played.
+                    if (HypeGuestArrived(s, events) || full || m_TutorialArrivals - m_TutorialArrivalsAtStep >= ThirdStreamFallbackArrivals)
+                        EnterTutorial(TutorialStep.SubCap, SubCapDelay);
+                    break;
+            }
+        }
+
+        /// <summary>Remembers which outcomes this run has seen (so their pop-ups don't come later).</summary>
+        void NoteTutorialOutcomes(bool deplatformed, bool serverDown)
+        {
+            if (deplatformed) m_TutorialInfoSeen.Add(TutorialStep.InfoDeplatformed);
+            if (serverDown) m_TutorialInfoSeen.Add(TutorialStep.InfoServerDown);
+        }
+
+        // ================================================================== the one-time pop-ups (after Keep Playing)
+
+        /// <summary>Queues each pop-up whose moment came in this snapshot (once per run).</summary>
+        void QueueTutorialInfos(PlayerState s, IReadOnlyList<GameEvent> events, bool deplatformed, bool serverDown)
+        {
+            if (deplatformed) QueueTutorialInfo(TutorialStep.InfoDeplatformed);
+            if (serverDown) QueueTutorialInfo(TutorialStep.InfoServerDown);
+            if (s.Phase != GamePhase.Party || events == null) return;
+
+            bool arrived = false;
+            foreach (var e in events)
+            {
+                if (e.Type != GameEventType.GuestArrived) continue;
+                arrived = true;
+                // The first Trophy viewer to join the chat.
+                var g = s.Find(e.GuestId);
+                if (g != null && g.Info.IsDiamond && s.House.Contains(g.Id) && !m_TutorialInfoSeen.Contains(TutorialStep.InfoTrophy))
+                {
+                    m_TutorialTrophyId = g.Id;
+                    QueueTutorialInfo(TutorialStep.InfoTrophy);
+                }
+            }
+            // Core Fanbase's first point (two different members in chat), noticed when someone joins.
+            if (arrived && CoreFanbaseScored(s)) QueueTutorialInfo(TutorialStep.InfoCoreFanbase);
+        }
+
+        void QueueTutorialInfo(TutorialStep step)
+        {
+            if (!m_TutorialInfoSeen.Add(step)) return;
+            m_TutorialInfoQueue.Add(step);
+        }
+
+        /// <summary>The next queued pop-up, or the overlay off. A viewer's arrival pop-up waits a moment for it to play.</summary>
+        void ShowNextTutorialInfo()
+        {
+            if (m_TutorialInfoQueue.Count == 0)
+            {
+                if (TutorialActive) EnterTutorial(TutorialStep.Off);
+                return;
+            }
+            var next = m_TutorialInfoQueue[0];
+            m_TutorialInfoQueue.RemoveAt(0);
+            bool arrival = next == TutorialStep.InfoCoreFanbase || next == TutorialStep.InfoTrophy;
+            EnterTutorial(next, arrival ? ArrivalPopUpDelay : 0.15f);
+        }
+
+        /// <summary>Remove a Viewer was hovered, focused with the pad or pressed: its pop-up, the first time after the guided part.</summary>
+        void TutorialRemoveViewerTouched()
+        {
+            if (!m_TutorialRun || !m_TutorialFree || State == null || State.Phase != GamePhase.Planning) return;
+            QueueTutorialInfo(TutorialStep.InfoRemoveViewer);
+            if (!TutorialActive) ShowNextTutorialInfo();
+        }
+
+        // ================================================================== where each part leads
+
+        /// <summary>The shop after the first stream is shop 1; after the second, shop 2 (communities, the Hype Men); later, the end.</summary>
+        static TutorialStep ShopStepFor(PlayerState s) =>
+            s == null || s.Night <= 1 ? TutorialStep.Shop : s.Night == 2 ? TutorialStep.Communities : TutorialStep.Done;
+
+        /// <summary>
+        /// A new stream began during the guided part: the second is guided; so is the third (straight to the Sub Cap when no
+        /// Hype Man is in the Audience to bring a friend); a later one ends the guide.
+        /// </summary>
+        static TutorialStep StreamStepFor(PlayerState s)
+        {
+            if (s == null) return TutorialStep.Done;
+            if (s.Night == 2) return TutorialStep.SecondStream;
+            if (s.Night == 3) return HypeManInAudience(s) ? TutorialStep.ThirdStream : TutorialStep.SubCap;
+            return TutorialStep.Done;
+        }
+
+        static bool HypeManInAudience(PlayerState s)
+        {
+            foreach (var g in s.Rolodex)
+                if (g != null && GuestCatalog.InCommunity(g.Kind, Community.HypeMen)) return true;
+            return false;
+        }
+
+        /// <summary>A viewer joined, brought in by a Hype Man (the event's source).</summary>
+        static bool HypeGuestArrived(PlayerState s, IReadOnlyList<GameEvent> events)
+        {
+            if (events == null) return false;
+            foreach (var e in events)
+            {
+                if (e.Type != GameEventType.GuestArrived || e.A < 0) continue;
+                var bringer = s.Find(e.A);
+                if (bringer != null && GuestCatalog.InCommunity(bringer.Kind, Community.HypeMen)) return true;
+            }
+            return false;
         }
 
         bool CoreFanbaseScored(PlayerState s) => s != null && PartyEngine.CommunityScore(s, Community.CoreFanbase) >= 1;
@@ -249,27 +484,44 @@ namespace DeckParty.UI
         void OnTutorialNext()
         {
             var s = State;
+            if (IsTutorialInfo(m_Tutorial))
+            {
+                // Got It: the next pop-up waiting, if any.
+                ShowNextTutorialInfo();
+                return;
+            }
             switch (m_Tutorial)
             {
                 case TutorialStep.Welcome: EnterTutorial(s != null && s.House.Count > 0 ? TutorialStep.YourChat : TutorialStep.AddViewer); break;
                 case TutorialStep.YourChat: EnterTutorial(TutorialStep.Risk); break;
-                case TutorialStep.Risk: EnterTutorial(TutorialStep.SubCap); break;
-                // Already past the first community point (a different queue): straight to the communities.
-                case TutorialStep.SubCap: EnterTutorial(CoreFanbaseScored(s) ? TutorialStep.Communities : TutorialStep.AddMore); break;
-                case TutorialStep.Communities: EnterTutorial(CoreFanbaseScored(s) ? TutorialStep.CoreFanbase : TutorialStep.FillChat); break;
-                case TutorialStep.CoreFanbase: EnterTutorial(s != null && s.SideFull(m_Member) ? TutorialStep.EndStream : TutorialStep.FillChat); break;
+                case TutorialStep.Risk: EnterTutorial(s != null && s.SideFull(m_Member) ? TutorialStep.ScoreValues : TutorialStep.FillChat); break;
+                case TutorialStep.ScoreValues: EnterTutorial(TutorialStep.EndStream); break;
                 case TutorialStep.EndedBadly:
-                    EnterTutorial(s != null && s.Phase == GamePhase.RaidBlame ? TutorialStep.Ban : TutorialStep.Shop);
+                    EnterTutorial(s != null && s.Phase == GamePhase.RaidBlame ? TutorialStep.Ban : ShopStepFor(s));
                     break;
-                // The Hype Men in the shop next (the tutorial set has two; skipped if none are on sale).
-                case TutorialStep.Shop: EnterTutorial(HypeMenOnSale(s).Count > 0 ? TutorialStep.HypeMen : AfterShop(s)); break;
-                case TutorialStep.HypeMen: EnterTutorial(AfterShop(s)); break;
-                // Buy shows Next only when nothing is affordable.
-                case TutorialStep.Buy: EnterTutorial(TutorialStep.Influence); break;
-                case TutorialStep.Influence: EnterTutorial(TutorialStep.Trophies); break;
+
+                // Shop 1. The buy and raise steps only show Next when they can't be done (a safety net).
+                case TutorialStep.Shop: EnterTutorial(CanBuyNow(s, GuestType.ChatAdmin) ? TutorialStep.BuyChatAdmin : AfterChatAdmin(s)); break;
+                case TutorialStep.BuyChatAdmin: EnterTutorial(AfterChatAdmin(s)); break;
+                case TutorialStep.RaiseSubCap: EnterTutorial(TutorialStep.Trophies); break;
                 case TutorialStep.Trophies: EnterTutorial(TutorialStep.GoLive); break;
-                // Done: Keep Playing, then the next stream pop-up that waited for it.
+
+                // Stream 2.
+                case TutorialStep.ChatAdmin: EnterTutorial(TutorialStep.AddTrolls); break;
+
+                // Shop 2.
+                case TutorialStep.Communities: EnterTutorial(AfterCommunities(s)); break;
+                case TutorialStep.HypeMen: EnterTutorial(CanBuyNow(s, GuestType.MarketingManager) ? TutorialStep.BuyMarketing : AfterMarketing(s)); break;
+                case TutorialStep.BuyMarketing: EnterTutorial(AfterMarketing(s)); break;
+                case TutorialStep.StudentDiscount: EnterTutorial(AfterDiscount(s)); break;
+                case TutorialStep.BuyFree: EnterTutorial(TutorialStep.GoLiveAgain); break;
+
+                // Stream 3.
+                case TutorialStep.SubCap: EnterTutorial(TutorialStep.Done); break;
+
+                // Done: Keep Playing (the controls are free from now on), then the next stream pop-up that waited for it.
                 case TutorialStep.Done:
+                    m_TutorialFree = true;
                     EnterTutorial(TutorialStep.Off);
                     ReleaseHeldStreamCount();
                     break;
@@ -278,31 +530,30 @@ namespace DeckParty.UI
 
         void OnTutorialExtra()
         {
-            switch (m_Tutorial)
-            {
-                // Buy / Student Discount: Not Now.
-                case TutorialStep.Buy: EnterTutorial(TutorialStep.Influence); break;
-                case TutorialStep.StudentDiscount: EnterTutorial(AnyAffordable(State) ? TutorialStep.Buy : TutorialStep.Influence); break;
-                // AddMore / FillChat: I'm Done Adding (skip ahead to ending the stream).
-                case TutorialStep.AddMore:
-                case TutorialStep.FillChat:
-                    EnterTutorial(TutorialStep.EndStream);
-                    break;
-                // Done: Back to the Map, or to How to Play (the held pop-up is dropped with the scene).
-                case TutorialStep.Done:
-                    m_TutorialHeldNight = 0;
-                    EnterTutorial(TutorialStep.Off);
-                    GoHome();
-                    break;
-            }
+            // Done: Back to the Map, or to How to Play (the held pop-up is dropped with the scene).
+            if (m_Tutorial != TutorialStep.Done) return;
+            m_TutorialHeldNight = 0;
+            EnterTutorial(TutorialStep.Off);
+            GoHome();
         }
 
-        /// <summary>After the shop step: The Student's active if it can be used, else buying.</summary>
-        TutorialStep AfterShop(PlayerState s)
-        {
-            if (StudentDiscountReady(s)) return TutorialStep.StudentDiscount;
-            return AnyAffordable(s) ? TutorialStep.Buy : TutorialStep.Influence;
-        }
+        /// <summary>After the Chat Admin: the Sub Cap if it can be raised, else the Trophy viewers.</summary>
+        TutorialStep AfterChatAdmin(PlayerState s) =>
+            s != null && PartyEngine.GetExpandBlocker(s, m_Member) == null ? TutorialStep.RaiseSubCap : TutorialStep.Trophies;
+
+        /// <summary>After communities: the Hype Men on sale, else straight to buying (or past it).</summary>
+        TutorialStep AfterCommunities(PlayerState s) =>
+            HypeMenOnSale(s).Count > 0 ? TutorialStep.HypeMen : CanBuyNow(s, GuestType.MarketingManager) ? TutorialStep.BuyMarketing : AfterMarketing(s);
+
+        /// <summary>After the Marketing Manager: The Student's active if it can be used, else the free buy or Go Live.</summary>
+        TutorialStep AfterMarketing(PlayerState s) => StudentDiscountReady(s) ? TutorialStep.StudentDiscount : AfterDiscount(s);
+
+        /// <summary>After Student Discount: the free Online Journalist if it's there to buy, else Go Live.</summary>
+        TutorialStep AfterDiscount(PlayerState s) => CanBuyNow(s, GuestType.OnlineJournalist) ? TutorialStep.BuyFree : TutorialStep.GoLiveAgain;
+
+        /// <summary>The card is in the shop, on screen and can be bought right now.</summary>
+        bool CanBuyNow(PlayerState s, GuestType type) =>
+            s != null && planning != null && planning.FindItem(type) != null && PartyEngine.GetBuyBlocker(s, type, m_Member) == null;
 
         /// <summary>The Hype Men on sale in the shop (shop order, still in stock), for the Hype Men step.</summary>
         List<GuestType> HypeMenOnSale(PlayerState s)
@@ -318,6 +569,38 @@ namespace DeckParty.UI
             s != null && s.StreamerOf(m_Member) == StreamerType.TheStudent && planning != null && planning.PowerButtonRect != null &&
             PartyEngine.GetPowerBlocker(s, false, m_Member) == null;
 
+        /// <summary>The Chat Admin in chat, or null.</summary>
+        GuestInstance TutorialChatAdmin(PlayerState s)
+        {
+            if (s == null) return null;
+            foreach (var id in s.House)
+            {
+                var g = s.Find(id);
+                if (g != null && g.Kind == GuestType.ChatAdmin) return g;
+            }
+            return null;
+        }
+
+        /// <summary>The Chat Admin is in chat with its action unused.</summary>
+        bool ChatAdminReady(PlayerState s)
+        {
+            var admin = TutorialChatAdmin(s);
+            return admin != null && !s.UsedAbilities.Contains(admin.Id);
+        }
+
+        /// <summary>The Ineffective Trolls in chat.</summary>
+        static List<GuestInstance> TutorialTrolls(PlayerState s)
+        {
+            var list = new List<GuestInstance>();
+            if (s == null) return list;
+            foreach (var id in s.House)
+            {
+                var g = s.Find(id);
+                if (g != null && g.Kind == GuestType.IneffectiveTroll) list.Add(g);
+            }
+            return list;
+        }
+
         void AskSkipTutorial()
         {
             if (ModalDialog.IsOpen) return;
@@ -330,12 +613,83 @@ namespace DeckParty.UI
             }, Loc.Get("tutorial.skip_confirm"), Loc.Get("tutorial.skip_cancel"));
         }
 
-        bool AnyAffordable(PlayerState s)
+        // ================================================================== the guided moves
+
+        /// <summary>
+        /// While a guided step is up, only the move it asks for goes through (Submit asks here first). Decisions the game is
+        /// waiting on (a peek, a Temporary Ban) always do. After the last panel nothing is blocked.
+        /// </summary>
+        bool TutorialBlocks(GameCommand command)
         {
-            if (s == null) return false;
-            foreach (var type in s.Shop)
-                if (PartyEngine.GetBuyBlocker(s, type, m_Member) == null) return true;
-            return false;
+            if (!TutorialActive) return false;
+            switch (command.Type)
+            {
+                case CommandType.AdmitPeeked:
+                case CommandType.RejectPeeked:
+                case CommandType.ResolveAttraction:
+                case CommandType.BlameGuest:
+                    return false;
+            }
+
+            var s = State;
+            switch (m_Tutorial)
+            {
+                case TutorialStep.AddViewer:
+                case TutorialStep.FillChat:
+                case TutorialStep.SecondStream:
+                case TutorialStep.AddTrolls:
+                case TutorialStep.FillAgain:
+                case TutorialStep.ThirdStream:
+                    return command.Type != CommandType.OpenDoor;
+                case TutorialStep.EndStream:
+                case TutorialStep.EndSecondStream:
+                    return command.Type != CommandType.EndParty;
+                case TutorialStep.RemoveTroll:
+                {
+                    if (command.Type != CommandType.UseAbility) return true;
+                    var admin = TutorialChatAdmin(s);
+                    var target = s != null ? s.Find(command.TargetA) : null;
+                    return admin == null || command.Actor != admin.Id || target == null || target.Kind != GuestType.IneffectiveTroll;
+                }
+                case TutorialStep.BuyChatAdmin:
+                    return !(command.Type == CommandType.BuyGuest && command.Guest == GuestType.ChatAdmin);
+                case TutorialStep.RaiseSubCap:
+                    return command.Type != CommandType.ExpandHouse;
+                case TutorialStep.GoLive:
+                case TutorialStep.GoLiveAgain:
+                    return command.Type != CommandType.StartNextNight;
+                case TutorialStep.BuyMarketing:
+                    return !(command.Type == CommandType.BuyGuest && command.Guest == GuestType.MarketingManager);
+                case TutorialStep.StudentDiscount:
+                    return command.Type != CommandType.UseStreamerPower;
+                case TutorialStep.BuyFree:
+                    return !(command.Type == CommandType.BuyGuest && command.Guest == GuestType.OnlineJournalist);
+
+                // Free again: the fallback for a stream that went wrong, the last panel and the pop-ups.
+                case TutorialStep.EndedBadly:
+                case TutorialStep.Ban:
+                case TutorialStep.Done:
+                case TutorialStep.InfoCoreFanbase:
+                case TutorialStep.InfoTrophy:
+                case TutorialStep.InfoRemoveViewer:
+                case TutorialStep.InfoDeplatformed:
+                case TutorialStep.InfoServerDown:
+                    return false;
+
+                // Steps with Next: read first.
+                default:
+                    return true;
+            }
+        }
+
+        /// <summary>A blocked move: a short notice (not every frame of a held key, nor while the next panel is on its way).</summary>
+        void NudgeTutorial()
+        {
+            if (Time.unscaledTime < m_TutorialShowAt) return;
+            if (Time.unscaledTime - m_TutorialNudgeAt < TutorialNudgeGap) return;
+            m_TutorialNudgeAt = Time.unscaledTime;
+            ToastView.Show(Loc.Get("tutorial.locked"), ToastKind.Info);
+            AudioService.Play(Sfx.Error);
         }
 
         // ================================================================== every frame
@@ -349,11 +703,14 @@ namespace DeckParty.UI
                 if (m_TutorialOverlay.IsShowing) m_TutorialOverlay.Close();
                 return;
             }
-            // The Deplatformed / Server Down splash too: the tutorial explains it once it has gone.
+            // The Deplatformed / Server Down splash too: the tutorial explains it once it has gone. A step that waits a moment
+            // after its event (the Sub Cap after the Hype Man's guest) stays hidden until then.
             bool covered = m_Scoring || m_GameOverShown || ModalDialog.IsOpen || pauseMenu.IsOpen || RecapOpen || AuctionViewOpen ||
-                           (outcomeSplash != null && outcomeSplash.IsShowing);
+                           (outcomeSplash != null && outcomeSplash.IsShowing) || Time.unscaledTime < m_TutorialShowAt;
             m_TutorialOverlay.SetHidden(covered);
             if (covered || !m_TutorialDirty) return;
+            // A new step waits for a banner to finish (the next stream's pop-up, "Great stream!"); one already up stays.
+            if (banner != null && banner.IsShowing) return;
             m_TutorialDirty = false;
             ShowTutorialStep();
         }
@@ -370,18 +727,34 @@ namespace DeckParty.UI
         {
             var s = State;
             if (s == null || m_TutorialOverlay == null) return;
-            var step = new TutorialOverlay.Step
+            var step = new TutorialOverlay.Step();
+            foreach (var part in s_TutorialParts)
             {
-                Index = System.Array.IndexOf(s_CountedSteps, m_Tutorial) + 1,
-                Count = s_CountedSteps.Length,
-            };
-            if (step.Index <= 0) step.Count = 0;
+                int index = System.Array.IndexOf(part, m_Tutorial);
+                if (index < 0) continue;
+                step.Index = index + 1;
+                step.Count = part.Length;
+            }
+
             string key = TutorialKey(m_Tutorial);
-            step.Title = Loc.Get($"tutorial.{key}.title");
             int capacity = s.CapacityOf(m_Member);
-            step.Body = Loc.Get($"tutorial.{key}.body", ("cap", capacity), ("trophies", PartyEngine.TrophiesToWin(s)), ("risk", PartyEngine.RiskLimit(s)),
-                ("streams", s.TotalNights), ("first", Communities.MembersForFirstPoint));
+            var admin = TutorialChatAdmin(s);
+            var trophy = m_Tutorial == TutorialStep.InfoTrophy ? s.Find(m_TutorialTrophyId) : null;
+            var args = new (string, object)[]
+            {
+                ("cap", capacity), ("trophies", PartyEngine.TrophiesToWin(s)), ("risk", PartyEngine.RiskLimit(s)), ("streams", s.TotalNights),
+                ("first", Communities.MembersForFirstPoint), ("now", PartyEngine.TroubleTotal(s)),
+                ("max", Communities.HypeExtraScorings(Communities.MaxPoints(Community.HypeMen))),
+                ("admin", Bold(GuestType.ChatAdmin)), ("troll", Bold(GuestType.IneffectiveTroll)),
+                ("manager", Bold(GuestType.MarketingManager)), ("journalist", Bold(GuestType.OnlineJournalist)),
+                ("two", Bold(GuestType.OnlineJournalist)), ("action", GuestVisuals.ActionName(GuestType.ChatAdmin)),
+                ("cost", TutorialCost(s)), ("trophy", trophy != null ? Bold(trophy.Kind) : string.Empty),
+                ("step", GameRules.RemovalCostStep), ("min", GameRules.MinAudience),
+            };
+            step.Title = Loc.Get($"tutorial.{key}.title", args);
+            step.Body = Loc.Get($"tutorial.{key}.body", args);
             string next = Loc.Get("tutorial.next");
+            var door = Rect(partyControls != null && partyControls.doorButton != null ? partyControls.doorButton.transform : null);
 
             switch (m_Tutorial)
             {
@@ -390,7 +763,9 @@ namespace DeckParty.UI
                     step.Next = Loc.Get("tutorial.start");
                     break;
                 case TutorialStep.AddViewer:
-                    step.Target = Rect(partyControls != null && partyControls.doorButton != null ? partyControls.doorButton.transform : null);
+                case TutorialStep.SecondStream:
+                case TutorialStep.ThirdStream:
+                    step.Target = door;
                     step.Dim = true;
                     step.Hint = Loc.Get("tutorial.add_viewer.hint");
                     break;
@@ -399,53 +774,45 @@ namespace DeckParty.UI
                     step.Dim = true;
                     step.Next = next;
                     break;
+                case TutorialStep.SubCap:
+                    // Just the seats (the Sub Cap's spots, filled or empty), not the whole chat panel.
+                    step.Targets = TutorialSeats();
+                    if (step.Targets.Length == 0) step.Target = Rect(house != null ? house.transform : null);
+                    step.Dim = true;
+                    step.Next = next;
+                    break;
                 case TutorialStep.Risk:
                     step.Target = Rect(hud != null ? hud.RiskAnchor : null);
                     step.Dim = true;
                     step.Next = next;
                     break;
-                case TutorialStep.SubCap:
-                    step.Target = Rect(house != null ? house.transform : null);
-                    step.Dim = true;
-                    step.Next = next;
-                    break;
-                case TutorialStep.AddMore:
-                    // One more viewer (the Fish): the spotlight stays on Add Viewer.
-                    step.Target = Rect(partyControls != null && partyControls.doorButton != null ? partyControls.doorButton.transform : null);
-                    step.Dim = true;
-                    step.Hint = Loc.Get("tutorial.add_more.hint");
-                    break;
-                case TutorialStep.Communities:
-                    // The whole Communities panel: each icon is a community, hover one for its bonus.
-                    step.Target = Rect(communityBeats != null ? communityBeats.transform : null);
-                    step.Dim = true;
-                    step.Next = next;
-                    break;
-                case TutorialStep.CoreFanbase:
-                {
-                    // Core Fanbase's chip (its first point), else the panel.
-                    var chip = communityBeats != null ? communityBeats.ChipRect(Community.CoreFanbase) : null;
-                    step.Target = chip != null ? chip : Rect(communityBeats != null ? communityBeats.transform : null);
-                    step.Dim = true;
-                    step.Next = next;
-                    break;
-                }
                 case TutorialStep.FillChat:
-                    // Free to play: no dim (viewers' actions, Approve / Deny...).
-                    step.Target = Rect(partyControls != null && partyControls.doorButton != null ? partyControls.doorButton.transform : null);
+                case TutorialStep.FillAgain:
+                    // No dim: viewers can be hovered while the chat fills (only Add Viewer works, End the Stream waits).
+                    step.Target = door;
                     step.Hint = Loc.Get("tutorial.fill_chat.hint");
-                    step.Extra = Loc.Get("tutorial.fill_chat.enough");
+                    break;
+                case TutorialStep.ScoreValues:
+                    // The seats spotlit, the Cash / Influence under each viewer ringed.
+                    step.Targets = TutorialSeats();
+                    if (step.Targets.Length == 0) step.Target = Rect(house != null ? house.transform : null);
+                    step.Marks = TutorialValueMarks(s);
+                    step.MarkColour = UIPalette.Gold;
+                    step.Dim = true;
+                    step.Next = next;
                     break;
                 case TutorialStep.EndStream:
+                case TutorialStep.EndSecondStream:
                     step.Target = Rect(partyControls != null && partyControls.endButton != null ? partyControls.endButton.transform : null);
-                    // A full chat: one more viewer would crash the server.
-                    if (s.SideFull(m_Member)) step.Body = Loc.Get("tutorial.end_stream.body_full", "cap", capacity);
+                    // A full chat: nobody else can come in.
+                    if (s.SideFull(m_Member)) step.Body = Loc.Get("tutorial.end_stream.body_full", args);
+                    // The first time: a full chat isn't required, ending early is often the smart move.
+                    if (m_Tutorial == TutorialStep.EndStream) step.Body += "\n\n" + Loc.Get("tutorial.end_stream.early");
                     step.Hint = Loc.Get("tutorial.end_stream.hint");
                     break;
                 case TutorialStep.EndedBadly:
                     step.Title = Loc.Get(s.LastOutcome == PartyOutcome.FireMarshal ? "tutorial.server_down.title" : "tutorial.deplatformed.title");
-                    step.Body = Loc.Get(s.LastOutcome == PartyOutcome.FireMarshal ? "tutorial.server_down.body" : "tutorial.deplatformed.body",
-                        ("cap", capacity), ("risk", PartyEngine.RiskLimit(s)), ("first", Communities.MembersForFirstPoint));
+                    step.Body = Loc.Get(s.LastOutcome == PartyOutcome.FireMarshal ? "tutorial.server_down.body" : "tutorial.deplatformed.body", args);
                     step.Next = next;
                     // The Temporary Ban picker may be open in the middle: out of its way.
                     step.Corner = true;
@@ -455,10 +822,80 @@ namespace DeckParty.UI
                     step.Hint = Loc.Get("tutorial.ban.hint");
                     step.Corner = true;
                     break;
+
+                // --- shop 1 ---
                 case TutorialStep.Shop:
                     step.Target = ShopTarget();
                     step.Dim = true;
                     step.Next = next;
+                    break;
+                case TutorialStep.BuyChatAdmin:
+                    ShowBuyStep(ref step, s, GuestType.ChatAdmin, "tutorial.buy_chat_admin.hint", args, next);
+                    break;
+                case TutorialStep.RaiseSubCap:
+                    step.Target = Rect(planning != null && planning.expandButton != null ? planning.expandButton.transform : null);
+                    step.Dim = true;
+                    if (PartyEngine.GetExpandBlocker(s, m_Member) == null) step.Hint = Loc.Get("tutorial.raise_sub_cap.hint");
+                    else step.Next = next;
+                    break;
+                case TutorialStep.Trophies:
+                    step.Target = Rect(hud != null ? hud.PlaysAnchor : null);
+                    step.Dim = true;
+                    step.Next = next;
+                    break;
+                case TutorialStep.GoLive:
+                case TutorialStep.GoLiveAgain:
+                    step.Target = Rect(planning != null && planning.nextNightButton != null ? planning.nextNightButton.transform : null);
+                    step.Dim = true;
+                    step.Hint = Loc.Get("tutorial.go_live.hint");
+                    break;
+
+                // --- stream 2 ---
+                case TutorialStep.ChatAdmin:
+                {
+                    // The Chat Admin in chat: the viewer with an action.
+                    var card = admin != null && house != null ? house.FindCard(admin.Id) : null;
+                    step.Target = card != null ? card.transform as RectTransform : Rect(house != null ? house.transform : null);
+                    step.Dim = true;
+                    step.Next = next;
+                    break;
+                }
+                case TutorialStep.AddTrolls:
+                    step.Target = door;
+                    step.Dim = true;
+                    step.Hint = Loc.Get("tutorial.add_trolls.hint");
+                    break;
+                case TutorialStep.RemoveTroll:
+                {
+                    // The Risk icons are spotlit (what's at stake); the Chat Admin and the trolls are ringed in the chat. No dim:
+                    // they're clicked next, and the panel keeps off them.
+                    step.Target = Rect(hud != null ? hud.RiskAnchor : null) ?? Rect(house != null ? house.transform : null);
+                    step.MarksOutsideTarget = true;
+                    var marks = new List<RectTransform>();
+                    if (admin != null && house != null)
+                    {
+                        var card = house.FindCard(admin.Id);
+                        if (card != null) marks.Add(card.transform as RectTransform);
+                    }
+                    foreach (var troll in TutorialTrolls(s))
+                    {
+                        var card = house != null ? house.FindCard(troll.Id) : null;
+                        if (card != null) marks.Add(card.transform as RectTransform);
+                    }
+                    step.Marks = marks.ToArray();
+                    step.MarkColour = UIPalette.Gold;
+                    step.Hint = Loc.Get("tutorial.remove_troll.hint", args);
+                    break;
+                }
+
+                // --- shop 2 ---
+                case TutorialStep.Communities:
+                    // The shop, with every card's community icons ringed.
+                    step.Target = ShopTarget();
+                    step.Dim = true;
+                    step.Next = next;
+                    step.Marks = CommunityIconMarks(s);
+                    step.MarkColour = UIPalette.Gold;
                     break;
                 case TutorialStep.HypeMen:
                 {
@@ -475,50 +912,21 @@ namespace DeckParty.UI
                     step.Marks = marks.ToArray();
                     step.MarkColour = GameIcons.CommunityColor(Community.HypeMen);
                     step.MarkIcon = GameIcons.Sprite(Community.HypeMen);
-                    // {two}: the Online Journalist, who brings two at once (the tutorial set's warning example).
-                    step.Body = Loc.Get("tutorial.hype_men.body", ("first", Communities.MembersForFirstPoint),
-                        ("seats", Communities.HypeSeats(Communities.MaxPoints(Community.HypeMen))), ("cap", capacity),
-                        ("two", $"<b>{GuestVisuals.DisplayName(GuestType.OnlineJournalist)}</b>"));
-                    step.Hint = Loc.Get("tutorial.hype_men.hint");
                     break;
                 }
+                case TutorialStep.BuyMarketing:
+                    ShowBuyStep(ref step, s, GuestType.MarketingManager, "tutorial.buy_marketing.hint", args, next);
+                    break;
                 case TutorialStep.StudentDiscount:
                     step.Target = planning != null ? planning.PowerButtonRect : null;
                     step.Dim = true;
-                    step.Hint = Loc.Get("tutorial.student_discount.hint");
-                    step.Extra = Loc.Get("tutorial.not_now");
+                    if (StudentDiscountReady(s)) step.Hint = Loc.Get("tutorial.student_discount.hint");
+                    else step.Next = next;
                     break;
-                case TutorialStep.Buy:
-                    step.Target = ShopTarget();
-                    step.Dim = true;
-                    if (AnyAffordable(s))
-                    {
-                        // Student Discount waiting: any card is free.
-                        if (s.FreeBuys > 0) step.Body = Loc.Get("tutorial.buy.body_free");
-                        step.Hint = Loc.Get("tutorial.buy.hint");
-                        step.Extra = Loc.Get("tutorial.not_now");
-                    }
-                    else
-                    {
-                        step.Body = Loc.Get("tutorial.buy.body_broke");
-                        step.Next = next;
-                    }
+                case TutorialStep.BuyFree:
+                    ShowBuyStep(ref step, s, GuestType.OnlineJournalist, "tutorial.buy_free.hint", args, next);
                     break;
-                case TutorialStep.Influence:
-                    step.Target = Rect(planning != null && planning.expandButton != null ? planning.expandButton.transform : null);
-                    step.Dim = true;
-                    step.Next = next;
-                    break;
-                case TutorialStep.Trophies:
-                    step.Target = Rect(hud != null ? hud.PlaysAnchor : null);
-                    step.Dim = true;
-                    step.Next = next;
-                    break;
-                case TutorialStep.GoLive:
-                    step.Target = Rect(planning != null && planning.nextNightButton != null ? planning.nextNightButton.transform : null);
-                    step.Dim = true;
-                    step.Hint = Loc.Get("tutorial.go_live.hint");
-                    break;
+
                 case TutorialStep.Done:
                     // The last panel: Keep Playing or Back to the Map, no Skip (both fit inside the panel).
                     step.Dim = true;
@@ -527,9 +935,111 @@ namespace DeckParty.UI
                     step.Extra = BackHomeCaption;
                     AudioService.Play(Sfx.Victory);
                     break;
+
+                // --- after Keep Playing: one pop-up each, beside what it's about, never in the way ---
+                case TutorialStep.InfoCoreFanbase:
+                {
+                    var chip = communityBeats != null ? communityBeats.ChipRect(Community.CoreFanbase) : null;
+                    step.Target = chip != null ? chip : Rect(communityBeats != null ? communityBeats.transform : null);
+                    InfoButtons(ref step);
+                    break;
+                }
+                case TutorialStep.InfoTrophy:
+                {
+                    var card = trophy != null && house != null ? house.FindCard(trophy.Id) : null;
+                    step.Target = card != null ? card.transform as RectTransform : null;
+                    InfoButtons(ref step);
+                    break;
+                }
+                case TutorialStep.InfoRemoveViewer:
+                    step.Target = planning != null ? planning.RemoveButtonRect : null;
+                    InfoButtons(ref step);
+                    break;
+                case TutorialStep.InfoDeplatformed:
+                case TutorialStep.InfoServerDown:
+                    // Out of the Temporary Ban picker's way.
+                    step.Corner = true;
+                    InfoButtons(ref step);
+                    break;
             }
             m_TutorialOverlay.Show(step, StreamerVisuals.Portrait(s.StreamerOf(m_Member)));
         }
+
+        /// <summary>A one-time pop-up: just Got It (no Skip), and the game stays playable round it.</summary>
+        static void InfoButtons(ref TutorialOverlay.Step step)
+        {
+            step.HideSkip = true;
+            step.Next = Loc.Get("tutorial.got_it");
+        }
+
+        /// <summary>A step that buys one card: the spotlight on it, or Next when it can't be bought (a safety net).</summary>
+        void ShowBuyStep(ref TutorialOverlay.Step step, PlayerState s, GuestType type, string hintKey, (string, object)[] args, string next)
+        {
+            var item = planning != null ? planning.FindItem(type) : null;
+            step.Target = item != null ? item.transform as RectTransform : ShopTarget();
+            step.Dim = true;
+            if (CanBuyNow(s, type)) step.Hint = Loc.Get(hintKey, args);
+            else
+            {
+                step.Body = Loc.Get("tutorial.buy.body_broke");
+                step.Next = next;
+            }
+        }
+
+        /// <summary>The chat's seats (your Sub Cap's spots, filled or empty) on screen.</summary>
+        RectTransform[] TutorialSeats()
+        {
+            var list = new List<RectTransform>();
+            if (house == null) return list.ToArray();
+            foreach (var card in house.Cards)
+                if (card != null && card.gameObject.activeInHierarchy) list.Add(card.transform as RectTransform);
+            return list.ToArray();
+        }
+
+        /// <summary>The Cash / Influence under every viewer in chat.</summary>
+        RectTransform[] TutorialValueMarks(PlayerState s)
+        {
+            var list = new List<RectTransform>();
+            if (house == null || s == null) return list.ToArray();
+            foreach (var id in s.House)
+            {
+                var card = house.FindCard(id);
+                var stats = card != null ? card.StatsRect : null;
+                if (stats != null) list.Add(stats);
+            }
+            return list.ToArray();
+        }
+
+        /// <summary>The community icons on every shop card that has some.</summary>
+        RectTransform[] CommunityIconMarks(PlayerState s)
+        {
+            var list = new List<RectTransform>();
+            if (planning == null || s == null) return list.ToArray();
+            var seen = new HashSet<GuestType>();
+            foreach (var type in s.Shop)
+            {
+                if (!seen.Add(type) || GuestCatalog.CommunitiesOf(type) == CommunityMask.None) continue;
+                var item = planning.FindItem(type);
+                if (item != null && item.communities != null && item.communities.gameObject.activeInHierarchy)
+                    list.Add(item.communities.transform as RectTransform);
+            }
+            return list.ToArray();
+        }
+
+        /// <summary>The price the current step talks about ({cost}): the Chat Admin's, the Sub Cap raise's, the Marketing Manager's, a removal's.</summary>
+        string TutorialCost(PlayerState s)
+        {
+            switch (m_Tutorial)
+            {
+                case TutorialStep.BuyChatAdmin: return GameIcons.Amount(ResourceIcon.Cash, PartyEngine.RecruitCost(s, GuestType.ChatAdmin));
+                case TutorialStep.BuyMarketing: return GameIcons.Amount(ResourceIcon.Cash, PartyEngine.RecruitCost(s, GuestType.MarketingManager));
+                case TutorialStep.RaiseSubCap: return GameIcons.Amount(ResourceIcon.Influence, PartyEngine.ExpansionCost(s, m_Member));
+                case TutorialStep.InfoRemoveViewer: return GameIcons.Amount(ResourceIcon.Influence, PartyEngine.RemovalCost(s, m_Member));
+                default: return string.Empty;
+            }
+        }
+
+        static string Bold(GuestType type) => $"<b>{GuestVisuals.DisplayName(type)}</b>";
 
         RectTransform ShopTarget()
         {
@@ -548,21 +1058,35 @@ namespace DeckParty.UI
                 case TutorialStep.AddViewer: return "add_viewer";
                 case TutorialStep.YourChat: return "your_chat";
                 case TutorialStep.Risk: return "risk";
-                case TutorialStep.SubCap: return "sub_cap";
-                case TutorialStep.AddMore: return "add_more";
-                case TutorialStep.Communities: return "communities";
-                case TutorialStep.CoreFanbase: return "core_fanbase";
                 case TutorialStep.FillChat: return "fill_chat";
-                case TutorialStep.EndStream: return "end_stream";
+                case TutorialStep.ScoreValues: return "score_values";
+                case TutorialStep.EndStream:
+                case TutorialStep.EndSecondStream: return "end_stream";
                 case TutorialStep.EndedBadly: return "deplatformed";
                 case TutorialStep.Ban: return "ban";
                 case TutorialStep.Shop: return "shop";
-                case TutorialStep.HypeMen: return "hype_men";
-                case TutorialStep.StudentDiscount: return "student_discount";
-                case TutorialStep.Buy: return "buy";
-                case TutorialStep.Influence: return "influence";
+                case TutorialStep.BuyChatAdmin: return "buy_chat_admin";
+                case TutorialStep.RaiseSubCap: return "raise_sub_cap";
                 case TutorialStep.Trophies: return "trophies";
-                case TutorialStep.GoLive: return "go_live";
+                case TutorialStep.GoLive:
+                case TutorialStep.GoLiveAgain: return "go_live";
+                case TutorialStep.SecondStream: return "second_stream";
+                case TutorialStep.ChatAdmin: return "chat_admin";
+                case TutorialStep.AddTrolls: return "add_trolls";
+                case TutorialStep.RemoveTroll: return "remove_troll";
+                case TutorialStep.FillAgain: return "fill_again";
+                case TutorialStep.Communities: return "communities";
+                case TutorialStep.HypeMen: return "hype_men";
+                case TutorialStep.BuyMarketing: return "buy_marketing";
+                case TutorialStep.StudentDiscount: return "student_discount";
+                case TutorialStep.BuyFree: return "buy_free";
+                case TutorialStep.ThirdStream: return "third_stream";
+                case TutorialStep.SubCap: return "sub_cap";
+                case TutorialStep.InfoCoreFanbase: return "core_fanbase";
+                case TutorialStep.InfoTrophy: return "info_trophy";
+                case TutorialStep.InfoRemoveViewer: return "info_remove_viewer";
+                case TutorialStep.InfoDeplatformed: return "info_deplatformed";
+                case TutorialStep.InfoServerDown: return "info_server_down";
                 default: return "done";
             }
         }

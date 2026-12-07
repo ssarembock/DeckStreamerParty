@@ -1194,8 +1194,7 @@ MonoBehaviour:
     m_Localized: You can't add viewers once you've hit your Sub Cap, but viewers
       who <b>bring</b> others (Marketing Manager, Online Journalist, Bigger Star)
       can push you over it. If that happens the <b>server goes down</b> and the stream
-      ends with no payout. Leave spare room! {icon:HypeMen} Hype Men give spare seats
-      to the viewers they bring in.
+      ends with no payout. Leave spare room!
     m_Metadata:
       m_Items: []
   - m_Id: 483606639
@@ -1673,14 +1672,14 @@ MonoBehaviour:
       point this stream.\n{icon:Gatekeepers} <b>Gatekeepers</b>: a Gatekeeper''s
       action sends 3 random viewers back to the queue, 6 at 1 point, everyone else
       at 2.\n{icon:HypeMen} <b>Hype Men</b>: every viewer they bring in scores once
-      right away; 1 spare seat past the Sub Cap per point (up to 2) for those viewers.\n{icon:Lurkers}
-      <b>Lurkers</b>: when the stream is scored, +1 {icon:cash} per empty space per
-      point (up to 2).\n{icon:Trolls} <b>Troll Army</b>: when the stream is scored,
-      +2 {icon:cash} for every point of {icon:risk} in it (cancelled {icon:risk}
-      counts).\n{icon:Voyeurs} <b>Voyeurs</b>: one more peek per point this stream
-      (up to 1).\n{icon:CopyPasta} <b>Copy Pasta</b>: each has the action <b>Copy
-      Paste</b> (become another viewer in chat for this stream); at 1 point (the
-      most) the copy is for good, though a copied Trophy viewer still lasts one stream.'
+      right away, and once more per point (up to 3 more).\n{icon:Lurkers} <b>Lurkers</b>:
+      when the stream is scored, +1 {icon:cash} per empty space per point (up to
+      2).\n{icon:Trolls} <b>Troll Army</b>: when the stream is scored, +2 {icon:cash}
+      for every point of {icon:risk} in it (cancelled {icon:risk} counts).\n{icon:Voyeurs}
+      <b>Voyeurs</b>: one more peek per point this stream (up to 1).\n{icon:CopyPasta}
+      <b>Copy Pasta</b>: each has the action <b>Copy Paste</b> (become another viewer
+      in chat for this stream); at 1 point (the most) the copy is for good, though
+      a copied Trophy viewer still lasts one stream.'
     m_Metadata:
       m_Items: []
   - m_Id: 736682300358656
@@ -1782,15 +1781,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570118
-    m_Localized: They bring friends, and every viewer a Hype Man brings in scores
-      once right away (and again with the stream). With {first} different Hype Men
-      in chat you get {per} spare {per:plural:seat|seats} past your Sub Cap, +{per}
-      for every extra one ({top} with {maxv}). Only viewers a Hype Man brings in
-      can sit there; you still can't add viewers to a full chat yourself.
+    m_Localized: 'They bring friends, and every viewer a Hype Man brings in scores
+      right away (and again with the stream). With {first} different Hype Men in
+      chat, those viewers score {per} extra {per:plural:time|times} on arrival, +{per}
+      for every extra Hype Man ({top} extra with {maxv}). Careful: their friends
+      can still push the chat past your Sub Cap.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570119
-    m_Localized: 'Now: {value} spare {value:plural:seat|seats} free.'
+    m_Localized: 'Now: viewers they bring in score {value} {value:plural:time|times}
+      on arrival.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570120
@@ -2361,6 +2361,45 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560675205131
     m_Localized: 'Copied for good: this card was {viewer}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560545398784
+    m_Localized: 'Unclean The Room is on: {count} removed {count:plural:viewer|viewers}
+      will be back for your next stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953216
+    m_Localized: '{user} used Unclean The Room: {count} of your removed {count:plural:viewer
+      is|viewers are} back for your next stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953217
+    m_Localized: 'The room is a mess again: {count} removed {count:plural:viewer
+      is|viewers are} back in your Audience for this stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953218
+    m_Localized: Unclean The Room! {count} removed {count:plural:viewer is|viewers
+      are} back in your Audience for your next stream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953219
+    m_Localized: Unclean The Room! You haven't removed anyone, so none of yours come
+      back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953220
+    m_Localized: '{player} used Unclean The Room: {count} of your removed {count:plural:viewer
+      is|viewers are} back for your next stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953221
+    m_Localized: '{player} used Unclean The Room, but you haven''t removed anyone.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953222
+    m_Localized: 'The room''s a mess again: {count} removed {count:plural:viewer
+      is|viewers are} back for this stream.'
     m_Metadata:
       m_Items: []
   references:

@@ -215,8 +215,11 @@ namespace DeckParty.Core
             }
             if (bestTrophy.HasValue) return GameCommand.Buy(bestTrophy.Value);
 
-            // Its streamer's power now and then.
-            if (m_Random.NextDouble() < 0.35 && PartyEngine.GetPowerBlocker(s, rivalAvailable) == null) return GameCommand.UsePower();
+            // Its streamer's power now and then. AsmonPyrite's Unclean The Room (2026-12-07) brings back every season's removed
+            // cards, its own included, so the AI only uses it when it has removed nothing itself (it then only hurts you).
+            if (m_Random.NextDouble() < 0.35 && PartyEngine.GetPowerBlocker(s, rivalAvailable) == null &&
+                (s.Streamer != StreamerType.AsmonPyrite || (rivalAvailable && s.ShopRemoved.Count == 0)))
+                return GameCommand.UsePower();
 
             // A Sub Cap upgrade now and then (more seats, more Cash).
             if (m_Random.NextDouble() < 0.4 && PartyEngine.GetExpandBlocker(s) == null) return GameCommand.ExpandHouse();

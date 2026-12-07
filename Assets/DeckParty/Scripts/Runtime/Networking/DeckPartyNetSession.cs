@@ -932,6 +932,7 @@ namespace DeckParty.Networking
 
             ServerBroadcastState(sender, m_Scratch);
             ServerAnnounce(sender, m_Scratch);
+            if (cmd.Type == CommandType.UseStreamerPower) ServerSpreadToEveryone(sender, state, m_Scratch);
             ServerSendDoom(sender, state);
             ServerSendBots(sender, state);
             ServerSendSabotage(sender, state);
@@ -1291,6 +1292,29 @@ namespace DeckParty.Networking
             ServerHeadline(Core.Err.Of(state.StreamerOf(member) == StreamerType.Fate ? "mp.raided" : "mp.taxed", PlayerName(sender), PlayerName(target)));
         }
 
+        /// <summary>
+        /// AsmonPyrite's Unclean The Room (2026-12-07) reaches every other season in the match (each team's once): their
+        /// cards removed with Remove a Viewer come back for their next stream. The user's own season was armed by the command.
+        /// </summary>
+        void ServerSpreadToEveryone(ulong sender, PlayerState state, List<GameEvent> events)
+        {
+            var streamer = StreamerType.None;
+            foreach (var e in events)
+                if (e.Type == GameEventType.PowerUsed) streamer = (StreamerType)e.A;
+            if (!StreamerCatalog.ReachesEveryone(streamer)) return;
+
+            int userIndex = IndexOfPlayer(sender);
+            foreach (var kv in DistinctGames())
+            {
+                if (kv.Value == state || !IsConnectedPlayer(kv.Key) || kv.Value.IsGameOver) continue;
+                var targetEvents = new List<GameEvent>();
+                PartyEngine.ReceiveUncleanRoom(kv.Value, userIndex, targetEvents);
+                ServerBroadcastState(kv.Key, targetEvents);
+                ServerUpdateSummary(kv.Key);
+            }
+            ServerHeadline(Core.Err.Of("mp.unclean_room", PlayerName(sender)));
+        }
+
         /// <summary>Raid hits whoever plays next (in Take Turns) or the leader; Wealth Tax hits the richest rival.</summary>
         ulong AutoRivalFor(ulong sender, StreamerType streamer)
         {
@@ -1386,7 +1410,9 @@ namespace DeckParty.Networking
                         if (GuestCatalog.Get(e.Guest).IsDiamond) ServerHeadline(Core.Err.Of("mp.signed", name, Core.Err.Guest(e.Guest)));
                         break;
                     case GameEventType.PowerUsed:
-                        if (!StreamerCatalog.Get((StreamerType)e.A).NeedsRival) ServerHeadline(Core.Err.Of("mp.power", name, "@t" + e.A) + Core.Err.Separator + "@w" + e.A);
+                        // Rival powers and Unclean The Room (which reaches everyone) get their own headline.
+                        if (!StreamerCatalog.Get((StreamerType)e.A).NeedsRival && !StreamerCatalog.ReachesEveryone((StreamerType)e.A))
+                            ServerHeadline(Core.Err.Of("mp.power", name, "@t" + e.A) + Core.Err.Separator + "@w" + e.A);
                         break;
                     // Reaching the goal isn't winning yet (2026-11-30): others may reach it in the same round, and the best of them
                     // wins. The winner is announced when the match ends (ServerEndMatch); this only says the round is being finished.

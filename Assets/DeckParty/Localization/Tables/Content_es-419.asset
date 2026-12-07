@@ -290,9 +290,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904196
-    m_Localized: "Un elenco peque\xF1o para tus primeros streams: unos espectadores
-      baratos, dos que cancelan el riesgo, uno que lo trae, dos {icon:HypeMen} Animadores
-      que traen amigos y un espectador Trofeo como meta."
+    m_Localized: "Un elenco peque\xF1o para tus primeros streams: un espectador que
+      saca a otros del chat, dos {icon:HypeMen} Animadores que traen amigos, uno
+      que cancela el riesgo y un espectador Trofeo como meta."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197
@@ -352,6 +352,15 @@ MonoBehaviour:
   - m_Id: 12690674119032836
     m_Localized: "Un piano de cola, un tel\xF3n de terciopelo y un chat que lleva
       el comp\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559010283520
+    m_Localized: El cuarto desordenado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559043837952
+    m_Localized: "Cajas de comida para llevar, un teclado pegajoso y un mouse que
+      nadie ve desde el \xFAltimo parche."
     m_Metadata:
       m_Items: []
   references:

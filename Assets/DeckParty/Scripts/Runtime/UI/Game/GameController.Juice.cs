@@ -64,6 +64,7 @@ namespace DeckParty.UI
         {
             m_Arrivals.Clear();
             m_Pulses.Clear();
+            m_ScoredNowRepeats.Clear();
             if (events == null) return;
 
             Sfx sound = Sfx.Click;
@@ -123,12 +124,17 @@ namespace DeckParty.UI
                         break;
                     case GameEventType.ScoredNow:
                     {
-                        // Banked mid-stream (Crypto Guy, Generous Donator): the take flies straight to the wallet.
+                        // Banked mid-stream (Crypto Guy, a Hype Man's guest): the take flies straight to the wallet. A Hype
+                        // Man's guest scores once more per Hype Men point (2026-12-07): each repeat is its own event, in a
+                        // row, so its chips follow a beat later, marked x2, x3...
                         m_Pulses.Add(e.GuestId);
+                        m_ScoredNowRepeats.TryGetValue(e.GuestId, out int repeat);
+                        m_ScoredNowRepeats[e.GuestId] = repeat + 1;
                         var card = house.FindCard(e.GuestId);
                         if (card != null)
                         {
-                            FlyResources(card.AnimRoot.position, e.A, e.B, false, null);
+                            string mark = repeat > 0 ? GameIcons.Tag(Community.HypeMen) + GuestVisuals.Colored("x" + (repeat + 1), CommunityVisuals.Color(Community.HypeMen)) : null;
+                            FlyResources(card.AnimRoot.position, e.A, e.B, false, mark, 0, repeat * ScoredNowRepeatGap);
                         }
                         Fx.Play(FxCue.CounterPunch, hud.cashLabel.transform, 1.2f);
                         Consider(Sfx.Coin, 4);
@@ -227,6 +233,24 @@ namespace DeckParty.UI
                         if (!m_AfterSequence)
                             banner.Show(Loc.Get("game.memetics_repeat"), Loc.Get("game.memetics_repeat_sub", "value", e.A), CommunityVisuals.Color(Community.MemeticsDivision), 1.4f);
                         Consider(Sfx.PartySuccess, 8);
+                        break;
+                    // --- 2026-12-07: AsmonPyrite's Unclean The Room ---
+                    case GameEventType.UncleanReceived:
+                        // Your (or your teammate's) use (A < 0) or a rival's: say what comes back for your next stream (your board only).
+                        if (who == null)
+                        {
+                            string key = e.A < 0 ? (e.B > 0 ? "game.unclean_ready" : "game.unclean_ready_none")
+                                : (e.B > 0 ? "game.unclean_received" : "game.unclean_received_none");
+                            ToastView.Show(Loc.Get(key, "count", e.B, "player", e.A < 0 ? string.Empty : EventText.PlayerLabel(e.A)),
+                                e.A < 0 || e.B == 0 ? ToastKind.Info : ToastKind.Warning);
+                        }
+                        Consider(Sfx.Notify, 4);
+                        break;
+                    case GameEventType.RoomUncleaned:
+                        // A toast, not a banner: it comes with the stream's start and its stream-count pop-up.
+                        if (who == null)
+                            ToastView.Show(GuestVisuals.Colored(Loc.Get("game.room_uncleaned", "count", e.A), StreamerVisuals.Color(Core.StreamerType.AsmonPyrite)), ToastKind.Warning);
+                        Consider(Sfx.Notify, 5);
                         break;
                     case GameEventType.BotsArrived:
                         ToastView.Show(GameIcons.Tag(Community.Bots) + " " + Loc.Get(who == null ? "game.bots_you" : "game.bots_other", "count", e.A, "player", who ?? string.Empty), ToastKind.Warning);
@@ -760,7 +784,13 @@ namespace DeckParty.UI
         /// </summary>
         /// <param name="tally">The scoring sequence's run (<see cref="HudView.BeginTally"/>): each chip adds its amount to the
         /// menu bar's number as it lands. 0 = the numbers are already up to date (money banked mid-stream).</param>
-        void FlyResources(Vector3 from, int cash, int influence, bool trophy, string prefix, int tally = 0)
+        /// <summary>Seconds between a Hype Man guest's repeated arrival scorings (their chips follow one another).</summary>
+        const float ScoredNowRepeatGap = 0.3f;
+
+        /// <summary>ScoredNow events per viewer in the batch being processed (the Hype Men's repeat scorings, 2026-12-07).</summary>
+        readonly Dictionary<int, int> m_ScoredNowRepeats = new Dictionary<int, int>();
+
+        void FlyResources(Vector3 from, int cash, int influence, bool trophy, string prefix, int tally = 0, float delay = 0f)
         {
             var cashTarget = hud.cashIcon != null ? hud.cashIcon.transform.position : hud.cashLabel.transform.position;
             var influenceTarget = hud.influenceIcon != null ? hud.influenceIcon.transform.position : hud.influenceLabel.transform.position;
@@ -770,19 +800,19 @@ namespace DeckParty.UI
             // Fanned slightly so chips from the same viewer don't stack on top of each other.
             if (cash != 0 || (influence == 0 && !trophy))
             {
-                effects.FlyChip(lead + GuestVisuals.CashText(cash), from, cashTarget, 0f, Landing(tally, cash, 0, 0));
+                effects.FlyChip(lead + GuestVisuals.CashText(cash), from, cashTarget, delay, Landing(tally, cash, 0, 0));
                 lead = string.Empty;
                 any = true;
             }
             if (influence != 0)
             {
-                effects.FlyChip(lead + GuestVisuals.InfluenceText(influence), from + new Vector3(0f, any ? -34f : 0f, 0f), influenceTarget, any ? 0.06f : 0f,
+                effects.FlyChip(lead + GuestVisuals.InfluenceText(influence), from + new Vector3(0f, any ? -34f : 0f, 0f), influenceTarget, delay + (any ? 0.06f : 0f),
                     Landing(tally, 0, influence, 0));
                 lead = string.Empty;
                 any = true;
             }
             if (trophy)
-                effects.FlyChip(lead + "+1 " + GameIcons.Tag(ResourceIcon.Plays), from + new Vector3(0f, any ? 34f : 0f, 0f), trophyTarget, any ? 0.12f : 0f,
+                effects.FlyChip(lead + "+1 " + GameIcons.Tag(ResourceIcon.Plays), from + new Vector3(0f, any ? 34f : 0f, 0f), trophyTarget, delay + (any ? 0.12f : 0f),
                     Landing(tally, 0, 0, 1));
         }
 

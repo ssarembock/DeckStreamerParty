@@ -290,9 +290,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904196
-    m_Localized: "Um elenco pequeno para suas primeiras lives: alguns espectadores
-      baratos, dois que cancelam o risco, um que traz risco, dois {icon:HypeMen}
-      Animadores que trazem amigos e um espectador Trof\xE9u como meta."
+    m_Localized: "Um elenco pequeno para suas primeiras lives: um espectador que
+      tira outros do chat, dois {icon:HypeMen} Animadores que trazem amigos, um que
+      cancela o risco e um espectador Trof\xE9u como meta."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197
@@ -351,6 +351,15 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690674119032836
     m_Localized: Um piano de cauda, uma cortina de veludo e um chat que marca o compasso.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559010283520
+    m_Localized: "O quarto bagun\xE7ado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559043837952
+    m_Localized: "Caixas de delivery, um teclado grudento e um mouse que ningu\xE9m
+      v\xEA desde o \xFAltimo patch."
     m_Metadata:
       m_Items: []
   references:

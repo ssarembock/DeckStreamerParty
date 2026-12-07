@@ -284,8 +284,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904196
-    m_Localized: 'A small set for your first streams: a few cheap viewers, two that
-      cancel Risk, one that carries it, two {icon:HypeMen} Hype Men who bring friends,
+    m_Localized: 'A small set for your first streams: a viewer who removes others
+      from chat, two {icon:HypeMen} Hype Men who bring friends, one who cancels Risk,
       and a Trophy viewer to aim for.'
     m_Metadata:
       m_Items: []
@@ -344,6 +344,15 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690674119032836
     m_Localized: A grand piano, a velvet curtain and a chat that keeps time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559010283520
+    m_Localized: The Messy Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559043837952
+    m_Localized: Takeout boxes, a sticky keyboard and a mouse nobody has seen since
+      the last patch.
     m_Metadata:
       m_Items: []
   references:

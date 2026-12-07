@@ -662,6 +662,28 @@ MonoBehaviour:
     m_Localized: "Gr\xE1tis"
     m_Metadata:
       m_Items: []
+  - m_Id: 13108559484239872
+    m_Localized: AsmonPyrite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405696
+    m_Localized: "Senhor do Quarto Bagun\xE7ado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405697
+    m_Localized: "Bagun\xE7ar o quarto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405698
+    m_Localized: "Os espectadores que qualquer jogador (voc\xEA tamb\xE9m) removeu
+      com \xABRemover um espectador\xBB voltam para a audi\xEAncia dele na pr\xF3xima
+      live, e saem de novo quando ela acaba."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405699
+    m_Localized: "N\xE3o vou limpar. \xC9 um estilo de vida."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

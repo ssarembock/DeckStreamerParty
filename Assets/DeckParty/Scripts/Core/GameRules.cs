@@ -12,20 +12,13 @@ namespace DeckParty.Core
         public const int StartingCapacity = 6;
         /// <summary>
         /// The highest Sub Cap one player's chat can reach in a solo season (40 since the 2026-11-18 UI updates: the chat's 4
-        /// rows of 10; it was 30, and 34 before that). The Hype Men's spare seats come on top of it, in one extra row
-        /// (<see cref="HypeRowSeats"/>). Teams have <see cref="TeamMaxCapacity"/> a player. Use <see cref="MaxCapacityFor"/>
-        /// (or PartyEngine.MaxCapacity) for the limit that applies to a season.
+        /// rows of 10; it was 30, and 34 before that). Teams have <see cref="TeamMaxCapacity"/> a player. Use
+        /// <see cref="MaxCapacityFor"/> (or PartyEngine.MaxCapacity) for the limit that applies to a season.
         /// </summary>
         public const int MaxCapacity = HouseColumns * HouseMaxRows;
 
         /// <summary>Teams (2v2, co-op): the highest Sub Cap one player's side of the chat can reach (50, 5 rows of 10; it was 40).</summary>
         public const int TeamMaxCapacity = HouseColumns * TeamHouseMaxRows;
-
-        /// <summary>
-        /// The Hype Men's spare seats never count against <see cref="MaxCapacity"/> (2026-11-18): a chat at (or near) its
-        /// limit shows them in one extra row under the full ones, so a chat can briefly hold up to this many seats past it.
-        /// </summary>
-        public const int HypeRowSeats = HouseColumns;
 
         /// <summary>The seat limit of one player's chat: <see cref="MaxCapacity"/> solo, <see cref="TeamMaxCapacity"/> a player in a team.</summary>
         public static int MaxCapacityFor(bool team) => team ? TeamMaxCapacity : MaxCapacity;
@@ -99,7 +92,7 @@ namespace DeckParty.Core
         /// <summary>Teams: most rows of Sub Cap seats on one player's side of the chat (with <see cref="HouseColumns"/>: 50 seats, <see cref="TeamMaxCapacity"/>; it was 4).</summary>
         public const int TeamHouseMaxRows = 5;
 
-        /// <summary>Most rows of Sub Cap seats in one player's chat (or side of a team's chat). The Hype Men's spare seats can add one more.</summary>
+        /// <summary>Most rows of Sub Cap seats in one player's chat (or side of a team's chat).</summary>
         public static int HouseMaxRowsFor(bool team) => team ? TeamHouseMaxRows : HouseMaxRows;
 
         // --- Meme guest tuning ---

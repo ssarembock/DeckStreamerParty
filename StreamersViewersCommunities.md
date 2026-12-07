@@ -24,7 +24,10 @@ Account**, in Monetization Meeting and Algorithm Magic), and Palmane's Pal Spher
 December**: a new community, **Copy Pasta** (section 4), with two new viewers (**Parody Account** and **Clip
 Reuploader**, section 3.2, in Brand Deal Wishlist and Algorithm Magic); every Hype Man's brought-in viewers now **score
 once right away** as well as at the end of the stream; and the tutorial set swaps the Producer for the Online Journalist
-and the Chat Admin for the Binge Bunny.
+and the Chat Admin for the Binge Bunny. On **7 December**: the Hype Men's spare seats are gone, and instead every Hype
+Men point makes the viewers they bring in **score once more on arrival** (up to 3 more, section 4); a new streamer,
+**AsmonPyrite** (Unclean The Room, section 2); and the tutorial set is now Chat Admin, Marketing Manager, Die Hard Fan,
+Online Journalist and Precocious Youth (section 5).
 
 **Changing it:**
 - Rewrite any rule, number, community list or name directly.
@@ -59,9 +62,9 @@ When you hand the file back, I compare it with this version to see exactly what 
   - Each viewer's **action** can be used once per stream, unless a community gives extra uses.
 - **Sub Cap.**
   - The number of seats in chat: starts at 6, maximum **40** (the chat's 4 rows of 10; since the 18 November UI
-    updates, it was 30 and before that 34). Three-Hour Episode's extra seat never takes the Sub Cap past 40. The Hype
-    Men's spare seats do go past it: at (or one short of) the limit they show in one extra row under the full ones. In a
-    team each player has their own **50** (5 rows of 10 on their side of the chat; it was 40).
+    updates, it was 30 and before that 34). Three-Hour Episode's extra seat never takes the Sub Cap past 40. (The Hype
+    Men's spare seats, which went past it, were removed on 7 December.) In a team each player has their own **50** (5
+    rows of 10 on their side of the chat; it was 40).
   - Raising it costs 2 Influence, then 1 more for each raise after that, with no maximum price (it stopped at 12
     until 18 November).
   - **Server Down:** if chat goes over the Sub Cap, the stream ends and pays nothing.
@@ -96,7 +99,9 @@ When you hand the file back, I compare it with this version to see exactly what 
   Dog) is out of the game for the rest of the season: its copy doesn't go back to the shop's stock (since the
   small changes; it used to). Solo seasons too.
 - **Remove a Viewer** (shop): **5** Influence, then **5** more each use (5, 10, 15, 20...), with no maximum (since the
-  small changes; it was 3, +2, and 2, +1 before that). It can't take your Audience below 5 viewers.
+  small changes; it was 3, +2, and 2, +1 before that). It can't take your Audience below 5 viewers. Since 7 December the
+  game remembers each card removed this way: AsmonPyrite's **Unclean The Room** brings them back for one stream
+  (cards removed before that build, and cards gone any other way, aren't remembered).
 
 ### How communities score
 
@@ -133,7 +138,8 @@ The platform only changes the animated logo in the menu bar.
 
 **Locked streamers** (since 18 November 2026): a streamer can need an achievement first. Set it in the Game
 Database > Streamers > **Unlock Condition** (None = unlocked from the start; see AchievementsAndUnlocks_Guide.md).
-Kai Sonnet, Train Wrex, xQueue and Ludwig van Streamhoven start locked; every other streamer starts unlocked.
+Kai Sonnet, Train Wrex, xQueue and Ludwig van Streamhoven start locked; every other streamer starts unlocked (AsmonPyrite
+included).
 
 ### Fate · `Fate`
 - **Title:** The Debate Lord · **Platform:** Lookout
@@ -216,8 +222,7 @@ Kai Sonnet, Train Wrex, xQueue and Ludwig van Streamhoven start locked; every ot
 - **Unlock:** finish your first Endless run (achievement `first_endless`, "24/7 Stream").
 - **Power: Subathon** (active, next stream). Costs 2 Influence (+1 per use), cooldown 2.
 - **Rule:** in your next stream, the first viewer who would cause a Server Down goes back to the queue instead and
-  the stream goes on (once). Hype Men spare seats are used first. Whoever that viewer would have brought stays in
-  the queue.
+  the stream goes on (once). Whoever that viewer would have brought stays in the queue.
 - **Quote:** "We are NOT ending stream, chat."
 
 ### Train Wrex · `TrainWrex` (NEW 18 November, locked)
@@ -245,6 +250,22 @@ Kai Sonnet, Train Wrex, xQueue and Ludwig van Streamhoven start locked; every ot
   (so a lone member already scores the first point, and every community's caps come one viewer sooner). Shows on the
   Community Beats and in the scoring.
 - **Quote:** "Chat, from the top. And-a one, and-a two..."
+
+### AsmonPyrite · `AsmonPyrite` (NEW 7 December)
+- **Title:** Lord of the Messy Room · **Platform:** Lookout
+- **Unlock:** none (unlocked from the start).
+- **Power: Unclean The Room** (active, next stream). Costs **5** Influence, then **5** more each use (5, 10, 15...), no
+  cooldown (the price is the limit). Not on the last stream (there's no next one).
+- **Rule:** every card any player removed with the shop's **Remove a Viewer** (yours included) comes back to its owner's
+  Audience for that player's next stream, then leaves again when it ends. The cards come back as they were removed
+  (permanent bonuses, a Copy Pasta's permanent copy, action uses). Cards gone any other way (a retired Boomer, This Is
+  Fine Dog) don't come back. A returned card is temporary: it can't be removed, banned or burned, a returned Boomer that
+  retires doesn't take a seat, and nothing it gains is kept.
+- **Who it reaches:** every season in the match (online: every player or team; Couch Competitive: the other player;
+  Versus the AI: the AI). In single player it only brings back your own. The trick is to remove nothing yourself and
+  use it when your rivals have thinned their Audiences.
+- **AI:** Versus the AI's opponent only uses it when it has removed nothing itself.
+- **Quote:** "I'm not cleaning it. It's a lifestyle."
 
 ### The Student · `TheStudent` (NEW 5 December, tutorial only)
 - **Title:** Learning on Stream · **Platform:** Lookout
@@ -340,7 +361,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 4 · **Scores** +1 Cash, −1 Influence
 - **Action · Remove From Chat:** remove one viewer from chat for the rest of the stream (it can remove itself).
 - **Communities:** Staff, Mods (Mods points give extra uses)
-- **Sets:** Going Live, Monetization Meeting, Algorithm Magic
+- **Sets:** Going Live, Monetization Meeting, Algorithm Magic, Tutorial (since 7 December: the tutorial makes you buy
+  one in the first shop and use it on an Ineffective Troll in the second stream)
 
 #### Normie · `Normie`
 - **Cost** 4 · **Scores** +1 Cash · **Risk** cancels 1
@@ -396,11 +418,11 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Marketing Manager · `MarketingManager`
 - **Cost** 5 · **Scores** +4 Cash, −1 Influence
-- **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores once right away
-  (banked; since 6 December, every Hype Man's guests do) and again with the stream. This can push chat over the Sub Cap.
-- **Communities:** Staff, Hype Men (since 26 November: every viewer that brings others in is a Hype Man; the viewer it
-  brings can take a spare seat)
-- **Sets:** Going Live, Tutorial
+- **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores right away (banked;
+  since 6 December, every Hype Man's guests do; once more per Hype Men point since 7 December) and again with the
+  stream. This can push chat over the Sub Cap.
+- **Communities:** Staff, Hype Men (since 26 November: every viewer that brings others in is a Hype Man)
+- **Sets:** Going Live, Tutorial (the tutorial makes you buy it in the second shop)
 
 #### Promo Code User · `PromoCodeUser`
 - **Cost** 5 · **Scores** +1 Cash, and +3 Influence only if chat is full when scored
@@ -415,9 +437,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Generous Donator · `GenerousDonator`
 - **Cost** 5 · **Scores** +1 Cash, +1 Influence
-- **Effect · Give to the Rich!:** when joining, brings in the next viewer from the queue and scores them once right
-  away. That score is banked, so it's kept even if the stream fails.
-- **Communities:** Hype Men (the viewer it brings can take a spare seat)
+- **Effect · Give to the Rich!:** when joining, brings in the next viewer from the queue and scores them right away
+  (once, plus once more per Hype Men point since 7 December). That score is banked, so it's kept even if the stream
+  fails.
+- **Communities:** Hype Men
 - **Sets:** Brand Deal Wishlist, Algorithm Magic
 
 #### Binge Bunny · `BingeBunny`
@@ -569,11 +592,12 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Online Journalist · `OnlineJournalist`
 - **Cost** 11 · **Scores** +2 Cash, +3 Influence
-- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score once
-  right away (since 6 December) and again with the stream. This can push chat over the Sub Cap, unless they can take
-  Hype Men spare seats. (Called Online Scandal until 10 November.)
+- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score right
+  away (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
+  over the Sub Cap. (Called Online Scandal until 10 November.)
 - **Communities:** Hype Men
-- **Sets:** Brand Deal Wishlist, Algorithm Magic, Tutorial (since 6 December, in the Producer's place)
+- **Sets:** Brand Deal Wishlist, Algorithm Magic, Tutorial (since 6 December; since 7 December it's the free card the
+  Student Discount buys in the tutorial's second shop)
 
 #### Executive PR · `ExecutivePr`
 - **Cost** 15 (11 until 19 November) · **Scores** +1 Cash, −1 Influence
@@ -648,8 +672,8 @@ them.
 
 #### Bigger Star · `BiggerStar`
 - **Cost** 35 · **Scores** nothing
-- **Effect · Uplifting:** brings the next viewer from the queue along when joining (it can take a Hype Men spare seat),
-  who scores once right away (since 6 December) and again with the stream.
+- **Effect · Uplifting:** brings the next viewer from the queue along when joining, who scores right away (since 6
+  December; once more per Hype Men point since 7 December) and again with the stream.
 - **Communities:** Hype Men
 - **Sets:** Clickbait Roulette
 
@@ -688,9 +712,9 @@ them.
 
 #### Evangelist · `Evangelist`
 - **Cost** 55 · **Scores** nothing
-- **Action · 2-for-1!:** choose any viewer in the queue to join chat, even another Trophy viewer; they score once right
-  away (since 6 December, as a Hype Man's guest) and again with the stream. With chat at the Sub Cap it still works while
-  a Hype Men spare seat is free (the viewer takes it).
+- **Action · 2-for-1!:** choose any viewer in the queue to join chat, even another Trophy viewer; they score right away
+  (since 6 December, as a Hype Man's guest; once more per Hype Men point since 7 December) and again with the stream.
+  It needs a free seat (until 7 December a Hype Men spare seat also counted).
 - **Communities:** Hype Men
 - **Sets:** Brand Deal Wishlist
 
@@ -738,9 +762,9 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 #### Tabloid Reporter · `TabloidReporter`
 - **Variant of** Online Journalist
 - **Cost** 8 · **Scores** +2 Cash, +3 Influence · **Risk** 1
-- **Effect · Exclusive Scoop:** brings the next two viewers from the queue along when joining, who each score once right
-  away (since 6 December) and again with the stream. This can push chat over the Sub Cap, unless they can take Hype Men
-  spare seats.
+- **Effect · Exclusive Scoop:** brings the next two viewers from the queue along when joining, who each score right
+  away (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
+  over the Sub Cap.
 - **Communities:** Hype Men
 - **Sets:** Clickbait Roulette (since 18 November); also Open Lobby and Random Mix
 
@@ -859,26 +883,25 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **Members (2):** PR Manager, Distraught Cat. *Two members means 1 point at most (6 viewers).*
 
 ### Hype Men · `HypeMen`
-- **Rule:** each point gives **1 spare seat past the Sub Cap** for this stream. Only a viewer **a Hype Man brings in**
-  can take one, so the Hype Men's guests don't crash the server.
+- **Rule (7 December):** every viewer **a Hype Man brings in** scores **right away, once plus once more per point**
+  (1 point = twice, 2 = three times, 3 = four times). Those arrival scores are banked straight away, so they're kept
+  even if the stream then fails. The guest also scores normally when the stream is scored.
 - **What counts as "brought in by a Hype Man":** the viewers Marketing Manager (since 26 November), Online Journalist,
-  Tabloid Reporter and Bigger Star bring along, the viewer Generous Donator brings in, and the viewer the Evangelist's 2-for-1! fetches (it still works in a
-  full chat while a spare seat is free).
-- **Brought-in viewers score right away (6 December):** every viewer a Hype Man brings in scores **once on arrival**
-  (banked straight away, so it's kept even if the stream then fails) and **again when the stream is scored**. Until now
-  only the Generous Donator did this. A guest who isn't still in chat once its own arrival is over (it crashed the
-  server, for example) doesn't score. `PartyEngine.ScoreBroughtIn`; it follows the Hype Men membership in the Game Database.
-- **What it doesn't change:** once the Sub Cap is full you can't Add Viewer yourself, even with spare seats free, and
-  a viewer pushing chat over the Sub Cap that no Hype Man brought in still crashes the server. Every viewer that
-  brings others in as it joins is a Hype Man (26 November; `GuestCatalog.BringsOnJoin`, Game Database communities
-  revision 11 adds it to your edits once).
-- **How they look:** a free spare seat is a grey dotted circle after the normal seats, and a viewer sitting in one has a
-  grey dotted ring. When a normal seat frees up, a viewer in a spare seat moves into it.
-- **Cap:** 2 points (2 spare seats). The spare seats always come on top of the Sub Cap, even at its limit of 40 (50 a
-  player in a team): past the full rows they get one extra row of their own (since the 18 November UI updates; before,
-  a Sub Cap at the limit left no spare seats).
+  Tabloid Reporter and Bigger Star bring along, the viewer Generous Donator brings in, and the viewer the Evangelist's
+  2-for-1! fetches. Every viewer that brings others in as it joins is a Hype Man (26 November;
+  `GuestCatalog.BringsOnJoin`, Game Database communities revision 11 adds it to your edits once).
+- **Details:** a guest who isn't still in chat once its own arrival is over (it crashed the server, for example)
+  doesn't score. The number of arrival scorings is read when the guest arrives, so a Hype Man who joins and lifts the
+  points scores its own guests at the new level. `PartyEngine.ScoreBroughtIn` / `HypeArrivalScorings`,
+  `Communities.HypeArrivalScorings`; it follows the Hype Men membership in the Game Database. The Community Beats
+  chip shows "x2", "x3" or "x4".
+- **Cap:** 3 points (4 different Hype Men in chat), so up to 4 arrival scorings.
 - **Members (6):** Marketing Manager (since 26 November), Generous Donator, Online Journalist, Bigger Star, Evangelist,
   Tabloid Reporter.
+- **Old rules:** from 16 November to 7 December each point gave one **spare seat past the Sub Cap** (2 at most) that
+  only a Hype Man's guest could take, shown as a grey dotted seat; the Evangelist could fetch into one. Removed on 7
+  December (`GuestInstance.HypeSeat` stays in the save format but is never set). On 6 December the guests started
+  scoring once on arrival.
 
 ### Lurkers · `Lurkers` (new on 18 November)
 - **Rule:** when the stream is scored, each point earns **+1 Cash for every empty seat** in chat (the same empty seats
@@ -1032,7 +1055,7 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 | **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Bro, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User**, **Parody Account**, **Clip Reuploader** | Evangelist, Big Boomer |
 | **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Bro, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator**, **Ban Speedrunner**, **Burner Account** | Clippo The Clanker, Senior Marketing Manager |
 | **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter**, **Ban Speedrunner**, **Burner Account**, **Parody Account**, **Clip Reuploader** | Platform Owner, Internet Starpower |
-| *Tutorial* (8, hidden) | Online Journalist, Normie, Binge Bunny, Marketing Manager, Die Hard Fan, Mildly Risky Collaborator. The Puzzles tutorial's own set (not listed anywhere). Its first stream's queue is fixed: Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan, then the rest shuffled. Two Hype Men (the Marketing Manager brings one, the Online Journalist two) for the tutorial's Hype Men step. | Precocious Youth |
+| *Tutorial* (8, hidden) | Chat Admin, Marketing Manager, Die Hard Fan, Online Journalist (since 7 December; Normie, Binge Bunny and Mildly Risky Collaborator left). The Puzzles tutorial's own set (not listed anywhere). Its first stream's queue is fixed: Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan, then the rest shuffled. Its second stream's queue too: Chat Admin, Ineffective Troll, Ineffective Troll, Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan. Its third starts with the Marketing Manager and the Loyal Fan it brings in. The steps make you buy the Chat Admin and +1 Sub Cap in the first shop, the Marketing Manager in the second, and the Online Journalist with the Student Discount; communities and the Hype Men are introduced in the second shop, the Sub Cap in the third stream. | Precocious Youth |
 
 **What changed on 6 December:** the **Parody Account** and the **Clip Reuploader** (Copy Pasta) joined **Brand Deal
 Wishlist** and **Algorithm Magic**, the two sets with two Trophy viewers worth copying for a stream (Evangelist / Big
@@ -1066,7 +1089,7 @@ would look the same.
 |---|---|---|---|
 | Going Live | Cybersecurity Engineer | Junior PR Manager | The Precocious Youth is Gen-Z now; the Junior PR Manager is its Gen-Z partner. |
 | Clickbait Roulette | Tech Admin | Boomer Troll | More Troll Army and Boomers for a risky set. Tech Admin was its only Mod. |
-| Brand Deal Wishlist | Tech Admin, Hate-Watcher | Generous Donator, Boomer Troll | A third Hype Man (spare seats), and a fourth Boomer for level 2 (with the Big Boomer). |
+| Brand Deal Wishlist | Tech Admin, Hate-Watcher | Generous Donator, Boomer Troll | A third Hype Man (spare seats then; extra arrival scorings since 7 December), and a fourth Boomer for level 2 (with the Big Boomer). |
 | Monetization Meeting | Risky Orbiter | Billionaire Isolationist | A second Boomer for level 1, and another Boomer who can log off so a Millennial inherits. |
 | Algorithm Magic | Normie, Gen Z with Job, Gatekeeper | Influential Isolationist (the old Gatekeeper), Billionaire Isolationist, PR Manager | Kicking (Mods, and the Gatekeepers with the Distraught Cat) leaves empty seats, which the Isolationists and Forever Alone profit from. |
 
@@ -1077,9 +1100,9 @@ Trolls from the starting Audience count too):
 |---|---|
 | Going Live | Staff, Core Fanbase, Boomers (1 point), Troll Army, Gen-Z (1 point) |
 | Clickbait Roulette | Troll Army, Boomers (2 points), Millennials, Gen-Z (1 point), Voyeurs, Staff |
-| Brand Deal Wishlist | Boomers (2 points), Hype Men (2 spare seats), Staff, Core Fanbase, Troll Army |
+| Brand Deal Wishlist | Boomers (2 points), Hype Men (2 points: guests score 3 times on arrival), Staff, Core Fanbase, Troll Army |
 | Monetization Meeting | Staff, Millennials, Boomers (2 points), Voyeurs, Core Fanbase |
-| Algorithm Magic | Mods (3 points), Gatekeepers (1 point), Hype Men (1 spare seat), Lurkers (2 points), Core Fanbase (its only Boomer is the Billionaire Isolationist since 18 November) |
+| Algorithm Magic | Mods (3 points), Gatekeepers (1 point), Hype Men (1 point: guests score twice on arrival), Lurkers (2 points), Core Fanbase (its only Boomer is the Billionaire Isolationist since 18 November) |
 
 ---
 

@@ -8,11 +8,11 @@ using UnityEngine.UI;
 namespace DeckParty.UI
 {
     /// <summary>
-    /// The live chat: one seat per Sub Cap space (plus the Hype Men's spare seats), at most <see cref="Columns"/> (10) to a
-    /// row and <see cref="MaxRows"/> (4) rows, so a player's chat holds up to 40 Sub Cap seats (2026-11-18). The chat never scrolls:
-    /// the seats resize to fit, in the row length that gives the biggest seats. Teams split the chat in two, with up to 50
-    /// seats (5 rows of 10, <see cref="TeamMaxRows"/>) on each side. The Hype Men's spare seats past a full (or nearly full)
-    /// chat go in one extra row under the full ones. The cards keep clear of <see cref="avoid"/> (when set).
+    /// The live chat: one seat per Sub Cap space, at most <see cref="Columns"/> (10) to a row and <see cref="MaxRows"/> (4)
+    /// rows, so a player's chat holds up to 40 Sub Cap seats (2026-11-18). The chat never scrolls: the seats resize to fit,
+    /// in the row length that gives the biggest seats. Teams split the chat in two, with up to 50 seats (5 rows of 10,
+    /// <see cref="TeamMaxRows"/>) on each side. (The Hype Men's spare seats past the Sub Cap are gone since 2026-12-07.) The
+    /// cards keep clear of <see cref="avoid"/> (when set).
     /// </summary>
     public sealed class HouseView : MonoBehaviour
     {
@@ -115,11 +115,8 @@ namespace DeckParty.UI
                 return;
             }
             LeaveTeamLayout();
-            // Hype Men's spare seats come after the Sub Cap's seats: grey dotted circles only a viewer a Hype Man brings in
-            // can take (a viewer sitting in one gets the dotted ring too).
-            int spare = PartyEngine.HypeSeats(s);
-            int seated = PartyEngine.HypeSeated(s);
-            int seats = Math.Max(s.Capacity + Math.Max(spare, seated), s.Occupancy);
+            // (The Hype Men's dotted spare seats after the Sub Cap's seats are gone since 2026-12-07.)
+            int seats = Math.Max(s.Capacity, s.Occupancy);
             EnsureCards(seats);
             if (seats != m_Capacity || Viewport.rect.size != m_LastAreaSize) Relayout(seats);
 
@@ -133,9 +130,8 @@ namespace DeckParty.UI
                 Show(slot++).ShowGuest(g, s, true);
                 for (int extra = 1; extra < g.Info.Size; extra++) Show(slot++).ShowFiller(g.Kind);
             }
-            int emptyNormal = Math.Max(0, s.Capacity - (s.Occupancy - seated));
+            int emptyNormal = Math.Max(0, s.Capacity - s.Occupancy);
             for (int k = 0; k < emptyNormal && slot < seats; k++, slot++) Show(slot).ShowEmpty();
-            for (int k = Math.Max(0, spare - seated); k > 0 && slot < seats; k--, slot++) Show(slot).ShowSpareSeat();
             for (int i = slot; i < m_Cards.Count; i++) m_Cards[i].gameObject.SetActive(false);
 
             // Optional (scenes from before V4.2 have it): the "Live Chat 3/5 Sub Cap - 7 in the queue" line.
@@ -193,21 +189,12 @@ namespace DeckParty.UI
 
         /// <summary>
         /// Teams: the chat split down the middle. Member 0's viewers and seats on the left, member 1's on the right, with one
-        /// line between them. Each side lists its viewers in joining order, then its empty seats; the Hype Men's free spare
-        /// seats go on the side of the first Hype Man in chat. Both sides always use the same seat size and fit inside the chat
-        /// like the solo layout: up to 10 to a row and 5 rows a side (50 seats per player), plus a row for the Hype Men's spare seats, resized to fit, never scrolling.
+        /// line between them. Each side lists its viewers in joining order, then its empty seats. Both sides always use the
+        /// same seat size and fit inside the chat like the solo layout: up to 10 to a row and 5 rows a side (50 seats per
+        /// player), resized to fit, never scrolling.
         /// </summary>
         void RenderTeam(PlayerState s)
         {
-            int spare = PartyEngine.HypeSeats(s);
-            int seated = PartyEngine.HypeSeated(s);
-            int spareSide = 0;
-            for (int i = 0; i < s.House.Count; i++)
-            {
-                var g = s.Find(s.House[i]);
-                if (g != null && PartyEngine.IsHypeMan(g)) { spareSide = g.Owner; break; }
-            }
-
             for (int side = 0; side < 2; side++)
             {
                 var cells = m_Sides[side];
@@ -219,15 +206,8 @@ namespace DeckParty.UI
                     cells.Add(new Cell { Kind = CellKind.Guest, Guest = g });
                     for (int extra = 1; extra < g.Info.Size; extra++) cells.Add(new Cell { Kind = CellKind.Filler, Guest = g });
                 }
-                int empty = Math.Max(0, s.CapacityOf(side) - (s.OccupancyOf(side) - PartyEngine.HypeSeated(s, side)));
+                int empty = Math.Max(0, s.CapacityOf(side) - s.OccupancyOf(side));
                 for (int k = 0; k < empty; k++) cells.Add(new Cell { Kind = CellKind.Empty });
-                if (side == spareSide)
-                {
-                    // The spare seats never count against the side's 50 Sub Cap seats: past them they take the extra row.
-                    int free = Math.Min(Math.Max(0, spare - seated),
-                        Math.Max(0, GameRules.TeamMaxCapacity + GameRules.HypeRowSeats - s.CapacityOf(side) - PartyEngine.HypeSeated(s, side)));
-                    for (int k = free; k > 0; k--) cells.Add(new Cell { Kind = CellKind.Spare });
-                }
             }
 
             EnterTeamLayout();
@@ -329,7 +309,7 @@ namespace DeckParty.UI
 
         /// <summary>
         /// Teams: sizes and places both sides. Each side gets half the chat's width (less the divider's gap) and the same
-        /// number of columns, picked like the solo chat (<see cref="BestColumns"/>): at most 10 to a row and 5 rows a side (one more for spare seats), the
+        /// number of columns, picked like the solo chat (<see cref="BestColumns"/>): at most 10 to a row and 5 rows a side, the
         /// biggest seats that fit both the width and the height. The chat never scrolls.
         /// </summary>
         void LayoutTeam()
@@ -403,8 +383,8 @@ namespace DeckParty.UI
             seats = Mathf.Max(1, seats);
             if (seats > maxRows * Columns)
             {
-                // Past the full rows (the Hype Men's spare seats on a chat at or near its limit, or the viewer crashing a full
-                // chat's server): every row stays 10 long, so the extra seats read as their own row under the full ones.
+                // Past the full rows (the viewer crashing a full chat's server): every row stays 10 long, so the extra seats
+                // read as their own row under the full ones.
                 scale = Mathf.Max(0.05f, Mathf.Min(ScaleFor(seats, Columns, width, height, spacing), MaxCardScale));
                 return Columns;
             }
@@ -468,7 +448,7 @@ namespace DeckParty.UI
             float width = m_LastAreaSize.x - padding.horizontal;
             float height = m_LastAreaSize.y - padding.vertical;
 
-            // At most 10 to a row and 4 rows (40 seats) plus the spare seats' row, resized to fit: the chat never scrolls.
+            // At most 10 to a row and 4 rows (40 seats), resized to fit: the chat never scrolls.
             int columns = BestColumns(capacity, width, height, spacing, MaxRows, out float finalScale);
 
             // Keep the cards clear of the facecam: slide the rectangle left, or narrow it when there's no room to slide.

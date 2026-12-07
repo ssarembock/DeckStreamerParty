@@ -25,6 +25,11 @@ namespace DeckParty.UI
             public string Hint;
             /// <summary>What to point at, or null (the panel alone).</summary>
             public RectTransform Target;
+            /// <summary>
+            /// Several things to point at as one (2026-12-07: the chat's seats), or null: the spotlight wraps all of them.
+            /// Used when <see cref="Target"/> is null.
+            /// </summary>
+            public RectTransform[] Targets;
             /// <summary>Dim the screen round the target (and stop clicks outside it and the panel).</summary>
             public bool Dim;
             /// <summary>The Next button's caption, or null for a step that waits for the player.</summary>
@@ -40,6 +45,11 @@ namespace DeckParty.UI
             /// the spotlight's hole (a card scrolled out of the shop) aren't drawn.
             /// </summary>
             public RectTransform[] Marks;
+            /// <summary>
+            /// Ring the marks even outside the spotlight (2026-12-07: the Risk icons are spotlit while the Chat Admin and
+            /// the trolls are ringed in the chat). The panel keeps off shown marks, as they may need clicking.
+            /// </summary>
+            public bool MarksOutsideTarget;
             /// <summary>The marks' colour when UI Skin > Tutorial doesn't set one (the community's colour).</summary>
             public Color MarkColour;
             /// <summary>An icon on each mark's corner (the community's icon), or null.</summary>
@@ -63,6 +73,7 @@ namespace DeckParty.UI
         /// <summary>The marked cards' rings (pooled under <see cref="m_MarkLayer"/>) and their corner icons.</summary>
         RectTransform m_MarkLayer;
         readonly System.Collections.Generic.List<Image> m_Marks = new System.Collections.Generic.List<Image>();
+        readonly System.Collections.Generic.List<Vector2> m_PanelOptions = new System.Collections.Generic.List<Vector2>(8);
         readonly System.Collections.Generic.List<Image> m_MarkIcons = new System.Collections.Generic.List<Image>();
         Image m_Arrow;
         RectTransform m_Panel;
@@ -344,8 +355,9 @@ namespace DeckParty.UI
             m_Skip.SetCaption(Loc.Get("tutorial.skip"));
 
             // The spotlight glides from where it was (or grows from the target the first time).
-            m_HoleFrom = m_HadHole ? m_Hole : (step.Target != null ? Expand(TargetRect(step.Target), 220f) : FullRect());
-            m_HoleMoveStart = first && step.Target == null ? -10f : Time.unscaledTime;
+            bool hasTarget = TryTargetRect(out var target);
+            m_HoleFrom = m_HadHole ? m_Hole : (hasTarget ? Expand(target, 220f) : FullRect());
+            m_HoleMoveStart = first && !hasTarget ? -10f : Time.unscaledTime;
             Paint();
             FitButtons();
             LayoutRebuilder.ForceRebuildLayoutImmediate(m_Panel);
@@ -460,8 +472,8 @@ namespace DeckParty.UI
             m_Body.maxVisibleCharacters = total == 0 ? 99999 : Mathf.Min(99999, Mathf.FloorToInt(m_Typed));
 
             // The hole follows the target (it can move: layouts, a chat that grows).
-            bool hasTarget = m_Step.Target != null && m_Step.Target.gameObject.activeInHierarchy;
-            var goal = hasTarget ? Expand(TargetRect(m_Step.Target), look.ringPadding) : CentreRect();
+            bool hasTarget = TryTargetRect(out var target);
+            var goal = hasTarget ? Expand(target, look.ringPadding) : CentreRect();
             float move = UITween.Scaled(look.spotlightMoveSeconds);
             float t = move <= 0f ? 1f : Mathf.Clamp01((Time.unscaledTime - m_HoleMoveStart) / move);
             float e = UITween.EaseOutCubic(t);
@@ -518,10 +530,7 @@ namespace DeckParty.UI
                 var colour = look.markColour.Or(m_Step.MarkColour);
                 foreach (var target in marks)
                 {
-                    if (target == null || !target.gameObject.activeInHierarchy) continue;
-                    var card = TargetRect(target);
-                    if (card.width < 1f || card.height < 1f) continue;
-                    if (hasTarget && !m_Hole.Overlaps(card)) continue;
+                    if (!MarkShown(target, hasTarget, out var card)) continue;
                     var rect = Expand(card, look.markPadding + pulse * 5f);
                     var ring = MarkAt(shown);
                     ring.rectTransform.anchoredPosition = rect.center;
@@ -546,6 +555,29 @@ namespace DeckParty.UI
             }
             for (int i = shown; i < m_Marks.Count; i++)
                 if (m_Marks[i].gameObject.activeSelf) m_Marks[i].gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Whether a mark is drawn, and where: on screen, and inside the spotlight's hole unless the step rings marks
+        /// outside it (<see cref="Step.MarksOutsideTarget"/>).
+        /// </summary>
+        bool MarkShown(RectTransform target, bool hasTarget, out Rect card)
+        {
+            card = default;
+            if (target == null || !target.gameObject.activeInHierarchy) return false;
+            card = TargetRect(target);
+            if (card.width < 1f || card.height < 1f) return false;
+            return !hasTarget || m_Step.MarksOutsideTarget || m_Hole.Overlaps(card);
+        }
+
+        /// <summary>Whether a panel at <paramref name="panel"/> would cover a shown mark (a card the player may need to click).</summary>
+        bool CoversMarks(Rect panel)
+        {
+            var marks = m_Step.Marks;
+            if (marks == null) return false;
+            foreach (var target in marks)
+                if (MarkShown(target, true, out var card) && panel.Overlaps(card)) return true;
+            return false;
         }
 
         /// <summary>The pooled ring for mark <paramref name="index"/> (made on first use), switched on.</summary>
@@ -616,15 +648,17 @@ namespace DeckParty.UI
                 default: centre = BesideTarget(root, size, gap + (look.arrow ? look.arrowSize * 0.6f : 0f)); break;
             }
             // Always fully on screen.
-            centre.x = Mathf.Clamp(centre.x, root.xMin + margin + size.x * 0.5f, Mathf.Max(root.xMin + margin + size.x * 0.5f, root.xMax - margin - size.x * 0.5f));
-            centre.y = Mathf.Clamp(centre.y, root.yMin + margin + size.y * 0.5f, Mathf.Max(root.yMin + margin + size.y * 0.5f, root.yMax - margin - size.y * 0.5f));
+            centre = OnScreen(centre, root, size);
             var current = m_Panel.anchoredPosition;
             // Glide (no jump when the target moves a little).
             m_Panel.anchoredPosition = Vector2.Lerp(current, centre, 1f - Mathf.Exp(-Time.unscaledDeltaTime * 14f));
             if ((current - centre).sqrMagnitude > 400f * 400f || Time.unscaledTime - m_StepStart < 0.02f) m_Panel.anchoredPosition = centre;
         }
 
-        /// <summary>Beside the hole: the side with the most room that fits (below, above, right, left), else the bottom right.</summary>
+        /// <summary>
+        /// Beside the hole: the side with the most room that fits (right, left, below, above), else the bottom right. A spot
+        /// that would cover a ringed card (which may need clicking) gives way to the next one that doesn't.
+        /// </summary>
         Vector2 BesideTarget(Rect root, Vector2 size, float gap)
         {
             var hole = m_Hole;
@@ -635,14 +669,62 @@ namespace DeckParty.UI
             // Prefer the way the arrow doesn't point: a target high up has the arrow under it, so the panel goes beside or further down.
             float needY = size.y + gap + 24f;
             float needX = size.x + gap + 24f;
-            if (right >= needX && right >= left) return new Vector2(hole.xMax + gap + size.x * 0.5f, Mathf.Clamp(hole.center.y, root.yMin + size.y * 0.5f, root.yMax - size.y * 0.5f));
-            if (left >= needX) return new Vector2(hole.xMin - gap - size.x * 0.5f, Mathf.Clamp(hole.center.y, root.yMin + size.y * 0.5f, root.yMax - size.y * 0.5f));
-            if (below >= needY) return new Vector2(hole.center.x, hole.yMin - gap - size.y * 0.5f);
-            if (above >= needY) return new Vector2(hole.center.x, hole.yMax + gap + size.y * 0.5f);
-            return new Vector2(root.xMax - 24f - size.x * 0.5f, root.yMin + 24f + size.y * 0.5f);
+            float besideY = Mathf.Clamp(hole.center.y, root.yMin + size.y * 0.5f, root.yMax - size.y * 0.5f);
+            var toRight = new Vector2(hole.xMax + gap + size.x * 0.5f, besideY);
+            var toLeft = new Vector2(hole.xMin - gap - size.x * 0.5f, besideY);
+
+            var options = m_PanelOptions;
+            options.Clear();
+            if (right >= needX && right >= left) options.Add(toRight);
+            if (left >= needX) options.Add(toLeft);
+            if (right >= needX && right < left) options.Add(toRight);
+            if (below >= needY) options.Add(new Vector2(hole.center.x, hole.yMin - gap - size.y * 0.5f));
+            if (above >= needY) options.Add(new Vector2(hole.center.x, hole.yMax + gap + size.y * 0.5f));
+            options.Add(new Vector2(root.xMax - 24f - size.x * 0.5f, root.yMin + 24f + size.y * 0.5f));
+            options.Add(new Vector2(root.xMin + 24f + size.x * 0.5f, root.yMin + 24f + size.y * 0.5f));
+
+            foreach (var centre in options)
+                if (!CoversMarks(new Rect(OnScreen(centre, root, size) - size * 0.5f, size))) return centre;
+            return options[0];
+        }
+
+        /// <summary>The panel centre clamped fully on screen (as <see cref="PlacePanel"/> does).</summary>
+        static Vector2 OnScreen(Vector2 centre, Rect root, Vector2 size)
+        {
+            const float margin = 24f;
+            centre.x = Mathf.Clamp(centre.x, root.xMin + margin + size.x * 0.5f, Mathf.Max(root.xMin + margin + size.x * 0.5f, root.xMax - margin - size.x * 0.5f));
+            centre.y = Mathf.Clamp(centre.y, root.yMin + margin + size.y * 0.5f, Mathf.Max(root.yMin + margin + size.y * 0.5f, root.yMax - margin - size.y * 0.5f));
+            return centre;
         }
 
         // ================================================================== rects (root space, origin at the centre)
+
+        /// <summary>
+        /// Where the spotlight goes: the step's <see cref="Step.Target"/>, else the box round every visible
+        /// <see cref="Step.Targets"/>. False when there's nothing on screen to point at.
+        /// </summary>
+        bool TryTargetRect(out Rect rect)
+        {
+            rect = default;
+            if (m_Step.Target != null)
+            {
+                if (!m_Step.Target.gameObject.activeInHierarchy) return false;
+                rect = TargetRect(m_Step.Target);
+                return true;
+            }
+            if (m_Step.Targets == null) return false;
+            bool any = false;
+            foreach (var target in m_Step.Targets)
+            {
+                if (target == null || !target.gameObject.activeInHierarchy) continue;
+                var one = TargetRect(target);
+                if (one.width < 1f || one.height < 1f) continue;
+                rect = any ? Rect.MinMaxRect(Mathf.Min(rect.xMin, one.xMin), Mathf.Min(rect.yMin, one.yMin),
+                    Mathf.Max(rect.xMax, one.xMax), Mathf.Max(rect.yMax, one.yMax)) : one;
+                any = true;
+            }
+            return any;
+        }
 
         Rect TargetRect(RectTransform target)
         {

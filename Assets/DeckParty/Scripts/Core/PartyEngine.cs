@@ -67,7 +67,7 @@ namespace DeckParty.Core
 
         /// <summary>
         /// The highest Sub Cap one player's chat can reach in this season: 40 solo (4 rows of 10), 50 a player in a team (5 rows
-        /// of 10 on each side; 2026-11-18 UI updates). The Hype Men's spare seats come on top, in one extra row.
+        /// of 10 on each side; 2026-11-18 UI updates).
         /// </summary>
         public static int MaxCapacity(PlayerState s) => GameRules.MaxCapacityFor(s != null && s.IsTeam);
 
@@ -708,76 +708,18 @@ namespace DeckParty.Core
             return actor.Kind == GuestType.PrManager ? GameRules.PrManagerSendBack : actor.ActionUses + 1;
         }
 
-        // ================================================================== queries: Hype Men's spare seats
+        // ================================================================== queries: Hype Men
 
         /// <summary>
-        /// Hype Men: spare seats past the Sub Cap right now (1 per point, at most 2), for viewers a Hype Man brings in. Since
-        /// the 2026-11-18 UI updates they never count against the Sub Cap's limit (<see cref="MaxCapacity"/>, 40 or 50 a
-        /// player in a team): a chat at or near it shows them in one extra row.
+        /// Whether this viewer brings others in as a Hype Man: the viewers it brings score right away, once plus once more per
+        /// Hype Men point (<see cref="HypeArrivalScorings"/>). Since 2026-12-07 the points no longer give spare seats past the
+        /// Sub Cap (<see cref="GuestInstance.HypeSeat"/> is never set; it stays in the save format).
         /// </summary>
-        public static int HypeSeats(PlayerState s)
-        {
-            if (s.Phase != GamePhase.Party) return 0;
-            return Math.Min(Communities.HypeSeats(CommunityScore(s, Community.HypeMen)), GameRules.HypeRowSeats);
-        }
-
-        /// <summary>
-        /// Whether this side of the chat (a solo season: the whole chat) can take one more spare seat: the spare seats have
-        /// their own row past the Sub Cap's limit (<see cref="GameRules.HypeRowSeats"/>), so only that row can run out.
-        /// </summary>
-        public static bool HypeRoom(PlayerState s, int side) =>
-            s.CapacityOf(side) + HypeSeated(s, s.IsTeam ? side : -1) < MaxCapacity(s) + GameRules.HypeRowSeats;
-
-        /// <summary>Viewers in chat sitting in a Hype Men spare seat (on one member's side, or -1 for everyone).</summary>
-        public static int HypeSeated(PlayerState s, int member = -1)
-        {
-            int count = 0;
-            for (int i = 0; i < s.House.Count; i++)
-            {
-                var g = s.Find(s.House[i]);
-                if (g != null && g.HypeSeat && (member < 0 || s.Owns(g, member))) count++;
-            }
-            return count;
-        }
-
-        /// <summary>Spare seats still free (only a viewer a Hype Man brings in can take one).</summary>
-        public static int FreeHypeSeats(PlayerState s) => Math.Max(0, HypeSeats(s) - HypeSeated(s));
-
-        /// <summary>Whether this viewer brings others in as a Hype Man (so they may take a spare seat).</summary>
         public static bool IsHypeMan(GuestInstance g) => g != null && GuestCatalog.InCommunity(g.Kind, Community.HypeMen);
 
-        /// <summary>
-        /// When a seat inside the Sub Cap frees up, a viewer in a spare seat moves into it (the earliest first), so spare seats
-        /// only ever hold the overflow.
-        /// </summary>
-        /// <summary>
-        /// The other way round from <see cref="SettleHypeSeats"/>: after a member's Sub Cap shrinks mid-stream (a retiring
-        /// Boomer takes its seat), viewers past it move into the Hype Men spare seats, the newest arrival first.
-        /// </summary>
-        static void OverflowToSpareSeats(PlayerState s, int member)
-        {
-            for (int i = s.House.Count - 1; i >= 0 && s.OccupancyOf(member) - HypeSeated(s, member) > s.CapacityOf(member); i--)
-            {
-                var g = s.Find(s.House[i]);
-                if (g == null || g.HypeSeat || !s.Owns(g, member)) continue;
-                g.HypeSeat = true;
-            }
-        }
-
-        static void SettleHypeSeats(PlayerState s)
-        {
-            for (int member = 0; member < s.Members; member++)
-            {
-                int seated = HypeSeated(s, member);
-                for (int i = 0; i < s.House.Count && seated > 0 && s.OccupancyOf(member) - seated < s.CapacityOf(member); i++)
-                {
-                    var g = s.Find(s.House[i]);
-                    if (g == null || !g.HypeSeat || !s.Owns(g, member)) continue;
-                    g.HypeSeat = false;
-                    seated--;
-                }
-            }
-        }
+        /// <summary>Times a viewer a Hype Man brings in right now scores on arrival (1, +1 per Hype Men point, up to 4).</summary>
+        public static int HypeArrivalScorings(PlayerState s) =>
+            Communities.HypeArrivalScorings(s != null && s.Phase == GamePhase.Party ? CommunityScore(s, Community.HypeMen) : 0);
 
         // ================================================================== queries: what can be done
 
@@ -830,8 +772,7 @@ namespace DeckParty.Core
                 case AbilityKind.Fetch:
                     // From the actor's own queue (a team member's queue holds their Audience), onto their side of the chat.
                     if (s.NextInPool(actor.Owner) < 0) return Err.Of("err.queue_empty");
-                    // A Hype Man (the Evangelist) may still bring someone into a free spare seat.
-                    if (s.SideFull(actor.Owner) && !(IsHypeMan(actor) && FreeHypeSeats(s) > 0 && HypeRoom(s, actor.Owner))) return Err.Of("err.sub_cap");
+                    if (s.SideFull(actor.Owner)) return Err.Of("err.sub_cap");
                     break;
                 case AbilityKind.Inspect:
                     if (s.Pool.Count < 2) return Err.Of("err.needs_two_queued");
@@ -1221,6 +1162,9 @@ namespace DeckParty.Core
             s.Influence -= cost;
             if (s.IsTeam && member == 1) s.PartnerRemovals++;
             else s.Removals++;
+            // Remembered for AsmonPyrite's Unclean The Room (2026-12-07): a card removed in the shop can come back for one
+            // stream. Only this removal is remembered: a retiring Boomer or This Is Fine Dog is gone for good.
+            s.ShopRemoved.Add(RemovedCard.Of(g));
             LeaveForGood(s, g);
             Emit(ev, GameEventType.GuestDismissed, g, cost);
             // Ban Speedrunner (2026-12-05): the ban clip goes viral, and what the removal cost comes back as Cash.
@@ -1260,20 +1204,31 @@ namespace DeckParty.Core
             s.IncomingBots = 0;
             for (int i = 0; i < bots; i++) AddGuest(s, GuestType.Bot, true);
 
+            // AsmonPyrite's Unclean The Room (2026-12-07; used by this season or a rival): every card removed in the shop is
+            // back in the Audience for this stream only. Temporary, so ClearParty takes them away again when it ends.
+            int uncleaned = UncleanRoomPending(s) ? ReturnShopRemoved(s) : 0;
+            s.IncomingUnclean = false;
+
             for (int i = 0; i < s.Rolodex.Count; i++)
             {
                 int id = s.Rolodex[i].Id;
                 if (id != s.BannedThisParty) s.Pool.Add(id);
             }
             Shuffle(s, s.Pool);
-            // The tutorial's first stream always deals the same opening, so every step of it reads true.
-            if (ScenarioCatalog.IsTutorial(s.ScenarioId) && s.Night == 1) ArrangeQueue(s, TutorialOpening);
+            // The tutorial's three guided streams always deal the same opening, so every step of them reads true.
+            if (ScenarioCatalog.IsTutorial(s.ScenarioId))
+            {
+                if (s.Night == 1) ArrangeQueue(s, TutorialOpening);
+                else if (s.Night == 2) ArrangeQueue(s, TutorialSecondStream);
+                else if (s.Night == 3) ArrangeQueue(s, TutorialThirdStream);
+            }
 
             s.Phase = GamePhase.Party;
             // The shop visit is over: one-per-shop cards (the Power User) can be bought again in the next one.
             s.BoughtThisShop.Clear();
             Emit(ev, GameEventType.NightStarted, null, s.Night);
             if (bots > 0) Emit(ev, GameEventType.BotsArrived, null, bots);
+            if (uncleaned > 0) Emit(ev, GameEventType.RoomUncleaned, null, uncleaned);
             ApplyStreamerEffects(s, ev);
             // The hidden auction's Risk (a rival won it) and Shield (this season won it), for their two streams.
             ApplyAuctionEffects(s, ev);
@@ -1338,6 +1293,88 @@ namespace DeckParty.Core
         {
             GuestType.LoyalFan, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.LoyalFan,
         };
+
+        /// <summary>
+        /// The tutorial's second queue (2026-12-07): the Chat Admin bought in the first shop comes in first, then two
+        /// Ineffective Trolls (2 Risk). The Chat Admin removes one of them, and Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan
+        /// fill the Sub Cap of 7. That stream banks at least 6 Cash, so the second shop can always afford the Marketing
+        /// Manager (5).
+        /// </summary>
+        public static readonly GuestType[] TutorialSecondStream =
+        {
+            GuestType.ChatAdmin, GuestType.IneffectiveTroll, GuestType.IneffectiveTroll,
+            GuestType.LoyalFan, GuestType.Fish, GuestType.LoyalFan, GuestType.Fish, GuestType.LoyalFan,
+        };
+
+        /// <summary>
+        /// The tutorial's third queue (2026-12-07, second batch): the Marketing Manager bought in the second shop comes in
+        /// first and brings the Loyal Fan behind it, who scores on arrival. Then the Sub Cap is explained (Hype Men's guests
+        /// can push a full chat past it) and the guided part ends; the rest of the queue is shuffled as usual.
+        /// </summary>
+        public static readonly GuestType[] TutorialThirdStream =
+        {
+            GuestType.MarketingManager, GuestType.LoyalFan,
+        };
+
+        // ------------------------------------------------------------------ AsmonPyrite: Unclean The Room (2026-12-07)
+
+        /// <summary>
+        /// This season's next stream gets its shop-removed cards back: a rival used Unclean The Room, or this season armed it
+        /// itself (a team: either member).
+        /// </summary>
+        public static bool UncleanRoomPending(PlayerState s)
+        {
+            if (s == null) return false;
+            if (s.IncomingUnclean) return true;
+            for (int member = 0; member < (s.IsTeam ? 2 : 1); member++)
+                if (s.PowerArmedOf(member) && s.StreamerOf(member) == StreamerType.AsmonPyrite) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// Puts a temporary copy of every card removed with Remove a Viewer back in the Audience (same owner, permanent
+        /// bonuses, permanent Copy Pasta copy, action uses). Returns how many came back.
+        /// </summary>
+        static int ReturnShopRemoved(PlayerState s)
+        {
+            int count = 0;
+            foreach (var r in s.ShopRemoved)
+            {
+                if (r == null || !GuestCatalog.IsValid(r.Type) || GuestCatalog.IsToken(r.Type)) continue;
+                var g = AddGuest(s, r.Type, true, r.Owner);
+                g.Mimic = r.Mimic;
+                g.BonusCash = r.BonusCash;
+                g.BonusInfluence = r.BonusInfluence;
+                g.ActionUses = r.ActionUses;
+                g.Wolf = r.Wolf;
+                count++;
+            }
+            return count;
+        }
+
+        /// <summary>
+        /// A rival's Unclean The Room reaches this season (the host, the couch or the Versus session calls it): its
+        /// shop-removed cards come back for its next stream. <paramref name="userIndex"/> = the user's player index, for the
+        /// notice. Does nothing to a finished season.
+        /// </summary>
+        public static void ReceiveUncleanRoom(PlayerState target, int userIndex, List<GameEvent> ev)
+        {
+            if (target == null || target.IsGameOver) return;
+            Emit(ev, GameEventType.UncleanReceived, null, userIndex, target.ShopRemoved.Count);
+
+            // Its next stream has been dealt already but nobody has joined yet (Versus the AI deals its stream early): the
+            // cards join that queue now, at random places.
+            if (target.Phase == GamePhase.Party && target.House.Count == 0)
+            {
+                int first = target.Rolodex.Count;
+                int back = ReturnShopRemoved(target);
+                for (int i = first; i < target.Rolodex.Count; i++)
+                    target.Pool.Insert(DeterministicRandom.Range(ref target.RngState, target.Pool.Count + 1), target.Rolodex[i].Id);
+                if (back > 0) Emit(ev, GameEventType.RoomUncleaned, null, back);
+                return;
+            }
+            target.IncomingUnclean = true;
+        }
 
         /// <summary>Moves viewers of these types to the front of the queue in this order (the rest stay shuffled behind them).</summary>
         static void ArrangeQueue(PlayerState s, GuestType[] order)
@@ -1424,17 +1461,12 @@ namespace DeckParty.Core
             OnArrival(s, g, ev);
             ReactToArrival(s, g, ev);
 
-            // Server Down: this viewer's side of the chat (the whole chat for a solo season) is over its Sub Cap.
+            // Server Down: this viewer's side of the chat (the whole chat for a solo season) is over its Sub Cap. (Hype Men gave
+            // spare seats past it from 2026-11-16 to 2026-12-07; their points now score the viewers they bring more times.)
             int side = g.Owner;
-            if (s.OccupancyOf(side) > s.CapacityOf(side) + HypeSeated(s, s.IsTeam ? side : -1))
+            if (s.OccupancyOf(side) > s.CapacityOf(side))
             {
-                // Hype Men: a viewer a Hype Man brought in takes a free spare seat instead of crashing the server.
-                if (IsHypeMan(s.Find(sourceId)) && FreeHypeSeats(s) > 0 && HypeRoom(s, side))
-                {
-                    g.HypeSeat = true;
-                    Emit(ev, GameEventType.HypeSeatTaken, g, sourceId, HypeSeats(s) - HypeSeated(s));
-                }
-                else if (s.PartySubathon)
+                if (s.PartySubathon)
                 {
                     // Subathon (Kai Sonnet): the stream never ends. The viewer who would crash the server goes back to the
                     // queue instead (they can join again), once per armed stream; whoever they'd bring stays in the queue.
@@ -1453,7 +1485,8 @@ namespace DeckParty.Core
             if (CheckRaid(s, ev)) return false;
 
             // Viewers who bring others take them from their own queue (teams: their member's queue, onto that side). A Hype
-            // Man's guests score once right away as well (2026-12-06), banked, and again when the stream is scored.
+            // Man's guests score right away as well (2026-12-06), banked, once plus once more per Hype Men point (2026-12-07),
+            // and again when the stream is scored.
             bool hypes = IsHypeMan(g);
             for (int i = 0; i < g.Info.Brings; i++)
             {
@@ -1463,7 +1496,7 @@ namespace DeckParty.Core
                 if (hypes) ScoreBroughtIn(s, next, id, ev);
             }
 
-            // Generous Donator: brings in the next viewer and scores them once right away (Hype Man or not).
+            // Generous Donator: brings in the next viewer and scores them right away (once even outside the Hype Men).
             if (g.Kind == GuestType.GenerousDonator && s.NextInPool(g.Owner) >= 0)
             {
                 int greeted = s.NextInPool(g.Owner);
@@ -1474,14 +1507,19 @@ namespace DeckParty.Core
         }
 
         /// <summary>
-        /// A viewer brought in by a Hype Man (or the Generous Donator) scores once right away, banked, if they're still in
-        /// chat after their own arrival (their own chained arrivals included). They score again at the end of the stream.
+        /// A viewer brought in by a Hype Man (or the Generous Donator) scores right away, banked, if they're still in chat
+        /// after their own arrival (their own chained arrivals included): once, plus once more per Hype Men point when the
+        /// bringer is a Hype Man (2026-12-07; up to 4 times at the community's 3 points). They score again at the end of the
+        /// stream. Each scoring is its own ScoredNow event, in a row (the client counts the repeats), so each one plays.
         /// </summary>
         static void ScoreBroughtIn(PlayerState s, int id, int bringerId, List<GameEvent> ev)
         {
             if (s.Phase != GamePhase.Party || !s.House.Contains(id)) return;
             var guest = s.Find(id);
-            if (guest != null) ScoreNow(s, guest, bringerId, ev);
+            if (guest == null) return;
+            int times = IsHypeMan(s.Find(bringerId)) ? HypeArrivalScorings(s) : 1;
+            for (int i = 0; i < times && s.Phase == GamePhase.Party && s.House.Contains(id); i++)
+                ScoreNow(s, guest, bringerId, ev);
         }
 
         /// <summary>
@@ -1739,9 +1777,7 @@ namespace DeckParty.Core
             int trouble = GuestTrouble(s, g);
             s.House.Remove(id);
             if (s.LastRandomArrival == id) s.LastRandomArrival = -1;
-            // A freed seat inside the Sub Cap goes to a viewer in a Hype Men spare seat.
             g.HypeSeat = false;
-            SettleHypeSeats(s);
 
             // Presence-bound effects end when a guest leaves.
             if (g.Infected)
@@ -1900,7 +1936,7 @@ namespace DeckParty.Core
 
         /// <summary>
         /// The retired Techspertise: a chance (by points, max 3) that the server comes back and the stream still scores. (Hype
-        /// Men had a chance too until 2026-11-16; they give spare seats now.)
+        /// Men had a chance too until 2026-11-16; since 2026-12-07 they score the viewers they bring in more times instead.)
         /// </summary>
         static bool TryRestoreServer(PlayerState s, List<GameEvent> ev)
         {
@@ -2674,14 +2710,15 @@ namespace DeckParty.Core
             int seatsLost = 0;
             if (s.House.Contains(id))
             {
-                // Shrink the Sub Cap first: leaving would otherwise hand the freed seat to a viewer in a Hype Men spare seat.
-                int side = s.IsTeam ? boomer.Owner : 0;
-                int before = s.CapacityOf(side);
-                AddSeats(s, side, -1);
-                seatsLost = before - s.CapacityOf(side);
+                // A Boomer back for one stream (AsmonPyrite's Unclean The Room) was removed already: it takes no seat with it.
+                if (!boomer.Temporary)
+                {
+                    int side = s.IsTeam ? boomer.Owner : 0;
+                    int before = s.CapacityOf(side);
+                    AddSeats(s, side, -1);
+                    seatsLost = before - s.CapacityOf(side);
+                }
                 RemoveFromParty(s, id, LeaveReason.Gone, -1, false, ev);
-                // A Boomer that sat in a spare seat leaves the Sub Cap one seat over: the newest viewer past it takes that spare seat.
-                OverflowToSpareSeats(s, side);
             }
             LeaveForGood(s, boomer);
             Emit(ev, GameEventType.BoomerRetired, boomer, seatsLost);
@@ -3078,6 +3115,9 @@ namespace DeckParty.Core
             if (StreamerCatalog.Get(streamer).Kind == PowerKind.NextStream)
             {
                 SetPowerArmed(s, member, true);
+                // Unclean The Room reaches this season too (the session spreads it to the rivals with ReceiveUncleanRoom).
+                if (streamer == StreamerType.AsmonPyrite)
+                    Emit(ev, GameEventType.UncleanReceived, null, -1, s.ShopRemoved.Count, member);
             }
             else if (streamer == StreamerType.Palmane)
             {
@@ -3252,6 +3292,10 @@ namespace DeckParty.Core
                 case StreamerType.Streamhoven:
                     s.PartySymphony = true;
                     Emit(ev, GameEventType.SymphonyReady, null, StreamerCatalog.SymphonyExtraMembers, 0, member);
+                    break;
+                case StreamerType.AsmonPyrite:
+                    // Unclean The Room already did its work in BeginParty (the removed cards were put back before the
+                    // queue was dealt, RoomUncleaned); arming it only had to last until then.
                     break;
             }
         }

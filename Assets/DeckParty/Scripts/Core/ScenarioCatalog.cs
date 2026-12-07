@@ -175,13 +175,12 @@ namespace DeckParty.Core
         static readonly ScenarioDefinition[] s_Hidden =
         {
             new ScenarioDefinition(TutorialScenarioId, "Tutorial", "Learn the ropes",
-                "A small set for your first streams: a few cheap viewers, two Hype Men who bring friends, one that cancels Risk, one that carries it, and a Trophy viewer to aim for.",
+                "A small set for your first streams: a Chat Admin who removes viewers, two Hype Men who bring friends, one viewer that cancels Risk, and a Trophy viewer to aim for.",
                 "bedroom", new[]
                 {
-                    // 2026-12-06: the Online Journalist (a second Hype Man, so the Hype Men can score their spare seat) replaced
-                    // the Producer, and the Binge Bunny (Core Fanbase) the Chat Admin.
-                    GuestType.OnlineJournalist, GuestType.Normie, GuestType.BingeBunny, GuestType.MarketingManager, GuestType.DieHardFan,
-                    GuestType.MildlyRiskyCollaborator,
+                    // 2026-12-07: the steps buy the Chat Admin (shop 1), the Marketing Manager and the Online Journalist (shop 2,
+                    // the Hype Men); Normie, Binge Bunny and Mildly Risky Collaborator are gone, so the shop stays small.
+                    GuestType.ChatAdmin, GuestType.MarketingManager, GuestType.DieHardFan, GuestType.OnlineJournalist,
                     GuestType.PrecociousYouth,
                 }, isTutorial: true),
         };

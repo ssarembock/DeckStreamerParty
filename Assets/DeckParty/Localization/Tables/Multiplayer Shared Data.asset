@@ -603,6 +603,10 @@ MonoBehaviour:
     m_Key: mp.auction_no_bids
     m_Metadata:
       m_Items: []
+  - m_Id: 13108558641184768
+    m_Key: mp.unclean_room
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

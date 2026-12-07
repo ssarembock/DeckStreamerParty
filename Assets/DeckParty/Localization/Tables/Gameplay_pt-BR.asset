@@ -1195,8 +1195,7 @@ MonoBehaviour:
     m_Localized: "Voc\xEA n\xE3o pode adicionar espectadores quando bate o limite,
       mas quem <b>traz</b> outros (Gerente de marketing, Jornalista online, Estrela
       maior) pode estourar. Se acontecer, <b>o servidor cai</b> e a live acaba sem
-      pagamento. Deixe espa\xE7o sobrando! {icon:HypeMen} Os Animadores d\xE3o lugares
-      extras aos espectadores que trazem."
+      pagamento. Deixe espa\xE7o sobrando!"
     m_Metadata:
       m_Items: []
   - m_Id: 483606639
@@ -1680,12 +1679,12 @@ MonoBehaviour:
       mais uma expuls\xE3o por ponto nesta live.\\n{icon:Gatekeepers} <b>Porteiros</b>:
       a a\xE7\xE3o de um Porteiro manda 3 espectadores aleat\xF3rios de volta pra
       fila, 6 com 1 ponto e todos os outros com 2.\\n{icon:HypeMen} <b>Animadores</b>:
-      cada espectador que eles trazem pontua uma vez na hora; 1 lugar extra acima
-      do limite por ponto (at\xE9 2) pra esses espectadores.\\n{icon:Lurkers} <b>Fantasmas</b>:
-      quando a live pontua, +1 {icon:cash} por vaga livre por ponto (at\xE9 2).\\n{icon:Trolls}
-      <b>Ex\xE9rcito troll</b>: quando a live pontua, +2 {icon:cash} por cada ponto
-      de {icon:risk} nela ({icon:risk} anulado conta).\\n{icon:Voyeurs} <b>Bisbilhoteiros</b>:
-      mais uma espiada por ponto nesta live (at\xE9 1).\\n{icon:CopyPasta} <b>Copypasta</b>:
+      cada espectador que eles trazem pontua uma vez na hora, e mais uma por ponto
+      (at\xE9 3 a mais).\\n{icon:Lurkers} <b>Fantasmas</b>: quando a live pontua,
+      +1 {icon:cash} por vaga livre por ponto (at\xE9 2).\\n{icon:Trolls} <b>Ex\xE9rcito
+      troll</b>: quando a live pontua, +2 {icon:cash} por cada ponto de {icon:risk}
+      nela ({icon:risk} anulado conta).\\n{icon:Voyeurs} <b>Bisbilhoteiros</b>: mais
+      uma espiada por ponto nesta live (at\xE9 1).\\n{icon:CopyPasta} <b>Copypasta</b>:
       cada um tem a a\xE7\xE3o <b>Copiar e colar</b> (virar outro espectador do chat
       nesta live); com 1 ponto (o m\xE1ximo) a c\xF3pia \xE9 pra sempre, mas um Trof\xE9u
       copiado continua durando s\xF3 uma live."
@@ -1794,16 +1793,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570118
-    m_Localized: "Trazem amigos, e cada espectador trazido por um Animador pontua
-      uma vez na hora (e de novo com a live). Com {first} Animadores diferentes no
-      chat voc\xEA tem {per} {per:plural:lugar extra|lugares extras} acima do seu
-      limite, +{per} por cada um a mais ({top} com {maxv}). S\xF3 espectadores trazidos
-      por um Animador podem ocup\xE1-los; voc\xEA n\xE3o pode adicionar num chat
-      cheio."
+    m_Localized: 'Trazem amigos, e cada espectador trazido por um Animador pontua
+      na hora (e de novo com a live). Com {first} Animadores diferentes no chat,
+      esses espectadores pontuam mais {per} {per:plural:vez|vezes} ao chegar, +{per}
+      por cada Animador a mais ({top} a mais com {maxv}). Cuidado: os amigos deles
+      ainda podem estourar seu limite.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570119
-    m_Localized: 'Agora: {value} {value:plural:lugar extra livre|lugares extras livres}.'
+    m_Localized: 'Agora: os espectadores que eles trazem pontuam {value} {value:plural:vez|vezes}
+      ao chegar.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570120
@@ -2382,6 +2381,47 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560675205131
     m_Localized: 'Copiado pra sempre: esta carta era {viewer}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560545398784
+    m_Localized: "Bagun\xE7ar o quarto ativado: {count} {count:plural:espectador
+      removido volta|espectadores removidos voltam} na sua pr\xF3xima live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953216
+    m_Localized: "{user} usou Bagun\xE7ar o quarto: {count} dos seus espectadores
+      removidos voltam na sua pr\xF3xima live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953217
+    m_Localized: "O quarto est\xE1 uma bagun\xE7a de novo: {count} {count:plural:espectador
+      removido voltou|espectadores removidos voltaram} pra sua audi\xEAncia nesta
+      live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953218
+    m_Localized: "Quarto bagun\xE7ado! {count} {count:plural:espectador removido
+      volta|espectadores removidos voltam} pra sua audi\xEAncia na pr\xF3xima live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953219
+    m_Localized: "Quarto bagun\xE7ado! Voc\xEA n\xE3o removeu ningu\xE9m, ent\xE3o
+      nenhum dos seus volta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953220
+    m_Localized: "{player} usou Bagun\xE7ar o quarto: {count} dos seus espectadores
+      removidos voltam na sua pr\xF3xima live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953221
+    m_Localized: "{player} usou Bagun\xE7ar o quarto, mas voc\xEA n\xE3o removeu
+      ningu\xE9m."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108560578953222
+    m_Localized: "Bagun\xE7a de novo: {count} {count:plural:espectador removido voltou|espectadores
+      removidos voltaram} para esta live."
     m_Metadata:
       m_Items: []
   references:

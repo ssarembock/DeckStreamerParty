@@ -643,6 +643,26 @@ MonoBehaviour:
     m_Key: streamer.free
     m_Metadata:
       m_Items: []
+  - m_Id: 13108559484239872
+    m_Key: streamer.AsmonPyrite.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405696
+    m_Key: streamer.AsmonPyrite.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405697
+    m_Key: streamer.AsmonPyrite.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405698
+    m_Key: streamer.AsmonPyrite.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13108559509405699
+    m_Key: streamer.AsmonPyrite.quote
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

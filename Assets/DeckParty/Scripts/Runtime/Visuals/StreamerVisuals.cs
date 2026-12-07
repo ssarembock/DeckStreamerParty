@@ -81,6 +81,7 @@ namespace DeckParty
                 case StreamerType.TheStudent: return new Color32(255, 140, 90, 255);
                 case StreamerType.XQueue: return new Color32(0, 200, 220, 255);
                 case StreamerType.Streamhoven: return new Color32(214, 168, 64, 255);
+                case StreamerType.AsmonPyrite: return new Color32(132, 156, 58, 255); // fool's-gold olive
                 default: return UIPalette.TextDim;
             }
         }
@@ -107,6 +108,7 @@ namespace DeckParty
                 case StreamerType.TheStudent: return "ST";
                 case StreamerType.XQueue: return "XQ";
                 case StreamerType.Streamhoven: return "LV";
+                case StreamerType.AsmonPyrite: return "AP";
                 default: return "?";
             }
         }
@@ -139,8 +141,11 @@ namespace DeckParty
 
         public static string CostText(int influence) => influence > 0 ? GameIcons.Amount(ResourceIcon.Influence, influence) : string.Empty;
 
-        /// <summary>A price to pay now: the Influence amount, or "Free" when it costs nothing (The Student's first Student Discount).</summary>
-        public static string PriceText(int influence) => influence > 0 ? CostText(influence) : Loc.Get("streamer.free");
+        /// <summary>
+        /// A price to pay now: the Influence amount. A use that costs nothing (The Student's first Student Discount) shows 0,
+        /// like any other price (2026-12-07; it said "Free" before).
+        /// </summary>
+        public static string PriceText(int influence) => GameIcons.Amount(ResourceIcon.Influence, System.Math.Max(0, influence));
 
         /// <summary>The background (stream setup) used while this streamer is live, or null for the player's own choice.</summary>
         public static VenueDefinition Venue(StreamerType type) => GameDatabase.Instance.GetStreamerArt(type)?.venue;
