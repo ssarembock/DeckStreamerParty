@@ -48,7 +48,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 500383750
     m_Localized: "Acci\xF3n: mira al pr\xF3ximo espectador de la fila y d\xE9jalo
-      entrar o rech\xE1zalo por el resto del stream."
+      entrar o m\xE1ndalo a un lugar al azar de la fila (puede volver a entrar en
+      este stream)."
     m_Metadata:
       m_Items: []
   - m_Id: 500383751
@@ -709,8 +710,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262469
-    m_Localized: "Acci\xF3n: saca a un espectador del chat por el resto del stream
-      (incluso al Admin del chat)."
+    m_Localized: "Acci\xF3n: echa a un espectador del chat a un lugar al azar de
+      la fila; puede volver a entrar en este stream (incluso el Admin del chat)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262470
@@ -812,8 +813,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262493
-    m_Localized: "{icon:plays} Acci\xF3n: saca a un espectador por el resto del stream
-      (incluso a s\xED mismo)."
+    m_Localized: "{icon:plays} Acci\xF3n: echa a un espectador a un lugar al azar
+      de la fila; puede volver a entrar en este stream (incluso a s\xED mismo)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262494
@@ -863,7 +864,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262505
     m_Localized: "Acci\xF3n: mira al pr\xF3ximo espectador de la fila y d\xE9jalo
-      entrar o rech\xE1zalo por el resto del stream."
+      entrar o m\xE1ndalo a un lugar al azar de la fila (puede volver a entrar en
+      este stream)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262506
@@ -958,9 +960,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262527
-    m_Localized: "Acci\xF3n: saca a dos espectadores que est\xE1n uno al lado del
-      otro en el chat por el resto del stream (el Detector de bots puede ser uno
-      de ellos)."
+    m_Localized: "Acci\xF3n: echa a dos espectadores que est\xE1n uno al lado del
+      otro en el chat a lugares al azar de la fila; pueden volver a entrar en este
+      stream (el Detector de bots puede ser uno de ellos)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262528
@@ -994,8 +996,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262535
-    m_Localized: "Acci\xF3n: saca a un espectador por el resto del stream (incluso
-      al Admin t\xE9cnico)."
+    m_Localized: "Acci\xF3n: echa a un espectador a un lugar al azar de la fila;
+      puede volver a entrar en este stream (incluso al Admin t\xE9cnico)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262536
@@ -1220,8 +1222,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943300
-    m_Localized: "Acci\xF3n: saca a un espectador por el resto del stream (incluso
-      al Mod tirano)."
+    m_Localized: "Acci\xF3n: echa a un espectador a un lugar al azar de la fila;
+      puede volver a entrar en este stream (incluso al Mod tirano)."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943301
@@ -1234,7 +1236,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6380295365943303
     m_Localized: "Acci\xF3n: mira al pr\xF3ximo espectador de la fila y d\xE9jalo
-      entrar o rech\xE1zalo por el resto del stream."
+      entrar o m\xE1ndalo a un lugar al azar de la fila (puede volver a entrar en
+      este stream)."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943304

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace DeckParty
 {
@@ -55,8 +56,10 @@ namespace DeckParty
 
     /// <summary>
     /// UI Skin > Players panel alerts (2026-12-05): multiplayer's left column when another player's stream ends Deplatformed
-    /// or Server Down. An alert drops in at the top of the Players panel, then flies into a badge on that player's row, which
-    /// stays until their next stream starts. The icons are UI Skin entries (Deplatformed / Server Down badge icons).
+    /// or Server Down. An alert drops in at the top of the Players panel; then (2026-12-07) its words fade and only its icon
+    /// flies to that player's card. There the card shakes slightly, the icon is added as the 4th icon, and the reason shows
+    /// left of it over the other icons before fading to reveal them. The icon stays until their next stream starts. The
+    /// icons are UI Skin entries (Deplatformed / Server Down badge icons).
     /// </summary>
     [Serializable]
     public sealed class StreamAlertLook
@@ -75,14 +78,16 @@ namespace DeckParty
         [Range(40f, 140f)] public float alertHeight = 70f;
         [Tooltip("Seconds the alert stays before it flies to the row.")]
         [Range(0.5f, 6f)] public float alertSeconds = 2.2f;
-        [Tooltip("The badge's height on the row.")]
+        [Tooltip("The badge's height on a list-style row. The in-game player cards (since 7 December) size the badge to their row of icons instead.")]
         [Range(18f, 48f)] public float badgeHeight = 28f;
-        [Tooltip("Show the words (\"Deplatformed\") on the badge, not just the icon.")]
+        [Tooltip("Show the words (\"Deplatformed\") on a list-style row's badge. The in-game player cards (since 7 December) show only the icon; its tooltip names it.")]
         public bool badgeWords = true;
-        [Tooltip("The row flashes the alert's colour and shakes when it happens.")]
-        public bool rowFlash = true;
-        [Tooltip("How hard the alert and the row shake (0 = still).")]
+        [Tooltip("The player's card shakes slightly and settles as the Deplatformed / Server Down icon is added (with a soft thud).")]
+        [FormerlySerializedAs("rowFlash")] public bool rowShake = true;
+        [Tooltip("How hard the alert and the player's card shake (0 = still). The card shakes at about half this.")]
         [Range(0f, 30f)] public float shake = 10f;
+        [Tooltip("Seconds \"DEPLATFORMED\" / \"SERVER DOWN\" shows on the player's card, left of the new icon and over the Cash / Influence / Trophy icons, before it fades and they come back (0 = no words, the icon is just added).")]
+        [Range(0f, 6f)] public float reasonSeconds = 2f;
 
         public static StreamAlertLook Current
         {

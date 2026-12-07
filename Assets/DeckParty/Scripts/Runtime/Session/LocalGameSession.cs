@@ -169,7 +169,7 @@ namespace DeckParty
             // A stuck stream (no legal move found) still has to end.
             if (Rival.Phase == GamePhase.Party) PartyEngine.Execute(Rival, GameCommand.EndParty(), m_RivalEvents);
             if (Rival.Phase == GamePhase.RaidBlame && Rival.RaidSuspects.Count > 0)
-                PartyEngine.Execute(Rival, GameCommand.Blame(Rival.RaidSuspects[0]), m_RivalEvents);
+                PartyEngine.Execute(Rival, GameCommand.Blame(SimpleAI.BestBan(Rival)), m_RivalEvents);
 
             if (Rival.Phase == GamePhase.Victory)
             {

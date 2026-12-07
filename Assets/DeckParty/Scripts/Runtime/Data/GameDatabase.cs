@@ -247,8 +247,9 @@ namespace DeckParty
         /// (<see cref="GuestCatalog.WithoutActionBoomers"/>, run on your edits; nothing else changes). 10: Clippo The Clanker
         /// joins the Boomers (2026-11-19; added to its communities, nothing else changes). 11: every viewer that brings others
         /// into chat as it joins is a Hype Man (2026-11-26: the Marketing Manager was the one missing; added, nothing else changes).
+        /// 12: the Data Broker leaves the Staff (2026-12-07; taken off its communities, nothing else changes).
         /// </summary>
-        public const int CommunityDefaultsRevision = 11;
+        public const int CommunityDefaultsRevision = 12;
 
         /// <summary>Whether a revision's built-in communities replace a roster card's (instead of merging into them).</summary>
         static bool IsRosterTableRevision(int revision) => revision == 3 || revision == 4 || revision == 6 || revision == 7;
@@ -294,6 +295,11 @@ namespace DeckParty
                 if (revision == 11)
                 {
                     if (GuestCatalog.BringsOnJoin(art.type)) mask |= CommunityMask.HypeMen;
+                    continue;
+                }
+                if (revision == 12)
+                {
+                    if (art.type == GuestType.DataBroker) mask &= ~CommunityMask.Staff;
                     continue;
                 }
                 if (IsRosterTableRevision(revision))

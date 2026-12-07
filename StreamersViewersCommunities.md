@@ -27,7 +27,11 @@ once right away** as well as at the end of the stream; and the tutorial set swap
 and the Chat Admin for the Binge Bunny. On **7 December**: the Hype Men's spare seats are gone, and instead every Hype
 Men point makes the viewers they bring in **score once more on arrival** (up to 3 more, section 4); a new streamer,
 **AsmonPyrite** (Unclean The Room, section 2); and the tutorial set is now Chat Admin, Marketing Manager, Die Hard Fan,
-Online Journalist and Precocious Youth (section 5).
+Online Journalist and Precocious Youth (section 5). Later on **7 December**: the **Mods' kicks** send viewers back to a
+random spot in the queue, so they can join again in the same stream, and so does a Voyeur's Deny after a peek
+(section 3); after a Deplatform you can
+**Temporarily Ban any viewer in your Audience** (section 1); the **Data Broker** left the Staff and lost its −1
+Influence; and the tutorial is won with **3** Trophy viewers.
 
 **Changing it:**
 - Rewrite any rule, number, community list or name directly.
@@ -70,12 +74,15 @@ When you hand the file back, I compare it with this version to see exactly what 
   - **Server Down:** if chat goes over the Sub Cap, the stream ends and pays nothing.
 - **Deplatformed.**
   - Each viewer marked "Risk 1" adds 1 Risk; "cancels 1 Risk" viewers take 1 away.
-  - At 3 net Risk the stream is deplatformed: it pays nothing, and you pick one of the risky viewers to sit out your
-    next stream.
+  - At 3 net Risk the stream is deplatformed: it pays nothing, and you give one viewer a **Temporary Ban**: it sits
+    out your next stream. Since 7 December you can ban **any viewer card in your Audience** (the ones that were in
+    chat are listed first); before, only the viewers in chat at that moment were offered. Returned temporary copies
+    can't be banned. A turn that runs out of time bans one at random, and the AI bans a risky or cheap one.
 - **Fees.**
   - Negative Influence (a viewer's "−1 Influence") is paid from your bank.
   - Every Influence you can't pay costs 7 Cash.
-- **Winning.** 4 Trophy viewers in one stream that gets scored wins in single player. **Competitive multiplayer**
+- **Winning.** 4 Trophy viewers in one stream that gets scored wins in single player (**3** in the Puzzles tutorial,
+  since 7 December). **Competitive multiplayer**
   (online Take Turns, Free For All and 2v2, and Couch Competitive) wins with **3** (since 18 November). A single-player
   season lasts 25 streams; competitive multiplayer defaults to **20** (online lobbies offer 10, 15, 20, 25 or 30).
 
@@ -359,7 +366,9 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Chat Admin · `ChatAdmin`
 - **Cost** 4 · **Scores** +1 Cash, −1 Influence
-- **Action · Remove From Chat:** remove one viewer from chat for the rest of the stream (it can remove itself).
+- **Action · Remove From Chat:** kick one viewer back to a random spot in the queue (it can kick itself). They can join
+  again later in the same stream (since 7 December; before, they were out for the rest of the stream). A kicked Mod
+  that joins again can't use its action a second time that stream.
 - **Communities:** Staff, Mods (Mods points give extra uses)
 - **Sets:** Going Live, Monetization Meeting, Algorithm Magic, Tutorial (since 7 December: the tutorial makes you buy
   one in the first shop and use it on an Ineffective Troll in the second stream)
@@ -371,8 +380,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Cybersecurity Engineer · `CybersecurityEngineer`
 - **Cost** 4 · **Scores** +3 Cash, −1 Influence
-- **Action · Read Access:** look at the next viewer in the queue, then let them in or keep them out for the rest of the
-  stream.
+- **Action · Read Access:** look at the next viewer in the queue, then let them in or send them back to a random spot in
+  the queue, where they can be drawn again this stream (since 7 December; before, they sat out the rest of the stream).
 - **Communities:** Staff, Voyeurs (Voyeurs points give extra uses)
 - **Sets:** Clickbait Roulette, Monetization Meeting
 
@@ -544,15 +553,16 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Bot Detector · `BotDetector`
 - **Cost** 8 · **Scores** +1 Cash
-- **Action · Bot Removal:** remove two viewers sitting next to each other in chat for the rest of the stream (the Bot
-  Detector can be one of them).
+- **Action · Bot Removal:** kick two viewers sitting next to each other in chat back to random spots in the queue (the
+  Bot Detector can be one of them). They can join again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses)
 - **Sets:** Algorithm Magic
 
 #### Social Media Manager · `SocialMediaManager`
 - **Cost** 8 · **Scores** +3 Cash, −1 Influence
-- **Action · Sneak Peek:** look at the next viewer in the queue, then let them in or keep them out for the rest of the
-  stream. This is the same action as the Cybersecurity Engineer's.
+- **Action · Sneak Peek:** look at the next viewer in the queue, then let them in or send them back to a random spot in
+  the queue (since 7 December; before, they sat out the rest of the stream). This is the same action as the
+  Cybersecurity Engineer's.
 - **Communities:** Staff, Voyeurs (Voyeurs points give extra uses)
 - **Sets:** Clickbait Roulette, Monetization Meeting
 
@@ -586,7 +596,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Tech Admin · `TechAdmin`
 - **Cost** 9 · **Scores** +2 Cash
-- **Action · Admin Rights:** remove one viewer from chat for the rest of the stream (it can remove itself).
+- **Action · Admin Rights:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
+  again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses)
 - **Sets:** Algorithm Magic
 
@@ -691,7 +702,8 @@ them.
 
 #### Platform Owner · `PlatformOwner`
 - **Cost** 45 · **Scores** +3 Influence
-- **Action · Free The Speech!:** remove one viewer from chat for the rest of the stream (it can remove itself).
+- **Action · Free The Speech!:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
+  again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses; no longer a Boomer since 18 November, it has its own action)
 - **Sets:** Algorithm Magic
 
@@ -721,8 +733,9 @@ them.
 ### 3.4 Risky variants (new on 18 November)
 
 Each one copies an existing card that has no Risk. It has a new name, **Risk 1** and costs **3 less**, and it keeps the
-original's stats, rules (effect or action) and communities. In code, `GuestCatalog.VariantOf` names the original
-and the engine scores the variant as that card. A variant shows its original's art until you give it its own in the
+original's stats, rules (effect or action) and communities (exception since 7 December: the **Data Broker** has no
+Staff and no −1 Influence, unlike its Social Media Manager). In code, `GuestCatalog.VariantOf` names the original
+and the engine runs the variant's rule as that card's (its own printed stats and communities count). A variant shows its original's art until you give it its own in the
 Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and can come up in **Random Mix**.
 
 #### Bunker Billionaire · `BunkerBillionaire`
@@ -746,17 +759,17 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 #### Power-Tripping Mod · `PowerTrippingMod`
 - **Variant of** Tech Admin
 - **Cost** 6 · **Scores** +2 Cash · **Risk** 1
-- **Action · Ban Hammer:** remove one viewer from chat for the rest of the stream (it can remove itself, taking its Risk
-  with it).
+- **Action · Ban Hammer:** kick one viewer back to a random spot in the queue (it can kick itself, taking its Risk out
+  of chat with it). Since 7 December the kicked viewer can join again later in the same stream, Risk and all.
 - **Communities:** Mods (Mods points give extra uses)
 - **Sets:** none (Open Lobby, Random Mix)
 
 #### Data Broker · `DataBroker`
-- **Variant of** Social Media Manager
-- **Cost** 5 · **Scores** +3 Cash, −1 Influence · **Risk** 1
-- **Action · Harvest Data:** look at the next viewer in the queue, then let them in or keep them out for the rest of
-  the stream.
-- **Communities:** Staff, Voyeurs (Voyeurs points give extra uses)
+- **Variant of** Social Media Manager (since 7 December it no longer matches it exactly: no Staff, no −1 Influence)
+- **Cost** 5 · **Scores** +3 Cash · **Risk** 1 (the −1 Influence was removed on 7 December)
+- **Action · Harvest Data:** look at the next viewer in the queue, then let them in or send them back to a random spot in
+  the queue (since 7 December; before, they sat out the rest of the stream).
+- **Communities:** Voyeurs (Voyeurs points give extra uses). It left the Staff on 7 December.
 - **Sets:** Going Live (since 18 November); also Open Lobby and Random Mix
 
 #### Tabloid Reporter · `TabloidReporter`
@@ -820,9 +833,9 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **Rule:** each point adds **+1 Influence** and **+1 Cash** when the stream is scored (the Cash since the small changes). It's
   a flat reward, and it flies from the Staff chip in Community Beats.
 - **Cap:** 3 points (+3 Influence and +3 Cash).
-- **Members (13):** Producer, Chat Admin, Cybersecurity Engineer, Junior PR Manager, Marketing Manager, Account
+- **Members (12):** Producer, Chat Admin, Cybersecurity Engineer, Junior PR Manager, Marketing Manager, Account
   Manager, PR Manager, Chat Arbitrator, Social Media Manager, Executive PR, Clippo The Clanker, Senior Marketing
-  Manager, Data Broker.
+  Manager. (The Data Broker left on 7 December.)
 
 ### Boomers · `Boomer`
 - **Rule (18 November):** every Boomer has the action **Early Retirement** (unless it has an action of its own). When
@@ -869,6 +882,9 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 ### Mods · `Mods`
 - **Rule:** each point gives **one more use of a Mod's removal action** this stream. The extra uses are shared between
   all Mods in chat. (This was the Gatekeepers' rule until 16 November.)
+- **Kicks (7 December):** a Mod's kick sends the viewer back to a **random spot in the queue**, so it can join again
+  later in the same stream (until then it was out for the rest of the stream). The difference from the Gatekeepers:
+  Mods choose who goes; Gatekeepers send random viewers.
 - **Which actions count:** Remove From Chat, Admin Rights, Ban Hammer, Free The Speech!, Bot Removal (and sending
   viewers back, if a Mod ever has that action).
 - **Cap:** none.
@@ -921,6 +937,8 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 ### Voyeurs · `Voyeurs`
 - **Rule:** each point gives **one more use of a Voyeur's peek action** this stream (shared): Read Access, Sneak
   Peek and Harvest Data.
+- **Deny (7 December):** a Voyeur's Deny sends the peeked viewer back to a **random spot in the queue**, so they can
+  join again later in the same stream, like a Mod's kick. It used to keep them out for the rest of the stream.
 - **Cap:** 1 point.
 - **Members (3):** Cybersecurity Engineer, Social Media Manager, Data Broker.
 
@@ -1055,7 +1073,7 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 | **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Bro, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User**, **Parody Account**, **Clip Reuploader** | Evangelist, Big Boomer |
 | **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Bro, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator**, **Ban Speedrunner**, **Burner Account** | Clippo The Clanker, Senior Marketing Manager |
 | **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter**, **Ban Speedrunner**, **Burner Account**, **Parody Account**, **Clip Reuploader** | Platform Owner, Internet Starpower |
-| *Tutorial* (8, hidden) | Chat Admin, Marketing Manager, Die Hard Fan, Online Journalist (since 7 December; Normie, Binge Bunny and Mildly Risky Collaborator left). The Puzzles tutorial's own set (not listed anywhere). Its first stream's queue is fixed: Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan, then the rest shuffled. Its second stream's queue too: Chat Admin, Ineffective Troll, Ineffective Troll, Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan. Its third starts with the Marketing Manager and the Loyal Fan it brings in. The steps make you buy the Chat Admin and +1 Sub Cap in the first shop, the Marketing Manager in the second, and the Online Journalist with the Student Discount; communities and the Hype Men are introduced in the second shop, the Sub Cap in the third stream. | Precocious Youth |
+| *Tutorial* (8, hidden) | Chat Admin, Marketing Manager, Die Hard Fan, Online Journalist (since 7 December; Normie, Binge Bunny and Mildly Risky Collaborator left). The Puzzles tutorial's own set (not listed anywhere). Its first stream's queue is fixed: Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan, then the rest shuffled. Its second stream's queue too: Chat Admin, Ineffective Troll, Ineffective Troll, Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan. Its third starts with the Marketing Manager and the Loyal Fan it brings in. The steps make you buy the Chat Admin and +1 Sub Cap in the first shop, the Marketing Manager in the second, and the Online Journalist with the Student Discount; communities and the Hype Men are introduced in the second shop, the Sub Cap in the third stream. Won with **3** Trophy viewers in one stream (since 7 December; 4 elsewhere in single player). | Precocious Youth |
 
 **What changed on 6 December:** the **Parody Account** and the **Clip Reuploader** (Copy Pasta) joined **Brand Deal
 Wishlist** and **Algorithm Magic**, the two sets with two Trophy viewers worth copying for a stream (Evangelist / Big

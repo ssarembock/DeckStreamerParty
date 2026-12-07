@@ -1135,7 +1135,8 @@ namespace DeckParty.UI
         {
             switch (goal)
             {
-                case 0: return Loc.Get("puzzles.goal_clear", "trophies", GameRules.DiamondsToWin);
+                // The tutorial is won with 3 (2026-12-07), every other level with 4.
+                case 0: return Loc.Get("puzzles.goal_clear", "trophies", level.tutorial ? GameRules.TutorialTrophiesToWin : GameRules.DiamondsToWin);
                 case 1:
                     return level.fastWinStream > 0 ? Loc.Get("puzzles.goal_fast", "stream", level.fastWinStream) : Loc.Get("puzzles.goal_clean");
                 default: return Loc.Get("puzzles.goal_clean");

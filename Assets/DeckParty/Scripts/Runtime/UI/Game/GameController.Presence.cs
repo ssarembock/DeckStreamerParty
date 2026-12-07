@@ -247,7 +247,7 @@ namespace DeckParty.UI
             if (emotes == null || !FxLibrary.Current.emotes) return;
             if (m_Muted.Contains(sender)) return;
             var row = opponents != null && opponents.gameObject.activeInHierarchy ? opponents.RowFor(sender) : null;
-            emotes.Show(NameOf(sender), ColorOf(sender), index, row != null ? row.AvatarRect : null);
+            emotes.Show(NameOf(sender), ColorOf(sender), index, row != null ? row.EmoteOrigin : null);
         }
 
         void OnRivalPowerUsed(ulong actor, ulong target, StreamerType streamer)

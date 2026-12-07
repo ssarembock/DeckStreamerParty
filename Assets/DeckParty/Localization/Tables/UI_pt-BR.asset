@@ -431,8 +431,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514200
-    m_Localized: "Escolha quem leva um ban tempor\xE1rio. Ele fica fora da pr\xF3xima
-      live."
+    m_Localized: "Escolha qualquer espectador da sua audi\xEAncia para um ban tempor\xE1rio.
+      Ele fica fora da pr\xF3xima live."
     m_Metadata:
       m_Items: []
   - m_Id: 1582514201
@@ -1050,8 +1050,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514348
-    m_Localized: "{actor}: escolha um espectador pra expulsar do chat (pode ser {self}
-      tamb\xE9m)."
+    m_Localized: "{actor}: escolha um espectador pra mandar de volta pra fila (pode
+      ser {self} tamb\xE9m)."
     m_Metadata:
       m_Items: []
   - m_Id: 1582514349
@@ -3670,8 +3670,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935613
-    m_Localized: "Escolha um dos espectadores com risco para um ban tempor\xE1rio:
-      ele fica de fora da pr\xF3xima live."
+    m_Localized: "Escolha qualquer espectador da sua audi\xEAncia para um ban tempor\xE1rio:
+      ele fica de fora da pr\xF3xima live. Um que tenha risco \xE9 uma boa escolha."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935614
@@ -3991,8 +3991,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125440
     m_Localized: "Vamos comprar um. {admin} custa {cost} e tem uma a\xE7\xE3o: uma
-      vez por live, pode tirar um espectador do chat. Passe o mouse sobre a carta
-      para ler e compre."
+      vez por live, pode mandar um espectador do chat de volta pra fila. Passe o
+      mouse sobre a carta para ler e compre."
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125441
@@ -4050,8 +4050,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125453
     m_Localized: "Dois deles s\xE3o {troll}: isso j\xE1 d\xE1 {now} de risco {icon:risk},
-      e com {risk} voc\xEA \xE9 desplataformizado. Use {admin} para tirar um deles
-      do chat: o risco vai junto."
+      e com {risk} voc\xEA \xE9 desplataformizado. Use {admin} para mandar um deles
+      de volta pra fila: o risco sai do chat junto, mas ele pode voltar mais tarde."
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125454
@@ -4098,9 +4098,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125464
     m_Localized: "O chat chegou a {risk} de risco {icon:risk}, ent\xE3o esta live
-      n\xE3o pontua. Agora escolha um dos espectadores com risco para um ban tempor\xE1rio:
-      ele fica de fora da sua pr\xF3xima live e depois volta. O resto da sua audi\xEAncia
-      est\xE1 a salvo."
+      n\xE3o pontua. Agora d\xEA um ban tempor\xE1rio a qualquer espectador da sua
+      audi\xEAncia (um com risco \xE9 uma boa escolha): ele fica de fora da sua pr\xF3xima
+      live e depois volta."
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125465
@@ -4165,6 +4165,20 @@ MonoBehaviour:
       ent\xE3o ela nunca mais aparece nas suas lives: bom para espectadores fracos
       ou arriscados. Agora custa {cost}, e cada vez {step} {icon:influence} a mais;
       sua Audi\xEAncia sempre fica com pelo menos {min} espectadores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316315545812992
+    m_Localized: "Voc\xEA pode vencer agora mesmo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316315579367424
+    m_Localized: "Voc\xEA tem {trophies} espectadores Trof\xE9u {icon:plays} no chat:
+      essa \xE9 a meta. Encerre a live agora para pontuar e vencer o elenco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13320918278553600
+    m_Localized: "Barrar: mande para um lugar aleat\xF3rio da fila. Ele ainda pode
+      entrar mais tarde nesta live."
     m_Metadata:
       m_Items: []
   references:

@@ -2433,6 +2433,18 @@ MonoBehaviour:
       quitado volvi\xF3|espectadores quitados volvieron} para este stream."
     m_Metadata:
       m_Items: []
+  - m_Id: 13316313905840128
+    m_Localized: '{viewer} vuelve a la fila.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316313960366080
+    m_Localized: '{source} manda a {viewer} de vuelta a la fila.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13320916638580736
+    m_Localized: '{viewer} es rechazado y vuelve a la fila.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

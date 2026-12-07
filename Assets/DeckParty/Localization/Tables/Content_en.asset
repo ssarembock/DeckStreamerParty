@@ -284,9 +284,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904196
-    m_Localized: 'A small set for your first streams: a viewer who removes others
-      from chat, two {icon:HypeMen} Hype Men who bring friends, one who cancels Risk,
-      and a Trophy viewer to aim for.'
+    m_Localized: 'A small set for your first streams: a viewer who kicks others back
+      to the queue, two {icon:HypeMen} Hype Men who bring friends, one who cancels
+      Risk, and a Trophy viewer to aim for.'
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197

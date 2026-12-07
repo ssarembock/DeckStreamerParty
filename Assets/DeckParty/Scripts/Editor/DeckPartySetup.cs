@@ -98,6 +98,9 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Tutorial, Hype Men and AsmonPyrite Guide", priority = 72)]
         public static void OpenAsmonPyriteGuide() => OpenDoc("TutorialHypeMenAsmonPyrite_Guide.md");
 
+        [MenuItem("Deck Party/Open Mods, Bans and Players Panel Guide", priority = 73)]
+        public static void OpenModsBansGuide() => OpenDoc("ModsBansAndPlayersPanel_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

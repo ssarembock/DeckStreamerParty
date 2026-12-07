@@ -2424,6 +2424,18 @@ MonoBehaviour:
       removidos voltaram} para esta live."
     m_Metadata:
       m_Items: []
+  - m_Id: 13316313905840128
+    m_Localized: '{viewer} volta para a fila.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316313960366080
+    m_Localized: '{source} manda {viewer} de volta para a fila.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13320916638580736
+    m_Localized: '{viewer} foi barrado e volta para a fila.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

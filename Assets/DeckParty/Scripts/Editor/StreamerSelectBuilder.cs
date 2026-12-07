@@ -92,17 +92,18 @@ namespace DeckParty.EditorTools
             var p2Sub = EditorUI.Text(p2, "Sub", "-", 22, UIPalette.TextDim, TextAlignmentOptions.MidlineRight, false, false, false);
             p2Sub.rectTransform.Box(new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 0), new Vector2(0, 40));
 
-            // --- Roster grid (2 rows of 8: 13 streamers, Random and No Streamer)
+            // --- Roster grid (two rows of the same length: the streamers, Random and No Streamer)
             var rosterPanel = EditorUI.Panel(screen, "Roster", UIPalette.PanelDeep.WithAlpha(0.88f));
             rosterPanel.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, 118), new Vector2(1300, 300), new Vector2(0.5f, 0));
             var grid = EditorUI.Rect(rosterPanel.transform, "Grid").Stretch(20, 16, 20, 16);
             var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            // 16 streamers + No Streamer + Random in two rows of 10 (2026-12-07: AsmonPyrite). 10 x 116 + 9 x 10 fits the 1260 inside.
+            // The streamers + Random + No Streamer in two rows of the same length (2026-12-07: 18 tiles = 9 + 9; the screen
+            // keeps it so as streamers are added). 10 x 116 + 9 x 10 still fits the 1260 inside.
             layout.cellSize = new Vector2(116, 128);
             layout.spacing = new Vector2(10, 12);
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = 10;
+            layout.constraintCount = Mathf.Max(1, Mathf.CeilToInt((Core.StreamerCatalog.Roster.Length + 2) / 2f));
 
             var tile = BuildTile(screen);
 

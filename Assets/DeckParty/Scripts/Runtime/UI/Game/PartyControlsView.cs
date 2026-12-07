@@ -84,7 +84,7 @@ namespace DeckParty.UI
             m_EndBaseColor = SitePalette.Stop;
             endButton.TryGetComponent(out m_EndTooltip);
             SetTip(admitButton, Loc.Get("controls.approve"));
-            SetTip(rejectButton, Loc.Get("controls.deny"));
+            SetTip(rejectButton, Loc.Get("controls.deny_tip"));
             Loc.Changed += OnLanguageChanged;
         }
 
@@ -93,7 +93,7 @@ namespace DeckParty.UI
         void OnLanguageChanged()
         {
             SetTip(admitButton, Loc.Get("controls.approve"));
-            SetTip(rejectButton, Loc.Get("controls.deny"));
+            SetTip(rejectButton, Loc.Get("controls.deny_tip"));
             if (m_State != null) Render(m_State, m_Targeting, m_Interactive, m_Member);
         }
 

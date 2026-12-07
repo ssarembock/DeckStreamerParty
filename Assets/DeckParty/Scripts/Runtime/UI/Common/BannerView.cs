@@ -23,16 +23,36 @@ namespace DeckParty.UI
         /// <summary>A callout is on screen (couch play waits for it before the hand-over).</summary>
         public bool IsShowing => m_Routine != null && group != null && group.alpha > 0.01f;
 
+        /// <summary>
+        /// A callout is playing, from its very first frame (still transparent then, so <see cref="IsShowing"/> is false) until
+        /// it has faded out (2026-12-07: the tutorial waits on this, so its panel never appears over a callout).
+        /// </summary>
+        public bool IsBusy => m_Routine != null;
+
+        /// <summary>The next stream pop-up (<see cref="ShowStreamCount"/>) is playing, first frame to fade-out.</summary>
+        public bool IsShowingStreamCount => m_Routine != null && m_CountPlaying;
+
+        bool m_CountPlaying;
+
         void Awake()
         {
             group.alpha = 0f;
             group.blocksRaycasts = false;
         }
 
+        // A callout cut short by the banner switching off (its coroutine stops with it) is over: nothing waits on it for ever.
+        void OnDisable()
+        {
+            m_Routine = null;
+            m_CountPlaying = false;
+            if (group != null) group.alpha = 0f;
+        }
+
         public void Show(string title, string subtitle, Color color, float hold = 1.3f)
         {
             if (!isActiveAndEnabled) return;
             if (m_Routine != null) StopCoroutine(m_Routine);
+            m_CountPlaying = false;
             m_Routine = StartCoroutine(Play(title, subtitle, color, hold));
         }
 
@@ -94,6 +114,7 @@ namespace DeckParty.UI
         {
             if (!isActiveAndEnabled) return;
             if (m_Routine != null) StopCoroutine(m_Routine);
+            m_CountPlaying = true;
             m_Routine = StartCoroutine(PlayCount(from, to, total, whose, icon, iconColour, accentColour));
         }
 

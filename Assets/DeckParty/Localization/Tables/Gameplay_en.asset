@@ -2402,6 +2402,18 @@ MonoBehaviour:
       is|viewers are} back for this stream.'
     m_Metadata:
       m_Items: []
+  - m_Id: 13316313905840128
+    m_Localized: '{viewer} goes back to the queue.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316313960366080
+    m_Localized: '{source} sends {viewer} back to the queue.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13320916638580736
+    m_Localized: '{viewer} is denied and goes back to the queue.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

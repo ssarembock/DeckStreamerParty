@@ -50,4 +50,9 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   (7 December: Hype Men points give extra arrival scorings instead of spare seats, the tutorial spread over three streams
   with forced moves, communities and the Hype Men in the second shop, the Sub Cap in the third stream, one-time pop-ups
   for Core Fanbase / first Trophy / Remove a Viewer / Deplatform / Server Down, struck-out prices under Student
-  Discount, the new streamer AsmonPyrite and Unclean The Room).
+  Discount, the new streamer AsmonPyrite and Unclean The Room), `ModsBansAndPlayersPanel_Guide.md` (7 December, third
+  batch: Mods' kicks and the Voyeurs' peek Deny send viewers back to a random spot in the queue, the Deplatform
+  Temporary Ban offers the whole Audience,
+  Data Broker in Voyeurs only with 0 Influence, the stream pop-up before tutorial panels, the "You can win right now!"
+  pop-up, a 3-Trophy tutorial, even streamer-select rows, player cards in the Players panel, the alert icon flying
+  into the card).

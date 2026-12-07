@@ -9,9 +9,11 @@ namespace DeckParty.UI
 {
     /// <summary>
     /// Multiplayer's Players panel (2026-12-05): when another player's stream ends Deplatformed or Server Down, an alert drops
-    /// in at the top of the panel (their name and DEPLATFORMED! / SERVER DOWN! over a burst of rays, with a shake), holds, then
-    /// shrinks and flies into the badge on their row, which pops as it lands. Several at once play one after another. Built at
-    /// runtime on the Players card (no Rebuild); colours and timing in UI Skin > Players panel alerts.
+    /// in at the top of the panel (their name and DEPLATFORMED! / SERVER DOWN! over a burst of rays, with a shake) and holds.
+    /// Then (2026-12-07) the words fade away where they are while only the icon flies on an arc, shrinking, into the spot
+    /// beside the player's row of icons. When it lands the card shakes slightly, the icon is added there and the reason
+    /// shows beside it for a moment (<see cref="PlayerRowView.PopOutcomeBadge"/>). Several at once play one after another. Built at runtime on
+    /// the Players card (no Rebuild); colours and timing in UI Skin > Players panel alerts.
     /// </summary>
     public sealed class PlayersPanelAlert : MonoBehaviour
     {
@@ -28,6 +30,7 @@ namespace DeckParty.UI
 
         RectTransform m_Root;
         CanvasGroup m_Group;
+        CanvasGroup m_BodyGroup;
         Image m_Fill;
         Image m_Rays;
         Image m_Icon;
@@ -87,6 +90,8 @@ namespace DeckParty.UI
             m_Root.localScale = Vector3.one;
             m_Root.localRotation = Quaternion.identity;
 
+            m_BodyGroup.alpha = 1f;
+            m_Icon.rectTransform.localScale = Vector3.one;
             m_Fill.color = colour;
             m_Rays.color = new Color(1f, 1f, 1f, 0.35f);
             m_Icon.sprite = PlayerRowView.OutcomeIcon(alert.Deplatformed);
@@ -136,21 +141,27 @@ namespace DeckParty.UI
                 yield return null;
             }
 
-            // Fly into the row's badge (or just fade when the row has gone).
+            // 2026-12-07: the words stay where they are and fade away; only the icon flies, shrinking, into the badge in the
+            // player's row of icons (or everything just fades when the row has gone).
             var badge = alert.Row != null ? alert.Row.OutcomeBadge : null;
             if (badge != null && badge.gameObject.activeInHierarchy)
             {
-                var from = m_Root.position;
-                var startScale = m_Root.localScale;
-                yield return UITween.Run(0.42f, t =>
+                var icon = m_Icon.rectTransform;
+                var from = icon.position;
+                float startSize = icon.sizeDelta.y * icon.lossyScale.y;
+                yield return UITween.Run(0.5f, t =>
                 {
                     float e = UITween.EaseInOut(t);
-                    var target = badge.position;
+                    m_BodyGroup.alpha = 1f - Mathf.Clamp01(t / 0.6f);
+                    var target = badge.TransformPoint(badge.rect.center);
                     // An arc: up a little before diving in.
                     var mid = Vector3.Lerp(from, target, 0.5f) + Vector3.up * (height * 0.6f * m_Root.lossyScale.y);
-                    m_Root.position = Vector3.Lerp(Vector3.Lerp(from, mid, e), Vector3.Lerp(mid, target, e), e);
-                    m_Root.localScale = startScale * Mathf.Lerp(1f, 0.12f, e);
-                    m_Group.alpha = 1f - Mathf.Clamp01((t - 0.7f) / 0.3f);
+                    icon.position = Vector3.Lerp(Vector3.Lerp(from, mid, e), Vector3.Lerp(mid, target, e), e);
+                    // Down to the badge icon's size as it lands (the badge itself is at scale 0 until it pops, so its row's scale).
+                    float rowScale = badge.parent != null ? badge.parent.lossyScale.y : 1f;
+                    float landSize = Mathf.Max(1f, (badge.rect.height - 6f) * rowScale);
+                    icon.localScale = Vector3.one * Mathf.Lerp(1f, landSize / Mathf.Max(1f, startSize), e);
+                    m_Group.alpha = 1f - Mathf.Clamp01((t - 0.85f) / 0.15f);
                 });
                 alert.Row.PopOutcomeBadge();
             }
@@ -181,11 +192,18 @@ namespace DeckParty.UI
             m_Group.blocksRaycasts = false;
             m_Group.interactable = false;
 
-            m_Fill = UiFactory.Image("Fill", m_Root, Color.red, RuntimeSprites.Rounded, true);
+            // Everything but the icon sits in Body, so the words can fade where they are while the icon flies on its own.
+            var body = UiFactory.Rect("Body", m_Root);
+            UiFactory.Stretch(body);
+            m_BodyGroup = body.gameObject.AddComponent<CanvasGroup>();
+            m_BodyGroup.blocksRaycasts = false;
+            m_BodyGroup.interactable = false;
+
+            m_Fill = UiFactory.Image("Fill", body, Color.red, RuntimeSprites.Rounded, true);
             UiFactory.Stretch(m_Fill.rectTransform);
             m_Fill.pixelsPerUnitMultiplier = 1.4f;
             m_Fill.raycastTarget = false;
-            var shine = UiFactory.Image("Shine", m_Root, new Color(1f, 1f, 1f, 0.16f), RuntimeSprites.Rounded, true);
+            var shine = UiFactory.Image("Shine", body, new Color(1f, 1f, 1f, 0.16f), RuntimeSprites.Rounded, true);
             shine.rectTransform.anchorMin = new Vector2(0f, 0.5f);
             shine.rectTransform.anchorMax = new Vector2(1f, 1f);
             shine.rectTransform.offsetMin = new Vector2(4f, 0f);
@@ -193,25 +211,27 @@ namespace DeckParty.UI
             shine.pixelsPerUnitMultiplier = 2f;
             shine.raycastTarget = false;
 
-            m_Rays = UiFactory.Image("Rays", m_Root, Color.white, RuntimeSprites.Rays);
+            m_Rays = UiFactory.Image("Rays", body, Color.white, RuntimeSprites.Rays);
             m_Rays.raycastTarget = false;
             Left(m_Rays.rectTransform);
-            m_Icon = UiFactory.Image("Icon", m_Root, Color.white);
-            m_Icon.preserveAspect = true;
-            m_Icon.raycastTarget = false;
-            Left(m_Icon.rectTransform);
 
-            m_Name = UiFactory.Text("Name", m_Root, 18f, Color.white, TextAlignmentOptions.MidlineLeft);
+            m_Name = UiFactory.Text("Name", body, 18f, Color.white, TextAlignmentOptions.MidlineLeft);
             m_Name.fontStyle = FontStyles.Bold;
             m_Name.textWrappingMode = TextWrappingModes.NoWrap;
             m_Name.overflowMode = TextOverflowModes.Ellipsis;
             m_Name.raycastTarget = false;
-            m_Title = UiFactory.Text("Title", m_Root, 28f, Color.white, TextAlignmentOptions.MidlineLeft, true);
+            m_Title = UiFactory.Text("Title", body, 28f, Color.white, TextAlignmentOptions.MidlineLeft, true);
             m_Title.textWrappingMode = TextWrappingModes.NoWrap;
             m_Title.enableAutoSizing = true;
             m_Title.fontSizeMin = 12f;
             m_Title.fontSizeMax = 40f;
             m_Title.raycastTarget = false;
+
+            // Last, so it flies over the fading words.
+            m_Icon = UiFactory.Image("Icon", m_Root, Color.white);
+            m_Icon.preserveAspect = true;
+            m_Icon.raycastTarget = false;
+            Left(m_Icon.rectTransform);
             m_Root.gameObject.SetActive(false);
         }
 

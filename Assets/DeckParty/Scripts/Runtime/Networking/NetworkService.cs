@@ -130,8 +130,11 @@ namespace DeckParty.Networking
         /// deckparty-37: Hype Men score their brought-in viewers once more per point (max 3; no spare seats), streamer
         /// AsmonPyrite (Unclean The Room: PlayerState.ShopRemoved / IncomingUnclean, events 104-105), the tutorial's second
         /// stream order; state format v21 (2026-12-07).
+        /// deckparty-38: the Mods' kicks and a peek's Deny send viewers back to the queue, a Temporary Ban can go to any card
+        /// in the Audience, the Data Broker has no Staff and 0 Influence (2026-12-07, later; state format unchanged; this
+        /// version was never released before the peek change, so it wasn't bumped again).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-37";
+        public const string ProtocolVersion = "deckparty-38";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

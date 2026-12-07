@@ -189,15 +189,20 @@ namespace DeckParty.UI
         }
 
         /// <summary>
-        /// Two rows, however many streamers there are: scenes built for 13 tiles (7 a row) widen to 8 a row for the 15 of
-        /// 2026-11-18, narrowing the tiles to fit.
+        /// Two rows of the same length, however many streamers there are (2026-12-07: 18 tiles are 9 + 9, not 10 + 8): the
+        /// columns are half the tiles, rounded up; when that's wider than the scene was built for, the tiles narrow to fit.
         /// </summary>
         void FitGrid()
         {
             var layout = grid != null ? grid.GetComponent<GridLayoutGroup>() : null;
             if (layout == null || layout.constraint != GridLayoutGroup.Constraint.FixedColumnCount) return;
-            int needed = Mathf.CeilToInt(m_Tiles.Count / 2f);
-            if (layout.constraintCount >= needed) return;
+            int needed = Mathf.Max(1, Mathf.CeilToInt(m_Tiles.Count / 2f));
+            if (layout.constraintCount == needed) return;
+            if (layout.constraintCount > needed)
+            {
+                layout.constraintCount = needed;
+                return;
+            }
             float width = grid.rect.width - layout.padding.horizontal;
             if (width <= 0f) width = layout.constraintCount * layout.cellSize.x + (layout.constraintCount - 1) * layout.spacing.x;
             float cell = Mathf.Floor((width - (needed - 1) * layout.spacing.x) / needed);

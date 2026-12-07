@@ -389,8 +389,7 @@ namespace DeckParty.UI
                     Loc.Get("couch.turn_sub", "night", s.Night, "total", s.TotalNights), UIPalette.PlayerColor(m_Local.ActiveSeat), 1.4f);
                 return;
             }
-            // The tutorial opens with its own panel (the count would sit under it).
-            if (TutorialActive) return;
+            // The tutorial too (2026-12-07): the count plays first, and its first panel waits for it to fade (UpdateTutorial).
             if (ShowStreamCount(s.Night, s.TotalNights, null)) return;
             banner.Show(Loc.Get("game.night_banner", "night", s.Night),
                 Loc.Get("game.night_sub", "set", ContentText.ScenarioName(s.ScenarioId), "count", s.NightsRemaining), UIPalette.Purple, 1.2f);

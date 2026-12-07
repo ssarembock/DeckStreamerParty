@@ -2610,8 +2610,9 @@ MonoBehaviour:
     alertSeconds: 2.2
     badgeHeight: 28
     badgeWords: 1
-    rowFlash: 1
+    rowShake: 1
     shake: 10
+    reasonSeconds: 2
   viewerFilter:
     show: 1
     coloursFrom: 5

@@ -3189,6 +3189,22 @@ MonoBehaviour:
       \u044D\u0442\u043E\u0442 \u0441\u0442\u0440\u0438\u043C."
     m_Metadata:
       m_Items: []
+  - m_Id: 13316313905840128
+    m_Localized: "{viewer} \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044F
+      \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u044C."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316313960366080
+    m_Localized: "{source} \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442
+      {viewer} \u043E\u0431\u0440\u0430\u0442\u043D\u043E \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u044C."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13320916638580736
+    m_Localized: "{viewer} \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442 \u043E\u0442\u043A\u0430\u0437
+      \u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044F
+      \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u044C."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

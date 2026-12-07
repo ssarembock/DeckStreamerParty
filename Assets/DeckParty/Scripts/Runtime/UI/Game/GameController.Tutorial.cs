@@ -16,15 +16,19 @@ namespace DeckParty.UI
     /// Stream waits until it's full), the Cash / Influence under each viewer, then End the Stream (and a word on ending early).</item>
     /// <item>Shop 1: what the shop is, buy the Chat Admin, raise the Sub Cap, Trophy viewers, Go Live.</item>
     /// <item>Stream 2 (<see cref="PartyEngine.TutorialSecondStream"/>): the Chat Admin's action, two Ineffective Trolls, the
-    /// Chat Admin removes one, fill the chat, end it.</item>
+    /// Chat Admin kicks one back into the queue (it may join again later), fill the chat, end it.</item>
     /// <item>Shop 2: communities (a gentle start, their icons on the cards ringed), the Hype Men, buy the Marketing Manager,
     /// The Student's active (every price 0, the old ones struck through), buy the Online Journalist, Go Live.</item>
     /// <item>Stream 3 (<see cref="PartyEngine.TutorialThirdStream"/>): bring in the Marketing Manager, who brings a viewer
     /// that scores at once; then the Sub Cap (the seats spotlit) and the last panel: Keep Playing or Back to the Map.</item>
     /// </list>
-    /// <para>After Keep Playing the controls are free, and five things get one pop-up each, the first time they happen
-    /// (queued when two come at once): Core Fanbase's first point, the first Trophy viewer in chat, Remove a Viewer (hovered,
+    /// <para>After Keep Playing the controls are free, and six things get one pop-up each, the first time they happen
+    /// (queued when two come at once): Core Fanbase's first point, the first Trophy viewer in chat, the Trophy goal reached in
+    /// chat (you can end the stream and win now; skipped if it's no longer true by its turn), Remove a Viewer (hovered,
     /// focused or pressed), the first Deplatform and the first Server Down.</para>
+    /// <para>2026-12-07 (third batch): the tutorial is won with <see cref="GameRules.TutorialTrophiesToWin"/> (3) Trophies,
+    /// set in <see cref="PartyEngine.CreateGame"/>. Each stream's count pop-up plays first; no tutorial panel shows (or
+    /// stays) while it's on screen (<see cref="BannerView.IsShowingStreamCount"/>, <see cref="BannerView.IsBusy"/>).</para>
     /// <para>Skip (any guided step) asks first, then counts the tutorial as skipped and goes back to the map.
     /// Text: CSV tutorial.*. Look: UI Skin > Tutorial.</para>
     /// </summary>
@@ -88,6 +92,8 @@ namespace DeckParty.UI
             // --- after Keep Playing: once each per run ---
             InfoCoreFanbase,
             InfoTrophy,
+            /// <summary>The chat holds enough Trophy viewers to win (3 in the tutorial): end the stream now and win.</summary>
+            InfoTrophyGoal,
             InfoRemoveViewer,
             InfoDeplatformed,
             InfoServerDown,
@@ -411,7 +417,13 @@ namespace DeckParty.UI
             }
             // Core Fanbase's first point (two different members in chat), noticed when someone joins.
             if (arrived && CoreFanbaseScored(s)) QueueTutorialInfo(TutorialStep.InfoCoreFanbase);
+            // The Trophy goal reached in chat (2026-12-07): any move can do it (an arrival, a Copy Paste), so it's checked on each.
+            if (TrophyGoalInChat(s)) QueueTutorialInfo(TutorialStep.InfoTrophyGoal);
         }
+
+        /// <summary>The stream is on and the chat holds the Trophy viewers that win the season: ending it now wins.</summary>
+        static bool TrophyGoalInChat(PlayerState s) =>
+            s != null && s.Phase == GamePhase.Party && PartyEngine.DiamondsPresent(s) >= PartyEngine.TrophiesToWin(s);
 
         void QueueTutorialInfo(TutorialStep step)
         {
@@ -429,7 +441,14 @@ namespace DeckParty.UI
             }
             var next = m_TutorialInfoQueue[0];
             m_TutorialInfoQueue.RemoveAt(0);
-            bool arrival = next == TutorialStep.InfoCoreFanbase || next == TutorialStep.InfoTrophy;
+            // Too late for "you can win now" (the stream ended or a Trophy viewer left while it waited): it can come again.
+            if (next == TutorialStep.InfoTrophyGoal && !TrophyGoalInChat(State))
+            {
+                m_TutorialInfoSeen.Remove(next);
+                ShowNextTutorialInfo();
+                return;
+            }
+            bool arrival = next == TutorialStep.InfoCoreFanbase || next == TutorialStep.InfoTrophy || next == TutorialStep.InfoTrophyGoal;
             EnterTutorial(next, arrival ? ArrivalPopUpDelay : 0.15f);
         }
 
@@ -704,13 +723,15 @@ namespace DeckParty.UI
                 return;
             }
             // The Deplatformed / Server Down splash too: the tutorial explains it once it has gone. A step that waits a moment
-            // after its event (the Sub Cap after the Hype Man's guest) stays hidden until then.
+            // after its event (the Sub Cap after the Hype Man's guest) stays hidden until then. The next stream pop-up comes
+            // first (2026-12-07): any panel steps aside while it plays, from its first (still transparent) frame to its fade-out.
             bool covered = m_Scoring || m_GameOverShown || ModalDialog.IsOpen || pauseMenu.IsOpen || RecapOpen || AuctionViewOpen ||
-                           (outcomeSplash != null && outcomeSplash.IsShowing) || Time.unscaledTime < m_TutorialShowAt;
+                           (outcomeSplash != null && outcomeSplash.IsShowing) || Time.unscaledTime < m_TutorialShowAt ||
+                           (banner != null && banner.IsShowingStreamCount);
             m_TutorialOverlay.SetHidden(covered);
             if (covered || !m_TutorialDirty) return;
-            // A new step waits for a banner to finish (the next stream's pop-up, "Great stream!"); one already up stays.
-            if (banner != null && banner.IsShowing) return;
+            // A new step waits for any other banner to finish ("Great stream!"); one already up stays.
+            if (banner != null && banner.IsBusy) return;
             m_TutorialDirty = false;
             ShowTutorialStep();
         }
@@ -951,6 +972,12 @@ namespace DeckParty.UI
                     InfoButtons(ref step);
                     break;
                 }
+                case TutorialStep.InfoTrophyGoal:
+                    // End the Stream, ringed: one click wins.
+                    step.Target = Rect(partyControls != null && partyControls.endButton != null ? partyControls.endButton.transform : null);
+                    step.Hint = Loc.Get("tutorial.end_stream.hint");
+                    InfoButtons(ref step);
+                    break;
                 case TutorialStep.InfoRemoveViewer:
                     step.Target = planning != null ? planning.RemoveButtonRect : null;
                     InfoButtons(ref step);
@@ -1084,6 +1111,7 @@ namespace DeckParty.UI
                 case TutorialStep.SubCap: return "sub_cap";
                 case TutorialStep.InfoCoreFanbase: return "core_fanbase";
                 case TutorialStep.InfoTrophy: return "info_trophy";
+                case TutorialStep.InfoTrophyGoal: return "info_trophy_goal";
                 case TutorialStep.InfoRemoveViewer: return "info_remove_viewer";
                 case TutorialStep.InfoDeplatformed: return "info_deplatformed";
                 case TutorialStep.InfoServerDown: return "info_server_down";

@@ -66,7 +66,8 @@ namespace DeckParty.UI
             RefreshStatus();
             colorSwatch.color = color;
             readyIcon.SetActive(ready);
-            hostIcon.SetActive(host);
+            // The in-game cards have no host crown (2026-12-07); the lobby keeps it.
+            hostIcon.SetActive(host && !CardLayout);
             rankLabel.gameObject.SetActive(rank > 0);
             rankLabel.text = rank > 0 ? "#" + rank : string.Empty;
             if (background != null)
@@ -116,15 +117,31 @@ namespace DeckParty.UI
         {
             if (nameLabel == null || m_Name == null) return;
             string text = m_Name;
-            if (m_Streamer != StreamerType.None) text += $"  <size=75%>{StreamerVisuals.NameTag(m_Streamer)}</size>";
-            if (m_IsLocal) text += $"  <size=70%><color=#B9AED6>{Loc.Get("players.you")}</color></size>";
+            // The card shows the streamer's portrait only, not their name (2026-12-07).
+            if (m_Streamer != StreamerType.None && !CardLayout) text += $"  <size=75%>{StreamerVisuals.NameTag(m_Streamer)}</size>";
+            // The in-game card shows the name alone (2026-12-07, user request): no "(you)" (the lobby keeps it).
+            if (m_IsLocal && !CardLayout) text += $"  <size=70%><color=#B9AED6>{Loc.Get("players.you")}</color></size>";
             nameLabel.text = text;
         }
 
         void RefreshStatus()
         {
             if (statusLabel == null) return;
-            statusLabel.text = string.IsNullOrEmpty(m_Presence) ? m_Status : m_Status + $"\n<i><color=#FF9AD5>{m_Presence}</color></i>";
+            string presence = string.IsNullOrEmpty(m_Presence) ? null : $"<i><color=#FF9AD5>{m_Presence}</color></i>";
+            if (!CardLayout)
+            {
+                statusLabel.text = presence == null ? m_Status : m_Status + "\n" + presence;
+                return;
+            }
+            // The card: the first line is the row of icons; anything after it (a turn note, the AI's last stream) and the
+            // presence line go on the small line under it.
+            string status = m_Status ?? string.Empty;
+            int cut = status.IndexOf('\n');
+            statusLabel.text = cut < 0 ? status : status.Substring(0, cut);
+            string rest = cut < 0 ? null : status.Substring(cut + 1).Replace('\n', ' ');
+            m_ExtraLine = string.IsNullOrEmpty(rest) ? presence : presence == null ? rest : rest + "  " + presence;
+            if (m_Extra != null) m_Extra.text = m_ExtraLine ?? string.Empty;
+            m_CardDirty = true;
         }
 
         /// <summary>Turns the row into a button (the in-game Players panel uses it to watch someone's stream).</summary>
@@ -178,88 +195,225 @@ namespace DeckParty.UI
             if (muteTooltip != null) muteTooltip.Text = Loc.Get(muted ? "players.unmute" : "players.mute", "player", m_Name ?? string.Empty);
         }
 
+        // ================================================================== the in-game card (2026-12-07)
+
         /// <summary>
-        /// The in-game Players panel (narrower since 2026-11-18, three quarters of its old width): packs the row from both
-        /// ends so the name and status get every pixel the visible pieces leave. Left: the rank (only when shown), a smaller
-        /// colour dot and the streamer; right: the mute button, the ready tick and the host crown, only those showing.
-        /// Call after <see cref="Set"/>, <see cref="SetStreamer"/> and <see cref="SetMute"/>.
+        /// The in-game Players panel shows each player as a short card (2026-12-07, user request; reworked the same day to
+        /// half the height): on the left, the streamer's portrait with the player's name under it (their colour dot beside
+        /// it, no streamer name); on the right, one row of icons: Cash, Influence and Trophy viewers owned, and a 4th, the
+        /// Deplatformed / Server Down icon, after a stream that ended so. The card is just taller than the portrait and name,
+        /// for a little padding above and below. No host crown. The ready tick sits on the portrait's top-right corner, the
+        /// mute button at the card's right end. Lobby and results rows keep the line layout. Built from the row's own pieces
+        /// at runtime (no Rebuild). Set before <see cref="Set"/>.
         /// </summary>
-        public void FitCompact()
+        public bool CardLayout { get; set; }
+
+        /// <summary>More players than this make the cards shorter (a smaller portrait), so six still fit the left column.</summary>
+        const int CompactAbove = 4;
+
+        TMP_Text m_Extra;
+        LayoutElement m_Element;
+        string m_ExtraLine;
+        int m_CardPlayers;
+        bool m_CardReserve;
+        bool m_CardDirty;
+        float m_LaidWidth = -1f;
+        float m_BadgeSize = 26f;
+
+        /// <summary>Where a sent emote first appears (2026-12-07): the middle of the player's row.</summary>
+        public RectTransform EmoteOrigin => (RectTransform)transform;
+
+        /// <summary>
+        /// Lays the row out as a card. <paramref name="players"/> = rows in the panel (more than <see cref="CompactAbove"/>
+        /// makes it shorter); <paramref name="reserveExtraLine"/> keeps room for the small line under the icons (Take Turns'
+        /// presence, a couch turn note, the AI's last stream) so the cards don't jump as it comes and goes. Call after
+        /// <see cref="Set"/>, <see cref="SetStreamer"/>, <see cref="SetMute"/> and <see cref="SetOutcome"/>.
+        /// </summary>
+        public void FitCard(int players, bool reserveExtraLine)
         {
-            const float edge = 8f;
-            const float gap = 6f;
-            float left = edge;
-            if (rankLabel != null && rankLabel.gameObject.activeSelf)
+            CardLayout = true;
+            m_CardPlayers = players;
+            m_CardReserve = reserveExtraLine;
+            RefreshName();
+            RefreshStatus();
+            LayoutCard();
+        }
+
+        // A width change (the left column resized, the first layout pass) lays the card out again, after the layout pass.
+        void OnRectTransformDimensionsChange()
+        {
+            if (CardLayout && Mathf.Abs(((RectTransform)transform).rect.width - m_LaidWidth) > 0.5f) m_CardDirty = true;
+        }
+
+        void LateUpdate()
+        {
+            if (m_CardDirty && CardLayout) LayoutCard();
+        }
+
+        void LayoutCard()
+        {
+            m_CardDirty = false;
+            var self = (RectTransform)transform;
+            float width = self.rect.width;
+            if (width < 60f && self.parent is RectTransform parent) width = parent.rect.width;
+            if (width < 60f) width = 300f;
+            m_LaidWidth = self.rect.width;
+
+            bool compact = m_CardPlayers > CompactAbove;
+            // Left: the portrait with the name under it. The card is that tall plus a little padding above and below.
+            const float padY = 6f, padX = 6f, nameGap = 2f;
+            float portrait = compact ? 38f : 46f;
+            float nameBand = compact ? 20f : 22f;
+            float height = padY + portrait + nameGap + nameBand + padY;
+            float column = Mathf.Clamp(width * 0.34f, portrait + 16f, 124f);
+            float columnX = padX + column * 0.5f;
+
+            if (m_Element == null && !TryGetComponent(out m_Element)) m_Element = gameObject.AddComponent<LayoutElement>();
+            m_Element.minHeight = height;
+            m_Element.preferredHeight = height;
+
+            // The portrait (or, with no streamer, the colour swatch as the avatar).
+            var frame = streamerPortrait != null ? streamerPortrait.transform.parent as RectTransform : null;
+            bool hasPortrait = frame != null && frame.gameObject.activeSelf;
+            if (hasPortrait) PlaceAt(frame, columnX, padY + portrait * 0.5f, portrait, portrait);
+            if (platformAvatar != null) platformAvatar.gameObject.SetActive(false);
+            if (hostIcon != null) hostIcon.SetActive(false);
+
+            // The name under it, the colour dot just left of the text. The text box is taller than the band: TextMesh Pro's
+            // "…" truncation hides a whole line that is taller than its box (why the name vanished in the first version).
+            const float dotSize = 10f, dotGap = 4f;
+            float nameY = padY + portrait + nameGap + nameBand * 0.5f;
+            float nameWidth = Mathf.Max(30f, column - (hasPortrait ? dotSize + dotGap : 0f));
+            float nameUsed = nameWidth;
+            if (nameLabel != null)
             {
-                PlaceLeft(rankLabel.rectTransform, left, 40f, 40f);
-                left += 40f + gap;
+                nameLabel.alignment = TextAlignmentOptions.Center;
+                nameLabel.textWrappingMode = TextWrappingModes.NoWrap;
+                nameLabel.overflowMode = TextOverflowModes.Ellipsis;
+                nameLabel.enableAutoSizing = false;
+                float size = compact ? 14f : 16f;
+                nameLabel.fontSize = size;
+                float preferred = nameLabel.GetPreferredValues(nameLabel.text, 9999f, 100f).x;
+                if (preferred > nameWidth && preferred > 0f)
+                {
+                    nameLabel.fontSize = Mathf.Max(10f, size * nameWidth / preferred);
+                    preferred = nameLabel.GetPreferredValues(nameLabel.text, 9999f, 100f).x;
+                }
+                nameUsed = Mathf.Min(nameWidth, preferred);
+                float shift = hasPortrait ? (dotSize + dotGap) * 0.5f : 0f;
+                PlaceAt(nameLabel.rectTransform, columnX + shift, nameY, nameWidth, Mathf.Max(nameBand, nameLabel.fontSize * 1.7f));
             }
             if (colorSwatch != null)
             {
-                PlaceLeft(colorSwatch.rectTransform, left, 18f, 18f);
-                left += 18f + gap;
-            }
-            var streamerFrame = streamerPortrait != null ? streamerPortrait.transform.parent as RectTransform : null;
-            if (streamerFrame != null && streamerFrame.gameObject.activeSelf)
-            {
-                PlaceLeft(streamerFrame, left, 46f, 46f);
-                left += 46f + gap + 2f;
+                var dot = colorSwatch.rectTransform;
+                if (hasPortrait)
+                {
+                    float shift = (dotSize + dotGap) * 0.5f;
+                    PlaceAt(dot, columnX + shift - nameUsed * 0.5f - dotGap - dotSize * 0.5f, nameY, dotSize, dotSize);
+                }
+                else PlaceAt(dot, columnX, padY + portrait * 0.5f, portrait * 0.8f, portrait * 0.8f);
             }
 
-            float right = edge;
-            if (muteButton != null && muteButton.gameObject.activeSelf)
-            {
-                PlaceRight((RectTransform)muteButton.transform, right, 38f);
-                right += 38f + gap;
-            }
-            // Deplatformed / Server Down this stream (2026-12-05): the badge sits right of the name, before the ticks.
-            if (m_Badge != null && m_Badge.gameObject.activeSelf)
-            {
-                m_Badge.anchorMin = m_Badge.anchorMax = new Vector2(1f, 0.5f);
-                m_Badge.pivot = new Vector2(1f, 0.5f);
-                m_Badge.anchoredPosition = new Vector2(-right, 0f);
-                right += m_Badge.sizeDelta.x + gap;
-            }
+            // The ready tick on the portrait's top-right corner; the rank (results) in the card's top-left corner.
             if (readyIcon != null && readyIcon.activeSelf)
             {
-                PlaceRight((RectTransform)readyIcon.transform, right, 30f);
-                right += 30f + gap;
+                const float tick = 22f;
+                PlaceAt((RectTransform)readyIcon.transform, columnX + portrait * 0.5f, padY + tick * 0.3f, tick, tick);
             }
-            if (hostIcon != null && hostIcon.activeSelf)
-            {
-                PlaceRight((RectTransform)hostIcon.transform, right, 28f);
-                right += 28f + gap;
-            }
+            if (rankLabel != null && rankLabel.gameObject.activeSelf) PlaceAt(rankLabel.rectTransform, 4f + 16f, 3f + 10f, 32f, 20f);
 
-            if (nameLabel != null)
-            {
-                nameLabel.rectTransform.offsetMin = new Vector2(left, nameLabel.rectTransform.offsetMin.y);
-                nameLabel.rectTransform.offsetMax = new Vector2(-right, nameLabel.rectTransform.offsetMax.y);
-                nameLabel.enableAutoSizing = true;
-                nameLabel.fontSizeMin = 16f;
-                nameLabel.fontSizeMax = 24f;
-            }
+            // Right: the mute button at the card's end (other players' rows), the row of icons centred in what's left.
+            bool mute = muteButton != null && muteButton.gameObject.activeSelf;
+            float muteSize = compact ? 26f : 30f;
+            if (mute) PlaceAt((RectTransform)muteButton.transform, width - padX - muteSize * 0.5f, height * 0.5f, muteSize, muteSize);
+            float left = padX + column + 8f;
+            float right = width - padX - (mute ? muteSize + 6f : 0f);
+            float area = Mathf.Max(40f, right - left);
+            float centreX = left + area * 0.5f;
+
+            bool extra = m_CardReserve || !string.IsNullOrEmpty(m_ExtraLine);
+            float iconsHeight = compact ? 24f : 28f;
+            const float extraHeight = 18f;
+            // With the small line under the icons, the two share the card's height; alone, the icons sit in the middle.
+            float iconsY = extra ? height * 0.38f : height * 0.5f;
+            float extraY = height * 0.76f;
+
+            // The row of icons: Cash, Influence, Trophy viewers (the status's first line), then the outcome icon.
+            bool badge = m_Badge != null && m_Badge.gameObject.activeSelf;
+            m_BadgeSize = iconsHeight;
+            const float badgeGap = 6f;
+            float badgeSpace = badge ? badgeGap + m_BadgeSize : 0f;
+            float available = Mathf.Max(30f, area - badgeSpace);
+            float textWidth = 0f;
             if (statusLabel != null)
             {
-                statusLabel.rectTransform.offsetMin = new Vector2(left, statusLabel.rectTransform.offsetMin.y);
-                statusLabel.rectTransform.offsetMax = new Vector2(-right, statusLabel.rectTransform.offsetMax.y);
+                statusLabel.enableAutoSizing = false;
+                statusLabel.textWrappingMode = TextWrappingModes.NoWrap;
+                statusLabel.overflowMode = TextOverflowModes.Overflow;
+                statusLabel.alignment = TextAlignmentOptions.Center;
+                float size = compact ? 16f : 18f;
+                statusLabel.fontSize = size;
+                float preferred = statusLabel.GetPreferredValues(statusLabel.text, 9999f, 100f).x;
+                if (preferred > available && preferred > 0f)
+                {
+                    statusLabel.fontSize = Mathf.Max(10f, size * available / preferred);
+                    preferred = statusLabel.GetPreferredValues(statusLabel.text, 9999f, 100f).x;
+                }
+                textWidth = Mathf.Min(available, preferred);
+            }
+            float groupLeft = centreX - (textWidth + badgeSpace) * 0.5f;
+            if (statusLabel != null)
+                PlaceAt(statusLabel.rectTransform, groupLeft + textWidth * 0.5f, iconsY, Mathf.Max(textWidth, 1f) + 2f, iconsHeight);
+            if (badge)
+            {
+                SizeBadge(m_BadgeSize, false);
+                m_Badge.anchorMin = m_Badge.anchorMax = new Vector2(0f, 1f);
+                m_Badge.pivot = new Vector2(0.5f, 0.5f);
+                m_Badge.anchoredPosition = new Vector2(groupLeft + textWidth + badgeGap + m_BadgeSize * 0.5f, -iconsY);
+            }
+
+            // The reason ("DEPLATFORMED" / "SERVER DOWN") while it shows: from the start of the right side up to just left of
+            // the icon, over the three icons (hidden meanwhile), the words pushed against the icon.
+            if (m_Reason != null)
+            {
+                float reasonRight = groupLeft + textWidth;
+                float reasonLeft = Mathf.Min(left, reasonRight - 30f);
+                m_Reason.fontSizeMax = compact ? 16f : 18f;
+                PlaceAt(m_Reason.rectTransform, (reasonLeft + reasonRight) * 0.5f, iconsY, reasonRight - reasonLeft, iconsHeight + 6f);
+            }
+
+            // The small line under the icons (turn notes, what the player is looking at, the AI's last stream).
+            if (extra) EnsureExtra();
+            if (m_Extra != null)
+            {
+                m_Extra.gameObject.SetActive(extra);
+                PlaceAt(m_Extra.rectTransform, centreX, extraY, area, extraHeight);
+                m_Extra.text = m_ExtraLine ?? string.Empty;
             }
         }
 
-        static void PlaceLeft(RectTransform rect, float x, float width, float height)
+        void EnsureExtra()
         {
-            rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
-            rect.pivot = new Vector2(0f, 0.5f);
-            rect.sizeDelta = new Vector2(width, height);
-            rect.anchoredPosition = new Vector2(x, 0f);
+            if (m_Extra != null) return;
+            var colour = statusLabel != null ? statusLabel.color : Color.white;
+            m_Extra = UiFactory.Text("Extra", transform, 14f, colour, TextAlignmentOptions.Center);
+            m_Extra.textWrappingMode = TextWrappingModes.NoWrap;
+            m_Extra.overflowMode = TextOverflowModes.Ellipsis;
+            m_Extra.enableAutoSizing = true;
+            m_Extra.fontSizeMin = 10f;
+            m_Extra.fontSizeMax = 13f;
+            m_Extra.raycastTarget = false;
+            m_Extra.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            if (statusLabel != null) m_Extra.font = statusLabel.font;
         }
 
-        static void PlaceRight(RectTransform rect, float inset, float size)
+        /// <summary>Centred on (<paramref name="x"/>, <paramref name="y"/>), measured from the card's top-left corner (y down).</summary>
+        static void PlaceAt(RectTransform rect, float x, float y, float width, float height)
         {
-            rect.anchorMin = rect.anchorMax = new Vector2(1f, 0.5f);
-            rect.pivot = new Vector2(1f, 0.5f);
-            rect.sizeDelta = new Vector2(size, size);
-            rect.anchoredPosition = new Vector2(-inset, 0f);
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(width, height);
+            rect.anchoredPosition = new Vector2(x, -y);
         }
 
         // ================================================================== Deplatformed / Server Down badge (2026-12-05)
@@ -269,7 +423,6 @@ namespace DeckParty.UI
         Image m_BadgeIcon;
         TMP_Text m_BadgeLabel;
         TooltipTrigger m_BadgeTip;
-        Image m_Flash;
         Core.PartyOutcome m_Outcome;
         int m_OutcomeNight;
         Coroutine m_BadgeRoutine;
@@ -281,7 +434,8 @@ namespace DeckParty.UI
         /// The player's stream <paramref name="night"/> ended Deplatformed or Server Down (<paramref name="outcome"/>; anything
         /// else hides the badge). The badge stays until their next stream starts. <paramref name="burst"/> plays the row's flash
         /// and shake and pops the badge in (it just happened); <paramref name="popLater"/> keeps the badge hidden until
-        /// <see cref="PopOutcomeBadge"/> (the panel's alert flies into it first). Call before <see cref="FitCompact"/>.
+        /// <see cref="PopOutcomeBadge"/> (the panel's alert icon flies into it first). On a card (<see cref="CardLayout"/>) the
+        /// badge is the icon after the Cash / Influence / Trophy icons; the card lays it out on its next frame.
         /// </summary>
         public void SetOutcome(Core.PartyOutcome outcome, int night, bool burst, bool popLater = false)
         {
@@ -289,6 +443,13 @@ namespace DeckParty.UI
             if (!show)
             {
                 m_Outcome = Core.PartyOutcome.None;
+                // Their next stream started: stop a reveal still running (the words go, the three icons come back).
+                if (m_BadgeRoutine != null)
+                {
+                    StopCoroutine(m_BadgeRoutine);
+                    m_BadgeRoutine = null;
+                }
+                EndReveal();
                 if (m_Badge != null) m_Badge.gameObject.SetActive(false);
                 return;
             }
@@ -304,93 +465,176 @@ namespace DeckParty.UI
             m_BadgeIcon.color = OutcomeIconTint(raid, look.textColour);
             m_BadgeLabel.color = look.textColour;
             m_BadgeLabel.text = Loc.Get(raid ? "players.badge_deplatformed" : "players.badge_server_down");
-            m_BadgeLabel.gameObject.SetActive(look.badgeWords);
             if (m_BadgeTip != null)
                 m_BadgeTip.Text = Loc.Get(raid ? "players.badge_deplatformed_tip" : "players.badge_server_down_tip", "player", m_Name ?? string.Empty, "night", night);
 
-            float height = look.badgeHeight;
-            float icon = height - 6f;
-            m_BadgeIcon.rectTransform.sizeDelta = new Vector2(icon, icon);
-            m_BadgeIcon.rectTransform.anchoredPosition = new Vector2(height * 0.5f, 0f);
-            float width = height;
-            if (look.badgeWords)
-            {
-                m_BadgeLabel.fontSize = Mathf.Max(11f, height * 0.5f);
-                float words = Mathf.Min(150f, m_BadgeLabel.GetPreferredValues(m_BadgeLabel.text).x);
-                m_BadgeLabel.rectTransform.sizeDelta = new Vector2(words, height);
-                m_BadgeLabel.rectTransform.anchoredPosition = new Vector2(height - 2f + words * 0.5f, 0f);
-                width = height + words + 6f;
-            }
-            m_Badge.sizeDelta = new Vector2(width, height);
+            // The card (2026-12-07): just the icon, the 4th in the row of icons (the tooltip still names it).
+            if (CardLayout) SizeBadge(m_BadgeSize, false);
+            else SizeBadge(look.badgeHeight, look.badgeWords);
             m_Badge.gameObject.SetActive(true);
+            if (CardLayout) m_CardDirty = true;
 
             if (!changed && !burst) return;
-            if (popLater)
-            {
-                m_Badge.localScale = Vector3.zero;
-                if (burst) PlayRowBurst(colour, look);
-                return;
-            }
-            if (burst)
-            {
-                PlayRowBurst(colour, look);
-                PopOutcomeBadge();
-            }
+            // Just happened: the card takes the hit (shake, flash, punch) and only then does the icon pop in (2026-12-07).
+            // With the panel's alert, its icon flies here first and calls PopOutcomeBadge when it lands.
+            if (popLater || burst) m_Badge.localScale = Vector3.zero;
+            if (popLater) return;
+            if (burst) PopOutcomeBadge();
             else m_Badge.localScale = Vector3.one;
         }
 
-        /// <summary>The badge pops in (the alert has just landed on it), then pulses for a few seconds.</summary>
-        public void PopOutcomeBadge()
+        /// <summary>The badge's size: an icon <paramref name="height"/> tall, with the words after it when <paramref name="words"/>.</summary>
+        void SizeBadge(float height, bool words)
         {
-            if (m_Badge == null || !isActiveAndEnabled) return;
-            if (m_BadgeRoutine != null) StopCoroutine(m_BadgeRoutine);
-            m_BadgeRoutine = StartCoroutine(BadgePop());
+            if (m_Badge == null) return;
+            float icon = height - 6f;
+            m_BadgeIcon.rectTransform.sizeDelta = new Vector2(icon, icon);
+            m_BadgeIcon.rectTransform.anchoredPosition = new Vector2(height * 0.5f, 0f);
+            m_BadgeLabel.gameObject.SetActive(words);
+            float width = height;
+            if (words)
+            {
+                m_BadgeLabel.fontSize = Mathf.Max(11f, height * 0.5f);
+                float wordsWidth = Mathf.Min(150f, m_BadgeLabel.GetPreferredValues(m_BadgeLabel.text).x);
+                m_BadgeLabel.rectTransform.sizeDelta = new Vector2(wordsWidth, height);
+                m_BadgeLabel.rectTransform.anchoredPosition = new Vector2(height - 2f + wordsWidth * 0.5f, 0f);
+                width = height + wordsWidth + 6f;
+            }
+            m_Badge.sizeDelta = new Vector2(width, height);
         }
 
-        System.Collections.IEnumerator BadgePop()
+        /// <summary>
+        /// The Deplatformed / Server Down reveal (2026-12-07, reworked at the user's request): the card shakes slightly and
+        /// settles while the 4th icon pops in at the right. The reason ("DEPLATFORMED" / "SERVER DOWN") shows just left of
+        /// the icon, over the Cash / Influence / Trophy icons, which are hidden meanwhile. Then the words fade away and the
+        /// three icons fade back in, so the card ends as it was with the 4th icon added. No effects behind the icon. Called
+        /// when the panel's alert icon lands here, or at once when there is no alert. UI Skin > Players panel alerts: Row
+        /// Shake, Shake, Reason Seconds (0 = no words).
+        /// </summary>
+        public void PopOutcomeBadge()
         {
-            yield return UITween.Run(0.32f, t => m_Badge.localScale = Vector3.one * Mathf.LerpUnclamped(0f, 1f, UITween.EaseOutBack(t)));
-            float until = Time.unscaledTime + 3f;
-            while (Time.unscaledTime < until && m_Badge != null)
+            if (m_Badge == null) return;
+            if (m_BadgeRoutine != null)
             {
-                float pulse = 1f + Mathf.Sin((Time.unscaledTime - until) * 9f) * 0.07f * Mathf.Clamp01((until - Time.unscaledTime) / 3f);
-                m_Badge.localScale = Vector3.one * pulse;
-                yield return null;
+                StopCoroutine(m_BadgeRoutine);
+                m_BadgeRoutine = null;
             }
-            if (m_Badge != null) m_Badge.localScale = Vector3.one;
+            EndReveal();
+            if (!isActiveAndEnabled) return;
+            m_BadgeRoutine = StartCoroutine(RevealOutcome());
+        }
+
+        System.Collections.IEnumerator RevealOutcome()
+        {
+            var look = StreamAlertLook.OrDefault;
+            bool raid = m_Outcome == Core.PartyOutcome.Raid;
+            var colour = raid ? look.deplatformColour : look.serverDownColour;
+            bool words = CardLayout && look.reasonSeconds > 0f;
+            m_Badge.localScale = Vector3.zero;
+            if (words)
+            {
+                EnsureReason();
+                m_Reason.text = Loc.Get(raid ? "players.badge_deplatformed" : "players.badge_server_down");
+                m_Reason.color = new Color(colour.r, colour.g, colour.b, 0f);
+                m_Reason.gameObject.SetActive(true);
+                m_Reason.transform.SetAsLastSibling();
+                m_Badge.SetAsLastSibling();
+                SetStatusAlpha(0f);
+                m_CardDirty = true; // places the words left of the icon this frame
+            }
+            float shake = look.rowShake ? look.shake : 0f;
+            if (look.rowShake) AudioService.Play(Sfx.Boot, 0.6f);
+
+            // Together: a slight side-to-side shake that settles, the icon popping in, the words appearing.
+            yield return UITween.Run(0.45f, t =>
+            {
+                SetShake(new Vector2(Mathf.Sin(t * Mathf.PI * 10f) * (1f - t) * shake * 0.45f, 0f));
+                m_Badge.localScale = Vector3.one * Mathf.LerpUnclamped(0f, 1f, UITween.EaseOutBack(Mathf.Clamp01(t / 0.7f)));
+                if (words) m_Reason.alpha = Mathf.Clamp01(t / 0.35f);
+            });
+            SetShake(Vector2.zero);
+            m_Badge.localScale = Vector3.one;
+
+            if (words)
+            {
+                float end = Time.unscaledTime + UITween.Scaled(look.reasonSeconds);
+                while (Time.unscaledTime < end) yield return null;
+                // The words fade away and the three icons come back underneath.
+                yield return UITween.Run(0.4f, t =>
+                {
+                    m_Reason.alpha = 1f - t;
+                    SetStatusAlpha(t);
+                });
+            }
+            EndReveal();
             m_BadgeRoutine = null;
         }
 
-        /// <summary>The row flashes the alert's colour, punches and wobbles (layout groups own the position, not scale or tilt).</summary>
-        void PlayRowBurst(Color colour, StreamAlertLook look)
+        /// <summary>The card as it ends: in place, the icon at full size, the three icons showing, no words.</summary>
+        void EndReveal()
         {
-            if (!isActiveAndEnabled || !look.rowFlash) return;
-            if (m_Flash == null)
+            SetShake(Vector2.zero);
+            if (m_Badge != null) m_Badge.localScale = Vector3.one;
+            if (m_Reason != null) m_Reason.gameObject.SetActive(false);
+            SetStatusAlpha(1f);
+        }
+
+        TMP_Text m_Reason;
+        CanvasGroup m_StatusGroup;
+
+        void EnsureReason()
+        {
+            if (m_Reason != null) return;
+            m_Reason = UiFactory.Text("OutcomeReason", transform, 16f, Color.white, TextAlignmentOptions.MidlineRight, true);
+            m_Reason.fontStyle = FontStyles.Bold;
+            m_Reason.textWrappingMode = TextWrappingModes.NoWrap;
+            m_Reason.overflowMode = TextOverflowModes.Overflow;
+            m_Reason.enableAutoSizing = true;
+            m_Reason.fontSizeMin = 9f;
+            m_Reason.fontSizeMax = 18f;
+            m_Reason.raycastTarget = false;
+            m_Reason.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            m_Reason.gameObject.SetActive(false);
+        }
+
+        /// <summary>Hides or shows the Cash / Influence / Trophy icons without touching their colours (a canvas group).</summary>
+        void SetStatusAlpha(float alpha)
+        {
+            if (statusLabel == null) return;
+            if (m_StatusGroup == null)
             {
-                m_Flash = UiFactory.Image("OutcomeFlash", transform, Color.clear, background != null ? background.sprite : null, background != null && background.type == Image.Type.Sliced);
-                UiFactory.Stretch(m_Flash.rectTransform);
-                m_Flash.raycastTarget = false;
-                var element = m_Flash.gameObject.AddComponent<LayoutElement>();
-                element.ignoreLayout = true;
+                if (alpha >= 1f && !statusLabel.TryGetComponent(out m_StatusGroup)) return;
+                if (m_StatusGroup == null) m_StatusGroup = statusLabel.gameObject.AddComponent<CanvasGroup>();
             }
-            m_Flash.transform.SetAsLastSibling();
-            if (m_Badge != null) m_Badge.SetAsLastSibling();
-            float shake = look.shake;
-            StartCoroutine(UITween.Run(0.7f, t =>
-            {
-                if (m_Flash != null) m_Flash.color = new Color(colour.r, colour.g, colour.b, 0.65f * (1f - t));
-                float wobble = Mathf.Sin(t * Mathf.PI * 7f) * (1f - t) * shake * 0.35f;
-                transform.localRotation = Quaternion.Euler(0f, 0f, wobble);
-                transform.localScale = Vector3.one * (1f + Mathf.Sin(t * Mathf.PI) * 0.05f);
-            }));
+            m_StatusGroup.alpha = alpha;
+        }
+
+        Vector2 m_ShakeOffset;
+        Vector2 m_ShakeExpected;
+        bool m_Shaken;
+
+        /// <summary>
+        /// Offsets the card by <paramref name="offset"/> from where its layout group put it. If the layout moved the card since
+        /// the last frame, its new place is the base; zero puts it back exactly.
+        /// </summary>
+        void SetShake(Vector2 offset)
+        {
+            if (!m_Shaken && offset == Vector2.zero) return;
+            var rect = (RectTransform)transform;
+            var position = rect.anchoredPosition;
+            var basePosition = m_Shaken && (position - m_ShakeExpected).sqrMagnitude < 0.01f ? position - m_ShakeOffset : position;
+            m_ShakeOffset = offset;
+            m_ShakeExpected = basePosition + offset;
+            m_Shaken = offset != Vector2.zero;
+            rect.anchoredPosition = basePosition + offset;
         }
 
         void OnDisable()
         {
+            EndReveal();
+            m_Shaken = false;
             transform.localRotation = Quaternion.identity;
             transform.localScale = Vector3.one;
-            if (m_Flash != null) m_Flash.color = Color.clear;
-            if (m_Badge != null) m_Badge.localScale = Vector3.one;
             m_BadgeRoutine = null;
         }
 

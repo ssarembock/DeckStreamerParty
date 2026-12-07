@@ -427,7 +427,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514200
-    m_Localized: Choose who gets a Temporary Ban. They'll sit out the next stream.
+    m_Localized: Choose any viewer in your Audience for a Temporary Ban. They'll
+      sit out the next stream.
     m_Metadata:
       m_Items: []
   - m_Id: 1582514201
@@ -1044,7 +1045,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514348
-    m_Localized: '{actor}: choose a viewer to kick from chat (it can be {self} too).'
+    m_Localized: '{actor}: choose a viewer to kick back to the queue (it can be {self}
+      too).'
     m_Metadata:
       m_Items: []
   - m_Id: 1582514349
@@ -3639,8 +3641,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935613
-    m_Localized: 'Pick one of the viewers who carried Risk for a Temporary Ban: they
-      sit out the next stream.'
+    m_Localized: 'Pick any viewer in your Audience for a Temporary Ban: they sit
+      out the next stream. A viewer who carries Risk is a good choice.'
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935614
@@ -3953,8 +3955,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125440
     m_Localized: 'Let''s buy one. The {admin} costs {cost} and has an action: once
-      per stream, it can remove a viewer from chat. Hover the card to read it, then
-      buy it.'
+      per stream, it can kick a viewer from chat back to the queue. Hover the card
+      to read it, then buy it.'
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125441
@@ -4011,8 +4013,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125453
     m_Localized: 'Two of them are {troll}: that''s {now} Risk {icon:risk}, and at
-      {risk} you''re Deplatformed. Use your {admin} to remove one {troll} from chat,
-      and its Risk leaves with it.'
+      {risk} you''re Deplatformed. Use your {admin} to kick one {troll} back to the
+      queue: its Risk leaves the chat with it, though it might join again later.'
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125454
@@ -4059,8 +4061,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125464
     m_Localized: 'The chat reached {risk} Risk {icon:risk}, so this stream doesn''t
-      score. Now pick one of the viewers who carried Risk for a Temporary Ban: they
-      sit out your next stream, then come back. The rest of your Audience is safe.'
+      score. Now give any viewer in your Audience a Temporary Ban (one who carries
+      Risk is a good pick): they sit out your next stream, then come back.'
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125465
@@ -4125,6 +4127,20 @@ MonoBehaviour:
       good, so it never turns up in your streams again: handy for weak or risky viewers.
       It costs {cost} now and {step} {icon:influence} more each time after that,
       and your Audience always keeps at least {min} viewers.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316315545812992
+    m_Localized: You can win right now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316315579367424
+    m_Localized: 'You have {trophies} Trophy viewers {icon:plays} in chat: that''s
+      the goal. End the stream now to score it and win the set.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13320918278553600
+    m_Localized: 'Deny: send them back to a random spot in the queue. They can still
+      join later this stream.'
     m_Metadata:
       m_Items: []
   references:

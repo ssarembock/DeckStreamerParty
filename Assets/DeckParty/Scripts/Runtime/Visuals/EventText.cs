@@ -31,7 +31,9 @@ namespace DeckParty
                 case GameEventType.GuestRemoved:
                     switch ((LeaveReason)e.B)
                     {
-                        case LeaveReason.SentOutside: return Loc.Get("log.sent_back", "viewer", viewer);
+                        // Back in the queue (a Mod's kick, a Troll, a Gatekeeper...): log.sent_back is the Gatekeepers' count line.
+                        case LeaveReason.SentOutside:
+                            return e.A >= 0 ? Loc.Get("log.back_to_queue_by", "viewer", viewer, "source", Source(e.A, state)) : Loc.Get("log.back_to_queue", "viewer", viewer);
                         case LeaveReason.Replaced: return Loc.Get("log.replaced", "viewer", viewer);
                         case LeaveReason.Followed: return Loc.Get("log.followed", "viewer", viewer);
                         case LeaveReason.Gone: return mine ? Loc.Get("log.gone_you", "viewer", viewer) : Loc.Get("log.gone_other", "viewer", viewer, "player", owner);
@@ -39,7 +41,8 @@ namespace DeckParty
                     }
 
                 case GameEventType.GuestRejected:
-                    return Loc.Get("log.denied", "viewer", viewer);
+                    // A = 1: denied after a peek, back to a random spot in the queue (2026-12-07); else out for the stream.
+                    return Loc.Get(e.A == 1 ? "log.denied_queue" : "log.denied", "viewer", viewer);
 
                 case GameEventType.GuestPeeked:
                     return Loc.Get("log.peeked", "source", Source(e.A, state), "viewer", viewer);

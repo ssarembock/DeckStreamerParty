@@ -3947,6 +3947,18 @@ MonoBehaviour:
     m_Key: tutorial.info_remove_viewer.body
     m_Metadata:
       m_Items: []
+  - m_Id: 13316315545812992
+    m_Key: tutorial.info_trophy_goal.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316315579367424
+    m_Key: tutorial.info_trophy_goal.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13320918278553600
+    m_Key: controls.deny_tip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

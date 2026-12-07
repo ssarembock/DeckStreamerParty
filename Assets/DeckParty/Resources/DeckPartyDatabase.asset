@@ -1281,7 +1281,7 @@ MonoBehaviour:
     avatarZoom: 1.8
     avatarOffset: {x: 0, y: -0.32}
     tint: {r: 1, g: 1, b: 1, a: 0}
-    communities: 4194306
+    communities: 4194304
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
     framingZoom: 1
@@ -1388,7 +1388,7 @@ MonoBehaviour:
   - name: Parody Account
     key: ParodyAccount
     type: 98
-    portrait: {fileID: 0}
+    portrait: {fileID: -8766493910968757015, guid: 8e1cd5194b878054989ef1f7be2f5410, type: 3}
     avatar: {fileID: 0}
     avatarZoom: 1.8
     avatarOffset: {x: 0, y: -0.32}
@@ -1402,7 +1402,7 @@ MonoBehaviour:
   - name: Clip Reuploader
     key: ClipReuploader
     type: 99
-    portrait: {fileID: 0}
+    portrait: {fileID: -2029504488, guid: 8e1cd5194b878054989ef1f7be2f5410, type: 3}
     avatar: {fileID: 0}
     avatarZoom: 1.8
     avatarOffset: {x: 0, y: -0.32}
@@ -1640,7 +1640,7 @@ MonoBehaviour:
     unlockSeeded: 1
   - name: AsmonPyrite
     type: 17
-    portrait: {fileID: 0}
+    portrait: {fileID: -1892288216580898321, guid: 6a75107b70d5f754995383fd5bfbc5d4, type: 3}
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
     platform: 1
@@ -1945,4 +1945,4 @@ MonoBehaviour:
     group: 7
     icon: {fileID: 0}
   communitiesSeeded: 1
-  communitiesRevision: 11
+  communitiesRevision: 12

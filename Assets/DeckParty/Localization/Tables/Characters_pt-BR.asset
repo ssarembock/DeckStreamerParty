@@ -48,7 +48,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 500383750
     m_Localized: "A\xE7\xE3o: veja o pr\xF3ximo espectador da fila e deixe entrar
-      ou barre at\xE9 o fim da live."
+      ou mande para um lugar aleat\xF3rio da fila (ele pode voltar nesta live)."
     m_Metadata:
       m_Items: []
   - m_Id: 500383751
@@ -711,8 +711,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262469
-    m_Localized: "A\xE7\xE3o: tire um espectador do chat at\xE9 o fim da live (at\xE9
-      o pr\xF3prio Admin do chat)."
+    m_Localized: "A\xE7\xE3o: expulse um espectador do chat para um lugar aleat\xF3rio
+      da fila; ele pode voltar nesta live (at\xE9 o pr\xF3prio Admin do chat)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262470
@@ -814,8 +814,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262493
-    m_Localized: "{icon:plays} A\xE7\xE3o: tire um espectador at\xE9 o fim da live
-      (at\xE9 a si mesmo)."
+    m_Localized: "{icon:plays} A\xE7\xE3o: expulse um espectador para um lugar aleat\xF3rio
+      da fila; ele pode voltar nesta live (at\xE9 a si mesmo)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262494
@@ -865,7 +865,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262505
     m_Localized: "A\xE7\xE3o: veja o pr\xF3ximo espectador da fila e deixe entrar
-      ou barre at\xE9 o fim da live."
+      ou mande para um lugar aleat\xF3rio da fila (ele pode voltar nesta live)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262506
@@ -960,8 +960,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262527
-    m_Localized: "A\xE7\xE3o: tire dois espectadores lado a lado no chat at\xE9 o
-      fim da live (o Detector de bots pode ser um deles)."
+    m_Localized: "A\xE7\xE3o: expulse dois espectadores lado a lado no chat para
+      lugares aleat\xF3rios da fila; eles podem voltar nesta live (o Detector de
+      bots pode ser um deles)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262528
@@ -995,8 +996,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262535
-    m_Localized: "A\xE7\xE3o: tire um espectador at\xE9 o fim da live (at\xE9 o pr\xF3prio
-      Admin t\xE9cnico)."
+    m_Localized: "A\xE7\xE3o: expulse um espectador para um lugar aleat\xF3rio da
+      fila; ele pode voltar nesta live (at\xE9 o pr\xF3prio Admin t\xE9cnico)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262536
@@ -1221,8 +1222,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943300
-    m_Localized: "A\xE7\xE3o: tire um espectador at\xE9 o fim da live (at\xE9 o pr\xF3prio
-      Mod tirano)."
+    m_Localized: "A\xE7\xE3o: expulse um espectador para um lugar aleat\xF3rio da
+      fila; ele pode voltar nesta live (at\xE9 o pr\xF3prio Mod tirano)."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943301
@@ -1235,7 +1236,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6380295365943303
     m_Localized: "A\xE7\xE3o: veja o pr\xF3ximo espectador da fila e deixe entrar
-      ou barre at\xE9 o fim da live."
+      ou mande para um lugar aleat\xF3rio da fila (ele pode voltar nesta live)."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943304

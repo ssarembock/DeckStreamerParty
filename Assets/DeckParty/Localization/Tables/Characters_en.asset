@@ -48,7 +48,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 500383750
     m_Localized: 'Action: look at the next viewer in the queue, then let them in
-      or deny them for the rest of the stream.'
+      or send them back to a random spot in the queue (they can join again this stream).'
     m_Metadata:
       m_Items: []
   - m_Id: 500383751
@@ -707,8 +707,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262469
-    m_Localized: 'Action: remove one viewer from chat for the rest of the stream
-      (even the Chat Admin).'
+    m_Localized: 'Action: kick one viewer from chat back to a random spot in the
+      queue, so they can join again this stream (even the Chat Admin).'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262470
@@ -808,8 +808,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262493
-    m_Localized: '{icon:plays} Action: remove one viewer for the rest of the stream
-      (even itself).'
+    m_Localized: '{icon:plays} Action: kick one viewer back to a random spot in the
+      queue, so they can join again this stream (even itself).'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262494
@@ -859,7 +859,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262505
     m_Localized: 'Action: look at the next viewer in the queue, then let them in
-      or deny them for the rest of the stream.'
+      or send them back to a random spot in the queue (they can join again this stream).'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262506
@@ -954,8 +954,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262527
-    m_Localized: 'Action: remove two viewers sitting next to each other in chat for
-      the rest of the stream (the Bot Detector can be one of them).'
+    m_Localized: 'Action: kick two viewers sitting next to each other in chat back
+      to random spots in the queue, so they can join again this stream (the Bot Detector
+      can be one of them).'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262528
@@ -989,8 +990,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262535
-    m_Localized: 'Action: remove one viewer for the rest of the stream (even the
-      Tech Admin).'
+    m_Localized: 'Action: kick one viewer back to a random spot in the queue, so
+      they can join again this stream (even the Tech Admin).'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262536
@@ -1213,8 +1214,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943300
-    m_Localized: 'Action: remove one viewer for the rest of the stream (even the
-      Power-Tripping Mod).'
+    m_Localized: 'Action: kick one viewer back to a random spot in the queue, so
+      they can join again this stream (even the Power-Tripping Mod).'
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943301
@@ -1227,7 +1228,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6380295365943303
     m_Localized: 'Action: look at the next viewer in the queue, then let them in
-      or deny them for the rest of the stream.'
+      or send them back to a random spot in the queue (they can join again this stream).'
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943304

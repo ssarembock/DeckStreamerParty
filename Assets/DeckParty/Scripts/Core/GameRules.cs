@@ -41,6 +41,9 @@ namespace DeckParty.Core
         /// keeps its own goal (<see cref="PlayerState.TrophiesToWin"/>, read through <see cref="PartyEngine.TrophiesToWin"/>).</summary>
         public const int DiamondsToWin = 4;
 
+        /// <summary>The tutorial level wins with this many Trophies in one stream (2026-12-07; other single player seasons keep 4).</summary>
+        public const int TutorialTrophiesToWin = 3;
+
         /// <summary>Competitive multiplayer (online and couch) wins with this many Trophies in one stream (2026-11-18).</summary>
         public const int CompetitiveTrophiesToWin = 3;
 

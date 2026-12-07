@@ -62,6 +62,7 @@ namespace DeckParty.UI
                 {
                     var row = Instantiate(rowPrefab, list);
                     row.UseSkinColours = true;
+                    row.CardLayout = true;
                     int index = m_Rows.Count;
                     row.MakeClickable();
                     row.Clicked += () => OnRowClicked(index);
@@ -75,7 +76,7 @@ namespace DeckParty.UI
                 m_Rows[i].gameObject.SetActive(true);
                 m_Rows[i].Set(p.DisplayName, PanelLine(p), color,
                     (p.ReadyNextNight || (MatchModes.UsesRounds(mode) && session.Stage != RoundStage.Shopping && p.ReadyForShop)),
-                    session.IsHostPlayer(p.ClientId), p.Rank, p.ClientId == session.LocalClientId);
+                    false, p.Rank, p.ClientId == session.LocalClientId); // no host crown in the panel (2026-12-07)
                 m_Rows[i].SetStreamer((StreamerType)p.Streamer);
                 m_Rows[i].SetViewed(p.ClientId == viewedId, color);
                 m_Rows[i].SetPresence(PresenceLine != null ? PresenceLine(p.ClientId) : null);
@@ -88,7 +89,8 @@ namespace DeckParty.UI
                 if (TrackOutcome(p.ClientId, p.Connected ? StreamOutcomeOf(p.GamePhase, (PartyOutcome)p.LastOutcome) : PartyOutcome.None, p.Night,
                         yours, alerted, m_Rows[i], p.DisplayName, color))
                     alertedTeams.Add(p.Team);
-                m_Rows[i].FitCompact();
+                // A card (2026-12-07); Take Turns keeps room for the presence line under the icons.
+                m_Rows[i].FitCard(players.Count, mode == MatchMode.Turns);
             }
             for (int i = players.Count; i < m_Rows.Count; i++) m_Rows[i].gameObject.SetActive(false);
             alertedTeams.Clear();
@@ -158,6 +160,7 @@ namespace DeckParty.UI
                 {
                     var created = Instantiate(rowPrefab, list);
                     created.UseSkinColours = true;
+                    created.CardLayout = true;
                     m_Rows.Add(created);
                     m_RowIds.Add(0);
                 }
@@ -170,7 +173,8 @@ namespace DeckParty.UI
                 m_Rows[i].SetMute(false, false);
                 // Couch play and Versus the AI: the same badge and alert as online (keyed by the row's place).
                 TrackOutcome(LocalRowKey + (ulong)i, row.Outcome, row.Night, row.IsLocal, false, m_Rows[i], row.Name, row.Color);
-                m_Rows[i].FitCompact();
+                // A card (2026-12-07), with room for the turn note / the AI's last stream under the icons.
+                m_Rows[i].FitCard(rows.Count, true);
             }
             for (int i = rows.Count; i < m_Rows.Count; i++) m_Rows[i].gameObject.SetActive(false);
         }

@@ -49,7 +49,8 @@ namespace DeckParty.Core
                 Streamer = streamer,
                 Mode = mode,
                 Members = members,
-                TrophiesToWin = Math.Max(1, trophiesToWin),
+                // The tutorial wins with 3 (2026-12-07), whoever starts it.
+                TrophiesToWin = ScenarioCatalog.IsTutorial(scenarioId) ? GameRules.TutorialTrophiesToWin : Math.Max(1, trophiesToWin),
                 PartnerStreamer = members > 1 ? partnerStreamer : StreamerType.None,
             };
             s.Shop.AddRange(ScenarioCatalog.BuildShop(scenarioId, shopSeed != 0 ? shopSeed : seed, customSet));
@@ -62,7 +63,7 @@ namespace DeckParty.Core
             return s;
         }
 
-        /// <summary>Trophies in one scored stream that win this season (4 in single player, 3 in competitive multiplayer).</summary>
+        /// <summary>Trophies in one scored stream that win this season (4 in single player, 3 in the tutorial and competitive multiplayer).</summary>
         public static int TrophiesToWin(PlayerState s) => s != null && s.TrophiesToWin > 0 ? s.TrophiesToWin : GameRules.DiamondsToWin;
 
         /// <summary>
@@ -1436,8 +1437,10 @@ namespace DeckParty.Core
             int id = s.PeekedId;
             s.PeekedId = -1;
             s.Pool.Remove(id);
-            s.Excluded.Add(id);
-            Emit(ev, GameEventType.GuestRejected, s.Find(id));
+            // 2026-12-07 (user request): a denied viewer goes back to a random spot in the queue and can join later this
+            // stream, like a Mod's kick (it used to sit out the rest of the stream). A = 1 tells the log it went back.
+            ReturnToPool(s, id);
+            Emit(ev, GameEventType.GuestRejected, s.Find(id), 1);
             return CommandResult.Success;
         }
 
@@ -1917,12 +1920,16 @@ namespace DeckParty.Core
             SoftLanding(s, ev);
             DoubleDownLoss(s, ev);
             s.Streak = 0;
+            // The Temporary Ban (2026-12-07): any card in the Audience can take it, not only the viewers in chat. Those come
+            // first (in chat order), then the rest of the Audience. Temporary copies (Bots, returned cards) can't.
             s.RaidSuspects.Clear();
             foreach (var id in s.House)
             {
                 var g = s.Find(id);
                 if (g != null && !g.Temporary) s.RaidSuspects.Add(id);
             }
+            foreach (var g in s.Rolodex)
+                if (g != null && !g.Temporary && !s.RaidSuspects.Contains(g.Id)) s.RaidSuspects.Add(g.Id);
             s.Raids++;
             RecordOutcome(s, PartyOutcome.Raid, 0, 0, DiamondsPresent(s), 0);
             Emit(ev, GameEventType.PoliceRaid, null, trouble);
@@ -1991,7 +1998,8 @@ namespace DeckParty.Core
                     break;
 
                 case AbilityKind.Boot:
-                    RemoveFromParty(s, a, LeaveReason.Evicted, actorId, true, ev);
+                    // The Mods' kick (2026-12-07): back to a random spot in the queue, so the viewer can join again this stream.
+                    RemoveFromParty(s, a, LeaveReason.SentOutside, actorId, true, ev);
                     CheckRaid(s, ev);
                     break;
 
@@ -2280,8 +2288,9 @@ namespace DeckParty.Core
                     break;
 
                 case AbilityKind.BootPair:
-                    RemoveFromParty(s, a, LeaveReason.Evicted, actorId, true, ev);
-                    if (s.Phase == GamePhase.Party) RemoveFromParty(s, b, LeaveReason.Evicted, actorId, true, ev);
+                    // The Bot Detector is a Mod too (2026-12-07): both go back to random spots in the queue.
+                    RemoveFromParty(s, a, LeaveReason.SentOutside, actorId, true, ev);
+                    if (s.Phase == GamePhase.Party) RemoveFromParty(s, b, LeaveReason.SentOutside, actorId, true, ev);
                     CheckRaid(s, ev);
                     break;
 

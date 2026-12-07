@@ -32,7 +32,10 @@ namespace DeckParty.EditorTools
 
         const string StreamAlertHelp =
             "Multiplayer's Players panel (left column): when another player's stream ends Deplatformed or Server Down, an alert " +
-            "drops in at the top of the panel and flies into a badge on their row. The badge stays until their next stream starts. " +
+            "drops in at the top of the panel; then its words fade where they are and only its icon flies to the player's card. " +
+            "The card shakes slightly while the icon is added after Cash / Influence / Trophies, and DEPLATFORMED / SERVER DOWN " +
+            "shows left of it over those icons for Reason Seconds, then fades to reveal them. The icon stays until their next " +
+            "stream starts. " +
             "The badge icons are the entries Deplatformed / Server Down badge icon (Players section below).";
 
         bool m_ShowPuzzleMap;

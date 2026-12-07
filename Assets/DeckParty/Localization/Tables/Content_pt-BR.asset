@@ -291,8 +291,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416590672904196
     m_Localized: "Um elenco pequeno para suas primeiras lives: um espectador que
-      tira outros do chat, dois {icon:HypeMen} Animadores que trazem amigos, um que
-      cancela o risco e um espectador Trof\xE9u como meta."
+      manda outros de volta pra fila, dois {icon:HypeMen} Animadores que trazem amigos,
+      um que cancela o risco e um espectador Trof\xE9u como meta."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197

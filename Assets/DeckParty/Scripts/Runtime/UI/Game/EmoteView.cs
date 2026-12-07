@@ -175,8 +175,8 @@ namespace DeckParty.UI
         }
 
         /// <summary>
-        /// Pops an emote up from <paramref name="anchor"/> (the sender's avatar in the Players panel) and floats it up with
-        /// their name. Without an anchor it rises from the bottom of the screen.
+        /// Pops an emote up from the middle of <paramref name="anchor"/> (the sender's row in the Players panel) and floats it
+        /// up with their name. Without an anchor it rises from the bottom of the screen.
         /// </summary>
         public void Show(string sender, Color color, int index, RectTransform anchor)
         {
@@ -221,9 +221,8 @@ namespace DeckParty.UI
 
             if (anchor != null && anchor.gameObject.activeInHierarchy)
             {
-                root.position = anchor.position;
-                // Start a little to the left of the avatar so it rises over the board rather than off-screen.
-                root.anchoredPosition += new Vector2(-40f, 20f);
+                // From the middle of the sender's row in the Players panel (2026-12-07; it used to start left of their avatar).
+                root.position = anchor.TransformPoint(anchor.rect.center);
             }
             else
             {

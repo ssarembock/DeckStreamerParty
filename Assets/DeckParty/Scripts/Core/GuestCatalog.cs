@@ -234,7 +234,7 @@ namespace DeckParty.Core
             { GuestType.BunkerBillionaire, Core | Boomer | Lurkers },
             { GuestType.TerminallyOnline, Millennial | Lurkers },
             { GuestType.PowerTrippingMod, Mods },
-            { GuestType.DataBroker, Staff | Voyeurs },
+            { GuestType.DataBroker, Voyeurs }, // 2026-12-07: no longer Staff (the Social Media Manager still is)
             { GuestType.TabloidReporter, HypeMen },
             // Community updates (2026-11-18): the new strong Boomer.
             { GuestType.LegacyMediaMogul, Boomer },
@@ -637,7 +637,7 @@ namespace DeckParty.Core
                     cash: 2, trouble: true, ability: AbilityKind.Boot, abilityName: "Ban Hammer"),
                 new GuestInfo(GuestType.DataBroker, "Data Broker", 8 - VariantDiscount, Tbd,
                     "Action: look at the next viewer in the queue, then let them in or deny them for the rest of the stream.",
-                    cash: 3, influence: -1, trouble: true, ability: AbilityKind.Peek, abilityName: "Harvest Data"),
+                    cash: 3, trouble: true, ability: AbilityKind.Peek, abilityName: "Harvest Data"), // 2026-12-07: 0 Influence (was -1, like the Social Media Manager)
                 new GuestInfo(GuestType.TabloidReporter, "Tabloid Reporter", 11 - VariantDiscount, Tbd,
                     "Exclusive Scoop: brings two random viewers along when joining, who each score once right away. Can push chat over the Sub Cap.", cash: 2, influence: 3, trouble: true, brings: 2),
 

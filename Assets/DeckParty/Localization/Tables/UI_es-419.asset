@@ -434,8 +434,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514200
-    m_Localized: "Elige qui\xE9n recibe un baneo temporal. Se perder\xE1 el pr\xF3ximo
-      stream."
+    m_Localized: "Elige a cualquier espectador de tu audiencia para un baneo temporal.
+      Se perder\xE1 el pr\xF3ximo stream."
     m_Metadata:
       m_Items: []
   - m_Id: 1582514201
@@ -1055,8 +1055,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514348
-    m_Localized: "{actor}: elige un espectador para echar del chat (puede ser {self}
-      tambi\xE9n)."
+    m_Localized: "{actor}: elige un espectador para mandar de vuelta a la fila (puede
+      ser {self} tambi\xE9n)."
     m_Metadata:
       m_Items: []
   - m_Id: 1582514349
@@ -3682,8 +3682,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935613
-    m_Localized: "Elige a uno de los espectadores con riesgo para un baneo temporal:
-      no estar\xE1 en el pr\xF3ximo stream."
+    m_Localized: "Elige a cualquier espectador de tu audiencia para un baneo temporal:
+      no estar\xE1 en el pr\xF3ximo stream. Uno que tenga riesgo es buena opci\xF3n."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935614
@@ -4004,8 +4004,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125440
     m_Localized: "Compremos uno. {admin} cuesta {cost} y tiene una acci\xF3n: una
-      vez por stream puede sacar a un espectador del chat. Pasa el cursor sobre la
-      carta para leerla y c\xF3mprala."
+      vez por stream puede mandar a un espectador del chat de vuelta a la fila. Pasa
+      el cursor sobre la carta para leerla y c\xF3mprala."
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125441
@@ -4063,8 +4063,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125453
     m_Localized: "Dos de ellos son {troll}: eso ya es {now} de riesgo {icon:risk},
-      y con {risk} te desplataforman. Usa a {admin} para sacar a uno del chat: su
-      riesgo se va con \xE9l."
+      y con {risk} te desplataforman. Usa a {admin} para mandar a uno de vuelta a
+      la fila: su riesgo sale del chat con \xE9l, aunque puede volver a entrar m\xE1s
+      tarde."
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125454
@@ -4112,9 +4113,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125464
     m_Localized: "El chat lleg\xF3 a {risk} de riesgo {icon:risk}, as\xED que este
-      stream no suma. Ahora elige a uno de los espectadores con riesgo para un baneo
-      temporal: no estar\xE1 en tu pr\xF3ximo stream y luego vuelve. El resto de
-      tu audiencia est\xE1 a salvo."
+      stream no suma. Ahora dale un baneo temporal a cualquier espectador de tu audiencia
+      (uno con riesgo es buena opci\xF3n): no estar\xE1 en tu pr\xF3ximo stream y
+      luego vuelve."
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125465
@@ -4180,6 +4181,20 @@ MonoBehaviour:
       Audiencia, as\xED que no vuelve a aparecer en tus streams: \xFAtil para espectadores
       flojos o riesgosos. Ahora cuesta {cost}, y cada vez {step} {icon:influence}
       m\xE1s; tu Audiencia siempre conserva al menos {min} espectadores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316315545812992
+    m_Localized: "\xA1Puedes ganar ahora mismo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13316315579367424
+    m_Localized: 'Tienes {trophies} espectadores Trofeo {icon:plays} en el chat:
+      esa es la meta. Termina el stream ahora para que sume y ganas el elenco.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13320918278553600
+    m_Localized: "Rechazar: m\xE1ndalo a un lugar al azar de la fila. A\xFAn puede
+      entrar m\xE1s tarde en este stream."
     m_Metadata:
       m_Items: []
   references:

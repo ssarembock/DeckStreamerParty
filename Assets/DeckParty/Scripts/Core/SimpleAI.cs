@@ -21,6 +21,26 @@ namespace DeckParty.Core
 
         public SimpleAI(int seed) => m_Random = new Random(seed);
 
+        /// <summary>
+        /// The AI's Temporary Ban (since 2026-12-07 any card in its Audience can take it): a viewer carrying Risk, the cheapest
+        /// first; failing that the cheapest card that isn't a Trophy viewer. -1 when there's nobody.
+        /// </summary>
+        public static int BestBan(PlayerState s)
+        {
+            int best = -1, bestScore = int.MaxValue;
+            foreach (var id in s.RaidSuspects)
+            {
+                var g = s.Find(id);
+                if (g == null) continue;
+                var info = g.Info;
+                int score = (info.Trouble ? 0 : 1000) + (info.IsDiamond ? 500 : 0) + info.Cost;
+                if (score >= bestScore) continue;
+                best = id;
+                bestScore = score;
+            }
+            return best;
+        }
+
         // ================================================================== streaming
 
         /// <summary>
@@ -31,8 +51,7 @@ namespace DeckParty.Core
             if (s == null || s.IsGameOver) return null;
             if (s.Phase == GamePhase.RaidBlame)
             {
-                int suspect = s.RaidSuspects.Count > 0 ? s.RaidSuspects[m_Random.Next(s.RaidSuspects.Count)] : -1;
-                return GameCommand.Blame(suspect);
+                return GameCommand.Blame(BestBan(s));
             }
             if (s.Phase != GamePhase.Party) return null;
 
