@@ -1,7 +1,8 @@
 # Mods, Temporary Bans and the Players Panel (7 December 2026, third batch)
 
 What changed in this batch, where to tweak it, and how to try each part in Unity. Open this file from **Deck Party >
-Open Mods, Bans and Players Panel Guide**.
+Open Mods, Bans and Players Panel Guide**. Section 10 covers the fourth batch from the same day: the tutorial's new
+Deplatform stream.
 
 ## 0. Before you play
 
@@ -165,6 +166,8 @@ UI Skin > Players panel alerts:
 
 ## 9. Where it lives (for later changes)
 
+(The tutorial's Deplatform stream is in section 10.)
+
 | What | Where |
 |---|---|
 | Kicks back to the queue | `PartyEngine.Boot` / `BootPair` (`LeaveReason.SentOutside`) |
@@ -177,3 +180,59 @@ UI Skin > Players panel alerts:
 | Player cards | `PlayerRowView` (`CardLayout`, `FitCard`, `LayoutCard`), `OpponentsView` |
 | Alert | `PlayersPanelAlert` (Body fades, Icon flies) |
 | Emote start | `PlayerRowView.EmoteOrigin`, `EmoteView.Show` |
+
+## 10. Tutorial: the Deplatform stream (fourth batch, same day)
+
+The guided part now has a Deplatform lesson as **stream 2 and shop 2**. Everything after it moved up one: the Chat Admin
+stream is stream 3, the communities / Hype Men shop is shop 3 and the Marketing Manager stream is stream 4. Shop 1 is
+unchanged; stream 1's steps are too, but its queue now has one Ineffective Troll instead of two (see below).
+
+Try it with **Deck Party > Setup > Build Everything** first (it imports the 16 new tutorial rows). Then play the tutorial
+from the Puzzles map or How to Play.
+
+**Stream 2 (Keep them coming).** The queue is Ineffective Troll, Loyal Fan, Ineffective Troll, Ineffective Troll
+(`PartyEngine.TutorialDeplatformStream`). Only Add Viewer works; End the Stream gets the "follow the tutorial" notice.
+
+1. *Keep them coming*: add viewers and watch the Risk. The panel stays while the first three come in.
+2. *One more and you're out*: at 2 Risk the Risk icons are spotlit and Add Viewer is ringed. The text says that in a
+   real stream this is when you'd end it, but this time add one more to see what happens.
+3. The third Ineffective Troll gets you Deplatformed. After the DEPLATFORMED splash, *Deplatformed!* explains that nothing
+   in the chat scores (no Cash, no Influence) and that your viewers stay in your Audience. The ban picker waits under it
+   and can't be used until you press Next.
+4. *Temporary Ban*: the viewers who carry Risk (the Ineffective Trolls) are ringed in the picker, and only they can be
+   banned. This keeps the Chat Admin, the Loyal Fans and the Fish free for stream 3's fixed queue.
+
+**Shop 2 (Nothing to spend).** The shop is spotlit, with every card greyed out, and your Cash and Influence in the menu
+bar are ringed. The text says the Deplatformed stream paid nothing, so you only have 1 Cash and 0 Influence, which isn't
+enough for any viewer or upgrade. Then *Go live again* (your banned viewer sits the next stream out).
+
+**The free-play Deplatform pop-up is gone.** After Keep Playing, the first Deplatform no longer shows a pop-up. The other
+one-time pop-ups are unchanged: Core Fanbase, first Trophy viewer, You can win right now!, Remove a Viewer and Server
+Down. The CSV rows `tutorial.info_deplatformed.*` were deleted.
+
+**Two changes so "you can't afford anything" is always true.** Without them it usually wasn't:
+
+- **No luck in the tutorial's first three streams** (`GameRules.TutorialSteadyStreams` = 3,
+  `PartyEngine.SteadyTutorialStream`). The Core Fanbase's chance to score twice is off until shop 3 explains
+  communities. Before, a lucky double score in stream 1 often left 3 to 6 Cash after the Chat Admin. From stream 4 on,
+  the communities roll as usual.
+- **Stream 1 pays exactly 5 Cash** (`PartyEngine.TutorialOpening`). Its queue is now Loyal Fan, Fish, Ineffective
+  Troll, Fish, Loyal Fan, Loyal Fan: the second Ineffective Troll (2 Cash) became a Loyal Fan (1 Cash). That's 5 Cash,
+  2 Influence and 1 Risk. The Chat Admin (4) leaves **1 Cash** and the Sub Cap raise (2) leaves 0 Influence. In shop 2
+  the Loyal Fan (2) and the Fish (3) stay on sale but can't be bought, the Sub Cap raise costs 3 Influence and Remove a
+  Viewer 5.
+
+As a safety net, if something is affordable after all, shop 2 says "keep it for later" instead of "can't afford". Buying
+is still locked there.
+
+Stream 3 still pays at least 6 Cash, so shop 3 (7 Cash or more) can always afford the Marketing Manager (5).
+
+| What | Where |
+|---|---|
+| Fixed queues | `PartyEngine.TutorialOpening`, `TutorialDeplatformStream`, `TutorialAdminStream`, `TutorialHypeStream` (applied in `BeginParty` by stream number) |
+| No luck in streams 1-3 | `GameRules.TutorialSteadyStreams`, `PartyEngine.SteadyTutorialStream` (checked in `RollCommunityBonuses`) |
+| Steps | `GameController.Tutorial.cs`: `RiskyStream`, `RiskWarning`, `DeplatformLesson`, `TempBan`, `NothingToBuy`, `GoLiveBroke`; ban lock `TutorialBlocksBan` |
+| Rings in the ban picker | `RaidBlameView.FindCards` |
+| Text | CSV `tutorial.risky_stream.*`, `one_more_risk.*`, `deplatform_lesson.*`, `temp_ban.*`, `nothing_to_buy.*` (`.body_some` = the safety net), `go_live_broke.*` |
+
+No Rebuild, protocol or save change: the tutorial is single player and isn't saved.

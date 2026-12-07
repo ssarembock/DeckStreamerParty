@@ -371,7 +371,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   that joins again can't use its action a second time that stream.
 - **Communities:** Staff, Mods (Mods points give extra uses)
 - **Sets:** Going Live, Monetization Meeting, Algorithm Magic, Tutorial (since 7 December: the tutorial makes you buy
-  one in the first shop and use it on an Ineffective Troll in the second stream)
+  one in the first shop and use it on an Ineffective Troll in the third stream)
 
 #### Normie · `Normie`
 - **Cost** 4 · **Scores** +1 Cash · **Risk** cancels 1
@@ -431,7 +431,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   since 6 December, every Hype Man's guests do; once more per Hype Men point since 7 December) and again with the
   stream. This can push chat over the Sub Cap.
 - **Communities:** Staff, Hype Men (since 26 November: every viewer that brings others in is a Hype Man)
-- **Sets:** Going Live, Tutorial (the tutorial makes you buy it in the second shop)
+- **Sets:** Going Live, Tutorial (the tutorial makes you buy it in the third shop)
 
 #### Promo Code User · `PromoCodeUser`
 - **Cost** 5 · **Scores** +1 Cash, and +3 Influence only if chat is full when scored
@@ -608,7 +608,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   over the Sub Cap. (Called Online Scandal until 10 November.)
 - **Communities:** Hype Men
 - **Sets:** Brand Deal Wishlist, Algorithm Magic, Tutorial (since 6 December; since 7 December it's the free card the
-  Student Discount buys in the tutorial's second shop)
+  Student Discount buys in the tutorial's third shop)
 
 #### Executive PR · `ExecutivePr`
 - **Cost** 15 (11 until 19 November) · **Scores** +1 Cash, −1 Influence
@@ -1073,7 +1073,7 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 | **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Bro, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User**, **Parody Account**, **Clip Reuploader** | Evangelist, Big Boomer |
 | **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Bro, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator**, **Ban Speedrunner**, **Burner Account** | Clippo The Clanker, Senior Marketing Manager |
 | **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter**, **Ban Speedrunner**, **Burner Account**, **Parody Account**, **Clip Reuploader** | Platform Owner, Internet Starpower |
-| *Tutorial* (8, hidden) | Chat Admin, Marketing Manager, Die Hard Fan, Online Journalist (since 7 December; Normie, Binge Bunny and Mildly Risky Collaborator left). The Puzzles tutorial's own set (not listed anywhere). Its first stream's queue is fixed: Loyal Fan, Fish, Ineffective Troll, Fish, Ineffective Troll, Loyal Fan, then the rest shuffled. Its second stream's queue too: Chat Admin, Ineffective Troll, Ineffective Troll, Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan. Its third starts with the Marketing Manager and the Loyal Fan it brings in. The steps make you buy the Chat Admin and +1 Sub Cap in the first shop, the Marketing Manager in the second, and the Online Journalist with the Student Discount; communities and the Hype Men are introduced in the second shop, the Sub Cap in the third stream. Won with **3** Trophy viewers in one stream (since 7 December; 4 elsewhere in single player). | Precocious Youth |
+| *Tutorial* (8, hidden) | Chat Admin, Marketing Manager, Die Hard Fan, Online Journalist (since 7 December; Normie, Binge Bunny and Mildly Risky Collaborator left). The Puzzles tutorial's own set (not listed anywhere). Its first four streams start with fixed queues, the rest shuffled: stream 1 Loyal Fan, Fish, Ineffective Troll, Fish, Loyal Fan, Loyal Fan (exactly 5 Cash, 2 Influence, 1 Risk); stream 2 Ineffective Troll, Loyal Fan, Ineffective Troll, Ineffective Troll (ending early is locked, so it's Deplatformed: the Deplatform and Temporary Ban lesson, the ban limited to a viewer carrying Risk); stream 3 Chat Admin, Ineffective Troll, Ineffective Troll, Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan; stream 4 the Marketing Manager and the Loyal Fan it brings in. Streams 1-3 have no community luck (no Core Fanbase double scores), so the money is fixed: after the Chat Admin and the Sub Cap raise in shop 1, shop 2 has 1 Cash and 0 Influence, and nothing to buy (not even a Loyal Fan at 2). The steps make you buy the Chat Admin and +1 Sub Cap in the first shop, the Marketing Manager in the third, and the Online Journalist with the Student Discount; communities and the Hype Men are introduced in the third shop, the Sub Cap in the fourth stream. Won with **3** Trophy viewers in one stream (since 7 December; 4 elsewhere in single player). | Precocious Youth |
 
 **What changed on 6 December:** the **Parody Account** and the **Clip Reuploader** (Copy Pasta) joined **Brand Deal
 Wishlist** and **Algorithm Magic**, the two sets with two Trophy viewers worth copying for a stream (Evangelist / Big

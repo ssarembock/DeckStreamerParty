@@ -9,23 +9,30 @@ namespace DeckParty.UI
     /// <para>The tutorial is a normal season on the hidden tutorial set (<see cref="ScenarioCatalog.TutorialScenarioId"/>,
     /// fixed seed, not saved) streamed by The Student (<see cref="StreamerType.TheStudent"/>, a tutorial-only streamer), with
     /// <see cref="TutorialOverlay"/> on top.</para>
-    /// <para>2026-12-07 (second batch): it is spread over three streams and two shops, and every step that asks for something
-    /// only lets that one move through (<see cref="TutorialBlocks"/>; anything else gets a "follow the tutorial" notice):</para>
+    /// <para>2026-12-07 (second batch): it is spread over several streams and shops, and every step that asks for something
+    /// only lets that one move through (<see cref="TutorialBlocks"/>; anything else gets a "follow the tutorial" notice).
+    /// Since the fourth batch (2026-12-07) a Deplatform lesson is stream 2 and shop 2, and the parts after it moved up one:</para>
     /// <list type="bullet">
     /// <item>Stream 1 (<see cref="PartyEngine.TutorialOpening"/>): adding viewers, the chat, Risk, fill the chat (End the
     /// Stream waits until it's full), the Cash / Influence under each viewer, then End the Stream (and a word on ending early).</item>
     /// <item>Shop 1: what the shop is, buy the Chat Admin, raise the Sub Cap, Trophy viewers, Go Live.</item>
-    /// <item>Stream 2 (<see cref="PartyEngine.TutorialSecondStream"/>): the Chat Admin's action, two Ineffective Trolls, the
+    /// <item>Stream 2 (<see cref="PartyEngine.TutorialDeplatformStream"/>): add viewers (ending early is locked); at 2 Risk a
+    /// warning, then the third Ineffective Troll gets the stream Deplatformed; what that means, then the Temporary Ban (only a
+    /// viewer carrying Risk can be picked, the trolls ringed in the picker).</item>
+    /// <item>Shop 2: nothing is affordable (the shop spotlit, Cash and Influence ringed), Go Live. The money is fixed:
+    /// <see cref="PartyEngine.SteadyTutorialStream"/> and stream 1's queue pay exactly 5 Cash, so 1 Cash is left after the
+    /// Chat Admin (a Loyal Fan costs 2).</item>
+    /// <item>Stream 3 (<see cref="PartyEngine.TutorialAdminStream"/>): the Chat Admin's action, two Ineffective Trolls, the
     /// Chat Admin kicks one back into the queue (it may join again later), fill the chat, end it.</item>
-    /// <item>Shop 2: communities (a gentle start, their icons on the cards ringed), the Hype Men, buy the Marketing Manager,
+    /// <item>Shop 3: communities (a gentle start, their icons on the cards ringed), the Hype Men, buy the Marketing Manager,
     /// The Student's active (every price 0, the old ones struck through), buy the Online Journalist, Go Live.</item>
-    /// <item>Stream 3 (<see cref="PartyEngine.TutorialThirdStream"/>): bring in the Marketing Manager, who brings a viewer
+    /// <item>Stream 4 (<see cref="PartyEngine.TutorialHypeStream"/>): bring in the Marketing Manager, who brings a viewer
     /// that scores at once; then the Sub Cap (the seats spotlit) and the last panel: Keep Playing or Back to the Map.</item>
     /// </list>
-    /// <para>After Keep Playing the controls are free, and six things get one pop-up each, the first time they happen
+    /// <para>After Keep Playing the controls are free, and five things get one pop-up each, the first time they happen
     /// (queued when two come at once): Core Fanbase's first point, the first Trophy viewer in chat, the Trophy goal reached in
     /// chat (you can end the stream and win now; skipped if it's no longer true by its turn), Remove a Viewer (hovered,
-    /// focused or pressed), the first Deplatform and the first Server Down.</para>
+    /// focused or pressed) and the first Server Down. (The Deplatform pop-up went with the fourth batch: stream 2 teaches it.)</para>
     /// <para>2026-12-07 (third batch): the tutorial is won with <see cref="GameRules.TutorialTrophiesToWin"/> (3) Trophies,
     /// set in <see cref="PartyEngine.CreateGame"/>. Each stream's count pop-up plays first; no tutorial panel shows (or
     /// stays) while it's on screen (<see cref="BannerView.IsShowingStreamCount"/>, <see cref="BannerView.IsBusy"/>).</para>
@@ -59,9 +66,22 @@ namespace DeckParty.UI
             RaiseSubCap,
             Trophies,
             GoLive,
-            // --- stream 2 ---
+            // --- stream 2: the Deplatform lesson (2026-12-07, fourth batch) ---
+            /// <summary>Add viewers (End the Stream is locked): Ineffective Troll, Loyal Fan, Ineffective Troll.</summary>
+            RiskyStream,
+            /// <summary>2 Risk, spotlit: one more and you're Deplatformed. Normally you'd end it now; this time add one more.</summary>
+            RiskWarning,
+            /// <summary>Deplatformed: what it means (nothing scores, the viewers stay). The ban picker is open under it.</summary>
+            DeplatformLesson,
+            /// <summary>The Temporary Ban: pick a viewer carrying Risk (the trolls are ringed in the picker).</summary>
+            TempBan,
+            // --- shop 2 ---
+            /// <summary>The stream paid nothing, so nothing is affordable: the shop spotlit, Cash and Influence ringed.</summary>
+            NothingToBuy,
+            GoLiveBroke,
+            // --- stream 3 ---
             /// <summary>The Chat Admin is first in the queue: add it.</summary>
-            SecondStream,
+            AdminStream,
             /// <summary>The Chat Admin in chat, spotlit: viewers with actions.</summary>
             ChatAdmin,
             /// <summary>Two more viewers: two Ineffective Trolls, 2 Risk.</summary>
@@ -70,8 +90,8 @@ namespace DeckParty.UI
             RemoveTroll,
             /// <summary>Fill the chat to the new Sub Cap.</summary>
             FillAgain,
-            EndSecondStream,
-            // --- shop 2 ---
+            EndAdminStream,
+            // --- shop 3 ---
             /// <summary>What communities are (a gentle start): every card's community icons ringed.</summary>
             Communities,
             /// <summary>The Hype Men in the shop, ringed: they bring viewers in and score them at once.</summary>
@@ -83,23 +103,22 @@ namespace DeckParty.UI
             /// <summary>Every price is 0: buy the Online Journalist.</summary>
             BuyFree,
             GoLiveAgain,
-            // --- stream 3 ---
+            // --- stream 4 ---
             /// <summary>The Marketing Manager is first in the queue: add it and watch who it brings.</summary>
-            ThirdStream,
+            HypeStream,
             /// <summary>The Sub Cap, the seats spotlit: a Hype Man's guests can push a full chat past it.</summary>
             SubCap,
             Done,
-            // --- after Keep Playing: once each per run ---
+            // --- after Keep Playing: once each per run (no Deplatform pop-up since the fourth batch: stream 2 teaches it) ---
             InfoCoreFanbase,
             InfoTrophy,
             /// <summary>The chat holds enough Trophy viewers to win (3 in the tutorial): end the stream now and win.</summary>
             InfoTrophyGoal,
             InfoRemoveViewer,
-            InfoDeplatformed,
             InfoServerDown,
         }
 
-        /// <summary>The guided steps in their five parts: "Step 3 of 7" counts within the part (the fallbacks aren't counted).</summary>
+        /// <summary>The guided steps in their seven parts: "Step 3 of 7" counts within the part (the fallbacks aren't counted).</summary>
         static readonly TutorialStep[][] s_TutorialParts =
         {
             new[]
@@ -108,23 +127,25 @@ namespace DeckParty.UI
                 TutorialStep.ScoreValues, TutorialStep.EndStream,
             },
             new[] { TutorialStep.Shop, TutorialStep.BuyChatAdmin, TutorialStep.RaiseSubCap, TutorialStep.Trophies, TutorialStep.GoLive },
+            new[] { TutorialStep.RiskyStream, TutorialStep.RiskWarning, TutorialStep.DeplatformLesson, TutorialStep.TempBan },
+            new[] { TutorialStep.NothingToBuy, TutorialStep.GoLiveBroke },
             new[]
             {
-                TutorialStep.SecondStream, TutorialStep.ChatAdmin, TutorialStep.AddTrolls, TutorialStep.RemoveTroll, TutorialStep.FillAgain,
-                TutorialStep.EndSecondStream,
+                TutorialStep.AdminStream, TutorialStep.ChatAdmin, TutorialStep.AddTrolls, TutorialStep.RemoveTroll, TutorialStep.FillAgain,
+                TutorialStep.EndAdminStream,
             },
             new[]
             {
                 TutorialStep.Communities, TutorialStep.HypeMen, TutorialStep.BuyMarketing, TutorialStep.StudentDiscount, TutorialStep.BuyFree,
                 TutorialStep.GoLiveAgain,
             },
-            new[] { TutorialStep.ThirdStream, TutorialStep.SubCap },
+            new[] { TutorialStep.HypeStream, TutorialStep.SubCap },
         };
 
         /// <summary>AddTrolls: viewers to add before the Chat Admin's turn.</summary>
         const int TutorialTrollArrivals = 2;
-        /// <summary>ThirdStream moves on after this many arrivals even without a Hype Man's guest (a different queue).</summary>
-        const int ThirdStreamFallbackArrivals = 3;
+        /// <summary>HypeStream moves on after this many arrivals even without a Hype Man's guest (a different queue).</summary>
+        const int HypeStreamFallbackArrivals = 3;
         /// <summary>The "follow the tutorial" notice at most this often (seconds).</summary>
         const float TutorialNudgeGap = 1.5f;
         /// <summary>The Sub Cap waits this long after the Hype Man's guest arrives, so its arrival score can be seen first.</summary>
@@ -279,7 +300,7 @@ namespace DeckParty.UI
             // After Keep Playing: the one-time pop-ups, each the first time its moment comes.
             if (m_TutorialFree)
             {
-                QueueTutorialInfos(s, events, deplatformed, serverDown);
+                QueueTutorialInfos(s, events, serverDown);
                 if (!TutorialActive) ShowNextTutorialInfo();
                 return;
             }
@@ -293,18 +314,23 @@ namespace DeckParty.UI
                 case TutorialStep.FillChat:
                 case TutorialStep.ScoreValues:
                 case TutorialStep.EndStream:
-                case TutorialStep.SecondStream:
+                case TutorialStep.RiskyStream:
+                case TutorialStep.RiskWarning:
+                case TutorialStep.AdminStream:
                 case TutorialStep.ChatAdmin:
                 case TutorialStep.AddTrolls:
                 case TutorialStep.RemoveTroll:
                 case TutorialStep.FillAgain:
-                case TutorialStep.EndSecondStream:
-                case TutorialStep.ThirdStream:
+                case TutorialStep.EndAdminStream:
+                case TutorialStep.HypeStream:
                 case TutorialStep.SubCap:
                     if (streamEnded || s.Phase != GamePhase.Party)
                     {
-                        EnterTutorial(wentBadly || s.Phase == GamePhase.RaidBlame ? TutorialStep.EndedBadly : ShopStepFor(s));
-                        NoteTutorialOutcomes(deplatformed, serverDown);
+                        // Stream 2 is meant to be Deplatformed: its lesson. Anywhere else it's the fallback.
+                        bool lesson = deplatformed && (m_Tutorial == TutorialStep.RiskyStream || m_Tutorial == TutorialStep.RiskWarning);
+                        EnterTutorial(lesson ? TutorialStep.DeplatformLesson
+                            : wentBadly || s.Phase == GamePhase.RaidBlame ? TutorialStep.EndedBadly : ShopStepFor(s));
+                        NoteTutorialOutcomes(serverDown);
                         return;
                     }
                     TutorialStreamProgress(s, events);
@@ -312,8 +338,12 @@ namespace DeckParty.UI
 
                 case TutorialStep.EndedBadly:
                 case TutorialStep.Ban:
+                case TutorialStep.DeplatformLesson:
+                case TutorialStep.TempBan:
                     if (newStream || s.Phase == GamePhase.Party) EnterTutorial(StreamStepFor(s));
-                    else if (m_Tutorial == TutorialStep.Ban && s.Phase == GamePhase.Planning) EnterTutorial(ShopStepFor(s));
+                    // The ban is picked: the shop. (The panels with Next move on with it.)
+                    else if ((m_Tutorial == TutorialStep.Ban || m_Tutorial == TutorialStep.TempBan) && s.Phase == GamePhase.Planning)
+                        EnterTutorial(ShopStepFor(s));
                     break;
 
                 case TutorialStep.Shop:
@@ -321,6 +351,8 @@ namespace DeckParty.UI
                 case TutorialStep.RaiseSubCap:
                 case TutorialStep.Trophies:
                 case TutorialStep.GoLive:
+                case TutorialStep.NothingToBuy:
+                case TutorialStep.GoLiveBroke:
                     if (newStream || s.Phase == GamePhase.Party)
                     {
                         EnterTutorial(StreamStepFor(s));
@@ -362,43 +394,48 @@ namespace DeckParty.UI
                 case TutorialStep.FillChat:
                     if (full) EnterTutorial(TutorialStep.ScoreValues);
                     break;
-                case TutorialStep.SecondStream:
+                case TutorialStep.RiskyStream:
+                    // One Risk short of a Deplatform: the warning (the next viewer is the third Ineffective Troll).
+                    if (PartyEngine.NetTrouble(s) >= PartyEngine.RiskLimit(s) - 1) EnterTutorial(TutorialStep.RiskWarning);
+                    break;
+                case TutorialStep.AdminStream:
                     // The Chat Admin came in first: its action. (Without one, just fill the chat.)
                     if (arrived) EnterTutorial(TutorialChatAdmin(s) != null ? TutorialStep.ChatAdmin : TutorialStep.FillAgain);
                     break;
                 case TutorialStep.AddTrolls:
-                    if (full) EnterTutorial(TutorialStep.EndSecondStream);
+                    if (full) EnterTutorial(TutorialStep.EndAdminStream);
                     else if (m_TutorialArrivals - m_TutorialArrivalsAtStep >= TutorialTrollArrivals)
                         EnterTutorial(ChatAdminReady(s) && TutorialTrolls(s).Count > 0 ? TutorialStep.RemoveTroll : TutorialStep.FillAgain);
                     break;
                 case TutorialStep.RemoveTroll:
                     // The Chat Admin's action is used (or it's gone): fill the chat.
-                    if (!ChatAdminReady(s)) EnterTutorial(full ? TutorialStep.EndSecondStream : TutorialStep.FillAgain);
+                    if (!ChatAdminReady(s)) EnterTutorial(full ? TutorialStep.EndAdminStream : TutorialStep.FillAgain);
                     break;
                 case TutorialStep.FillAgain:
-                    if (full) EnterTutorial(TutorialStep.EndSecondStream);
+                    if (full) EnterTutorial(TutorialStep.EndAdminStream);
                     break;
-                case TutorialStep.ThirdStream:
+                case TutorialStep.HypeStream:
                     // The Marketing Manager brought its friend in (who scored on arrival): now the Sub Cap, once that has played.
-                    if (HypeGuestArrived(s, events) || full || m_TutorialArrivals - m_TutorialArrivalsAtStep >= ThirdStreamFallbackArrivals)
+                    if (HypeGuestArrived(s, events) || full || m_TutorialArrivals - m_TutorialArrivalsAtStep >= HypeStreamFallbackArrivals)
                         EnterTutorial(TutorialStep.SubCap, SubCapDelay);
                     break;
             }
         }
 
-        /// <summary>Remembers which outcomes this run has seen (so their pop-ups don't come later).</summary>
-        void NoteTutorialOutcomes(bool deplatformed, bool serverDown)
+        /// <summary>Remembers a Server Down this run has seen in the guided part (so its pop-up doesn't come later).</summary>
+        void NoteTutorialOutcomes(bool serverDown)
         {
-            if (deplatformed) m_TutorialInfoSeen.Add(TutorialStep.InfoDeplatformed);
             if (serverDown) m_TutorialInfoSeen.Add(TutorialStep.InfoServerDown);
         }
 
         // ================================================================== the one-time pop-ups (after Keep Playing)
 
-        /// <summary>Queues each pop-up whose moment came in this snapshot (once per run).</summary>
-        void QueueTutorialInfos(PlayerState s, IReadOnlyList<GameEvent> events, bool deplatformed, bool serverDown)
+        /// <summary>
+        /// Queues each pop-up whose moment came in this snapshot (once per run). A Deplatform gets none since the fourth
+        /// batch (2026-12-07): stream 2 of the guided part taught it.
+        /// </summary>
+        void QueueTutorialInfos(PlayerState s, IReadOnlyList<GameEvent> events, bool serverDown)
         {
-            if (deplatformed) QueueTutorialInfo(TutorialStep.InfoDeplatformed);
             if (serverDown) QueueTutorialInfo(TutorialStep.InfoServerDown);
             if (s.Phase != GamePhase.Party || events == null) return;
 
@@ -462,19 +499,28 @@ namespace DeckParty.UI
 
         // ================================================================== where each part leads
 
-        /// <summary>The shop after the first stream is shop 1; after the second, shop 2 (communities, the Hype Men); later, the end.</summary>
-        static TutorialStep ShopStepFor(PlayerState s) =>
-            s == null || s.Night <= 1 ? TutorialStep.Shop : s.Night == 2 ? TutorialStep.Communities : TutorialStep.Done;
+        /// <summary>
+        /// The shop after each guided stream: shop 1 (the Chat Admin), shop 2 (nothing affordable after the Deplatform), shop 3
+        /// (communities, the Hype Men); later, the end.
+        /// </summary>
+        static TutorialStep ShopStepFor(PlayerState s)
+        {
+            if (s == null || s.Night <= 1) return TutorialStep.Shop;
+            if (s.Night == 2) return TutorialStep.NothingToBuy;
+            if (s.Night == 3) return TutorialStep.Communities;
+            return TutorialStep.Done;
+        }
 
         /// <summary>
-        /// A new stream began during the guided part: the second is guided; so is the third (straight to the Sub Cap when no
-        /// Hype Man is in the Audience to bring a friend); a later one ends the guide.
+        /// A new stream began during the guided part: the second (the Deplatform) and third (the Chat Admin) are guided; so is
+        /// the fourth (straight to the Sub Cap when no Hype Man is in the Audience to bring a friend); a later one ends the guide.
         /// </summary>
         static TutorialStep StreamStepFor(PlayerState s)
         {
             if (s == null) return TutorialStep.Done;
-            if (s.Night == 2) return TutorialStep.SecondStream;
-            if (s.Night == 3) return HypeManInAudience(s) ? TutorialStep.ThirdStream : TutorialStep.SubCap;
+            if (s.Night == 2) return TutorialStep.RiskyStream;
+            if (s.Night == 3) return TutorialStep.AdminStream;
+            if (s.Night == 4) return HypeManInAudience(s) ? TutorialStep.HypeStream : TutorialStep.SubCap;
             return TutorialStep.Done;
         }
 
@@ -525,17 +571,25 @@ namespace DeckParty.UI
                 case TutorialStep.RaiseSubCap: EnterTutorial(TutorialStep.Trophies); break;
                 case TutorialStep.Trophies: EnterTutorial(TutorialStep.GoLive); break;
 
-                // Stream 2.
+                // Stream 2: Deplatformed, then the Temporary Ban (its picker is already open).
+                case TutorialStep.DeplatformLesson:
+                    EnterTutorial(s != null && s.Phase == GamePhase.RaidBlame ? TutorialStep.TempBan : ShopStepFor(s));
+                    break;
+
+                // Shop 2: nothing to buy, so Go Live.
+                case TutorialStep.NothingToBuy: EnterTutorial(TutorialStep.GoLiveBroke); break;
+
+                // Stream 3.
                 case TutorialStep.ChatAdmin: EnterTutorial(TutorialStep.AddTrolls); break;
 
-                // Shop 2.
+                // Shop 3.
                 case TutorialStep.Communities: EnterTutorial(AfterCommunities(s)); break;
                 case TutorialStep.HypeMen: EnterTutorial(CanBuyNow(s, GuestType.MarketingManager) ? TutorialStep.BuyMarketing : AfterMarketing(s)); break;
                 case TutorialStep.BuyMarketing: EnterTutorial(AfterMarketing(s)); break;
                 case TutorialStep.StudentDiscount: EnterTutorial(AfterDiscount(s)); break;
                 case TutorialStep.BuyFree: EnterTutorial(TutorialStep.GoLiveAgain); break;
 
-                // Stream 3.
+                // Stream 4.
                 case TutorialStep.SubCap: EnterTutorial(TutorialStep.Done); break;
 
                 // Done: Keep Playing (the controls are free from now on), then the next stream pop-up that waited for it.
@@ -636,7 +690,8 @@ namespace DeckParty.UI
 
         /// <summary>
         /// While a guided step is up, only the move it asks for goes through (Submit asks here first). Decisions the game is
-        /// waiting on (a peek, a Temporary Ban) always do. After the last panel nothing is blocked.
+        /// waiting on (a peek, a Temporary Ban) always do, except the guided Deplatform's ban (<see cref="TutorialBlocksBan"/>).
+        /// After the last panel nothing is blocked.
         /// </summary>
         bool TutorialBlocks(GameCommand command)
         {
@@ -646,8 +701,9 @@ namespace DeckParty.UI
                 case CommandType.AdmitPeeked:
                 case CommandType.RejectPeeked:
                 case CommandType.ResolveAttraction:
-                case CommandType.BlameGuest:
                     return false;
+                case CommandType.BlameGuest:
+                    return TutorialBlocksBan(command);
             }
 
             var s = State;
@@ -655,13 +711,15 @@ namespace DeckParty.UI
             {
                 case TutorialStep.AddViewer:
                 case TutorialStep.FillChat:
-                case TutorialStep.SecondStream:
+                case TutorialStep.RiskyStream:
+                case TutorialStep.RiskWarning:
+                case TutorialStep.AdminStream:
                 case TutorialStep.AddTrolls:
                 case TutorialStep.FillAgain:
-                case TutorialStep.ThirdStream:
+                case TutorialStep.HypeStream:
                     return command.Type != CommandType.OpenDoor;
                 case TutorialStep.EndStream:
-                case TutorialStep.EndSecondStream:
+                case TutorialStep.EndAdminStream:
                     return command.Type != CommandType.EndParty;
                 case TutorialStep.RemoveTroll:
                 {
@@ -675,6 +733,7 @@ namespace DeckParty.UI
                 case TutorialStep.RaiseSubCap:
                     return command.Type != CommandType.ExpandHouse;
                 case TutorialStep.GoLive:
+                case TutorialStep.GoLiveBroke:
                 case TutorialStep.GoLiveAgain:
                     return command.Type != CommandType.StartNextNight;
                 case TutorialStep.BuyMarketing:
@@ -691,7 +750,6 @@ namespace DeckParty.UI
                 case TutorialStep.InfoCoreFanbase:
                 case TutorialStep.InfoTrophy:
                 case TutorialStep.InfoRemoveViewer:
-                case TutorialStep.InfoDeplatformed:
                 case TutorialStep.InfoServerDown:
                     return false;
 
@@ -699,6 +757,33 @@ namespace DeckParty.UI
                 default:
                     return true;
             }
+        }
+
+        /// <summary>
+        /// The guided Deplatform (stream 2): read its panel first, then ban a viewer who carries Risk. The Chat Admin, the Loyal
+        /// Fans and the Fish are needed for stream 3's fixed queue. Any other time a ban always goes through.
+        /// </summary>
+        bool TutorialBlocksBan(GameCommand command)
+        {
+            if (m_Tutorial == TutorialStep.DeplatformLesson) return true;
+            if (m_Tutorial != TutorialStep.TempBan) return false;
+            var s = State;
+            if (s == null || RiskyBanSuspects(s).Count == 0) return false;
+            var target = s.Find(command.TargetA);
+            return target == null || !target.Info.Trouble;
+        }
+
+        /// <summary>The ban picker's viewers who carry Risk (the Ineffective Trolls in the tutorial).</summary>
+        static List<int> RiskyBanSuspects(PlayerState s)
+        {
+            var list = new List<int>();
+            if (s == null) return list;
+            foreach (var id in s.RaidSuspects)
+            {
+                var g = s.Find(id);
+                if (g != null && g.Info.Trouble) list.Add(id);
+            }
+            return list;
         }
 
         /// <summary>A blocked move: a short notice (not every frame of a held key, nor while the next panel is on its way).</summary>
@@ -771,6 +856,7 @@ namespace DeckParty.UI
                 ("two", Bold(GuestType.OnlineJournalist)), ("action", GuestVisuals.ActionName(GuestType.ChatAdmin)),
                 ("cost", TutorialCost(s)), ("trophy", trophy != null ? Bold(trophy.Kind) : string.Empty),
                 ("step", GameRules.RemovalCostStep), ("min", GameRules.MinAudience),
+                ("cash", GameIcons.Amount(ResourceIcon.Cash, s.Cash)), ("influence", GameIcons.Amount(ResourceIcon.Influence, s.Influence)),
             };
             step.Title = Loc.Get($"tutorial.{key}.title", args);
             step.Body = Loc.Get($"tutorial.{key}.body", args);
@@ -784,8 +870,8 @@ namespace DeckParty.UI
                     step.Next = Loc.Get("tutorial.start");
                     break;
                 case TutorialStep.AddViewer:
-                case TutorialStep.SecondStream:
-                case TutorialStep.ThirdStream:
+                case TutorialStep.AdminStream:
+                case TutorialStep.HypeStream:
                     step.Target = door;
                     step.Dim = true;
                     step.Hint = Loc.Get("tutorial.add_viewer.hint");
@@ -823,7 +909,7 @@ namespace DeckParty.UI
                     step.Next = next;
                     break;
                 case TutorialStep.EndStream:
-                case TutorialStep.EndSecondStream:
+                case TutorialStep.EndAdminStream:
                     step.Target = Rect(partyControls != null && partyControls.endButton != null ? partyControls.endButton.transform : null);
                     // A full chat: nobody else can come in.
                     if (s.SideFull(m_Member)) step.Body = Loc.Get("tutorial.end_stream.body_full", args);
@@ -842,6 +928,50 @@ namespace DeckParty.UI
                     // The Temporary Ban picker is up: no dim, no Next (picking moves on), out of its way.
                     step.Hint = Loc.Get("tutorial.ban.hint");
                     step.Corner = true;
+                    break;
+
+                // --- stream 2: the Deplatform lesson ---
+                case TutorialStep.RiskyStream:
+                    // No dim: the viewers can be hovered as they come in (only Add Viewer works; ending early is locked).
+                    step.Target = door;
+                    step.Hint = Loc.Get("tutorial.risky_stream.hint");
+                    break;
+                case TutorialStep.RiskWarning:
+                    // The Risk icons spotlit, Add Viewer ringed beside them (no dim: it's clicked next).
+                    step.Target = Rect(hud != null ? hud.RiskAnchor : null) ?? door;
+                    if (door != null)
+                    {
+                        step.Marks = new[] { door };
+                        step.MarksOutsideTarget = true;
+                        step.MarkColour = UIPalette.Gold;
+                    }
+                    step.Hint = Loc.Get("tutorial.one_more_risk.hint");
+                    break;
+                case TutorialStep.DeplatformLesson:
+                    // The Temporary Ban picker opens under it: out of its way.
+                    step.Next = next;
+                    step.Corner = true;
+                    break;
+                case TutorialStep.TempBan:
+                    // The picker is up: the viewers carrying Risk ringed in it, picking one moves on.
+                    step.Corner = true;
+                    step.Marks = raidBlame != null ? raidBlame.FindCards(RiskyBanSuspects(s).Contains).ToArray() : null;
+                    step.MarksOutsideTarget = true;
+                    step.MarkColour = UIPalette.Gold;
+                    step.Hint = Loc.Get("tutorial.temp_ban.hint", args);
+                    break;
+
+                // --- shop 2: nothing affordable ---
+                case TutorialStep.NothingToBuy:
+                    // The shop (every card greyed out) spotlit, the Cash and Influence in the menu bar ringed.
+                    step.Target = ShopTarget();
+                    step.Dim = true;
+                    step.Next = next;
+                    step.Marks = WalletMarks();
+                    step.MarksOutsideTarget = true;
+                    step.MarkColour = UIPalette.Gold;
+                    // A safety net: if something can be bought after all, don't claim otherwise.
+                    if (CanAffordSomething(s)) step.Body = Loc.Get("tutorial.nothing_to_buy.body_some", args);
                     break;
 
                 // --- shop 1 ---
@@ -865,13 +995,14 @@ namespace DeckParty.UI
                     step.Next = next;
                     break;
                 case TutorialStep.GoLive:
+                case TutorialStep.GoLiveBroke:
                 case TutorialStep.GoLiveAgain:
                     step.Target = Rect(planning != null && planning.nextNightButton != null ? planning.nextNightButton.transform : null);
                     step.Dim = true;
                     step.Hint = Loc.Get("tutorial.go_live.hint");
                     break;
 
-                // --- stream 2 ---
+                // --- stream 3 ---
                 case TutorialStep.ChatAdmin:
                 {
                     // The Chat Admin in chat: the viewer with an action.
@@ -909,7 +1040,7 @@ namespace DeckParty.UI
                     break;
                 }
 
-                // --- shop 2 ---
+                // --- shop 3 ---
                 case TutorialStep.Communities:
                     // The shop, with every card's community icons ringed.
                     step.Target = ShopTarget();
@@ -982,9 +1113,7 @@ namespace DeckParty.UI
                     step.Target = planning != null ? planning.RemoveButtonRect : null;
                     InfoButtons(ref step);
                     break;
-                case TutorialStep.InfoDeplatformed:
                 case TutorialStep.InfoServerDown:
-                    // Out of the Temporary Ban picker's way.
                     step.Corner = true;
                     InfoButtons(ref step);
                     break;
@@ -1021,6 +1150,29 @@ namespace DeckParty.UI
             foreach (var card in house.Cards)
                 if (card != null && card.gameObject.activeInHierarchy) list.Add(card.transform as RectTransform);
             return list.ToArray();
+        }
+
+        /// <summary>The Cash and Influence in the menu bar (each stat's frame round its icon and number, else the number).</summary>
+        RectTransform[] WalletMarks()
+        {
+            var list = new List<RectTransform>();
+            if (hud == null) return list.ToArray();
+            foreach (var label in new[] { hud.cashLabel, hud.influenceLabel })
+            {
+                if (label == null || !label.gameObject.activeInHierarchy) continue;
+                var frame = label.transform.parent != null ? label.transform.parent.Find("Frame") as RectTransform : null;
+                list.Add(frame != null && frame.gameObject.activeInHierarchy ? frame : label.rectTransform);
+            }
+            return list.ToArray();
+        }
+
+        /// <summary>Something in the shop can be bought right now: a card, a Sub Cap raise or Remove a Viewer (not the streamer's active).</summary>
+        bool CanAffordSomething(PlayerState s)
+        {
+            if (s == null || s.Phase != GamePhase.Planning) return false;
+            foreach (var type in s.Shop)
+                if (PartyEngine.GetBuyBlocker(s, type, m_Member) == null) return true;
+            return PartyEngine.GetExpandBlocker(s, m_Member) == null || PartyEngine.GetRemoveBlocker(s, m_Member) == null;
         }
 
         /// <summary>The Cash / Influence under every viewer in chat.</summary>
@@ -1088,7 +1240,7 @@ namespace DeckParty.UI
                 case TutorialStep.FillChat: return "fill_chat";
                 case TutorialStep.ScoreValues: return "score_values";
                 case TutorialStep.EndStream:
-                case TutorialStep.EndSecondStream: return "end_stream";
+                case TutorialStep.EndAdminStream: return "end_stream";
                 case TutorialStep.EndedBadly: return "deplatformed";
                 case TutorialStep.Ban: return "ban";
                 case TutorialStep.Shop: return "shop";
@@ -1097,7 +1249,13 @@ namespace DeckParty.UI
                 case TutorialStep.Trophies: return "trophies";
                 case TutorialStep.GoLive:
                 case TutorialStep.GoLiveAgain: return "go_live";
-                case TutorialStep.SecondStream: return "second_stream";
+                case TutorialStep.RiskyStream: return "risky_stream";
+                case TutorialStep.RiskWarning: return "one_more_risk";
+                case TutorialStep.DeplatformLesson: return "deplatform_lesson";
+                case TutorialStep.TempBan: return "temp_ban";
+                case TutorialStep.NothingToBuy: return "nothing_to_buy";
+                case TutorialStep.GoLiveBroke: return "go_live_broke";
+                case TutorialStep.AdminStream: return "second_stream";
                 case TutorialStep.ChatAdmin: return "chat_admin";
                 case TutorialStep.AddTrolls: return "add_trolls";
                 case TutorialStep.RemoveTroll: return "remove_troll";
@@ -1107,13 +1265,12 @@ namespace DeckParty.UI
                 case TutorialStep.BuyMarketing: return "buy_marketing";
                 case TutorialStep.StudentDiscount: return "student_discount";
                 case TutorialStep.BuyFree: return "buy_free";
-                case TutorialStep.ThirdStream: return "third_stream";
+                case TutorialStep.HypeStream: return "third_stream";
                 case TutorialStep.SubCap: return "sub_cap";
                 case TutorialStep.InfoCoreFanbase: return "core_fanbase";
                 case TutorialStep.InfoTrophy: return "info_trophy";
                 case TutorialStep.InfoTrophyGoal: return "info_trophy_goal";
                 case TutorialStep.InfoRemoveViewer: return "info_remove_viewer";
-                case TutorialStep.InfoDeplatformed: return "info_deplatformed";
                 case TutorialStep.InfoServerDown: return "info_server_down";
                 default: return "done";
             }

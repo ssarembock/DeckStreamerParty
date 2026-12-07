@@ -1216,12 +1216,13 @@ namespace DeckParty.Core
                 if (id != s.BannedThisParty) s.Pool.Add(id);
             }
             Shuffle(s, s.Pool);
-            // The tutorial's three guided streams always deal the same opening, so every step of them reads true.
+            // The tutorial's four guided streams always deal the same opening, so every step of them reads true.
             if (ScenarioCatalog.IsTutorial(s.ScenarioId))
             {
                 if (s.Night == 1) ArrangeQueue(s, TutorialOpening);
-                else if (s.Night == 2) ArrangeQueue(s, TutorialSecondStream);
-                else if (s.Night == 3) ArrangeQueue(s, TutorialThirdStream);
+                else if (s.Night == 2) ArrangeQueue(s, TutorialDeplatformStream);
+                else if (s.Night == 3) ArrangeQueue(s, TutorialAdminStream);
+                else if (s.Night == 4) ArrangeQueue(s, TutorialHypeStream);
             }
 
             s.Phase = GamePhase.Party;
@@ -1287,35 +1288,56 @@ namespace DeckParty.Core
         }
 
         /// <summary>
-        /// The tutorial's first queue (2026-12-05): Loyal Fan, Fish (the first Core Fanbase point), Ineffective Troll, Fish,
-        /// Ineffective Troll, Loyal Fan. That fills the starting Sub Cap of 6 with 2 Risk, one short of a Deplatform.
+        /// The tutorial's first queue (2026-12-05; one Ineffective Troll since 2026-12-07, fourth batch): Loyal Fan, Fish (the
+        /// first Core Fanbase point), Ineffective Troll, Fish, Loyal Fan, Loyal Fan. That fills the starting Sub Cap of 6 with
+        /// 1 Risk and scores exactly 5 Cash and 2 Influence: the Chat Admin (4) leaves 1 Cash and the Sub Cap raise (2) leaves
+        /// 0 Influence, so after the Deplatform in stream 2 not even a Loyal Fan (2) is affordable.
         /// </summary>
         public static readonly GuestType[] TutorialOpening =
         {
-            GuestType.LoyalFan, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.LoyalFan,
+            GuestType.LoyalFan, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.Fish, GuestType.LoyalFan, GuestType.LoyalFan,
         };
 
         /// <summary>
-        /// The tutorial's second queue (2026-12-07): the Chat Admin bought in the first shop comes in first, then two
-        /// Ineffective Trolls (2 Risk). The Chat Admin removes one of them, and Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan
-        /// fill the Sub Cap of 7. That stream banks at least 6 Cash, so the second shop can always afford the Marketing
-        /// Manager (5).
+        /// The tutorial's second queue (2026-12-07, fourth batch): Ineffective Troll, Loyal Fan, Ineffective Troll, Ineffective
+        /// Troll. Ending early is locked, so the fourth viewer brings the third Risk and the stream is Deplatformed: the guided
+        /// Deplatform and Temporary Ban lesson. The Chat Admin bought in the first shop is further back and never comes in.
         /// </summary>
-        public static readonly GuestType[] TutorialSecondStream =
+        public static readonly GuestType[] TutorialDeplatformStream =
+        {
+            GuestType.IneffectiveTroll, GuestType.LoyalFan, GuestType.IneffectiveTroll, GuestType.IneffectiveTroll,
+        };
+
+        /// <summary>
+        /// The tutorial's third queue (the second until the Deplatform stream came before it, 2026-12-07): the Chat Admin
+        /// bought in the first shop comes in first, then two Ineffective Trolls (2 Risk). The Chat Admin kicks one of them back
+        /// to the queue, and Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan fill the Sub Cap of 7. That stream banks at least 6
+        /// Cash, so the next shop can always afford the Marketing Manager (5).
+        /// </summary>
+        public static readonly GuestType[] TutorialAdminStream =
         {
             GuestType.ChatAdmin, GuestType.IneffectiveTroll, GuestType.IneffectiveTroll,
             GuestType.LoyalFan, GuestType.Fish, GuestType.LoyalFan, GuestType.Fish, GuestType.LoyalFan,
         };
 
         /// <summary>
-        /// The tutorial's third queue (2026-12-07, second batch): the Marketing Manager bought in the second shop comes in
-        /// first and brings the Loyal Fan behind it, who scores on arrival. Then the Sub Cap is explained (Hype Men's guests
-        /// can push a full chat past it) and the guided part ends; the rest of the queue is shuffled as usual.
+        /// The tutorial's fourth queue (the third until 2026-12-07, fourth batch): the Marketing Manager bought in the shop
+        /// before comes in first and brings the Loyal Fan behind it, who scores on arrival. Then the Sub Cap is explained (Hype
+        /// Men's guests can push a full chat past it) and the guided part ends; the rest of the queue is shuffled as usual.
         /// </summary>
-        public static readonly GuestType[] TutorialThirdStream =
+        public static readonly GuestType[] TutorialHypeStream =
         {
             GuestType.MarketingManager, GuestType.LoyalFan,
         };
+
+        /// <summary>
+        /// The tutorial's first streams score exactly what the cards say (2026-12-07, fourth batch): no community luck (the
+        /// Core Fanbase's double scores) until the tutorial has explained communities. That keeps its money fixed: 5 Cash and
+        /// 2 Influence from stream 1, 1 Cash and 0 Influence left after the first shop, so the shop after the Deplatform really
+        /// can't afford anything.
+        /// </summary>
+        public static bool SteadyTutorialStream(PlayerState s) =>
+            s != null && ScenarioCatalog.IsTutorial(s.ScenarioId) && s.Night <= GameRules.TutorialSteadyStreams;
 
         // ------------------------------------------------------------------ AsmonPyrite: Unclean The Room (2026-12-07)
 
@@ -2794,6 +2816,8 @@ namespace DeckParty.Core
             int finance = Communities.FinanceDoubleChance(scores[(int)Community.FinanceBros]);
             int clout = Communities.CloutChance(scores[(int)Community.Clout]);
             if (doom + silence + contentEncore + fanEncore + finance + clout == 0) return;
+            // The tutorial's first streams have no luck: what the cards show is what they score.
+            if (SteadyTutorialStream(s)) return;
 
             for (int i = 0; i < s.House.Count && i < cashes.Length; i++)
             {

@@ -178,8 +178,9 @@ namespace DeckParty.Core
                 "A small set for your first streams: a Chat Admin who removes viewers, two Hype Men who bring friends, one viewer that cancels Risk, and a Trophy viewer to aim for.",
                 "bedroom", new[]
                 {
-                    // 2026-12-07: the steps buy the Chat Admin (shop 1), the Marketing Manager and the Online Journalist (shop 2,
-                    // the Hype Men); Normie, Binge Bunny and Mildly Risky Collaborator are gone, so the shop stays small.
+                    // 2026-12-07: the steps buy the Chat Admin (shop 1), the Marketing Manager and the Online Journalist (shop 3,
+                    // the Hype Men); Normie, Binge Bunny and Mildly Risky Collaborator are gone, so the shop stays small. Loyal
+                    // Fan and Fish are on sale as in every set; shop 2 still has nothing affordable (1 Cash, see TutorialOpening).
                     GuestType.ChatAdmin, GuestType.MarketingManager, GuestType.DieHardFan, GuestType.OnlineJournalist,
                     GuestType.PrecociousYouth,
                 }, isTutorial: true),
@@ -244,7 +245,8 @@ namespace DeckParty.Core
                     if (GuestCatalog.InRoster(type) && !shop.Contains(type)) shop.Add(type);
             }
 
-            // Loyal Fan and Fish are in every shop.
+            // Loyal Fan and Fish are in every shop, the tutorial's included (its first stream pays 5 Cash, so the 1 Cash left
+            // after the Chat Admin can't buy a Loyal Fan (2) in the shop after the Deplatform).
             foreach (var type in AlwaysInShop)
                 if (GuestCatalog.InRoster(type) && GuestCatalog.Get(type).Purchasable && !shop.Contains(type)) shop.Add(type);
 

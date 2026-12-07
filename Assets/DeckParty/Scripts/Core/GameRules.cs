@@ -44,6 +44,12 @@ namespace DeckParty.Core
         /// <summary>The tutorial level wins with this many Trophies in one stream (2026-12-07; other single player seasons keep 4).</summary>
         public const int TutorialTrophiesToWin = 3;
 
+        /// <summary>
+        /// The tutorial's first streams with no community luck (2026-12-07, fourth batch): stream 1, the Deplatform stream and
+        /// the Chat Admin stream score exactly what the cards show (communities are explained in the shop after them).
+        /// </summary>
+        public const int TutorialSteadyStreams = 3;
+
         /// <summary>Competitive multiplayer (online and couch) wins with this many Trophies in one stream (2026-11-18).</summary>
         public const int CompetitiveTrophiesToWin = 3;
 

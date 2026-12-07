@@ -55,4 +55,6 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   Temporary Ban offers the whole Audience,
   Data Broker in Voyeurs only with 0 Influence, the stream pop-up before tutorial panels, the "You can win right now!"
   pop-up, a 3-Trophy tutorial, even streamer-select rows, player cards in the Players panel, the alert icon flying
-  into the card).
+  into the card; section 10, fourth batch: the tutorial's forced Deplatform stream 2 with the Temporary Ban, the
+  nothing-to-buy shop 2 (stream 1 pays exactly 5 Cash, 1 left after the Chat Admin), no luck in tutorial streams 1-3,
+  no free-play Deplatform pop-up).

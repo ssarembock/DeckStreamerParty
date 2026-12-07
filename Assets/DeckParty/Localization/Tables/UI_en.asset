@@ -4143,6 +4143,81 @@ MonoBehaviour:
       join later this stream.'
     m_Metadata:
       m_Items: []
+  - m_Id: 13396097235107840
+    m_Localized: Keep them coming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633792
+    m_Localized: New stream, empty chat. Bring in viewers one at a time, and watch
+      the Risk {icon:risk} at the top of the chat as they arrive.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633793
+    m_Localized: Add viewers to the chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633794
+    m_Localized: One more and you're out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633795
+    m_Localized: 'That''s {now} Risk {icon:risk}: one more and you''re Deplatformed.
+      In a real stream, this is the moment to end it and bank what you have. This
+      time, let''s see what happens: add one more viewer.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633796
+    m_Localized: Add one more viewer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633797
+    m_Localized: Deplatformed!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633798
+    m_Localized: 'The chat reached {risk} Risk {icon:risk}, so you''re Deplatformed:
+      the stream ends at once and nobody in chat scores, so no {icon:cash} Cash and
+      no {icon:influence} Influence. Your viewers all stay in your Audience.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633799
+    m_Localized: Temporary Ban
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633800
+    m_Localized: 'Being Deplatformed costs one more thing: a viewer from your Audience
+      gets a Temporary Ban and sits out your next stream, then comes back. You choose
+      who, so ban one of the ringed viewers who carry Risk {icon:risk}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633801
+    m_Localized: Click a ringed viewer to ban them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633802
+    m_Localized: Nothing to spend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633803
+    m_Localized: 'A Deplatformed stream pays nothing, so you still have only {cash}
+      and {influence}: not enough for any viewer or upgrade in the shop. That''s
+      the real price of pushing your luck. All you can do now is go live again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633804
+    m_Localized: 'A Deplatformed stream pays nothing, so you only have what was left
+      from the last shop: {cash} and {influence}. Keep it for later and go live again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633805
+    m_Localized: Go live again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633806
+    m_Localized: Go Live starts your next stream. Your banned viewer sits this one
+      out.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

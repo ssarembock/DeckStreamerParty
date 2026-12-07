@@ -3959,6 +3959,70 @@ MonoBehaviour:
     m_Key: controls.deny_tip
     m_Metadata:
       m_Items: []
+  - m_Id: 13396097235107840
+    m_Key: tutorial.risky_stream.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633792
+    m_Key: tutorial.risky_stream.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633793
+    m_Key: tutorial.risky_stream.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633794
+    m_Key: tutorial.one_more_risk.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633795
+    m_Key: tutorial.one_more_risk.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633796
+    m_Key: tutorial.one_more_risk.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633797
+    m_Key: tutorial.deplatform_lesson.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633798
+    m_Key: tutorial.deplatform_lesson.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633799
+    m_Key: tutorial.temp_ban.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633800
+    m_Key: tutorial.temp_ban.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633801
+    m_Key: tutorial.temp_ban.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633802
+    m_Key: tutorial.nothing_to_buy.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633803
+    m_Key: tutorial.nothing_to_buy.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633804
+    m_Key: tutorial.nothing_to_buy.body_some
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633805
+    m_Key: tutorial.go_live_broke.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633806
+    m_Key: tutorial.go_live_broke.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

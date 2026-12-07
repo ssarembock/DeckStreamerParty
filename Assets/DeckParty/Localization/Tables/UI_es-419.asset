@@ -4197,6 +4197,85 @@ MonoBehaviour:
       entrar m\xE1s tarde en este stream."
     m_Metadata:
       m_Items: []
+  - m_Id: 13396097235107840
+    m_Localized: Que sigan llegando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633792
+    m_Localized: "Nuevo stream, chat vac\xEDo. Trae espectadores de a uno y vigila
+      el riesgo {icon:risk} arriba del chat a medida que llegan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633793
+    m_Localized: Trae espectadores al chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633794
+    m_Localized: "Uno m\xE1s y quedas fuera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633795
+    m_Localized: "Ya tienes {now} de riesgo {icon:risk}: uno m\xE1s y te desplataforman.
+      En un stream de verdad, este es el momento de terminarlo y quedarte con lo
+      ganado. Esta vez, veamos qu\xE9 pasa: trae a un espectador m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633796
+    m_Localized: "Trae a un espectador m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633797
+    m_Localized: "\xA1Desplataformado!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633798
+    m_Localized: "El chat lleg\xF3 a {risk} de riesgo {icon:risk}, as\xED que te
+      desplataformaron: el stream termina al instante y nadie en el chat suma, ni
+      {icon:cash} plata ni {icon:influence} influencia. Todos tus espectadores siguen
+      en tu audiencia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633799
+    m_Localized: Baneo temporal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633800
+    m_Localized: "Que te desplataformen cuesta algo m\xE1s: un espectador de tu audiencia
+      recibe un baneo temporal y no estar\xE1 en tu pr\xF3ximo stream; despu\xE9s
+      vuelve. T\xFA eliges a qui\xE9n, as\xED que banea a uno de los espectadores
+      marcados que tienen riesgo {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633801
+    m_Localized: Haz clic en un espectador marcado para banearlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633802
+    m_Localized: Nada que gastar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633803
+    m_Localized: "Un stream desplataformado no paga nada, as\xED que sigues teniendo
+      solo {cash} y {influence}: no te alcanza para ning\xFAn espectador ni mejora
+      de la tienda. Ese es el verdadero precio de tentar a la suerte. Lo \xFAnico
+      que puedes hacer es volver a empezar el stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633804
+    m_Localized: "Un stream desplataformado no paga nada, as\xED que solo tienes
+      lo que te qued\xF3 de la \xFAltima tienda: {cash} y {influence}. Gu\xE1rdalo
+      para despu\xE9s y vuelve a empezar el stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633805
+    m_Localized: Vuelve a empezar el stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633806
+    m_Localized: "\xABEmpezar stream\xBB inicia tu pr\xF3ximo stream. Tu espectador
+      baneado se lo pierde."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

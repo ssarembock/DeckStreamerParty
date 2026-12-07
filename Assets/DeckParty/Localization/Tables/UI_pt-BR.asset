@@ -4181,6 +4181,85 @@ MonoBehaviour:
       entrar mais tarde nesta live."
     m_Metadata:
       m_Items: []
+  - m_Id: 13396097235107840
+    m_Localized: Que venham mais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633792
+    m_Localized: Nova live, chat vazio. Traga espectadores um de cada vez e fique
+      de olho no risco {icon:risk} no topo do chat conforme eles chegam.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633793
+    m_Localized: Traga espectadores pro chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633794
+    m_Localized: "Mais um e voc\xEA est\xE1 fora"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633795
+    m_Localized: "J\xE1 s\xE3o {now} de risco {icon:risk}: mais um e voc\xEA \xE9
+      desplataformizado. Numa live de verdade, esta \xE9 a hora de encerrar e garantir
+      o que ganhou. Desta vez, vamos ver o que acontece: traga mais um espectador."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633796
+    m_Localized: Traga mais um espectador.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633797
+    m_Localized: Desplataformizado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633798
+    m_Localized: "O chat chegou a {risk} de risco {icon:risk}, ent\xE3o voc\xEA foi
+      desplataformizado: a live acaba na hora e ningu\xE9m no chat pontua, nem {icon:cash}
+      grana nem {icon:influence} influ\xEAncia. Todos os seus espectadores continuam
+      na sua audi\xEAncia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633799
+    m_Localized: "Ban tempor\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633800
+    m_Localized: "Ser desplataformizado custa mais uma coisa: um espectador da sua
+      audi\xEAncia leva um ban tempor\xE1rio e fica de fora da sua pr\xF3xima live;
+      depois ele volta. Voc\xEA escolhe quem, ent\xE3o bana um dos espectadores destacados
+      que t\xEAm risco {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633801
+    m_Localized: Clique em um espectador destacado para bani-lo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633802
+    m_Localized: Nada para gastar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633803
+    m_Localized: "Uma live desplataformizada n\xE3o paga nada, ent\xE3o voc\xEA continua
+      s\xF3 com {cash} e {influence}: n\xE3o d\xE1 pra nenhum espectador nem melhoria
+      da loja. Esse \xE9 o pre\xE7o real de abusar da sorte. Agora s\xF3 resta come\xE7ar
+      a live de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633804
+    m_Localized: "Uma live desplataformizada n\xE3o paga nada, ent\xE3o voc\xEA s\xF3
+      tem o que sobrou da \xFAltima loja: {cash} e {influence}. Guarde para depois
+      e comece a live de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633805
+    m_Localized: Comece a live de novo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13396097289633806
+    m_Localized: "\xABCome\xE7ar live\xBB inicia sua pr\xF3xima live. Seu espectador
+      banido fica de fora desta."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

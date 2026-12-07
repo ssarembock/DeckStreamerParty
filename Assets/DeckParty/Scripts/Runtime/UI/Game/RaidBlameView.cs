@@ -117,6 +117,23 @@ namespace DeckParty.UI
             for (int i = shown; i < cards.Count; i++) cards[i].gameObject.SetActive(false);
         }
 
+        /// <summary>
+        /// The shown cards whose viewer passes <paramref name="match"/> (by guest id), for the tutorial's rings around the
+        /// viewers it asks you to ban (2026-12-07).
+        /// </summary>
+        public List<RectTransform> FindCards(Predicate<int> match)
+        {
+            var list = new List<RectTransform>();
+            if (match == null) return list;
+            foreach (var card in m_Owned)
+                if (card != null && card.gameObject.activeInHierarchy && match(card.GuestId)) list.Add(card.transform as RectTransform);
+            foreach (var card in m_Owned2)
+                if (card != null && card.gameObject.activeInHierarchy && match(card.GuestId)) list.Add(card.transform as RectTransform);
+            foreach (var card in m_Cards)
+                if (card != null && card.gameObject.activeInHierarchy && match(card.GuestId)) list.Add(card.transform as RectTransform);
+            return list;
+        }
+
         // ------------------------------------------------------------------ teams (2026-11-30)
 
         /// <summary>Teams: a player's name for their column (0 = left, 1 = right), set by the game screen.</summary>
