@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,6 +35,16 @@ namespace DeckParty.UI
 
         bool m_CountPlaying;
 
+        struct Queued
+        {
+            public string title, subtitle;
+            public Color color;
+            public float hold;
+        }
+
+        /// <summary>Callouts waiting for the one on screen (<see cref="ShowAfter"/>), in order.</summary>
+        readonly Queue<Queued> m_Queue = new Queue<Queued>();
+
         void Awake()
         {
             group.alpha = 0f;
@@ -45,6 +56,7 @@ namespace DeckParty.UI
         {
             m_Routine = null;
             m_CountPlaying = false;
+            m_Queue.Clear();
             if (group != null) group.alpha = 0f;
         }
 
@@ -54,6 +66,31 @@ namespace DeckParty.UI
             if (m_Routine != null) StopCoroutine(m_Routine);
             m_CountPlaying = false;
             m_Routine = StartCoroutine(Play(title, subtitle, color, hold));
+        }
+
+        /// <summary>
+        /// Like <see cref="Show"/>, but a callout already on screen (the next stream pop-up, say) plays to its end first
+        /// (2026-12-08: a rival's Raid / Wealth Tax / Unclean The Room is announced after the stream count, not over it).
+        /// </summary>
+        public void ShowAfter(string title, string subtitle, Color color, float hold = 1.3f)
+        {
+            if (!isActiveAndEnabled) return;
+            if (m_Routine == null)
+            {
+                Show(title, subtitle, color, hold);
+                return;
+            }
+            m_Queue.Enqueue(new Queued { title = title, subtitle = subtitle, color = color, hold = hold });
+        }
+
+        /// <summary>A callout ended: the next queued one starts (else the banner rests).</summary>
+        void Finished()
+        {
+            m_Routine = null;
+            m_CountPlaying = false;
+            if (m_Queue.Count == 0 || !isActiveAndEnabled) return;
+            var next = m_Queue.Dequeue();
+            m_Routine = StartCoroutine(Play(next.title, next.subtitle, next.color, next.hold));
         }
 
         IEnumerator Play(string title, string subtitle, Color color, float hold)
@@ -90,7 +127,7 @@ namespace DeckParty.UI
                 panel.localScale = Vector3.one * (1f + t * 0.08f);
             });
             group.alpha = 0f;
-            m_Routine = null;
+            Finished();
         }
 
         // ================================================================== the stream count (2026-12-05)
@@ -248,7 +285,7 @@ namespace DeckParty.UI
                 panel.localScale = Vector3.one * (1f + t * 0.08f);
             });
             group.alpha = 0f;
-            m_Routine = null;
+            Finished();
         }
 
         static float EaseOutBackBy(float t, float overshoot)

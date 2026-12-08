@@ -8,7 +8,16 @@ namespace DeckParty.Core
     {
         public readonly GuestType Type;
         public readonly string Name;
-        public readonly int Cost;
+
+        /// <summary>
+        /// The price in Cash. Since 2026-12-08 the shop's cards are priced by <see cref="GuestPricing"/> (PricingModel.md);
+        /// the rest keep <see cref="PrintedCost"/>.
+        /// </summary>
+        public int Cost => GuestPricing.Price(Type);
+
+        /// <summary>The price typed in the catalogue: used by put-aside, starting-only and special cards (the model prices the rest).</summary>
+        public readonly int PrintedCost;
+
         public readonly bool Purchasable;
         public readonly bool IsDiamond;
         public readonly GuestCategory Category;
@@ -61,7 +70,7 @@ namespace DeckParty.Core
         {
             Type = type;
             Name = name;
-            Cost = cost;
+            PrintedCost = cost;
             Category = category;
             Description = description;
             Cash = cash;

@@ -120,7 +120,7 @@ MonoBehaviour:
       googlePlayGames: 
   - id: all_puzzles
     stat: 6
-    target: 6
+    target: 9
     fallbackName: Content Machine
     fallbackDescription: Clear every Puzzles level.
     icon: {fileID: 0}

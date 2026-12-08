@@ -2227,6 +2227,30 @@ MonoBehaviour:
     m_Key: log.denied_queue
     m_Metadata:
       m_Items: []
+  - m_Id: 13722197232402432
+    m_Key: card.cant_remove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151168
+    m_Key: card.cant_ban
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151169
+    m_Key: err.cant_remove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151170
+    m_Key: err.cant_ban
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151171
+    m_Key: log.boomer_retired_kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197299511296
+    m_Key: game.room_uncleaned_by
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

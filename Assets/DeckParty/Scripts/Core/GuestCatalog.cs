@@ -192,10 +192,12 @@ namespace DeckParty.Core
             { GuestType.ChatAdmin, Staff | Mods },
             { GuestType.Normie, Core },
             { GuestType.CybersecurityEngineer, Staff | Voyeurs },
-            { GuestType.PaidSponsorship, Boomer },
+            // 2026-12-08 (user request): Paid Sponsorship and Mildly Risky Collaborator left the Boomers for the Troll Army,
+            // and the Billionaire Isolationist (and its Bunker variant) left the Core Fanbase. GameDatabase revision 13.
+            { GuestType.PaidSponsorship, Trolls },
             { GuestType.InfluentialIsolationist, Core | Lurkers },
-            { GuestType.BillionaireIsolationist, Core | Boomer | Lurkers },
-            { GuestType.MildlyRiskyCollaborator, Boomer },
+            { GuestType.BillionaireIsolationist, Boomer | Lurkers },
+            { GuestType.MildlyRiskyCollaborator, Trolls },
             { GuestType.JuniorPrManager, Staff | GenZ },
             // 2026-11-26: brings a viewer in as it joins, so it's a Hype Man too (every bringer is).
             { GuestType.MarketingManager, Staff | HypeMen },
@@ -203,16 +205,18 @@ namespace DeckParty.Core
             { GuestType.AccountManager, Staff },
             { GuestType.CryptoEnthusiast, Millennial },
             { GuestType.GenerousDonator, HypeMen },
-            { GuestType.BingeBunny, Core },
+            { GuestType.BingeBunny, Core | GenZ }, // 2026-12-08: joined Gen-Z (and took the Gen Z with Job's old growth)
             { GuestType.HateWatcher, Trolls },
             { GuestType.PrManager, Staff | Gatekeepers },
-            { GuestType.HighlyRiskyCollaborator, Millennial },
+            { GuestType.HighlyRiskyCollaborator, Millennial | Trolls }, // 2026-12-08: + Troll Army
             { GuestType.DieHardFan, Core },
             { GuestType.ChatArbitrator, Staff },
             { GuestType.DistraughtCat, Gatekeepers },
             { GuestType.BotDetector, Mods },
             { GuestType.SocialMediaManager, Staff | Voyeurs },
-            { GuestType.MasterOfCurrency, Boomer | Trolls },
+            { GuestType.MasterOfCurrency, Trolls }, // 2026-12-08: no longer a Boomer
+            // 2026-12-08: a Boomer again (only), with the Boomers' Early Retirement instead of its Softball Interview.
+            // 2026-12-09 (user request): Core Fanbase, not a Boomer (so no action). GameDatabase revision 14.
             { GuestType.BillionaireBenefactor, Core },
             { GuestType.TechAdmin, Mods },
             { GuestType.OnlineJournalist, HypeMen },
@@ -223,15 +227,18 @@ namespace DeckParty.Core
             { GuestType.BiggerStar, HypeMen },
             { GuestType.PrecociousYouth, GenZ },
             { GuestType.PlatformOwner, Mods },
-            { GuestType.MainstreamCelebrity, Boomer },
+            { GuestType.MainstreamCelebrity, Millennial }, // 2026-12-08: a Millennial, no longer a Boomer
             { GuestType.SeniorMarketingManager, Staff | Millennial },
             { GuestType.Evangelist, HypeMen },
             { GuestType.DancingJen, Millennial },
             { GuestType.ForeverAlone, Millennial | Lurkers },
-            { GuestType.Doomer, Trolls | Millennial },
-            { GuestType.RiskyOrbiter, Lurkers },
+            { GuestType.Doomer, Trolls | GenZ }, // 2026-12-08: Gen-Z instead of Millennials
+            { GuestType.RiskyOrbiter, Lurkers | Trolls }, // 2026-12-08: + Troll Army
             // Risky variants (2026-11-18): the original's communities.
-            { GuestType.BunkerBillionaire, Core | Boomer | Lurkers },
+            { GuestType.BunkerBillionaire, Boomer | Lurkers },
+            // 2026-12-08: the two cards that had no community.
+            { GuestType.Affiliate, GenZ },
+            { GuestType.InternetStarpower, Millennial },
             { GuestType.TerminallyOnline, Millennial | Lurkers },
             { GuestType.PowerTrippingMod, Mods },
             { GuestType.DataBroker, Voyeurs }, // 2026-12-07: no longer Staff (the Social Media Manager still is)
@@ -362,6 +369,8 @@ namespace DeckParty.Core
             if (s_Communities == null) ResetCommunities();
             int index = (int)type;
             if (index >= 0 && index < s_Communities.Length) s_Communities[index] = mask & (CommunityMask)((1 << Communities.Count) - 1);
+            // Communities are part of the price (GuestPricing), and of the action (Boomers, Copy Pasta).
+            GuestPricing.Invalidate();
         }
 
         /// <summary>Back to the built-in communities.</summary>
@@ -370,7 +379,14 @@ namespace DeckParty.Core
             var table = new CommunityMask[Count];
             for (int i = 0; i < table.Length; i++) table[i] = DefaultCommunitiesOf((GuestType)i);
             s_Communities = table;
+            GuestPricing.Invalidate();
         }
+
+        /// <summary>
+        /// Terminally Online (2026-12-08): never leaves your Audience. No chat kick moves it, Remove a Viewer can't pick it and
+        /// the Temporary Ban can't take it (the ban picker shows it greyed out).
+        /// </summary>
+        public static bool CantBeRemoved(GuestType type) => type == GuestType.TerminallyOnline;
 
         public static int Count => s_All.Length;
 
@@ -396,15 +412,19 @@ namespace DeckParty.Core
             // The audience classics and the Diamonds wait for their groups to be decided.
             const GuestCategory Tbd = GuestCategory.Tbd;
 
+            // Prices: since 2026-12-08 the shop's cards are priced by GuestPricing (PricingModel.md), so the third argument is
+            // only the price of cards the model leaves alone (put aside, starting-only, special); for the rest it's the old
+            // hand-typed price, kept for reference.
             var list = new GuestInfo[]
             {
                 // --- The audience classics ---
                 // Loyal Fan and Fish are in every shop (ScenarioCatalog.AlwaysInShop); you can buy 4 more of each on top
-                // of the starting copies.
-                new GuestInfo(GuestType.LoyalFan, "Loyal Fan", 2, Tbd,
-                    "A basic starting viewer. Always shows up.", cash: 1, maxCopies: 4 + GameRules.MaxCopiesPerGuest),
-                new GuestInfo(GuestType.Fish, "Fish", 3, Tbd,
+                // of the starting copies. 2026-12-09 (user request, a theme swap): the Fish is the small Cash starter (4 in
+                // the starting Audience) and the Loyal Fan the Influence one (2), the other way round from before.
+                new GuestInfo(GuestType.LoyalFan, "Loyal Fan", 3, Tbd,
                     "A basic starting viewer who pays for your first Sub Cap upgrades.", influence: 1, maxCopies: 2 + GameRules.MaxCopiesPerGuest),
+                new GuestInfo(GuestType.Fish, "Fish", 2, Tbd,
+                    "A basic starting viewer. Always shows up.", cash: 1, maxCopies: 4 + GameRules.MaxCopiesPerGuest),
                 new GuestInfo(GuestType.IneffectiveTroll, "Ineffective Troll", 0, Tbd,
                     "Starting viewer only. Lots of noise, a little risk.", cash: 2, trouble: true, purchasable: false),
                 new GuestInfo(GuestType.Producer, "Producer", 3, Tbd,
@@ -458,7 +478,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.NpcWojak, "NPC Wojak", 6, Wojak,
                     "Current Thing: on arrival, copies the printed Cash and Influence of the guest who arrived just before him. Not their action, Deplatform Risk or Diamond."),
                 new GuestInfo(GuestType.ForeverAlone, "Forever Alone", 8, Rage,
-                    "Table for One: +10 Cash if he's the only viewer in chat when scored. Otherwise +1 Cash per empty seat.", cash: 1),
+                    "Table for One: +1 Cash per empty space when scored, and +10 Cash more if only Lurkers are left in chat.", cash: 1),
                 new GuestInfo(GuestType.MeGusta, "Me Gusta", 8, Rage,
                     "I Like That: gains +2 Cash whenever another guest adds Deplatform Risk, and +1 Influence for each Deplatform Risk removed.", cash: 1),
                 new GuestInfo(GuestType.KeyboardCat, "Keyboard Cat", 7, Animal,
@@ -584,9 +604,11 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.SocialMediaManager, "Social Media Manager", 8, Tbd,
                     "Action: look at the next viewer in the queue, then let them in or deny them for the rest of the stream.",
                     cash: 3, influence: -1, ability: AbilityKind.Peek, abilityName: "Sneak Peek"),
+                // 2026-12-08: a Boomer with Early Retirement (the Boomers' action); its Softball Interview is gone.
+                // 2026-12-09 (user request): no longer a Boomer: Core Fanbase, +4 Influence, no action.
                 new GuestInfo(GuestType.BillionaireBenefactor, "Billionaire Benefactor", 9, Tbd,
-                    "Action (once per stream for all of them): every viewer in chat drops to 0 Cash tonight, and you bank 1 Influence right now for each Billionaire Benefactor in chat.",
-                    influence: 4, ability: AbilityKind.Interview, abilityName: "Softball Interview"),
+                    "Old money, big Influence. No frills.",
+                    influence: 4),
                 new GuestInfo(GuestType.TechAdmin, "Tech Admin", 9, Tbd,
                     "Action: remove one viewer for the rest of the stream (even the Tech Admin).",
                     cash: 2, ability: AbilityKind.Boot, abilityName: "Admin Rights"),
@@ -595,7 +617,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.InfluentialIsolationist, "Influential Isolationist", 7, Tbd,
                     "You Shall Not Watch!: +1 Influence for every empty space in chat when scored.", influence: 1),
                 new GuestInfo(GuestType.BingeBunny, "Binge Bunny", 5, Tbd,
-                    "Algorithmic Rabbit Hole: +1 Cash for every Loyal Fan in chat.", cash: 1),
+                    "Algorithmic Rabbit Hole: permanently gains +1 Influence every time they join chat (up to 9 Influence), even if the stream ends badly.", cash: 1),
                 new GuestInfo(GuestType.HateWatcher, "Hate-Watcher", 5, Tbd,
                     "Switches mood every time they join chat: hate-watching (+1 Deplatform Risk) on their first entrance, harmless on the next, and so on.", cash: 4),
                 new GuestInfo(GuestType.Affiliate, "Affiliate", 8, Tbd,
@@ -605,7 +627,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.ExecutivePr, "Executive PR", 15, Tbd,
                     "No Bad Press: +2 Cash for every viewer in chat who still has Deplatform Risk (cancelled risk still counts).", cash: 1, influence: -1),
                 new GuestInfo(GuestType.GenZWithJob, "Gen Z with Job", 12, Tbd,
-                    "Secure The Bag: permanently gains +1 Influence every time they join chat (up to 9 Influence), even if the stream ends badly."),
+                    "Secure The Bag: permanently gains +1 Cash every time they join chat (up to 9 Cash), even if the stream ends badly."),
 
                 // --- V4.2: the Bots community's token (never bought, never kept) ---
                 new GuestInfo(GuestType.Bot, "Bot", 0, Tbd,
@@ -617,8 +639,9 @@ namespace DeckParty.Core
                     maxCopies: GameRules.GroupCardMaxCopies),
 
                 // --- Card edits (2026-11-10): the big Influence viewer (the starter that used to be called Whale is Fish) ---
+                // 2026-12-09 (user request, "the shark card": its art is a shark-like whale): +4 Cash instead of +4 Influence.
                 new GuestInfo(GuestType.Whale, "Whale", 8, Tbd,
-                    "No frills: scores a lot of Influence.", influence: 4),
+                    "No frills: scores a lot of Cash.", cash: 4),
 
                 // --- Card edits (2026-11-16) ---
                 new GuestInfo(GuestType.BoomerTroll, "Boomer Troll", 13, Tbd,
@@ -631,7 +654,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.BunkerBillionaire, "Bunker Billionaire", 10 - VariantDiscount, Tbd,
                     "Doomsday Bunker: +1 Cash for every empty space in chat when scored.", cash: 1, trouble: true),
                 new GuestInfo(GuestType.TerminallyOnline, "Terminally Online", 8 - VariantDiscount, Tbd,
-                    "Never Logs Off: +10 Cash if they're the only viewer in chat when scored. Otherwise +1 Cash per empty seat.", cash: 1, trouble: true),
+                    "Never Logs Off: +2 Cash per empty space when scored, and +15 Cash more if only Lurkers are left in chat. Can't be removed, kicked or banned.", cash: 1, trouble: true),
                 new GuestInfo(GuestType.PowerTrippingMod, "Power-Tripping Mod", 9 - VariantDiscount, Tbd,
                     "Action: remove one viewer for the rest of the stream (even the Power-Tripping Mod).",
                     cash: 2, trouble: true, ability: AbilityKind.Boot, abilityName: "Ban Hammer"),
@@ -646,7 +669,7 @@ namespace DeckParty.Core
                     "Bought a streaming channel to stay relevant. Big numbers; its Early Retirement cashes out a whole stream.", cash: 4, influence: 3),
 
                 // --- 2026-11-26 (change_guidelines.md) ---
-                // Sold in Clickbait Roulette and Brand Deal Wishlist (2026-11-27), and Random Mix / Open Lobby. The stack never runs
+                // Sold in Random Mix / Open Lobby / Custom (its two sets were retired with the 2026-12-09 puzzle rework). The stack never runs
                 // out, each player can buy one per shop, and every copy anyone buys makes the next one +1 Cash +1 Influence (for
                 // good, on that copy).
                 new GuestInfo(GuestType.PowerUser, "Power User", 6, Tbd,
@@ -663,11 +686,11 @@ namespace DeckParty.Core
                 // --- 2026-12-05 (second batch): two advanced cards for the later sets ---
                 // Removing it with the shop's Remove a Viewer pays the removal's price back as Cash (PartyEngine.Dismiss).
                 new GuestInfo(GuestType.BanSpeedrunner, "Ban Speedrunner", 4, Tbd,
-                    "Any% Ban: remove them with the shop's Remove a Viewer and the clip goes viral: you get what the removal cost back as Cash.",
+                    "Any% Ban: remove them with the shop's Remove a Viewer and the clip goes viral: you get twice what the removal cost back as Cash.",
                     influence: 1, trouble: true),
                 // Action: leaves the Audience for good and banks its printed cost as Influence (PartyEngine.BurnAccount).
                 new GuestInfo(GuestType.BurnerAccount, "Burner Account", 10, Tbd,
-                    "Action: burn the account. It leaves your Audience for good and you bank its cost (10) as Influence.",
+                    "Action: burn the account. You bank +10 Influence at once, then it leaves your Audience for good.",
                     cash: 1, trouble: true, ability: AbilityKind.BurnAccount, abilityName: "Burn It"),
 
                 // --- 2026-12-06: the Copy Pasta community. No action of their own: Copy Paste comes from the community

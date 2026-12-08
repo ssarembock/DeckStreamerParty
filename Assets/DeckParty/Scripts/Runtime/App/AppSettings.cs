@@ -137,9 +137,14 @@ namespace DeckParty
             set { PlayerPrefs.SetString(KeyVenue, string.IsNullOrEmpty(value) ? VenueAuto : value); Notify(); }
         }
 
+        /// <summary>The last character set played (a set removed on 2026-12-09 reads as Going Live).</summary>
         public static int LastScenario
         {
-            get => PlayerPrefs.GetInt(KeyScenario, 0);
+            get
+            {
+                int id = PlayerPrefs.GetInt(KeyScenario, 0);
+                return Core.ScenarioCatalog.Exists(id) ? id : Core.ScenarioCatalog.GoingLiveScenarioId;
+            }
             set => PlayerPrefs.SetInt(KeyScenario, value);
         }
 

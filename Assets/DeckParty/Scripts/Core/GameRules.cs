@@ -50,6 +50,18 @@ namespace DeckParty.Core
         /// </summary>
         public const int TutorialSteadyStreams = 3;
 
+        /// <summary>
+        /// The tutorial's guided streams (2026-12-09): their queues are fixed, and a viewer kicked back to the queue goes to its
+        /// back instead of a random spot, so the viewers still to come are the ones the steps expect.
+        /// </summary>
+        public const int TutorialGuidedStreams = 4;
+
+        /// <summary>
+        /// The tutorial stream right after the shop that explains communities (2026-12-09): its Core Fanbase viewers all score
+        /// twice, for certain, and nothing else rolls. That pays the Influence for the guided Remove a Viewer in the next shop.
+        /// </summary>
+        public const int TutorialFanbaseStream = 4;
+
         /// <summary>Competitive multiplayer (online and couch) wins with this many Trophies in one stream (2026-11-18).</summary>
         public const int CompetitiveTrophiesToWin = 3;
 
@@ -114,7 +126,24 @@ namespace DeckParty.Core
         public const int StonksInvestCash = 2;
         public const int StonksInvestInfluence = 1;
         public const int StonksMultiplier = 3;
+        /// <summary>
+        /// Forever Alone (2026-12-08): Cash when every viewer left in chat at scoring is a Lurker (it used to need Forever
+        /// Alone to be the only viewer), on top of <see cref="ForeverAlonePerSpace"/> per empty space.
+        /// </summary>
         public const int ForeverAloneSoloBonus = 10;
+        /// <summary>Forever Alone (2026-12-08): Cash per empty space in chat when scored (always; it used to be instead of the solo bonus).</summary>
+        public const int ForeverAlonePerSpace = 1;
+        /// <summary>Terminally Online (2026-12-08): Forever Alone's rule with bigger numbers: +15 with only Lurkers in chat...</summary>
+        public const int TerminallyOnlineSoloBonus = 15;
+        /// <summary>...and +2 Cash per empty space.</summary>
+        public const int TerminallyOnlinePerSpace = 2;
+        /// <summary>Ban Speedrunner (2026-12-08): removed with Remove a Viewer, it pays this many times the removal's Influence price as Cash (it was 1x).</summary>
+        public const int BanClipMultiplier = 2;
+        /// <summary>
+        /// Burner Account's Burn It (2026-12-09, user request): it scores this much Influence on the spot, then leaves the
+        /// Audience for good (it used to bank its price as Influence).
+        /// </summary>
+        public const int BurnerAccountInfluence = 10;
         public const int BigChungusCapacityBase = 10;
         public const int BigChungusMaxBonus = 5;
         public const int HaroldMaxBonus = 5;

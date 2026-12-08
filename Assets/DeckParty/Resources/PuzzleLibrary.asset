@@ -22,9 +22,15 @@ MonoBehaviour:
     colour:
       use: 1
       colour: {r: 0.24, g: 0.86, b: 0.85, a: 1}
-    mapPosition: {x: 0.08, y: 0.24}
-    fastWinStream: 0
-    cleanRunStar: 0
+    mapPosition: {x: 0.07, y: 0.13}
+    secondStar:
+      kind: 0
+      target: 0
+      viewer: 0
+    thirdStar:
+      kind: 0
+      target: 0
+      viewer: 0
   - id: going_live
     scenarioId: 0
     tutorial: 0
@@ -33,53 +39,134 @@ MonoBehaviour:
     colour:
       use: 1
       colour: {r: 0.42, g: 0.89, b: 0.55, a: 1}
-    mapPosition: {x: 0.22, y: 0.58}
-    fastWinStream: 20
-    cleanRunStar: 1
-  - id: clickbait_roulette
-    scenarioId: 1
+    mapPosition: {x: 0.3, y: 0.19}
+    secondStar:
+      kind: 1
+      target: 20
+      viewer: 0
+    thirdStar:
+      kind: 2
+      target: 0
+      viewer: 0
+  - id: hype_train
+    scenarioId: 9
     tutorial: 0
     bonus: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 1, g: 0.31, b: 0.55, a: 1}
-    mapPosition: {x: 0.37, y: 0.3}
-    fastWinStream: 18
-    cleanRunStar: 1
-  - id: brand_deal_wishlist
-    scenarioId: 2
+    mapPosition: {x: 0.53, y: 0.13}
+    secondStar:
+      kind: 1
+      target: 18
+      viewer: 0
+    thirdStar:
+      kind: 3
+      target: 0
+      viewer: 0
+  - id: birds_of_a_feather
+    scenarioId: 10
     tutorial: 0
     bonus: 0
     preview: {fileID: 0}
     colour:
       use: 1
-      colour: {r: 0.73, g: 0.55, b: 1, a: 1}
-    mapPosition: {x: 0.52, y: 0.66}
-    fastWinStream: 18
-    cleanRunStar: 1
-  - id: monetization_meeting
-    scenarioId: 3
-    tutorial: 0
-    bonus: 0
-    preview: {fileID: 0}
-    colour:
-      use: 1
-      colour: {r: 1, g: 0.6, b: 0.2, a: 1}
-    mapPosition: {x: 0.67, y: 0.34}
-    fastWinStream: 17
-    cleanRunStar: 1
-  - id: algorithm_magic
-    scenarioId: 4
+      colour: {r: 0.98, g: 0.62, b: 0.86, a: 1}
+    mapPosition: {x: 0.77, y: 0.19}
+    secondStar:
+      kind: 5
+      target: 5
+      viewer: 83
+    thirdStar:
+      kind: 5
+      target: 5
+      viewer: 64
+  - id: revolving_door
+    scenarioId: 11
     tutorial: 0
     bonus: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.36, g: 0.6, b: 1, a: 1}
-    mapPosition: {x: 0.8, y: 0.7}
-    fastWinStream: 16
-    cleanRunStar: 1
+    mapPosition: {x: 0.93, y: 0.47}
+    secondStar:
+      kind: 6
+      target: 9
+      viewer: 81
+    thirdStar:
+      kind: 7
+      target: 9
+      viewer: 76
+  - id: generational_trauma
+    scenarioId: 12
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 1, g: 0.6, b: 0.2, a: 1}
+    mapPosition: {x: 0.7, y: 0.52}
+    secondStar:
+      kind: 8
+      target: 3
+      viewer: 0
+    thirdStar:
+      kind: 9
+      target: 3
+      viewer: 0
+  - id: ghost_town
+    scenarioId: 13
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 0.55, g: 0.95, b: 0.78, a: 1}
+    mapPosition: {x: 0.46, y: 0.46}
+    secondStar:
+      kind: 10
+      target: 2
+      viewer: 0
+    thirdStar:
+      kind: 11
+      target: 5
+      viewer: 0
+  - id: exchange_programme
+    scenarioId: 14
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 0.73, g: 0.55, b: 1, a: 1}
+    mapPosition: {x: 0.22, y: 0.52}
+    secondStar:
+      kind: 1
+      target: 18
+      viewer: 0
+    thirdStar:
+      kind: 12
+      target: 20
+      viewer: 0
+  - id: copy_that
+    scenarioId: 15
+    tutorial: 0
+    bonus: 0
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 0.98, g: 0.86, b: 0.36, a: 1}
+    mapPosition: {x: 0.1, y: 0.84}
+    secondStar:
+      kind: 13
+      target: 3
+      viewer: 0
+    thirdStar:
+      kind: 1
+      target: 14
+      viewer: 0
   - id: random_mix
     scenarioId: 5
     tutorial: 0
@@ -88,6 +175,13 @@ MonoBehaviour:
     colour:
       use: 1
       colour: {r: 1, g: 0.79, b: 0.29, a: 1}
-    mapPosition: {x: 0.93, y: 0.36}
-    fastWinStream: 16
-    cleanRunStar: 1
+    mapPosition: {x: 0.42, y: 0.88}
+    secondStar:
+      kind: 1
+      target: 16
+      viewer: 0
+    thirdStar:
+      kind: 14
+      target: 0
+      viewer: 0
+  revision: 2

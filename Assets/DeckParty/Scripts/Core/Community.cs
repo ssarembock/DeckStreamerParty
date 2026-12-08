@@ -85,20 +85,25 @@ namespace DeckParty.Core
     /// <item>Core Fanbase: 10% per point (max 5 points, 50%; 2026-11-18) that each Core Fanbase viewer scores twice (the scoring plays twice).</item>
     /// <item>Staff: a flat +1 Influence and +1 Cash per point (max 3) when the stream is scored (the Cash since 2026-11-18).</item>
     /// <item>Boomers (2026-11-18): every Boomer without an action of its own has Early Retirement: the whole chat scores right
-    /// now (banked, the stream goes on), then the Boomer retires (leaves your Audience for good). The points (max 2) lower
-    /// that chance: 100% / 50% / 25%. The old shop discount and the 10% retirement after scored streams are gone.</item>
-    /// <item>Millennials: each time a Boomer retires, a random Millennial you own permanently earns +1 Cash, +1 more per point
-    /// (max 2 points, +3; 2026-11-18).</item>
-    /// <item>Gen-Z: after a scored stream, each Gen-Z viewer in chat permanently gains +1 Cash or +1 Influence (random) per point.</item>
+    /// now (banked, the stream goes on), then the Boomer retires (leaves your Audience for good). 2026-12-08: it always
+    /// retires, and the community is on or off (max 1 point, two different Boomers in chat): while it's on, a retiring
+    /// Boomer keeps its seat (no Sub Cap loss; the seat moves to the end of the chat). Before, the points (max 2) lowered
+    /// the chance to retire (100% / 50% / 25%) and every retirement cost a seat.</item>
+    /// <item>Millennials: each time a Boomer retires, a random Millennial you own permanently earns +1 Cash, and +1 Cash and
+    /// +1 Influence more per point (max 2 points, +3 Cash +2 Influence; the Influence since 2026-12-08).</item>
+    /// <item>Gen-Z: when a stream is scored, each Gen-Z viewer in chat permanently gains +1 Cash or +1 Influence (random)
+    /// per point, before the chat scores (2026-12-08: it counts in that scoring; it used to happen after it).</item>
     /// <item>Gatekeepers: a Gatekeeper's action sends random other viewers back to the queue: 3 at 0 points, 6 at 1 point,
     /// everyone else at 2 points.</item>
     /// <item>Hype Men (2026-12-07): a viewer a Hype Man brings in scores right away, once plus once more per point (max 3,
     /// so up to four times), banked, and again with the stream. (From 2026-11-16 the points were spare seats past the Sub
     /// Cap instead.)</item>
     /// <item>Mods: each point gives one more use of a Mod's removal action this stream (the old Gatekeepers rule).</item>
-    /// <item>Troll Army (Trolls): +2 Cash per point of Risk in the stream when it's scored, cancelled Risk included.</item>
+    /// <item>Troll Army (Trolls, 2026-12-08): +X Cash and +X Influence per point of Risk in the stream when it's scored,
+    /// cancelled Risk included, where X is the community's points (max 5). It used to be a flat +2 Cash per Risk.</item>
     /// <item>Voyeurs: each point (max 1) gives one more use of a Voyeur's peek action this stream.</item>
-    /// <item>Lurkers (2026-11-18): +1 Cash per empty space in chat per point (max 2) when the stream is scored.</item>
+    /// <item>Lurkers (2026-12-08): +X Cash and +X Influence per empty space in chat when the stream is scored, X = points
+    /// (max 2). From 2026-11-18 it was Cash only.</item>
     /// <item>Copy Pasta (2026-12-06): every member has the Copy Paste action (become another viewer in chat for this stream).
     /// At its one point (two different Copy Pasta viewers in chat) the copy is for good instead. A copy is no longer Copy
     /// Pasta, so the first copy takes the point away.</item>
@@ -137,16 +142,19 @@ namespace DeckParty.Core
         /// the Boomers' points now lower the chance that Early Retirement retires the Boomer.
         /// </summary>
         public const int BoomerDiscountPerPoint = 1;
-        /// <summary>Boomers (2026-11-18): the usual points (different Boomers in chat - 1), at most 2 (3 Boomers in chat).</summary>
-        public const int BoomerMaxPoints = 2;
-        /// <summary>Boomers (2026-11-18): the chance (%) that Early Retirement retires the Boomer, at 0, 1 and 2 points.</summary>
-        static readonly int[] s_BoomerRetirePercent = { 100, 50, 25 };
+        /// <summary>
+        /// Boomers (2026-12-08): on or off, one point (two different Boomers in chat). While it's on, a Boomer retiring with
+        /// Early Retirement keeps its seat. (2026-11-18: at most 2 points, which lowered the chance to retire.)
+        /// </summary>
+        public const int BoomerMaxPoints = 1;
         /// <summary>The old chance (%) that each Boomer in a scored stream retired. Retired on 2026-11-18 (Early Retirement does it now).</summary>
         public const int BoomerRetirePercent = 10;
         /// <summary>Millennials (2026-11-16: Cash, it was Influence): Cash a Millennial inherits when a Boomer retires, before the Millennials' points.</summary>
         public const int InheritanceCash = 1;
         /// <summary>Millennials (2026-11-18): each point adds this much Cash to the inheritance, up to <see cref="MillennialMaxPoints"/> (+3 in all).</summary>
         public const int InheritanceCashPerPoint = 1;
+        /// <summary>Millennials (2026-12-08): each point also adds this much Influence to the inheritance (+2 at the top).</summary>
+        public const int InheritanceInfluencePerPoint = 1;
         public const int MillennialMaxPoints = 2;
         public const int GenZMaxPoints = 2;
         /// <summary>
@@ -158,7 +166,13 @@ namespace DeckParty.Core
         /// <summary>Gatekeepers (2026-11-16): random viewers a Gatekeeper's action sends back at 0 and 1 points; at 2 points, everyone else.</summary>
         static readonly int[] s_GatekeeperSendBack = { 3, 6 };
         public const int GatekeepersMaxPoints = 2;
-        /// <summary>Troll Army (2026-11-10): Cash per point of Risk in the stream when scored, cancelled Risk included.</summary>
+        /// <summary>
+        /// Troll Army (2026-12-08): Cash and Influence per point of Risk in the stream, per community point, when scored
+        /// (cancelled Risk included). Up to <see cref="TrollArmyMaxPoints"/> points: +5 Cash +5 Influence per Risk.
+        /// </summary>
+        public const int TrollArmyPerRiskPerPoint = 1;
+        public const int TrollArmyMaxPoints = 5;
+        /// <summary>The old flat Cash per Risk (2026-11-10 to 2026-12-08), kept for the guides.</summary>
         public const int TrollArmyCashPerRisk = 2;
         /// <summary>The Mods' old rule (retired 2026-11-16, Mods give extra removal uses now): chance per point to cancel 1 Risk next stream.</summary>
         public const int ModsPercentPerPoint = 10;
@@ -167,7 +181,7 @@ namespace DeckParty.Core
         public const int SaboteurMaxPoints = 5;
         public const int ShopControlMaxPoints = 5;
         public const int VoyeursMaxPoints = 1;
-        /// <summary>Lurkers (2026-11-18): Cash per empty space in chat, per point, when the stream is scored.</summary>
+        /// <summary>Lurkers: Cash, and (2026-12-08) Influence, per empty space in chat, per point, when the stream is scored.</summary>
         public const int LurkersCashPerSpace = 1;
         public const int LurkersMaxPoints = 2;
         /// <summary>Marketers: extra recruit uses this stream, at most (Communities.csv, 2026-11-08).</summary>
@@ -175,10 +189,11 @@ namespace DeckParty.Core
         /// <summary>Copy Pasta (2026-12-06): one point, at which a Copy Paste is for good instead of for this stream.</summary>
         public const int CopyPastaMaxPoints = 1;
         /// <summary>
-        /// Copy Pasta: whether a copy made for good may be a Trophy viewer. Off: copying a Trophy viewer is always for this
-        /// stream only (it still counts towards the win while it lasts), so two cheap cards can't mint a permanent Trophy.
+        /// Copy Pasta: whether a copy made for good may be a Trophy viewer. On since 2026-12-09 (user request): with Copy Pasta
+        /// active a copied Trophy viewer is kept for good like any other copy (it was this stream only), so the Copy Pasta pair
+        /// is a way to win faster; GuestPricing prices that in (<see cref="GuestPricing.TrophyCopy"/>).
         /// </summary>
-        public const bool CopyPastaKeepsTrophies = false;
+        public const bool CopyPastaKeepsTrophies = true;
 
         // --- retired communities (kept for when they come back) ---
         public const int CoreFanbasePointsPerCancel = 3;
@@ -278,6 +293,7 @@ namespace DeckParty.Core
                 case Community.ShopControl: return ShopControlMaxPoints;
                 case Community.Voyeurs: return VoyeursMaxPoints;
                 case Community.Lurkers: return LurkersMaxPoints;
+                case Community.Trolls: return TrollArmyMaxPoints;
                 case Community.Marketers: return MarketersMaxPoints;
                 case Community.CopyPasta: return CopyPastaMaxPoints;
                 // Retired.
@@ -314,16 +330,25 @@ namespace DeckParty.Core
         public static int BoomerDiscount(int level) => Clamp(level, BoomerMaxPoints) * BoomerDiscountPerPoint;
 
         /// <summary>
-        /// Boomers (2026-11-18): the chance (%) that a Boomer's Early Retirement retires it: 100% at 0 points (one Boomer in
-        /// chat), 50% at 1 (two different Boomers), 25% at 2 (three or more).
+        /// The chance (%) that a Boomer's Early Retirement retires it. Always 100 since 2026-12-08 (it was 100% / 50% / 25%
+        /// by the Boomers' points); kept so older callers and texts still read a number.
         /// </summary>
-        public static int BoomerRetireChance(int points) => s_BoomerRetirePercent[Clamp(points, BoomerMaxPoints)];
+        public static int BoomerRetireChance(int points) => 100;
+
+        /// <summary>
+        /// Boomers (2026-12-08): whether a Boomer retiring with Early Retirement keeps its seat (the community is on: two
+        /// different Boomers in chat when it was used). Otherwise it takes its seat with it (Sub Cap -1 for good).
+        /// </summary>
+        public static bool BoomerKeepsSeat(int points) => points >= BoomerMaxPoints;
 
         /// <summary>
         /// Millennials (2026-11-18): the Cash a random Millennial you own inherits when a Boomer retires: +1, plus 1 per
         /// Millennials point (at most 2), so +1 / +2 / +3.
         /// </summary>
         public static int InheritanceAmount(int millennialPoints) => InheritanceCash + Clamp(millennialPoints, MillennialMaxPoints) * InheritanceCashPerPoint;
+
+        /// <summary>Millennials (2026-12-08): the Influence the heir also inherits: +1 per point (at most 2), none without a point.</summary>
+        public static int InheritanceInfluence(int millennialPoints) => Clamp(millennialPoints, MillennialMaxPoints) * InheritanceInfluencePerPoint;
 
         /// <summary>How many times a Millennial inherits when one Boomer leaves. Once since 2026-11-18 (the points raise the amount, <see cref="InheritanceAmount"/>).</summary>
         public static int Inheritances(int millennialPoints) => 1;
@@ -355,14 +380,23 @@ namespace DeckParty.Core
         /// <summary>Gatekeepers' send-back counts as compact text for tooltips ("3/6").</summary>
         public static string GatekeeperSteps => string.Join("/", s_GatekeeperSendBack);
 
-        /// <summary>Troll Army: Cash a scored stream earns with this much Risk in it (cancelled Risk counts), once the community scores.</summary>
-        public static int TrollArmyCash(int points, int risk) => points > 0 ? TrollArmyCashPerRisk * Math.Max(0, risk) : 0;
+        /// <summary>Troll Army (2026-12-08): Cash, and as much Influence, per point of Risk at this score (+1 per point, at most 5).</summary>
+        public static int TrollArmyPerRisk(int points) => Clamp(points, TrollArmyMaxPoints) * TrollArmyPerRiskPerPoint;
 
-        /// <summary>Lurkers: Cash per empty space at this score (+1 per point, at most 2).</summary>
+        /// <summary>Troll Army: Cash a scored stream earns with this much Risk in it (cancelled Risk counts). The same again in Influence.</summary>
+        public static int TrollArmyCash(int points, int risk) => TrollArmyPerRisk(points) * Math.Max(0, risk);
+
+        /// <summary>Troll Army: Influence a scored stream earns (2026-12-08: as much as the Cash).</summary>
+        public static int TrollArmyInfluence(int points, int risk) => TrollArmyCash(points, risk);
+
+        /// <summary>Lurkers: Cash, and as much Influence, per empty space at this score (+1 per point, at most 2).</summary>
         public static int LurkersPerSpace(int points) => Clamp(points, LurkersMaxPoints) * LurkersCashPerSpace;
 
         /// <summary>Lurkers: Cash a scored stream earns with this many empty spaces in chat.</summary>
         public static int LurkersCash(int points, int emptySpaces) => LurkersPerSpace(points) * Math.Max(0, emptySpaces);
+
+        /// <summary>Lurkers: Influence a scored stream earns (2026-12-08: as much as the Cash).</summary>
+        public static int LurkersInfluence(int points, int emptySpaces) => LurkersCash(points, emptySpaces);
 
         /// <summary>Copy Pasta: whether a Copy Paste at this score is for good (the community's one point).</summary>
         public static bool CopiesForGood(int points) => points >= CopyPastaMaxPoints;
@@ -419,7 +453,7 @@ namespace DeckParty.Core
                 case Community.CoreFanbase: return CoreFanbaseEncoreChance(points);
                 case Community.Staff: return StaffInfluence(points);
                 case Community.Content: return ContentEncoreChance(points);
-                case Community.Boomer: return BoomerRetireChance(points);
+                case Community.Boomer: return BoomerKeepsSeat(points) ? 1 : 0;
                 case Community.Millennial: return InheritanceAmount(points);
                 case Community.GenZ: return GenZGrowth(points);
                 case Community.Mods:
@@ -432,7 +466,7 @@ namespace DeckParty.Core
                 }
                 case Community.HypeMen: return HypeExtraScorings(points);
                 case Community.Lurkers: return LurkersPerSpace(points);
-                case Community.Trolls: return points > 0 ? TrollArmyCashPerRisk : 0;
+                case Community.Trolls: return TrollArmyPerRisk(points);
                 case Community.CopyPasta: return CopiesForGood(points) ? 1 : 0;
                 case Community.FullStream: return FullStreamSlack(points);
                 case Community.Saboteurs: return SabotageAmount(points);
@@ -456,7 +490,6 @@ namespace DeckParty.Core
             switch (community)
             {
                 case Community.CoreFanbase:
-                case Community.Boomer:
                 case Community.Content:
                 case Community.Techspertise:
                 case Community.FinanceBros:

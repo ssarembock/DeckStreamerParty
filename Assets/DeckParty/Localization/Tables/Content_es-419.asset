@@ -27,8 +27,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 433274881
-    m_Localized: 'Una primera temporada tranquila: regulares baratos, staff para
-      manejar la sala y un solo {icon:plays} para coleccionar.'
+    m_Localized: "Tu primera transmisi\xF3n: espectadores sencillos con buenos n\xFAmeros,
+      un poco de {icon:risk} riesgo, dos que lo cancelan y un espectador {icon:plays}
+      Trofeo por conseguir. Sin acciones que aprender."
     m_Metadata:
       m_Items: []
   - m_Id: 433274882
@@ -291,22 +292,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416590672904196
     m_Localized: "Un elenco peque\xF1o para tus primeros streams: un espectador que
-      manda a otros de vuelta a la fila, dos {icon:HypeMen} Animadores que traen
-      amigos, uno que cancela el riesgo y un espectador Trofeo como meta."
+      manda a otros de vuelta a la fila, dos que cancelan el riesgo y un espectador
+      Trofeo como meta."
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197
-    m_Localized: "Secci\xF3n de comentarios"
+    m_Localized: Tren del hype
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904198
-    m_Localized: No alimentes a los trolls
+    m_Localized: Todos traen a un amigo
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904199
-    m_Localized: "{icon:Trolls} Trolls paga aunque te desplataformen. Juega con el
-      riesgo con el \xC1rbitro del chat listo y, en multijugador, deja que los {icon:Bots}
-      Bots de Clippo el Chatarra spameen al siguiente streamer."
+    m_Localized: "Los {icon:HypeMen} Animadores traen espectadores que punt\xFAan
+      en cuanto llegan, as\xED que el chat se llena r\xE1pido. Vigila tu cupo del
+      chat: un espectador de m\xE1s y se cae el servidor."
     m_Metadata:
       m_Items: []
   - m_Id: 6388738986434560
@@ -361,6 +362,90 @@ MonoBehaviour:
   - m_Id: 13108559043837952
     m_Localized: "Cajas de comida para llevar, un teclado pegajoso y un mouse que
       nadie ve desde el \xFAltimo parche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972889423872
+    m_Localized: "Dios los cr\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784000
+    m_Localized: Juntos son imparables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784001
+    m_Localized: "Las Jen la Bailarina bailan por {icon:cash} y los Criptobros inflan
+      {icon:influence}: cuantas m\xE1s copias en el chat, m\xE1s gana cada una. Esp\xEDa
+      la fila para juntar a la bandada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784002
+    m_Localized: Puerta giratoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784003
+    m_Localized: Entra, sale y vuelve a entrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784004
+    m_Localized: Los {icon:Mods} Mods y los {icon:Gatekeepers} Guardianes mandan
+      espectadores de vuelta a la fila, y cada vez que Centennial con trabajo o Conejo
+      maratonero vuelven a entrar, crecen para siempre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784005
+    m_Localized: Trauma generacional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784006
+    m_Localized: OK, boomer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784007
+    m_Localized: "Los {icon:Boomer} Boomers cobran todo el chat con la Jubilaci\xF3n
+      anticipada y se van para siempre, y un {icon:Millennial} Millennial tuyo hereda
+      cada vez. \xBFQui\xE9n se queda con la fortuna familiar?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784008
+    m_Localized: Pueblo fantasma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784009
+    m_Localized: "Aqu\xED no hay nadie m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784010
+    m_Localized: "Los {icon:Lurkers} Fantasmas ganan con cada asiento vac\xEDo, y
+      Forever Alone quiere la sala para \xE9l solo. Deja que los {icon:Mods} Mods
+      vac\xEDen el chat, aunque solo mandan a los espectadores de vuelta a la fila."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978304
+    m_Localized: Programa de intercambio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978305
+    m_Localized: Entra plata, sale influencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978306
+    m_Localized: "Aqu\xED casi nadie da {icon:influence} y la tienda no vende Fans
+      incondicionales. Convierte tu {icon:cash}: una Cuenta desechable se quema por
+      +10 {icon:influence} al instante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978307
+    m_Localized: Copiado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978308
+    m_Localized: Finge hasta lograrlo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978309
+    m_Localized: Los espectadores {icon:CopyPasta} Copypasta se convierten en otro
+      del chat. Con dos distintos en el chat, la copia es para siempre, incluso de
+      un espectador {icon:plays} Trofeo.
     m_Metadata:
       m_Items: []
   references:

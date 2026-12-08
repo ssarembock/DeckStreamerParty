@@ -340,9 +340,11 @@ namespace DeckParty.UI
 
             // The row of icons: Cash, Influence, Trophy viewers (the status's first line), then the outcome icon.
             bool badge = m_Badge != null && m_Badge.gameObject.activeSelf;
+            // 2026-12-08: the streamer active's icon comes after the outcome's.
+            bool active = m_ActiveBadge != null && m_ActiveBadge.gameObject.activeSelf;
             m_BadgeSize = iconsHeight;
             const float badgeGap = 6f;
-            float badgeSpace = badge ? badgeGap + m_BadgeSize : 0f;
+            float badgeSpace = (badge ? badgeGap + m_BadgeSize : 0f) + (active ? badgeGap + m_BadgeSize : 0f);
             float available = Mathf.Max(30f, area - badgeSpace);
             float textWidth = 0f;
             if (statusLabel != null)
@@ -370,6 +372,14 @@ namespace DeckParty.UI
                 m_Badge.anchorMin = m_Badge.anchorMax = new Vector2(0f, 1f);
                 m_Badge.pivot = new Vector2(0.5f, 0.5f);
                 m_Badge.anchoredPosition = new Vector2(groupLeft + textWidth + badgeGap + m_BadgeSize * 0.5f, -iconsY);
+            }
+            if (active)
+            {
+                SizeActiveBadge(m_BadgeSize);
+                m_ActiveBadge.anchorMin = m_ActiveBadge.anchorMax = new Vector2(0f, 1f);
+                m_ActiveBadge.pivot = new Vector2(0.5f, 0.5f);
+                float after = groupLeft + textWidth + (badge ? badgeGap + m_BadgeSize : 0f);
+                m_ActiveBadge.anchoredPosition = new Vector2(after + badgeGap + m_BadgeSize * 0.5f, -iconsY);
             }
 
             // The reason ("DEPLATFORMED" / "SERVER DOWN") while it shows: from the start of the right side up to just left of
@@ -636,6 +646,8 @@ namespace DeckParty.UI
             transform.localRotation = Quaternion.identity;
             transform.localScale = Vector3.one;
             m_BadgeRoutine = null;
+            if (m_ActiveBadge != null) m_ActiveBadge.localScale = Vector3.one;
+            m_ActiveRoutine = null;
         }
 
         void EnsureBadge()
@@ -685,6 +697,126 @@ namespace DeckParty.UI
             var slot = deplatformed ? SkinSlot.IconDeplatformed : SkinSlot.IconServerDown;
             if (skin != null && skin.GetSprite(slot) != null) return GameIcons.SlotTint(slot, placeholder);
             return deplatformed ? Color.white : placeholder;
+        }
+
+        // ================================================================== streamer active badge (2026-12-08)
+
+        RectTransform m_ActiveBadge;
+        Image m_ActiveFill;
+        Image m_ActiveIcon;
+        TooltipTrigger m_ActiveTip;
+        Coroutine m_ActiveRoutine;
+
+        /// <summary>The active badge's place on screen (the panel's alert icon flies into it), or null when it isn't shown.</summary>
+        public RectTransform ActiveBadge => m_ActiveBadge != null && m_ActiveBadge.gameObject.activeSelf ? m_ActiveBadge : null;
+
+        /// <summary>
+        /// The player used their streamer's active (multiplayer, 2026-12-08): an icon in the streamer's colour after the row's
+        /// other icons, until their next stream is over. <paramref name="popLater"/> keeps it hidden until
+        /// <see cref="PopActiveBadge"/> (the panel's alert icon flies into it first).
+        /// </summary>
+        public void SetActiveBadge(bool show, StreamerType streamer, bool popLater = false)
+        {
+            if (!show)
+            {
+                if (m_ActiveRoutine != null)
+                {
+                    StopCoroutine(m_ActiveRoutine);
+                    m_ActiveRoutine = null;
+                }
+                if (m_ActiveBadge != null && m_ActiveBadge.gameObject.activeSelf)
+                {
+                    m_ActiveBadge.gameObject.SetActive(false);
+                    if (CardLayout) m_CardDirty = true;
+                }
+                return;
+            }
+            EnsureActiveBadge();
+            var look = StreamAlertLook.OrDefault;
+            m_ActiveFill.color = ActiveColour(streamer);
+            m_ActiveIcon.sprite = ActiveIcon();
+            m_ActiveIcon.color = ActiveIconTint(look.textColour);
+            if (m_ActiveTip != null)
+                m_ActiveTip.Text = Loc.Get("players.active_tip", ("player", m_Name ?? string.Empty), ("power", StreamerVisuals.PowerName(streamer)),
+                    ("streamer", StreamerVisuals.Name(streamer)), ("desc", StreamerVisuals.PowerDescription(streamer)));
+            float size = CardLayout && m_BadgeSize > 0f ? m_BadgeSize : look.badgeHeight;
+            SizeActiveBadge(size);
+            bool appeared = !m_ActiveBadge.gameObject.activeSelf;
+            m_ActiveBadge.gameObject.SetActive(true);
+            if (CardLayout) m_CardDirty = true;
+            if (popLater) m_ActiveBadge.localScale = Vector3.zero;
+            else if (appeared) m_ActiveBadge.localScale = Vector3.one;
+        }
+
+        /// <summary>The active badge pops in (the panel's alert icon just landed, or at once without an alert).</summary>
+        public void PopActiveBadge()
+        {
+            if (m_ActiveBadge == null) return;
+            if (m_ActiveRoutine != null) StopCoroutine(m_ActiveRoutine);
+            m_ActiveRoutine = null;
+            if (!isActiveAndEnabled)
+            {
+                m_ActiveBadge.localScale = Vector3.one;
+                return;
+            }
+            m_ActiveRoutine = StartCoroutine(PopActive());
+        }
+
+        System.Collections.IEnumerator PopActive()
+        {
+            AudioService.Play(Sfx.Notify, 0.5f);
+            yield return UITween.Run(0.4f, t =>
+                m_ActiveBadge.localScale = Vector3.one * Mathf.LerpUnclamped(0f, 1f, UITween.EaseOutBack(t)));
+            m_ActiveBadge.localScale = Vector3.one;
+            m_ActiveRoutine = null;
+        }
+
+        void SizeActiveBadge(float height)
+        {
+            if (m_ActiveBadge == null) return;
+            float icon = height - 8f;
+            m_ActiveIcon.rectTransform.sizeDelta = new Vector2(icon, icon);
+            m_ActiveBadge.sizeDelta = new Vector2(height, height);
+        }
+
+        void EnsureActiveBadge()
+        {
+            if (m_ActiveBadge != null) return;
+            m_ActiveBadge = UiFactory.Rect("ActiveBadge", transform);
+            m_ActiveBadge.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            m_ActiveBadge.anchorMin = m_ActiveBadge.anchorMax = new Vector2(0f, 1f);
+            m_ActiveBadge.pivot = new Vector2(0.5f, 0.5f);
+            m_ActiveFill = UiFactory.Image("Fill", m_ActiveBadge, Color.white, RuntimeSprites.Circle);
+            UiFactory.Stretch(m_ActiveFill.rectTransform);
+            m_ActiveFill.raycastTarget = true;
+            m_ActiveIcon = UiFactory.Image("Icon", m_ActiveBadge, Color.white);
+            m_ActiveIcon.preserveAspect = true;
+            m_ActiveIcon.raycastTarget = false;
+            var icon = m_ActiveIcon.rectTransform;
+            icon.anchorMin = icon.anchorMax = new Vector2(0.5f, 0.5f);
+            icon.pivot = new Vector2(0.5f, 0.5f);
+            icon.anchoredPosition = Vector2.zero;
+            m_ActiveTip = m_ActiveBadge.gameObject.AddComponent<TooltipTrigger>();
+            m_ActiveBadge.gameObject.SetActive(false);
+        }
+
+        /// <summary>The active badge's fill: the streamer's colour, a little darker so a white icon reads on it.</summary>
+        public static Color ActiveColour(StreamerType streamer) => Color.Lerp(StreamerVisuals.Color(streamer), Color.black, 0.15f);
+
+        /// <summary>The active's icon: UI Skin > the action icon (the shop's Active), else a built-in star.</summary>
+        public static Sprite ActiveIcon()
+        {
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            var art = skin != null ? skin.GetSprite(SkinSlot.IconAction) : null;
+            return art != null ? art : RuntimeSprites.Star;
+        }
+
+        /// <summary>Your own art keeps its colours (unless the entry overrides them); the built-in star takes <paramref name="placeholder"/>.</summary>
+        public static Color ActiveIconTint(Color placeholder)
+        {
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            if (skin != null && skin.GetSprite(SkinSlot.IconAction) != null) return GameIcons.SlotTint(SkinSlot.IconAction, placeholder);
+            return placeholder;
         }
 
         /// <summary>Outlines the row whose stream is on screen. Call after <see cref="Set"/>.</summary>

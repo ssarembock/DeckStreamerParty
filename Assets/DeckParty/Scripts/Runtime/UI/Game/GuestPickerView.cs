@@ -30,6 +30,8 @@ namespace DeckParty.UI
         readonly List<CollectionCard> m_Owned = new List<CollectionCard>();
         Action<int> m_OnPick;
         Action m_OnCancel;
+        Func<GuestInstance, string> m_LockedNote;
+        PlayerState m_State;
         TMP_Text m_CancelLabel;
 
         public bool IsOpen => root.activeSelf;
@@ -64,8 +66,10 @@ namespace DeckParty.UI
         /// <paramref name="keepOrder"/> shows the guests in the given order instead of sorted (Trophy viewers first, then by name).
         /// </summary>
         public void Open(string title, string hint, PlayerState s, IReadOnlyList<int> ids, Action<int> onPick,
-            Action onCancel = null, string cancelLabel = null, bool keepOrder = false)
+            Action onCancel = null, string cancelLabel = null, bool keepOrder = false, Func<GuestInstance, string> lockedNote = null)
         {
+            m_LockedNote = lockedNote;
+            m_State = s;
             m_OnPick = onPick;
             m_OnCancel = onCancel;
             OpenedPhase = s != null ? s.Phase : GamePhase.Planning;
@@ -117,8 +121,12 @@ namespace DeckParty.UI
                 }
                 var owned = m_Owned[i];
                 owned.transform.SetSiblingIndex(i);
-                owned.Show(guests[i], s, false, true);
-                owned.SetUnavailable(false);
+                // A card that can't be picked (2026-12-08: Terminally Online in Remove a Viewer) shows greyed with a note.
+                string note = m_LockedNote?.Invoke(guests[i]);
+                bool locked = !string.IsNullOrEmpty(note);
+                owned.Show(guests[i], s, false, !locked);
+                owned.SetUnavailable(locked);
+                owned.SetNote(note);
             }
             for (int i = guests.Count; i < m_Owned.Count; i++) m_Owned[i].gameObject.SetActive(false);
         }
@@ -140,7 +148,7 @@ namespace DeckParty.UI
                 card.gameObject.SetActive(true);
                 card.ShowGuest(guests[i], s, false);
                 card.SetCount(1);
-                card.SetClickable(true);
+                card.SetClickable(string.IsNullOrEmpty(m_LockedNote?.Invoke(guests[i])));
                 card.SetHighlight(CardHighlight.None);
                 card.SetScale(CardScale);
             }
@@ -151,6 +159,8 @@ namespace DeckParty.UI
 
         void PickId(int id)
         {
+            var guest = m_State?.Find(id);
+            if (guest != null && m_LockedNote != null && !string.IsNullOrEmpty(m_LockedNote(guest))) return;
             var callback = m_OnPick;
             Close();
             callback?.Invoke(id);
@@ -169,6 +179,8 @@ namespace DeckParty.UI
         {
             m_OnPick = null;
             m_OnCancel = null;
+            m_LockedNote = null;
+            m_State = null;
             root.SetActive(false);
         }
     }

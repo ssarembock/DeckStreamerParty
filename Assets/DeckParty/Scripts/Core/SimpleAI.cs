@@ -22,13 +22,13 @@ namespace DeckParty.Core
         public SimpleAI(int seed) => m_Random = new Random(seed);
 
         /// <summary>
-        /// The AI's Temporary Ban (since 2026-12-07 any card in its Audience can take it): a viewer carrying Risk, the cheapest
+        /// The AI's Temporary Ban (one of the viewers in its chat, again since 2026-12-08): a viewer carrying Risk, the cheapest
         /// first; failing that the cheapest card that isn't a Trophy viewer. -1 when there's nobody.
         /// </summary>
         public static int BestBan(PlayerState s)
         {
             int best = -1, bestScore = int.MaxValue;
-            foreach (var id in s.RaidSuspects)
+            foreach (var id in PartyEngine.BannableSuspects(s))
             {
                 var g = s.Find(id);
                 if (g == null) continue;

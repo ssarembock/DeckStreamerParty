@@ -20,9 +20,15 @@ namespace DeckParty.Core
         /// character sets or in lobbies (it isn't in <see cref="ScenarioCatalog.All"/>).
         /// </summary>
         public readonly bool IsTutorial;
+        /// <summary>
+        /// Viewers that every other set sells (<see cref="ScenarioCatalog.AlwaysInShop"/>) but this one doesn't (2026-12-09:
+        /// Exchange Programme has no Loyal Fan, so no shop card brings Influence).
+        /// </summary>
+        public readonly GuestType[] NotSold;
 
         public ScenarioDefinition(int id, string name, string tagline, string description, string venueId,
-            GuestType[] shop, bool isRandom = false, bool isSandbox = false, bool isCustom = false, bool isTutorial = false)
+            GuestType[] shop, bool isRandom = false, bool isSandbox = false, bool isCustom = false, bool isTutorial = false,
+            GuestType[] notSold = null)
         {
             Id = id;
             Name = name;
@@ -34,14 +40,19 @@ namespace DeckParty.Core
             IsSandbox = isSandbox;
             IsCustom = isCustom;
             IsTutorial = isTutorial;
+            NotSold = notSold ?? new GuestType[0];
         }
 
         /// <summary>Preset character sets count toward the completion goal.</summary>
         public bool IsPreset => !IsRandom && !IsSandbox && !IsCustom && !IsTutorial;
+
+        /// <summary>This set sells the viewer even though it's one of <see cref="ScenarioCatalog.AlwaysInShop"/>.</summary>
+        public bool SellsAlwaysInShop(GuestType type) => System.Array.IndexOf(NotSold, type) < 0;
     }
 
     public static class ScenarioCatalog
     {
+        public const int GoingLiveScenarioId = 0;
         public const int RandomScenarioId = 5;
         public const int SandboxScenarioId = 6;
         /// <summary>The custom set (2026-11-29), listed last: the shop is the viewers the player picked.</summary>
@@ -51,10 +62,18 @@ namespace DeckParty.Core
         /// <see cref="All"/> (the character set lists, lobbies, progress counts) doesn't list it.
         /// </summary>
         public const int TutorialScenarioId = 8;
+        // The puzzle sets added on 2026-12-09 (the Puzzles map's levels 2-8; Going Live stays level 1, Random Mix the bonus).
+        public const int HypeTrainScenarioId = 9;
+        public const int BirdsOfAFeatherScenarioId = 10;
+        public const int RevolvingDoorScenarioId = 11;
+        public const int GenerationalTraumaScenarioId = 12;
+        public const int GhostTownScenarioId = 13;
+        public const int ExchangeProgrammeScenarioId = 14;
+        public const int CopyThatScenarioId = 15;
         /// <summary>The tutorial always deals the same viewers, so its steps read the same for everyone.</summary>
         public const uint TutorialSeed = 20261205u;
-        /// <summary>Preset character sets (ids 0-4; 5, 6 and 7 are Random Mix, Open Lobby and the custom set).</summary>
-        public const int PresetCount = 5;
+        /// <summary>Preset character sets (the eight puzzle sets; Random Mix, Open Lobby and the custom set aren't presets).</summary>
+        public const int PresetCount = 8;
 
         /// <summary>Random Mix: regular viewers drawn (13 since 2026-11-18, it was 12), at least <see cref="RandomRiskyGuests"/> of them carrying Risk.</summary>
         const int RandomRegularGuests = 13;
@@ -68,84 +87,81 @@ namespace DeckParty.Core
         /// </summary>
         public const int RandomMinTrophies = 2;
 
-        // V5: five preset sets, one per Party House scenario (Alien Invitation, High or Low, Best Wishes, Money Management,
-        // A Magical Night), each holding the new versions of that scenario's guests and stars. Guests this game doesn't have
-        // were swapped for the closest viewer (Private Eye -> Cybersecurity Engineer, Cheerleader -> Binge Bunny,
-        // Magician -> Distraught Cat); the Dancer is Dancing Jen since 2026-11-08. The first set has one Trophy, like Alien
-        // Invitation; the others have two.
-        // 2026-11-16 (card edits): every shop also sells Loyal Fan and Fish (AlwaysInShop), and the sets were tuned to the
-        // new communities: Going Live gives the Precocious Youth a Gen-Z partner, Clickbait Roulette and Brand Deal Wishlist
-        // get the Boomer Troll, Brand Deal Wishlist a third Hype Man, Monetization Meeting a second Boomer, and Algorithm
-        // Magic is about kicking (Mods, Gatekeepers) and the empty seats it leaves (both Isolationists, Forever Alone).
-        // 2026-11-18: one more viewer carrying Risk in each set, picked for its theme. Risky variants whose original is already
-        // in a set are left out (they share its art for now): Going Live gets the Data Broker (cheap staff), Clickbait Roulette
-        // the Tabloid Reporter, Brand Deal Wishlist a Paid Sponsorship, Monetization Meeting a Mildly Risky Collaborator (a
-        // Boomer whose log-off feeds the Millennials) and Algorithm Magic, which had no Risk at all, the Risky Orbiter (Lurkers).
-        // 2026-11-27: the Power User (a stack that never runs out and grows with every copy bought) joins the two sets built
-        // on permanent growth: Clickbait Roulette (Gen Z with Job grows every time it joins) and Brand Deal Wishlist (the
-        // Affiliate's Checkout Codes, and a strong Core Fanbase). Random Mix can draw it like any regular viewer.
-        // 2026-12-05: the two advanced cards, the Ban Speedrunner (Remove a Viewer pays back as Cash) and the Burner Account
-        // (burns itself for its cost in Influence), join the two later puzzle sets, Monetization Meeting and Algorithm Magic.
-        // 2026-12-06: the Copy Pasta pair (Parody Account, Clip Reuploader: Copy Paste into another viewer, for good when both
-        // are in chat) joins Brand Deal Wishlist (two very different Trophies to fake) and Algorithm Magic (one perfect stream).
-        // Ids are kept (progress is stored per id); the old sets 7-9 are gone.
+        // 2026-12-09 (puzzle rework, user request): nine Puzzles levels, each built around one idea, in the order the map plays
+        // them. Every set sells Loyal Fan and Fish (AlwaysInShop; Exchange Programme leaves the Loyal Fan out) and has at
+        // least one Trophy viewer. The old sets 1-4 (Clickbait Roulette, Brand Deal Wishlist, Monetization Meeting, Algorithm
+        // Magic) are gone; their ids aren't reused, so old cleared marks and saves can't leak into the new levels.
+        //  1 Going Live: a starter set, no actions, little Risk, good resources.
+        //  2 Hype Train: the Normie and every Hype Man but the Marketing Manager (Hype Men, Server Down).
+        //  3 Birds of a Feather: Dancing Jen and Crypto Bro (group scoring) with the peek viewers to line them up.
+        //  4 Revolving Door: Gen-Z cards that grow on every entrance, and Mods and Gatekeepers to send them round again.
+        //  5 Generational Trauma: Boomers retire early, Millennials inherit.
+        //  6 Ghost Town: Forever Alone and Terminally Online (the only Lurkers) with Mods to empty the chat.
+        //  7 Exchange Programme: no shop card brings Influence; the Burner Account is the reliable source.
+        //  8 Copy That: Copy Pasta accounts copy Trophy viewers for good.
+        //  9 Random Mix (bonus): unchanged.
         static readonly ScenarioDefinition[] s_All =
         {
-            new ScenarioDefinition(0, "Going Live", "Your first broadcast",
-                "A gentle first season: cheap regulars, staff to run the room and a single Trophy to collect.",
+            new ScenarioDefinition(GoingLiveScenarioId, "Going Live", "Your first broadcast",
+                "Your first broadcast: plain viewers with big numbers, a little Risk, two viewers who cancel it and one Trophy viewer to collect. No actions to learn.",
                 "bedroom", new[]
                 {
-                    GuestType.Producer, GuestType.ChatAdmin, GuestType.Normie, GuestType.JuniorPrManager, GuestType.PaidSponsorship,
-                    GuestType.MildlyRiskyCollaborator, GuestType.MarketingManager, GuestType.PromoCodeUser, GuestType.DancingJen,
-                    GuestType.BillionaireBenefactor, GuestType.InfluentialTroll, GuestType.Whale,
-                    GuestType.DataBroker,
-                    GuestType.PrecociousYouth,
+                    GuestType.MildlyRiskyCollaborator, GuestType.Whale, GuestType.BillionaireBenefactor, GuestType.DieHardFan,
+                    GuestType.InternetStarpower,
                 }),
-            new ScenarioDefinition(1, "Clickbait Roulette", "Big risks, bigger numbers",
-                "Risky collaborators and hate-watchers pay well, a Boomer profits from every one of them, Gen-Z grows and Voyeurs peek at who's next.",
+            new ScenarioDefinition(HypeTrainScenarioId, "Hype Train", "Every guest brings a friend",
+                "Hype Men bring viewers in and score them on arrival, so chat fills fast. Watch the Sub Cap: one viewer too many and the server goes down.",
                 "city_irl", new[]
                 {
-                    GuestType.RiskyOrbiter, GuestType.DieHardFan, GuestType.SocialMediaManager, GuestType.JuniorPrManager, GuestType.CybersecurityEngineer,
-                    GuestType.MasterOfCurrency, GuestType.GenZWithJob, GuestType.BoomerTroll, GuestType.HighlyRiskyCollaborator,
-                    GuestType.HateWatcher, GuestType.InfluentialTroll, GuestType.Doomer,
-                    GuestType.TabloidReporter,
-                    GuestType.PowerUser,
-                    GuestType.MainstreamCelebrity, GuestType.BiggerStar,
+                    GuestType.GenerousDonator, GuestType.Normie, GuestType.TabloidReporter, GuestType.OnlineJournalist,
+                    GuestType.BiggerStar, GuestType.Evangelist,
                 }),
-            new ScenarioDefinition(2, "Brand Deal Wishlist", "Be careful what you wish for",
-                "Crypto hype, checkout codes and PR spin. Hype Men keep the chat packed, a Degen Dog chases every community, Copy Pasta accounts fake whoever's hot, and two very different Trophies wait at the top.",
+            new ScenarioDefinition(BirdsOfAFeatherScenarioId, "Birds of a Feather", "Together they're unstoppable",
+                "Dancing Jens and Crypto Bros score more for every copy in chat. Peek at the queue to let the flock in and keep everyone else out.",
                 "content_house", new[]
                 {
-                    GuestType.MildlyRiskyCollaborator, GuestType.Affiliate, GuestType.ChatArbitrator, GuestType.PrManager, GuestType.CryptoEnthusiast,
-                    GuestType.BingeBunny, GuestType.OnlineJournalist, GuestType.ExecutivePr, GuestType.Normie,
-                    GuestType.GenerousDonator, GuestType.BoomerTroll, GuestType.DegenDog,
-                    GuestType.PaidSponsorship,
-                    GuestType.PowerUser,
-                    GuestType.ParodyAccount, GuestType.ClipReuploader,
-                    GuestType.Evangelist, GuestType.BigBoomer,
+                    GuestType.DataBroker, GuestType.CryptoEnthusiast, GuestType.CybersecurityEngineer, GuestType.SocialMediaManager,
+                    GuestType.DancingJen, GuestType.Normie,
+                    GuestType.InternetStarpower, GuestType.MainstreamCelebrity,
                 }),
-            new ScenarioDefinition(3, "Monetization Meeting", "Every cent accounted for",
-                "Staff on payroll, sponsors on call and a Trophy that costs a fortune. Count every coin: a Millennial inherits whenever a Boomer logs off.",
+            new ScenarioDefinition(RevolvingDoorScenarioId, "Revolving Door", "In, out, and in again",
+                "Gen-Z viewers grow every time they join chat. Mods kick them back to the queue and Gatekeepers shuffle the room, so they can come in again.",
                 "studio_stage", new[]
                 {
-                    GuestType.SocialMediaManager, GuestType.PrManager, GuestType.ChatAdmin, GuestType.Affiliate, GuestType.CryptoEnthusiast,
-                    GuestType.CybersecurityEngineer, GuestType.DieHardFan, GuestType.AccountManager, GuestType.PaidSponsorship,
-                    GuestType.HighlyRiskyCollaborator, GuestType.BillionaireIsolationist, GuestType.Whale,
-                    GuestType.MildlyRiskyCollaborator,
-                    GuestType.BanSpeedrunner, GuestType.BurnerAccount,
-                    GuestType.ClippoTheClanker, GuestType.SeniorMarketingManager,
+                    GuestType.ChatAdmin, GuestType.DistraughtCat, GuestType.GenZWithJob, GuestType.BotDetector, GuestType.PrManager,
+                    GuestType.TechAdmin, GuestType.Doomer, GuestType.BingeBunny,
+                    GuestType.PrecociousYouth, GuestType.PlatformOwner,
                 }),
-            new ScenarioDefinition(4, "Algorithm Magic", "One perfect stream",
-                "Mods kick, Gatekeepers clear the room and the Isolationists profit from every empty seat. Hype Men refill the chat for two rare Trophies, and Copy Pasta accounts can pose as one for that perfect stream.",
+            new ScenarioDefinition(GenerationalTraumaScenarioId, "Generational Trauma", "OK, Boomer",
+                "Boomers cash out a whole stream with Early Retirement and log off for good, and a Millennial inherits every time one does.",
+                "content_house", new[]
+                {
+                    GuestType.CryptoEnthusiast, GuestType.HighlyRiskyCollaborator, GuestType.Normie, GuestType.BillionaireIsolationist,
+                    GuestType.BoomerTroll, GuestType.ExecutivePr, GuestType.LegacyMediaMogul,
+                    GuestType.BigBoomer, GuestType.SeniorMarketingManager,
+                }),
+            new ScenarioDefinition(GhostTownScenarioId, "Ghost Town", "Nobody here but us",
+                "Forever Alone and Terminally Online love an empty chat, and pay big when only Lurkers are left. Mods clear the room for them.",
                 "cursed_stream", new[]
                 {
-                    GuestType.BillionaireBenefactor, GuestType.OnlineJournalist, GuestType.GenerousDonator, GuestType.BotDetector, GuestType.InfluentialIsolationist,
-                    GuestType.BillionaireIsolationist, GuestType.PrManager, GuestType.DieHardFan, GuestType.ChatAdmin,
-                    GuestType.TechAdmin, GuestType.DistraughtCat, GuestType.ForeverAlone,
-                    GuestType.RiskyOrbiter,
-                    GuestType.BanSpeedrunner, GuestType.BurnerAccount,
-                    GuestType.ParodyAccount, GuestType.ClipReuploader,
+                    GuestType.ChatAdmin, GuestType.HateWatcher, GuestType.BotDetector, GuestType.Whale, GuestType.Normie,
+                    GuestType.TechAdmin, GuestType.ForeverAlone, GuestType.TerminallyOnline,
                     GuestType.PlatformOwner, GuestType.InternetStarpower,
+                }),
+            new ScenarioDefinition(ExchangeProgrammeScenarioId, "Exchange Programme", "Cash in, Influence out",
+                "Almost nobody here earns Influence, and the shop sells no Loyal Fans. Burner Accounts turn Cash into Influence: buy one, burn it, buy another.",
+                "irl_beach", new[]
+                {
+                    GuestType.DegenDog, GuestType.Whale, GuestType.Normie, GuestType.DancingJen, GuestType.TechAdmin,
+                    GuestType.BurnerAccount,
+                    GuestType.PrecociousYouth, GuestType.InternetStarpower, GuestType.SeniorMarketingManager,
+                }, notSold: new[] { GuestType.LoyalFan }),
+            new ScenarioDefinition(CopyThatScenarioId, "Copy That", "Fake it till you make it",
+                "Copy Pasta accounts become another viewer, and with two different ones in chat the copy is for good, Trophy viewers included.",
+                "studio_stage", new[]
+                {
+                    GuestType.Normie, GuestType.Whale, GuestType.ClipReuploader, GuestType.DieHardFan, GuestType.ParodyAccount,
+                    GuestType.PrecociousYouth, GuestType.BiggerStar, GuestType.InternetStarpower,
                 }),
             new ScenarioDefinition(RandomScenarioId, "Random Mix", "A fresh character set every time",
                 "Loyal Fans, Fish, thirteen random viewers (at least three carrying Risk) and three random Trophy viewers.",
@@ -162,7 +178,8 @@ namespace DeckParty.Core
 
         /// <summary>
         /// Sold in every shop, whatever the set (2026-11-16): the two buyable starting viewers, like the original game's Old
-        /// Friend and Rich Pal. Random Mix sells them on top of its thirteen random viewers.
+        /// Friend and Rich Pal. Random Mix sells them on top of its thirteen random viewers. A set can leave one out
+        /// (<see cref="ScenarioDefinition.NotSold"/>).
         /// </summary>
         public static readonly GuestType[] AlwaysInShop = { GuestType.LoyalFan, GuestType.Fish };
 
@@ -175,18 +192,18 @@ namespace DeckParty.Core
         static readonly ScenarioDefinition[] s_Hidden =
         {
             new ScenarioDefinition(TutorialScenarioId, "Tutorial", "Learn the ropes",
-                "A small set for your first streams: a Chat Admin who removes viewers, two Hype Men who bring friends, one viewer that cancels Risk, and a Trophy viewer to aim for.",
+                "A small set for your first streams: a Chat Admin who removes viewers, two viewers who cancel Risk, and a Trophy viewer to aim for.",
                 "bedroom", new[]
                 {
-                    // 2026-12-07: the steps buy the Chat Admin (shop 1), the Marketing Manager and the Online Journalist (shop 3,
-                    // the Hype Men); Normie, Binge Bunny and Mildly Risky Collaborator are gone, so the shop stays small. Loyal
-                    // Fan and Fish are on sale as in every set; shop 2 still has nothing affordable (1 Cash, see TutorialOpening).
-                    GuestType.ChatAdmin, GuestType.MarketingManager, GuestType.DieHardFan, GuestType.OnlineJournalist,
+                    // 2026-12-09: the steps buy the Chat Admin (shop 1), the Normie (shop 3, its Shield) and the Precocious Youth
+                    // (shop 4, free with Student Discount). The Hype Men left the tutorial (their pop-ups are puzzle tips now).
+                    // Loyal Fan and Fish are on sale as in every set; shop 2 has nothing affordable (1 Cash, see TutorialOpening).
+                    GuestType.ChatAdmin, GuestType.Normie, GuestType.DieHardFan,
                     GuestType.PrecociousYouth,
                 }, isTutorial: true),
         };
 
-        /// <summary>The sets the player can pick (character set screen, lobbies). The tutorial isn't one of them.</summary>
+        /// <summary>The sets the player can pick (character set screen, lobbies), in the Puzzles map's order. The tutorial isn't one of them.</summary>
         public static IReadOnlyList<ScenarioDefinition> All => s_All;
 
         public static ScenarioDefinition Get(int id)
@@ -196,6 +213,16 @@ namespace DeckParty.Core
             for (int i = 0; i < s_Hidden.Length; i++)
                 if (s_Hidden[i].Id == id) return s_Hidden[i];
             return s_All[0];
+        }
+
+        /// <summary>The set exists (an old save or lobby may name one that was removed on 2026-12-09).</summary>
+        public static bool Exists(int id)
+        {
+            for (int i = 0; i < s_All.Length; i++)
+                if (s_All[i].Id == id) return true;
+            for (int i = 0; i < s_Hidden.Length; i++)
+                if (s_Hidden[i].Id == id) return true;
+            return false;
         }
 
         /// <summary>True for the Puzzles tutorial's set.</summary>
@@ -246,9 +273,10 @@ namespace DeckParty.Core
             }
 
             // Loyal Fan and Fish are in every shop, the tutorial's included (its first stream pays 5 Cash, so the 1 Cash left
-            // after the Chat Admin can't buy a Loyal Fan (2) in the shop after the Deplatform).
+            // after the Chat Admin can't buy a Loyal Fan (3) in the shop after the Deplatform), unless the set leaves one out.
             foreach (var type in AlwaysInShop)
-                if (GuestCatalog.InRoster(type) && GuestCatalog.Get(type).Purchasable && !shop.Contains(type)) shop.Add(type);
+                if (scenario.SellsAlwaysInShop(type) && GuestCatalog.InRoster(type) && GuestCatalog.Get(type).Purchasable && !shop.Contains(type))
+                    shop.Add(type);
 
             SortShop(shop);
             return shop;

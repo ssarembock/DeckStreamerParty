@@ -182,6 +182,9 @@ MonoBehaviour:
   scoringSequence: 1
   presenceSignals: 1
   streamerAnxiety: 1
+  broughtInPause: 0.5
+  arrivalScorePause: 0.35
+  deplatformPause: 0.6
   signatureEffects: 1
   streamOverlay: 1
   emotes: 1

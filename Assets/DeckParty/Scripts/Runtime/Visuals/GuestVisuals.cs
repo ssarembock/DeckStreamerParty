@@ -34,10 +34,8 @@ namespace DeckParty
             if (info.Ability == AbilityKind.CopyPaste)
                 return Loc.Get("ability.CopyPaste.desc", "members", Communities.MembersForPoint(Community.CopyPasta, 1));
             if (info.Ability != AbilityKind.EarlyRetirement) return null;
-            return Loc.Get("ability.EarlyRetirement.desc",
-                ("m1", Communities.MembersForPoint(Community.Boomer, 1)), ("r1", Communities.BoomerRetireChance(1)),
-                ("m2", Communities.MembersForPoint(Community.Boomer, Communities.BoomerMaxPoints)),
-                ("r2", Communities.BoomerRetireChance(Communities.BoomerMaxPoints)));
+            // 2026-12-08: it always retires; with {m1} different Boomers in chat the seat stays (no more retire chances).
+            return Loc.Get("ability.EarlyRetirement.desc", "m1", Communities.MembersForPoint(Community.Boomer, Communities.BoomerMaxPoints));
         }
 
         /// <summary>The localized labels of an action's choices (Pepe's moods, Stonks' investments...), or null.</summary>
@@ -204,7 +202,12 @@ namespace DeckParty
                 case GuestType.ExecutivePr:
                     sb.Append(Colored(Loc.Get("card.per_risky", "value", CashText(GameRules.PerRiskyViewerBonus)), UIPalette.Gold));
                     break;
+                // 2026-12-08: the Gen Z with Job grows its Cash; the Binge Bunny took its old Influence growth.
                 case GuestType.GenZWithJob:
+                    sb.Append(Colored(Loc.Get("card.grows_cash"), UIPalette.Gold));
+                    break;
+                case GuestType.BingeBunny:
+                    if (info.Cash != 0) sb.Append(CashText(info.Cash)).Append("  ");
                     sb.Append(Colored(Loc.Get("card.grows_influence"), UIPalette.Green));
                     break;
                 // Group-scoring cards: +X (one total for all the copies in chat; X's steps are in the hover pop-up).

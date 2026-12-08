@@ -147,6 +147,7 @@ namespace DeckParty.UI
                 ApplyVenue(true);
                 RenderAll();
                 SetupTutorial();
+                SetupPuzzleTips();
                 IntroBanner();
             }
             else
@@ -307,6 +308,7 @@ namespace DeckParty.UI
         {
             UnhookAuction();
             TeardownTutorial();
+            TeardownPuzzleTips();
             Loc.Changed -= OnLanguageChanged;
             AppSettings.Changed -= UpdateFeedVisibility;
             EventText.PlayerName = null;
@@ -349,9 +351,6 @@ namespace DeckParty.UI
             planning.BuyClicked += type => Submit(GameCommand.Buy(type));
             planning.ExpandClicked += () => Submit(GameCommand.ExpandHouse());
             planning.RemoveClicked += OpenRemovePicker;
-            // The tutorial explains Remove a Viewer the first time it's hovered, focused or pressed (after the guided part).
-            planning.RemoveClicked += TutorialRemoveViewerTouched;
-            planning.RemoveHovered += TutorialRemoveViewerTouched;
             planning.RolodexClicked += ToggleRolodex;
             planning.NextNightClicked += NextNight;
             planning.PowerClicked += UseStreamerPower;
@@ -438,6 +437,8 @@ namespace DeckParty.UI
             {
                 // The Puzzles tutorial follows what happens in your stream.
                 TutorialOnState(s, events);
+                // The Puzzles levels' tips (2026-12-09).
+                PuzzleTipsOnState(s, events);
                 if (!partner) m_AttractionSubmitted = false;
                 if (m_TargetActor >= 0 && (s.Phase != GamePhase.Party || PartyEngine.GetAbilityBlocker(s, m_TargetActor) != null)) CancelTargeting(false);
                 if (m_AttractionChoice >= 0 && (!s.AttractionPending || !s.AttractionCandidates.Contains(m_AttractionChoice))) CancelTargeting(false);
@@ -463,10 +464,16 @@ namespace DeckParty.UI
             if (!switched)
                 foreach (var line in lines) log.Add(line);
 
+            // A newer move on this board while the last one is still playing out (multiplayer: a teammate, a watched player):
+            // the rest of the last one plays at once, and its end is where this one starts from.
+            if (m_Staging) FinishStaging(true, superseded: true);
+
             // A successful stream ends with the scoring sequence before the shop appears.
             if (TryStartScoring(s, events)) return;
 
             ApplyVenue(false);
+            // A move worth watching (brought-in guests, mid-stream scorings, a Deplatform) plays out step by step (2026-12-08).
+            if (TryStageSnapshot(s, events, own ? null : NameOf(owner), partner ? NameOf(actor) : null)) return;
             ProcessEvents(s, events, own ? null : NameOf(owner), partner ? NameOf(actor) : null);
             RenderAll();
             PlayCardAnimations(s, events);
@@ -1091,6 +1098,12 @@ namespace DeckParty.UI
                 OnCommandRejected("mp.shop_closed");
                 return;
             }
+            // The tutorial's guided part (2026-12-09): only its Remove a Viewer step opens the picker.
+            if (TutorialBlocksRemovePicker())
+            {
+                NudgeTutorial();
+                return;
+            }
             var blocker = PartyEngine.GetRemoveBlocker(s, m_Member);
             if (blocker != null)
             {
@@ -1110,7 +1123,7 @@ namespace DeckParty.UI
                     Loc.Get("pick.remove_confirm_body", "viewer", GuestVisuals.NameTag(chosen.Identity), "cost", price),
                     () => Submit(GameCommand.RemoveGuest(pick)), Loc.Get("pick.remove_confirm"), Loc.Get("common.cancel"));
                 TrackActionDialog();
-            });
+            }, lockedNote: g => PartyEngine.IsUnremovable(g) ? Loc.Get("card.cant_remove") : TutorialRemovalNote(g));
         }
 
         // ------------------------------------------------------------------ actions: option -> targets -> submit
@@ -1118,7 +1131,8 @@ namespace DeckParty.UI
         void BeginAbility(int actorId)
         {
             var s = State;
-            if (s == null || !CanAct) return;
+            // Nothing new starts while a move or the scoring plays out (the board on screen isn't the real one yet).
+            if (s == null || !CanAct || m_Scoring) return;
             if (Targeting) CancelTargeting(false);
 
             var blocker = PartyEngine.GetAbilityBlocker(s, actorId);
@@ -1217,8 +1231,9 @@ namespace DeckParty.UI
                     // Burn It (Burner Account, 2026-12-05) loses the card for good: ask first too.
                     if (info.Ability == AbilityKind.BurnAccount)
                     {
+                        // It scores a fixed amount of Influence on the way out (2026-12-09; it used to bank its price).
                         string burnBody = Loc.Get("confirm.burn_account_body", ("viewer", GuestVisuals.NameTag(guest.Kind)),
-                            ("influence", GuestVisuals.InfluenceText(Mathf.Max(0, info.Cost))));
+                            ("influence", GuestVisuals.InfluenceText(GameRules.BurnerAccountInfluence)));
                         ModalDialog.Show(title, burnBody, () => Submit(GameCommand.UseAbility(actorId, option: option)), Loc.Get("confirm.burn_account"), Loc.Get("common.cancel"));
                         TrackActionDialog();
                         break;
@@ -1263,11 +1278,12 @@ namespace DeckParty.UI
         {
             PartyEngine.ProjectEarlyRetirement(s, out int cash, out int influence);
             string values = GuestVisuals.CashText(cash) + "  " + GuestVisuals.InfluenceText(influence);
-            int chance = PartyEngine.EarlyRetirementChance(s);
-            // Since 2026-11-19 every copy of the card in chat retires with it, each taking its seat.
+            // Since 2026-11-19 every copy of the card in chat retires with it, each taking its seat; since 2026-12-08 it always
+            // retires, and with the Boomers' point (2 different Boomers in chat) the seats stay.
             int copies = PartyEngine.EarlyRetirementGroup(s, boomer).Count;
-            string body = Loc.Get(copies > 1 ? "confirm.early_retirement_body_many" : "confirm.early_retirement_body",
-                ("values", values), ("viewer", GuestVisuals.NameTag(boomer.Kind)), ("chance", chance), ("count", copies));
+            bool kept = PartyEngine.EarlyRetirementKeepsSeat(s);
+            string key = (copies > 1 ? "confirm.early_retirement_body_many" : "confirm.early_retirement_body") + (kept ? "_kept" : "");
+            string body = Loc.Get(key, ("values", values), ("viewer", GuestVisuals.NameTag(boomer.Kind)), ("count", copies));
             ModalDialog.Show(title, body, submit, Loc.Get("confirm.early_retirement"), Loc.Get("common.cancel"));
             TrackActionDialog();
         }
@@ -1357,7 +1373,7 @@ namespace DeckParty.UI
         void OnHouseCardClicked(GuestCardView card)
         {
             var s = State;
-            if (!CanAct || s == null || card.IsEmpty) return;
+            if (!CanAct || s == null || card.IsEmpty || m_Scoring) return;
             int id = card.GuestId;
 
             // Not targeting: clicking a viewer whose action is ready uses it (same as its action button).
@@ -1524,6 +1540,7 @@ namespace DeckParty.UI
             UpdateShopGate();
             UpdateRecap();
             UpdateTutorial();
+            UpdatePuzzleTips();
             if (State == null || InputHelper.IsTyping) return;
 
             // The hidden auction (special event): its pop-up takes the keyboard and the pad while it's up.
@@ -1536,6 +1553,7 @@ namespace DeckParty.UI
 
             if (m_Scoring)
             {
+                CheckStagingAlive();
                 PadNavigator.Paused = true;
                 if (InputHelper.Pressed(HotKey.Space) || InputHelper.Pressed(HotKey.Enter) || InputHelper.Pressed(HotKey.Escape) || PointerClicked() || PadSkipPressed()) SkipScoring();
                 return;
@@ -1551,6 +1569,8 @@ namespace DeckParty.UI
 
             UpdateCouch();
             if (UpdatePad()) return;
+            // A puzzle tip takes the keys while it's up (Enter / Space / Esc = Got it).
+            if (PuzzleTipInput()) return;
             // The tutorial's Next takes Enter / Space first (Space would otherwise add a viewer).
             if (TutorialInput()) return;
 

@@ -53,6 +53,9 @@ kicked viewer can join again, and the Chat Admin's own action stays used.
 
 ## 2. The Deplatform Temporary Ban: any card in your Audience
 
+> **Changed back on 8 December:** the picker offers only the viewers in this stream's chat again (see
+> `PacingDonationsAndSetLocks_Guide.md`, section 2). The rest of this section describes the 7 December version.
+
 **What it used to do (checked in the code):** the ban picker only offered the viewers who were **in chat when the
 stream was deplatformed** (risky or not). That's why it never showed your whole collection.
 

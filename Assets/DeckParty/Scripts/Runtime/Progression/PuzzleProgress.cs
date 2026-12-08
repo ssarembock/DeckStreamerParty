@@ -12,11 +12,11 @@ namespace DeckParty
         None = 0,
         /// <summary>Won the level's set (the tutorial: finished it).</summary>
         Cleared = 1,
-        /// <summary>Won on or before the level's <see cref="PuzzleLevel.fastWinStream"/>.</summary>
-        Fast = 2,
-        /// <summary>Won without ever being deplatformed or going Server Down.</summary>
-        Clean = 4,
-        All = Cleared | Fast | Clean,
+        /// <summary>Won and met the level's <see cref="PuzzleLevel.secondStar"/> goal (it was "won fast" before 2026-12-09).</summary>
+        Second = 2,
+        /// <summary>Won and met the level's <see cref="PuzzleLevel.thirdStar"/> goal (it was "a clean run" before 2026-12-09).</summary>
+        Third = 4,
+        All = Cleared | Second | Third,
     }
 
     /// <summary>
@@ -59,7 +59,14 @@ namespace DeckParty
         {
             public List<LevelRecord> levels = new List<LevelRecord>();
             public string lastSelected;
+            /// <summary>
+            /// 2: the 2026-12-09 star goals. Random Mix's third star changed meaning (a clean run -> no risky viewer left), so
+            /// one earned before is taken back once.
+            /// </summary>
+            public int revision;
         }
+
+        const int DataRevision = 2;
 
         static Data s_Data;
 
@@ -81,8 +88,23 @@ namespace DeckParty
                     s_Data = null;
                 }
                 if (s_Data == null) s_Data = new Data();
+                if (s_Data.revision < DataRevision) Migrate(s_Data);
                 return s_Data;
             }
+        }
+
+        static void Migrate(Data data)
+        {
+            if (data.revision < 2)
+            {
+                foreach (var record in data.levels)
+                {
+                    if (record == null || record.id != "random_mix") continue;
+                    record.stars &= ~(int)PuzzleStars.Third;
+                    record.shownStars &= ~(int)PuzzleStars.Third;
+                }
+            }
+            data.revision = DataRevision;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -157,13 +179,37 @@ namespace DeckParty
 
         public static int StarCount(int index) => CountBits((int)Stars(index));
 
-        /// <summary>Stars this level can give (the tutorial has none; a level without a fast-win stream has two).</summary>
+        /// <summary>Stars this level can give (the tutorial has none; one for the win, one per star goal it has).</summary>
         public static int MaxStars(int index)
         {
             var level = At(index);
             if (level == null || level.tutorial) return 0;
-            return 1 + (level.fastWinStream > 0 ? 1 : 0) + (level.cleanRunStar ? 1 : 0);
+            return 1 + (level.secondStar != null && level.secondStar.IsSet ? 1 : 0) + (level.thirdStar != null && level.thirdStar.IsSet ? 1 : 0);
         }
+
+        /// <summary>
+        /// The star bit shown in a star slot (0 the win, then one per goal the level has): a level with only a third-star goal
+        /// shows it in slot 1.
+        /// </summary>
+        public static PuzzleStars StarInSlot(int index, int slot)
+        {
+            if (slot <= 0) return PuzzleStars.Cleared;
+            var level = At(index);
+            bool second = level != null && level.secondStar != null && level.secondStar.IsSet;
+            if (slot == 1) return second ? PuzzleStars.Second : PuzzleStars.Third;
+            return PuzzleStars.Third;
+        }
+
+        /// <summary>The goal behind a star slot (null for slot 0, the win).</summary>
+        public static PuzzleGoal GoalInSlot(int index, int slot)
+        {
+            var level = At(index);
+            if (level == null || slot <= 0) return null;
+            return StarInSlot(index, slot) == PuzzleStars.Second ? level.secondStar : level.thirdStar;
+        }
+
+        /// <summary>The level that plays this season's set (-1 when none), as <see cref="RecordSeason"/> finds it.</summary>
+        public static int LevelOf(PlayerState s) => s == null ? -1 : Library.IndexOfScenario(s.ScenarioId);
 
         public static bool IsSkipped(int index)
         {
@@ -316,9 +362,11 @@ namespace DeckParty
             if (s.Phase == GamePhase.Victory)
             {
                 record.wins++;
+                // Growth since the last stream ended counts too (the feats are read straight from the season).
+                SeasonFeats.NoteGrowth(s);
                 int stars = (int)PuzzleStars.Cleared;
-                if (level.fastWinStream > 0 && s.WinNight > 0 && s.WinNight <= level.fastWinStream) stars |= (int)PuzzleStars.Fast;
-                if (level.cleanRunStar && s.Raids == 0 && s.FireMarshals == 0) stars |= (int)PuzzleStars.Clean;
+                if (level.secondStar != null && level.secondStar.IsSet && level.secondStar.MetBy(s)) stars |= (int)PuzzleStars.Second;
+                if (level.thirdStar != null && level.thirdStar.IsSet && level.thirdStar.MetBy(s)) stars |= (int)PuzzleStars.Third;
                 record.stars |= stars;
                 if (s.WinNight > 0 && (record.bestWin == 0 || s.WinNight < record.bestWin)) record.bestWin = s.WinNight;
             }

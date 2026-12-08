@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 500383744
-    m_Localized: A basic starting viewer. Always shows up.
+    m_Localized: A basic starting viewer who pays for your first Sub Cap upgrades.
     m_Metadata:
       m_Items: []
   - m_Id: 500383745
@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 500383746
-    m_Localized: 'No frills: scores a lot of {icon:influence}.'
+    m_Localized: 'No frills: scores a lot of {icon:cash}.'
     m_Metadata:
       m_Items: []
   - m_Id: 500383747
@@ -258,8 +258,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 504578066
-    m_Localized: 'Table for One: +10 {icon:cash} if he''s the only viewer when the
-      stream ends. Otherwise +1 {icon:cash} per empty space.'
+    m_Localized: 'Table for One: +1 {icon:cash} per empty space when scored, and
+      +10 {icon:cash} more if only Lurkers are left in chat.'
     m_Metadata:
       m_Items: []
   - m_Id: 504578067
@@ -976,9 +976,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262532
-    m_Localized: 'Action (once per stream, shared by all of them): every viewer in
-      chat drops to 0 {icon:cash} this stream, and you bank 1 {icon:influence} right
-      away for each Billionaire Benefactor in chat.'
+    m_Localized: Old money, big {icon:influence}. No frills.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262533
@@ -1021,8 +1019,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456771
-    m_Localized: 'Algorithmic Rabbit Hole: +1 {icon:cash} for every Loyal Fan in
-      chat.'
+    m_Localized: 'Algorithmic Rabbit Hole: permanently gains +1 {icon:influence}
+      every time they join chat (up to 9 {icon:influence}), even if the stream ends
+      badly.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456772
@@ -1070,8 +1069,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456782
-    m_Localized: 'Secure The Bag: permanently gains +1 {icon:influence} every time
-      they join chat (up to 9 {icon:influence}), even if the stream ends badly.'
+    m_Localized: 'Secure The Bag: permanently gains +1 {icon:cash} every time they
+      join chat (up to 9 {icon:cash}), even if the stream ends badly.'
     m_Metadata:
       m_Items: []
   - m_Id: 736681897705472
@@ -1153,7 +1152,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868738859008
-    m_Localized: A basic starting viewer who pays for your first Sub Cap upgrades.
+    m_Localized: A basic starting viewer. Always shows up.
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441920
@@ -1205,8 +1204,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943298
-    m_Localized: 'Never Logs Off: +10 {icon:cash} if they''re the only viewer when
-      the stream ends. Otherwise +1 {icon:cash} per empty space.'
+    m_Localized: 'Never Logs Off: +2 {icon:cash} per empty space when scored, and
+      +15 {icon:cash} more if only Lurkers are left in chat. Can''t be removed, kicked
+      or banned.'
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943299
@@ -1287,7 +1287,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675159220224
     m_Localized: 'Remove them with Remove a Viewer in the shop and the ban clip goes
-      viral: you get what the removal cost back as {icon:cash}.'
+      viral: you get twice what the removal cost back as {icon:cash}.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220225
@@ -1295,8 +1295,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220226
-    m_Localized: 'Action: burn the account. It leaves your Audience for good and
-      you bank its cost (10) as {icon:influence}.'
+    m_Localized: 'Action: burn the account. You bank +10 {icon:influence} at once,
+      then it leaves your Audience for good.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220227
@@ -1309,8 +1309,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560155111424
     m_Localized: 'Copy Paste: turns into another viewer in chat for this stream.
-      With 2 different {icon:CopyPasta} Copy Pasta viewers in chat it''s for good
-      (a copied Trophy viewer lasts one stream).'
+      With 2 different {icon:CopyPasta} Copy Pasta viewers in chat it''s for good,
+      Trophy viewers included.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560155111425
@@ -1319,8 +1319,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560155111426
     m_Localized: 'Copy Paste: turns into another viewer in chat for this stream.
-      With 2 different {icon:CopyPasta} Copy Pasta viewers in chat it''s for good
-      (a copied Trophy viewer lasts one stream).'
+      With 2 different {icon:CopyPasta} Copy Pasta viewers in chat it''s for good,
+      Trophy viewers included.'
     m_Metadata:
       m_Items: []
   references:

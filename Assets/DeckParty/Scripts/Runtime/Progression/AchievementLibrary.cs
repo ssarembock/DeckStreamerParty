@@ -74,10 +74,10 @@ namespace DeckParty
             Starter(FirstEndless, AchievementStat.EndlessGamesPlayed, "24/7 Stream", "Finish your first Endless run.", "FIRST_ENDLESS"),
             Starter(FirstStreamerUnlock, AchievementStat.StreamersUnlocked, "New Talent", "Unlock your first streamer.", "FIRST_STREAMER_UNLOCK"),
             Starter(FirstEmoteUnlock, AchievementStat.EmotesUnlocked, "Emote-Only Mode", "Unlock your first emote.", "FIRST_EMOTE_UNLOCK"),
-            // Puzzles (2026-12-05): the tutorial, and every puzzle level after it (the five sets and the bonus level).
+            // Puzzles (2026-12-05): the tutorial, and every puzzle level after it (2026-12-09: the eight sets and the bonus level, 9).
             Starter(TutorialComplete, AchievementStat.TutorialsCompleted, "Stream School", "Finish the Puzzles tutorial.", "TUTORIAL_COMPLETE"),
             Starter(ThreePuzzles, AchievementStat.PuzzleLevelsCleared, "Three-Peat", "Clear three Puzzles levels.", "THREE_PUZZLES", 3),
-            Starter(AllPuzzles, AchievementStat.PuzzleLevelsCleared, "Content Machine", "Clear every Puzzles level.", "ALL_PUZZLES", 6),
+            Starter(AllPuzzles, AchievementStat.PuzzleLevelsCleared, "Content Machine", "Clear every Puzzles level.", "ALL_PUZZLES", 9),
         };
 
         static AchievementDefinition Starter(string id, AchievementStat stat, string name, string description, string storeId, int target = 1) => new AchievementDefinition

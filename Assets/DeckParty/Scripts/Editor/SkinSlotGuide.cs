@@ -132,7 +132,7 @@ namespace DeckParty.EditorTools
                 "The round border of every chat avatar (with its highlight ring and the empty-seat ring), including the waiting viewer, and the round frames of the streamer portrait (on the shop's streamer active button) and in the stream recap. The game colours it by state.",
                 gameColoured: true),
             new Info(SkinSlot.IconAction, Area.Stream, "Action button icon", Kind.Icon,
-                "The small action button on chat avatars whose action is ready, and the icon beside the streamer's portrait on the streamer active button in the shop."),
+                "The small action button on chat avatars whose action is ready, and the icon beside the streamer's portrait on the streamer active button in the shop. Since 2026-12-08 also the active alert above a Players panel card and the active badge in the card's icon row (in the streamer's colour; a star while this is empty)."),
             new Info(SkinSlot.IconCheck, Area.Stream, "Tick icon (Approve, Confirm, Ready)", Kind.Icon,
                 "Approve on the waiting-viewer panel, Confirm on the targeting bar, the ready tick in player rows, the tick on an armed streamer power, and the cleared tick on character sets. Also the confirm button of the Custom Set pop-up (unless UI Skin > Custom set pop-up > Tick picture is set; since 2026-11-30)."),
             new Info(SkinSlot.IconClose, Area.Stream, "Cross icon (Deny, Cancel, Sold out)", Kind.Icon,

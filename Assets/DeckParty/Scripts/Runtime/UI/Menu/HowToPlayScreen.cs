@@ -53,6 +53,8 @@ namespace DeckParty.UI
         /// <summary>The Viewers list's scroll view (it starts under the filter's band).</summary>
         RectTransform m_GuestScroll;
         SiteAreaTag m_FilterArea;
+        /// <summary>The price sorter, top right of the Viewers tab (2026-12-08).</summary>
+        ViewerSortButton m_Sort;
 
         public void Init(MainMenuController menu) => m_Menu = menu;
 
@@ -122,6 +124,43 @@ namespace DeckParty.UI
             filter.CountKey = "howto.filter_count";
             filter.AllTipKey = "howto.filter_all_tip";
             filter.Changed += _ => ApplyFilter();
+
+            // The price sorter (2026-12-08): top right, level with the filter, built at runtime in every scene.
+            if (m_Sort == null)
+            {
+                m_Sort = ViewerSortButton.Create((RectTransform)guestsPanel.transform, SortSize(ViewerFilterLook.OrDefault), ViewerFilterLook.BandHeight);
+                m_Sort.Changed += _ => ApplySort();
+            }
+        }
+
+        /// <summary>The sorter is as tall as the filter's button (the filter's own rule: tall enough for a filter and its count).</summary>
+        static float SortSize(ViewerFilterLook look) => Mathf.Min(Mathf.Max(look.height, look.optionSize + 18f), ViewerFilterLook.BandHeight);
+
+        /// <summary>
+        /// The list in the sorter's order: price high to low or low to high (same price: the game's own order), or the game's
+        /// own order. Rows keep their filter visibility.
+        /// </summary>
+        void ApplySort()
+        {
+            if (guestList == null || m_Rows.Count == 0) return;
+            var order = m_Sort != null ? m_Sort.Current : ViewerSortButton.Order.Default;
+            var rows = new List<GuestRowView>(m_Rows);
+            if (order != ViewerSortButton.Order.Default)
+            {
+                int sign = order == ViewerSortButton.Order.PriceHighToLow ? -1 : 1;
+                rows.Sort((a, b) =>
+                {
+                    int byPrice = sign * GuestCatalog.Get(a.Type).Cost.CompareTo(GuestCatalog.Get(b.Type).Cost);
+                    return byPrice != 0 ? byPrice : m_Rows.IndexOf(a).CompareTo(m_Rows.IndexOf(b));
+                });
+            }
+            // After whatever else the list holds (a hidden row template, say), in the new order.
+            int first = int.MaxValue;
+            foreach (var row in m_Rows)
+                if (row != null) first = Mathf.Min(first, row.transform.GetSiblingIndex());
+            if (first == int.MaxValue) return;
+            for (int i = 0; i < rows.Count; i++)
+                if (rows[i] != null) rows[i].transform.SetSiblingIndex(first + i);
         }
 
         /// <summary>UI Skin > How to Play viewer filter: shown or not, its Site Colours panel, its sizes, and the list under it.</summary>
@@ -136,9 +175,22 @@ namespace DeckParty.UI
                 filter.Repaint();
             }
             filter.ApplySizes(look.height, look.buttonWidth, look.optionSize);
+            if (m_Sort != null)
+            {
+                // The sorter takes the filter's panel colours and height (it stays when the filter is switched off).
+                var sortArea = m_Sort.GetComponent<SiteAreaTag>();
+                if (sortArea != null && sortArea.Area != look.coloursFrom)
+                {
+                    sortArea.Area = look.coloursFrom;
+                    m_Sort.Paint();
+                }
+                m_Sort.Fit(SortSize(look), ViewerFilterLook.BandHeight);
+                m_Sort.transform.SetAsLastSibling();
+            }
             if (m_GuestScroll != null)
             {
-                float top = look.show ? ViewerFilterLook.BandHeight + look.gap : 0f;
+                // The band stays for the sorter even without the filter.
+                float top = look.show || m_Sort != null ? ViewerFilterLook.BandHeight + look.gap : 0f;
                 m_GuestScroll.offsetMax = new Vector2(m_GuestScroll.offsetMax.x, -top);
             }
         }
@@ -225,6 +277,7 @@ namespace DeckParty.UI
                 if (row != null) m_RosterTypes.Add(row.Type);
             if (filter != null) filter.Refresh(m_RosterTypes);
             ApplyFilter();
+            ApplySort();
         }
 
         void ShowTab(Tab tab)

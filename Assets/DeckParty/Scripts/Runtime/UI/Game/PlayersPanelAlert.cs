@@ -13,7 +13,9 @@ namespace DeckParty.UI
     /// Then (2026-12-07) the words fade away where they are while only the icon flies on an arc, shrinking, into the spot
     /// beside the player's row of icons. When it lands the card shakes slightly, the icon is added there and the reason
     /// shows beside it for a moment (<see cref="PlayerRowView.PopOutcomeBadge"/>). Several at once play one after another. Built at runtime on
-    /// the Players card (no Rebuild); colours and timing in UI Skin > Players panel alerts.
+    /// the Players card (no Rebuild); colours and timing in UI Skin > Players panel alerts. 2026-12-08: a streamer active used
+    /// by someone pops up the same way just above their card (in the streamer's colour, the active's name as the title), and
+    /// its icon lands in the card's row of icons (<see cref="PlayActive"/>, <see cref="PlayerRowView.SetActiveBadge"/>).
     /// </summary>
     public sealed class PlayersPanelAlert : MonoBehaviour
     {
@@ -23,6 +25,10 @@ namespace DeckParty.UI
             public Color PlayerColour;
             public bool Deplatformed;
             public PlayerRowView Row;
+            /// <summary>A streamer active was used (2026-12-08): the alert pops up just above the player's card, in the
+            /// streamer's colour, and its icon lands in the card's row of icons (<see cref="PlayerRowView.PopActiveBadge"/>).</summary>
+            public bool Active;
+            public StreamerType Streamer;
         }
 
         readonly Queue<Pending> m_Queue = new Queue<Pending>();
@@ -51,14 +57,32 @@ namespace DeckParty.UI
             if (m_Routine == null && isActiveAndEnabled) m_Routine = StartCoroutine(Run());
         }
 
+        /// <summary>
+        /// Queues the alert for a streamer active <paramref name="name"/> just used (2026-12-08): it pops up above their card
+        /// and the active's icon flies into the card's row of icons.
+        /// </summary>
+        public void PlayActive(string name, Color playerColour, StreamerType streamer, PlayerRowView row)
+        {
+            m_Queue.Enqueue(new Pending { Name = name, PlayerColour = playerColour, Row = row, Active = true, Streamer = streamer });
+            if (m_Routine == null && isActiveAndEnabled) m_Routine = StartCoroutine(Run());
+        }
+
+        static void Land(Pending pending)
+        {
+            if (pending.Row == null) return;
+            if (pending.Active) pending.Row.PopActiveBadge();
+            else pending.Row.PopOutcomeBadge();
+        }
+
         void OnDisable()
         {
             // Anything still waiting lands at once (its badge shows), so nothing is left hidden.
-            while (m_Queue.Count > 0)
+            if (m_Playing)
             {
-                var pending = m_Queue.Dequeue();
-                if (pending.Row != null) pending.Row.PopOutcomeBadge();
+                m_Playing = false;
+                Land(m_Current);
             }
+            while (m_Queue.Count > 0) Land(m_Queue.Dequeue());
             if (m_Root != null) m_Root.gameObject.SetActive(false);
             m_Routine = null;
         }
@@ -68,16 +92,23 @@ namespace DeckParty.UI
             while (m_Queue.Count > 0)
             {
                 var next = m_Queue.Dequeue();
+                m_Current = next;
+                m_Playing = true;
                 yield return PlayOne(next);
+                m_Playing = false;
             }
             m_Routine = null;
         }
+
+        Pending m_Current;
+        bool m_Playing;
 
         IEnumerator PlayOne(Pending alert)
         {
             Build();
             var look = StreamAlertLook.OrDefault;
-            var colour = alert.Deplatformed ? look.deplatformColour : look.serverDownColour;
+            var colour = alert.Active ? PlayerRowView.ActiveColour(alert.Streamer)
+                : alert.Deplatformed ? look.deplatformColour : look.serverDownColour;
             var panel = (RectTransform)transform;
 
             m_Root.gameObject.SetActive(true);
@@ -86,6 +117,15 @@ namespace DeckParty.UI
             float width = Mathf.Max(200f, panel.rect.width - 16f);
             m_Root.sizeDelta = new Vector2(width, height);
             var rest = new Vector2(0f, -8f);
+            // An active (2026-12-08) pops up just above the player's card, not at the top of the panel.
+            if (alert.Active && alert.Row != null && alert.Row.gameObject.activeInHierarchy)
+            {
+                var row = (RectTransform)alert.Row.transform;
+                var top = panel.InverseTransformPoint(row.TransformPoint(new Vector3(row.rect.center.x, row.rect.yMax, 0f)));
+                // The root hangs from the panel's top centre by its top edge: its top goes one alert height above the card.
+                var anchor = new Vector2(panel.rect.center.x, panel.rect.yMax);
+                rest = new Vector2(0f, top.y - anchor.y + height + 4f);
+            }
             m_Root.anchoredPosition = rest;
             m_Root.localScale = Vector3.one;
             m_Root.localRotation = Quaternion.identity;
@@ -94,15 +134,15 @@ namespace DeckParty.UI
             m_Icon.rectTransform.localScale = Vector3.one;
             m_Fill.color = colour;
             m_Rays.color = new Color(1f, 1f, 1f, 0.35f);
-            m_Icon.sprite = PlayerRowView.OutcomeIcon(alert.Deplatformed);
-            m_Icon.color = PlayerRowView.OutcomeIconTint(alert.Deplatformed, look.textColour);
+            m_Icon.sprite = alert.Active ? PlayerRowView.ActiveIcon() : PlayerRowView.OutcomeIcon(alert.Deplatformed);
+            m_Icon.color = alert.Active ? PlayerRowView.ActiveIconTint(look.textColour) : PlayerRowView.OutcomeIconTint(alert.Deplatformed, look.textColour);
             float iconSize = height - 14f;
             m_Icon.rectTransform.sizeDelta = new Vector2(iconSize, iconSize);
             m_Icon.rectTransform.anchoredPosition = new Vector2(10f + iconSize * 0.5f, 0f);
             m_Rays.rectTransform.sizeDelta = new Vector2(iconSize * 2.4f, iconSize * 2.4f);
             m_Rays.rectTransform.anchoredPosition = m_Icon.rectTransform.anchoredPosition;
 
-            m_Title.text = alert.Deplatformed ? Terms.Raid : Loc.Get("term.overload");
+            m_Title.text = alert.Active ? StreamerVisuals.PowerName(alert.Streamer) : alert.Deplatformed ? Terms.Raid : Loc.Get("term.overload");
             m_Title.color = look.textColour;
             m_Title.fontSizeMax = height * 0.42f;
             m_Name.text = GuestVisuals.Colored(alert.Name ?? string.Empty, Color.Lerp(alert.PlayerColour, Color.white, 0.55f));
@@ -112,27 +152,41 @@ namespace DeckParty.UI
             Place(m_Name.rectTransform, textLeft, height * 0.5f, width - textLeft - 10f, height * 0.42f);
             Place(m_Title.rectTransform, textLeft, -height * 0.02f - height * 0.06f, width - textLeft - 10f, height * 0.52f);
 
-            AudioService.Play(alert.Deplatformed ? Sfx.Raid : Sfx.FireMarshal);
+            AudioService.Play(alert.Active ? Sfx.Ability : alert.Deplatformed ? Sfx.Raid : Sfx.FireMarshal);
 
-            // Drop in from above the panel with a little overshoot, then shake.
             float shake = look.shake;
-            yield return UITween.Run(0.34f, t =>
+            if (alert.Active)
             {
-                m_Group.alpha = Mathf.Clamp01(t * 3f);
-                m_Root.anchoredPosition = rest + new Vector2(0f, Mathf.LerpUnclamped(height * 1.4f, 0f, UITween.EaseOutBack(t)));
-                m_Root.localScale = Vector3.one * Mathf.LerpUnclamped(1.25f, 1f, UITween.EaseOutCubic(t));
-            });
-            yield return UITween.Run(0.45f, t =>
+                // An active pops up out of the card (a lighter touch than the outcome's drop and shake).
+                yield return UITween.Run(0.3f, t =>
+                {
+                    m_Group.alpha = Mathf.Clamp01(t * 3f);
+                    m_Root.anchoredPosition = rest + new Vector2(0f, Mathf.LerpUnclamped(-height * 0.6f, 0f, UITween.EaseOutBack(t)));
+                    m_Root.localScale = Vector3.one * Mathf.LerpUnclamped(0.6f, 1f, UITween.EaseOutBack(t));
+                });
+            }
+            else
             {
-                float s = Mathf.Sin(t * Mathf.PI * 9f) * (1f - t) * shake;
-                m_Root.anchoredPosition = rest + new Vector2(s, 0f);
-                m_Root.localRotation = Quaternion.Euler(0f, 0f, s * 0.25f);
-            });
+                // Drop in from above the panel with a little overshoot, then shake.
+                yield return UITween.Run(0.34f, t =>
+                {
+                    m_Group.alpha = Mathf.Clamp01(t * 3f);
+                    m_Root.anchoredPosition = rest + new Vector2(0f, Mathf.LerpUnclamped(height * 1.4f, 0f, UITween.EaseOutBack(t)));
+                    m_Root.localScale = Vector3.one * Mathf.LerpUnclamped(1.25f, 1f, UITween.EaseOutCubic(t));
+                });
+                yield return UITween.Run(0.45f, t =>
+                {
+                    float s = Mathf.Sin(t * Mathf.PI * 9f) * (1f - t) * shake;
+                    m_Root.anchoredPosition = rest + new Vector2(s, 0f);
+                    m_Root.localRotation = Quaternion.Euler(0f, 0f, s * 0.25f);
+                });
+            }
             m_Root.anchoredPosition = rest;
+            m_Root.localScale = Vector3.one;
             m_Root.localRotation = Quaternion.identity;
 
-            // Hold, the rays turning behind the icon.
-            float end = Time.unscaledTime + UITween.Scaled(look.alertSeconds);
+            // Hold, the rays turning behind the icon (an active holds a little shorter).
+            float end = Time.unscaledTime + UITween.Scaled(alert.Active ? look.alertSeconds * 0.75f : look.alertSeconds);
             while (Time.unscaledTime < end)
             {
                 m_Rays.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -Time.unscaledTime * 60f);
@@ -143,7 +197,7 @@ namespace DeckParty.UI
 
             // 2026-12-07: the words stay where they are and fade away; only the icon flies, shrinking, into the badge in the
             // player's row of icons (or everything just fades when the row has gone).
-            var badge = alert.Row != null ? alert.Row.OutcomeBadge : null;
+            var badge = alert.Row != null ? (alert.Active ? alert.Row.ActiveBadge : alert.Row.OutcomeBadge) : null;
             if (badge != null && badge.gameObject.activeInHierarchy)
             {
                 var icon = m_Icon.rectTransform;
@@ -163,11 +217,13 @@ namespace DeckParty.UI
                     icon.localScale = Vector3.one * Mathf.Lerp(1f, landSize / Mathf.Max(1f, startSize), e);
                     m_Group.alpha = 1f - Mathf.Clamp01((t - 0.85f) / 0.15f);
                 });
-                alert.Row.PopOutcomeBadge();
+                m_Playing = false;
+                Land(alert);
             }
             else
             {
-                if (alert.Row != null) alert.Row.PopOutcomeBadge();
+                m_Playing = false;
+                Land(alert);
                 yield return UITween.Run(0.25f, t => m_Group.alpha = 1f - t);
             }
             m_Root.gameObject.SetActive(false);

@@ -1507,12 +1507,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 675190142091280
     m_Localized: They love drama. With {first} different Troll Army viewers in chat,
-      a scored stream earns +{per} {icon:cash} per {icon:risk} in it (cancelled {icon:risk}
-      counts too).
+      a scored stream earns +{per} {icon:cash} and +{per} {icon:influence} for every
+      {icon:risk} in it (cancelled {icon:risk} counts too), +{per} more of each for
+      every extra one (+{top} each with {maxv}).
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091281
-    m_Localized: 'Now: +{value} {icon:cash} if the stream is scored.'
+    m_Localized: 'Now: +{value} {icon:cash} +{influence} {icon:influence} if the
+      stream is scored.'
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091282
@@ -1536,13 +1538,14 @@ MonoBehaviour:
   - m_Id: 675190142091286
     m_Localized: 'Old money, old opinions. Every Boomer has the action <b>Early Retirement</b>:
       the whole chat scores right now and the stream goes on, then the Boomer logs
-      off for good and takes its seat with it (Sub Cap -1), and so does every copy
-      of the same card in chat. Alone it always retires; with {first} different Boomers
-      in chat only {r1}% of the time, with {maxv} only {top}%.'
+      off for good, and so does every copy of the same card in chat. On its own,
+      each takes its seat with it (Sub Cap -1). With {first} different Boomers in
+      chat (the most this community scores), the seats stay: an empty seat takes
+      each one''s place.'
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091287
-    m_Localized: 'Now: Early Retirement retires the Boomer {value}% of the time.'
+    m_Localized: 'Now: retiring Boomers leave an empty seat behind (no Sub Cap lost).'
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091288
@@ -1552,12 +1555,13 @@ MonoBehaviour:
   - m_Id: 675190142091289
     m_Localized: Very online, waiting on the inheritance. Whenever a Boomer retires,
       a random Millennial you own gains +{base} {icon:cash} for good. With {first}
-      different Millennials in chat it's +{per} more, +{per} for every extra one
-      (+{top} with {maxv}).
+      different Millennials in chat it also gains +{per} {icon:cash} and +{inf} {icon:influence},
+      and as much again for every extra one (+{top} {icon:cash} in all with {maxv}).
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091290
-    m_Localized: 'Now: a retiring Boomer leaves a Millennial +{value} {icon:cash}.'
+    m_Localized: 'Now: a retiring Boomer leaves a Millennial +{value} {icon:cash}
+      +{influence} {icon:influence}.'
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091291
@@ -1664,22 +1668,23 @@ MonoBehaviour:
       Boomer has the action <b>Early Retirement</b>: the whole chat scores right
       now and the stream goes on, then the Boomer and every copy of the same card
       in chat leave your Audience for good, each taking its seat (Sub Cap -1 each).
-      Alone it always retires; at 1 point only 50% of the time, at 2 points 25%.\n{icon:Millennial}
+      At 1 point (the most) the seats stay: an empty seat takes each one''s place.\n{icon:Millennial}
       <b>Millennials</b>: when a Boomer retires, a random Millennial you own earns
-      +1 {icon:cash} for good, +1 more per point (up to +3).\n{icon:GenZ} <b>Gen-Z</b>:
-      after a stream, each Gen-Z viewer grows +1 {icon:cash} or {icon:influence}
-      for good per point (up to 2).\n{icon:Mods} <b>Mods</b>: one more removal per
-      point this stream.\n{icon:Gatekeepers} <b>Gatekeepers</b>: a Gatekeeper''s
-      action sends 3 random viewers back to the queue, 6 at 1 point, everyone else
-      at 2.\n{icon:HypeMen} <b>Hype Men</b>: every viewer they bring in scores once
-      right away, and once more per point (up to 3 more).\n{icon:Lurkers} <b>Lurkers</b>:
-      when the stream is scored, +1 {icon:cash} per empty space per point (up to
-      2).\n{icon:Trolls} <b>Troll Army</b>: when the stream is scored, +2 {icon:cash}
-      for every point of {icon:risk} in it (cancelled {icon:risk} counts).\n{icon:Voyeurs}
-      <b>Voyeurs</b>: one more peek per point this stream (up to 1).\n{icon:CopyPasta}
-      <b>Copy Pasta</b>: each has the action <b>Copy Paste</b> (become another viewer
-      in chat for this stream); at 1 point (the most) the copy is for good, though
-      a copied Trophy viewer still lasts one stream.'
+      +1 {icon:cash} for good, and +1 {icon:cash} +1 {icon:influence} more per point
+      (up to 2).\n{icon:GenZ} <b>Gen-Z</b>: when the stream is scored, each Gen-Z
+      viewer first grows +1 {icon:cash} or {icon:influence} for good per point (up
+      to 2), and scores with it.\n{icon:Mods} <b>Mods</b>: one more removal per point
+      this stream.\n{icon:Gatekeepers} <b>Gatekeepers</b>: a Gatekeeper''s action
+      sends 3 random viewers back to the queue, 6 at 1 point, everyone else at 2.\n{icon:HypeMen}
+      <b>Hype Men</b>: every viewer they bring in scores once right away, and once
+      more per point (up to 3 more).\n{icon:Lurkers} <b>Lurkers</b>: when the stream
+      is scored, +1 {icon:cash} and +1 {icon:influence} per empty space per point
+      (up to 2).\n{icon:Trolls} <b>Troll Army</b>: when the stream is scored, +1
+      {icon:cash} and +1 {icon:influence} per point (up to 5) for every {icon:risk}
+      in it (cancelled {icon:risk} counts).\n{icon:Voyeurs} <b>Voyeurs</b>: one more
+      peek per point this stream (up to 1).\n{icon:CopyPasta} <b>Copy Pasta</b>:
+      each has the action <b>Copy Paste</b> (become another viewer in chat for this
+      stream); at 1 point (the most) the copy is for good, Trophy viewers included.'
     m_Metadata:
       m_Items: []
   - m_Id: 736682300358656
@@ -1752,14 +1757,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570112
-    m_Localized: 'Start weak, grow fast. After a scored stream, each Gen-Z viewer
-      in chat gains +1 {icon:cash} or +1 {icon:influence} for good (at random): once
-      for each different Gen-Z viewer in chat after the first (up to {max} times).'
+    m_Localized: 'Start weak, grow fast. When the stream is scored, each Gen-Z viewer
+      in chat first gains +1 {icon:cash} or +1 {icon:influence} for good (at random),
+      so it scores with it: once for each different Gen-Z viewer in chat after the
+      first (up to {max} times).'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570113
     m_Localized: 'Now: each Gen-Z viewer grows {value} {value:plural:time|times}
-      after the stream.'
+      when the stream is scored.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570114
@@ -2145,12 +2151,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6380296380964865
     m_Localized: They watch from the shadows. With {first} different Lurkers in chat,
-      a scored stream earns +{per} {icon:cash} for every empty space in chat, +{per}
-      more per space for every extra one (+{top} per space with {maxv}).
+      a scored stream earns +{per} {icon:cash} and +{per} {icon:influence} for every
+      empty space in chat, +{per} more of each per space for every extra one (+{top}
+      each per space with {maxv}).
     m_Metadata:
       m_Items: []
   - m_Id: 6380296380964866
-    m_Localized: 'Now: +{value} {icon:cash} if the stream is scored.'
+    m_Localized: 'Now: +{value} {icon:cash} +{influence} {icon:influence} if the
+      stream is scored.'
     m_Metadata:
       m_Items: []
   - m_Id: 6388740542521344
@@ -2185,9 +2193,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526835720019968
     m_Localized: 'The whole chat scores right now and the stream goes on. Then this
-      Boomer and every copy of it in chat retire (they leave your Audience for good
-      and each takes its seat: Sub Cap -1 each): always alone, {r1}% of the time
-      with {m1} different Boomers in chat, {r2}% with {m2}.'
+      Boomer and every copy of it in chat retire: they leave your Audience for good
+      and each takes its seat (Sub Cap -1 each), unless {m1} different Boomers are
+      in chat (then an empty seat takes each one''s place).'
     m_Metadata:
       m_Items: []
   - m_Id: 6526835761963008
@@ -2313,8 +2321,7 @@ MonoBehaviour:
     m_Localized: 'Copycats. Every Copy Pasta viewer has the action <b>Copy Paste</b>:
       it turns into another viewer in chat for this stream, scoring and acting as
       that viewer, and stops counting as Copy Pasta. With {first} different Copy
-      Pasta viewers in chat the copy is for good (a copied Trophy viewer still lasts
-      one stream).'
+      Pasta viewers in chat the copy is for good, Trophy viewers included.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205121
@@ -2326,9 +2333,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205123
-    m_Localized: 'Turn into another viewer in chat for this stream. With {members}
-      different Copy Pasta viewers in chat, for good (a Trophy viewer: this stream
-      only).'
+    m_Localized: Turn into another viewer in chat for this stream. With {members}
+      different Copy Pasta viewers in chat, for good (Trophy viewers too).
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205124
@@ -2412,6 +2418,32 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13320916638580736
     m_Localized: '{viewer} is denied and goes back to the queue.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197232402432
+    m_Localized: Can't be removed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151168
+    m_Localized: Can't be banned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151169
+    m_Localized: '{0} can''t be removed.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151170
+    m_Localized: '{0} can''t be banned.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151171
+    m_Localized: '{viewer} logged off for good. The Boomers kept the seat: an empty
+      one takes its place.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197299511296
+    m_Localized: '{player} uncleaned your room: {count} removed {count:plural:viewer
+      is|viewers are} back for this stream.'
     m_Metadata:
       m_Items: []
   references:

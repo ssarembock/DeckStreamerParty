@@ -1,6 +1,6 @@
 # Audience Capture: Streamers, Viewers and Communities
 
-**Current rules (27 November 2026).** Everything below is what the game does today, including the card edits of 16
+**Current rules (9 December 2026).** Everything below is what the game does today, including the card edits of 16
 November (Mods and the new Gatekeepers, Hype Men spare seats, Boomer levels, the Boomer Troll and the two
 Isolationists, and Loyal Fan and Fish in every shop) and of 18 November (the **Lurkers** community and five **risky
 variants**, section 3.4), two new streamers that start **locked** (Kai Sonnet and Train Wrex, section 2), and the
@@ -31,7 +31,13 @@ Online Journalist and Precocious Youth (section 5). Later on **7 December**: the
 random spot in the queue, so they can join again in the same stream, and so does a Voyeur's Deny after a peek
 (section 3); after a Deplatform you can
 **Temporarily Ban any viewer in your Audience** (section 1); the **Data Broker** left the Staff and lost its −1
-Influence; and the tutorial is won with **3** Trophy viewers.
+Influence; and the tutorial is won with **3** Trophy viewers. On **9 December** (the puzzle rework): the **Loyal Fan
+and Fish swapped** (Fish +1 Cash, Loyal Fan +1 Influence; you start with 4 Fish and 2 Loyal Fans), the **Whale** scores
++4 Cash, the **Billionaire Benefactor** is Core Fanbase again (no Early Retirement), the **Burner Account** banks a flat
++10 Influence, a **Copy Pasta copy of a Trophy viewer is for good** too, and the **character sets are the nine Puzzles
+levels** (section 5): Going Live, Hype Train, Birds of a Feather, Revolving Door, Generational Trauma, Ghost Town,
+Exchange Programme, Copy That and Random Mix. Clickbait Roulette, Brand Deal Wishlist, Monetization Meeting and
+Algorithm Magic are gone.
 
 **Changing it:**
 - Rewrite any rule, number, community list or name directly.
@@ -75,9 +81,9 @@ When you hand the file back, I compare it with this version to see exactly what 
 - **Deplatformed.**
   - Each viewer marked "Risk 1" adds 1 Risk; "cancels 1 Risk" viewers take 1 away.
   - At 3 net Risk the stream is deplatformed: it pays nothing, and you give one viewer a **Temporary Ban**: it sits
-    out your next stream. Since 7 December you can ban **any viewer card in your Audience** (the ones that were in
-    chat are listed first); before, only the viewers in chat at that moment were offered. Returned temporary copies
-    can't be banned. A turn that runs out of time bans one at random, and the AI bans a risky or cheap one.
+    out your next stream. Only the viewers **in this stream's chat** when it was deplatformed are offered (on
+    7 December the whole Audience was; on 8 December it went back to the chat). Returned temporary copies can't be
+    banned. A turn that runs out of time bans one at random, and the AI bans a risky or cheap one.
 - **Fees.**
   - Negative Influence (a viewer's "−1 Influence") is paid from your bank.
   - Every Influence you can't pay costs 7 Cash.
@@ -88,8 +94,9 @@ When you hand the file back, I compare it with this version to see exactly what 
 
 ### Your Audience and the shop
 
-- **Starting Audience:** 4 Loyal Fan, 2 Fish, 5 Ineffective Troll.
-- **Always in the shop:** Loyal Fan and Fish are sold in every shop, whatever the set (Random Mix included).
+- **Starting Audience:** 4 Fish, 2 Loyal Fan, 5 Ineffective Troll (since 9 December; it was 4 Loyal Fan, 2 Fish).
+- **Always in the shop:** Loyal Fan and Fish are sold in every shop, whatever the set (Random Mix included), except
+  that **Exchange Programme** doesn't sell the Loyal Fan (ScenarioDefinition.NotSold).
 - **Recruiting.** Viewers cost Cash.
 - **One stack per viewer, shared (since 26 November).** Every viewer in the shop has one stack for the whole match, and
   every player buys from it: whoever buys first gets the copy, and a stack that runs out for one player has run out for
@@ -314,17 +321,16 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 ### 3.1 Starting viewers
 
 #### Loyal Fan · `LoyalFan`
-- **Cost** 2 · **Scores** +1 Cash
-- **Effect:** a basic starting viewer. Always shows up.
+- **Cost** 3 (9 December; was 2) · **Scores** +1 Influence (9 December: it swapped with the Fish; it scored +1 Cash)
+- **Effect:** a basic starting viewer who pays for your first Sub Cap upgrades.
 - **Communities:** Core Fanbase
-- **Sets:** starting Audience (4 copies), and sold in **every** shop (you can buy 4 more)
+- **Sets:** starting Audience (2 copies, it was 4), and sold in every shop but **Exchange Programme** (you can buy 4 more)
 
 #### Fish · `Fish`
-- **Cost** 3 · **Scores** +1 Influence
-- **Effect:** a basic starting viewer who pays for your first Sub Cap upgrades. Called Whale until 10 November; the
-  new Whale (below) is the big Influence viewer.
+- **Cost** 2 (9 December; was 3) · **Scores** +1 Cash (9 December: it swapped with the Loyal Fan; it scored +1 Influence)
+- **Effect:** a basic starting viewer. Always shows up. Called Whale until 10 November.
 - **Communities:** Core Fanbase
-- **Sets:** starting Audience (2 copies), and sold in **every** shop (you can buy 4 more)
+- **Sets:** starting Audience (4 copies, it was 2), and sold in **every** shop (you can buy 4 more)
 
 #### Ineffective Troll · `IneffectiveTroll`
 - **Cost** can't be bought · **Scores** +2 Cash · **Risk** 1
@@ -335,34 +341,35 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 ### 3.2 Regular viewers (by cost)
 
 #### Producer · `Producer`
-- **Cost** 3 · **Scores** +2 Cash, −1 Influence
+- **Cost** 5 (pricing model since 8 December; was 3) · **Scores** +2 Cash, −1 Influence
 - **Action · Shoutout:** choose any viewer in the queue to join chat, if there's room. Trophy viewers included: this is
   the same action as the Evangelist's.
 - **Communities:** Staff
-- **Sets:** Going Live
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Ban Speedrunner · `BanSpeedrunner` (NEW 5 December)
-- **Cost** 4 · **Scores** +1 Influence · **Risk** 1
-- **Effect · Any% Ban:** when you remove it with the shop's **Remove a Viewer**, the clip goes viral: you get what the
-  removal cost back as **Cash** (spend 10 Influence removing it, get 10 Cash). Only Remove a Viewer pays; other ways
+- **Cost** 1 (pricing model since 8 December; was 4) · **Scores** +1 Influence · **Risk** 1
+- **Effect · Any% Ban:** when you remove it with the shop's **Remove a Viewer**, the clip goes viral: you get **twice** what the
+  removal cost back as **Cash** (since 8 December; spend 10 Influence removing it, get 20 Cash). Only Remove a Viewer pays; other ways
   out (Gatekeepers sending it back, a Temporary Ban) don't.
 - **Communities:** Troll Army
-- **Sets:** Monetization Meeting, Algorithm Magic
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Influential Troll · `InfluentialTroll`
-- **Cost** 5 · **Scores** +4 Influence · **Risk** 1
+- **Cost** 6 (pricing model since 8 December; was 5) · **Scores** +4 Influence · **Risk** 1
 - **Effect:** lots of Influence, but trouble follows.
 - **Communities:** Troll Army
-- **Sets:** Going Live, Clickbait Roulette
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Boomer Troll · `BoomerTroll`
 - **Cost** 13 (9 until 19 November) · **Scores** +3 Cash, +2 Influence · **Risk** 1
 - **Effect:** lots of Cash, but trouble follows. (New on 16 November.)
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
+  8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Troll Army, Boomers
-- **Sets:** Clickbait Roulette, Brand Deal Wishlist
+- **Sets:** Generational Trauma
 
 #### Chat Admin · `ChatAdmin`
 - **Cost** 4 · **Scores** +1 Cash, −1 Influence
@@ -370,112 +377,108 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   again later in the same stream (since 7 December; before, they were out for the rest of the stream). A kicked Mod
   that joins again can't use its action a second time that stream.
 - **Communities:** Staff, Mods (Mods points give extra uses)
-- **Sets:** Going Live, Monetization Meeting, Algorithm Magic, Tutorial (since 7 December: the tutorial makes you buy
-  one in the first shop and use it on an Ineffective Troll in the third stream)
+- **Sets:** Revolving Door, Ghost Town, Tutorial
 
 #### Normie · `Normie`
-- **Cost** 4 · **Scores** +1 Cash · **Risk** cancels 1
+- **Cost** 8 (pricing model since 8 December; was 4) · **Scores** +1 Cash · **Risk** cancels 1
 - **Communities:** Core Fanbase
-- **Sets:** Going Live, Brand Deal Wishlist
+- **Sets:** Hype Train, Birds of a Feather, Generational Trauma, Ghost Town, Exchange Programme, Copy That, Tutorial
 
 #### Cybersecurity Engineer · `CybersecurityEngineer`
-- **Cost** 4 · **Scores** +3 Cash, −1 Influence
+- **Cost** 7 (pricing model since 8 December; was 4) · **Scores** +3 Cash, −1 Influence
 - **Action · Read Access:** look at the next viewer in the queue, then let them in or send them back to a random spot in
   the queue, where they can be drawn again this stream (since 7 December; before, they sat out the rest of the stream).
 - **Communities:** Staff, Voyeurs (Voyeurs points give extra uses)
-- **Sets:** Clickbait Roulette, Monetization Meeting
+- **Sets:** Birds of a Feather
 
 #### Paid Sponsorship · `PaidSponsorship`
-- **Cost** 14 (10 until 19 November) · **Scores** +4 Cash · **Risk** 1
+- **Cost** 2 (pricing model since 8 December; was 14) · **Scores** +4 Cash · **Risk** 1
 - **Effect:** pays very well, but the sponsor brings Risk.
-- **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
-- **Communities:** Boomers
-- **Sets:** Going Live, Brand Deal Wishlist (since 18 November), Monetization Meeting
+- **Communities:** Troll Army (since 8 December; it was a Boomer)
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Influential Isolationist · `InfluentialIsolationist`
-- **Cost** 7 · **Scores** +1 Influence
+- **Cost** 11 (pricing model since 8 December; was 7) · **Scores** +1 Influence
 - **Effect · You Shall Not Watch!:** +1 Influence for every empty seat in chat when scored.
 - **Communities:** Core Fanbase, Lurkers
-- **Sets:** Algorithm Magic
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 - Called **Gatekeeper** until 16 November (it keeps that card's art); the Gatekeepers are now a community.
 
 #### Billionaire Isolationist · `BillionaireIsolationist`
-- **Cost** 10 (6 until 19 November) · **Scores** +1 Cash
+- **Cost** 13 (pricing model since 8 December; was 10) · **Scores** +1 Cash
 - **Effect · You Shall Not Watch!:** +1 Cash for every empty seat in chat when scored. (New on 16 November.)
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
-- **Communities:** Core Fanbase, Boomers, Lurkers
-- **Sets:** Monetization Meeting, Algorithm Magic
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
+  8 December; before, a Boomer could stay in chat 50% / 25% of the time).
+- **Communities:** Boomers, Lurkers (left the Core Fanbase on 8 December)
+- **Sets:** Generational Trauma
 
 #### Mildly Risky Collaborator · `MildlyRiskyCollaborator`
-- **Cost** 9 (5 until 19 November) · **Scores** +3 Cash, +2 Influence · **Risk** 1
-- **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
-- **Communities:** Boomers
-- **Sets:** Going Live, Brand Deal Wishlist, Monetization Meeting (since 18 November)
+- **Cost** 6 (pricing model since 8 December; was 9) · **Scores** +3 Cash, +2 Influence · **Risk** 1
+- **Communities:** Troll Army (since 8 December; it was a Boomer)
+- **Sets:** Going Live
 
 #### Junior PR Manager · `JuniorPrManager`
 - **Cost** 5 · **Scores** +2 Cash, −1 Influence
 - **Action · Situation Defusal:** send 1 random viewer in chat back to the queue (they can join again). Each copy
   sends one more every time it's used, for good: 1, then 2, then 3... Actions already used stay used.
 - **Communities:** Staff, Gen-Z
-- **Sets:** Going Live, Clickbait Roulette
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Marketing Manager · `MarketingManager`
-- **Cost** 5 · **Scores** +4 Cash, −1 Influence
+- **Cost** 9 (pricing model since 8 December; was 5) · **Scores** +4 Cash, −1 Influence
 - **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores right away (banked;
   since 6 December, every Hype Man's guests do; once more per Hype Men point since 7 December) and again with the
   stream. This can push chat over the Sub Cap.
 - **Communities:** Staff, Hype Men (since 26 November: every viewer that brings others in is a Hype Man)
-- **Sets:** Going Live, Tutorial (the tutorial makes you buy it in the third shop)
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Promo Code User · `PromoCodeUser`
-- **Cost** 5 · **Scores** +1 Cash, and +3 Influence only if chat is full when scored
+- **Cost** 7 (pricing model since 8 December; was 5) · **Scores** +1 Cash, and +3 Influence only if chat is full when scored
 - **Communities:** Core Fanbase
-- **Sets:** Going Live
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Account Manager · `AccountManager`
-- **Cost** 5 · **Scores** +3 Cash, −1 Influence
+- **Cost** 6 (pricing model since 8 December; was 5) · **Scores** +3 Cash, −1 Influence
 - **Action · Upsell:** a viewer in chat permanently earns +1 Influence more (up to 9 Influence printed).
 - **Communities:** Staff
-- **Sets:** Monetization Meeting
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Generous Donator · `GenerousDonator`
-- **Cost** 5 · **Scores** +1 Cash, +1 Influence
+- **Cost** 8 (pricing model since 8 December; was 5) · **Scores** +1 Cash, +1 Influence
 - **Effect · Give to the Rich!:** when joining, brings in the next viewer from the queue and scores them right away
   (once, plus once more per Hype Men point since 7 December). That score is banked, so it's kept even if the stream
   fails.
 - **Communities:** Hype Men
-- **Sets:** Brand Deal Wishlist, Algorithm Magic
+- **Sets:** Hype Train
 
 #### Binge Bunny · `BingeBunny`
-- **Cost** 5 · **Scores** +1 Cash
-- **Effect · Algorithmic Rabbit Hole:** +1 Cash for every Loyal Fan in chat.
-- **Communities:** Core Fanbase
-- **Sets:** Brand Deal Wishlist
+- **Cost** 13 (pricing model since 8 December; was 5) · **Scores** +1 Cash
+- **Effect · Algorithmic Rabbit Hole** (since 8 December; it was +1 Cash per Loyal Fan): permanently gains +1
+  Influence every time it joins chat (up to 9 Influence printed), even if the stream then fails. This was Gen Z with
+  Job's effect.
+- **Communities:** Core Fanbase, Gen-Z (Gen-Z since 8 December)
+- **Sets:** Revolving Door
 
 #### Hate-Watcher · `HateWatcher`
 - **Cost** 5 · **Scores** +4 Cash · **Risk** 1 on alternate entrances
 - **Effect:** switches mood every time they join chat. Hate-watching (Risk 1) on the first entrance, harmless on the
   next, and so on. The mood is remembered between streams.
 - **Communities:** Troll Army
-- **Sets:** Clickbait Roulette
+- **Sets:** Ghost Town
 
 #### Crypto Bro · `CryptoEnthusiast`
-- **Cost** 6 · **Scores** as a group (below) · **Copies** up to 5
+- **Cost** 7 (pricing model since 8 December; was 6) · **Scores** as a group (below) · **Copies** up to 5
 - **Effect · To the Moon:** all Crypto Bros in chat score Influence together: 0 / 1 / 4 / 9 / 16 Influence in total for
   1 / 2 / 3 / 4 / 5 of them. The total is split between the copies, with the remainder on the first one in chat.
   The card says **+X** Influence; the hover pop-up lists X for 1 to 5 in chat. Named Crypto Bro since 2026-11-28 (it was
   Crypto Enthusiast; the code id is unchanged).
 - **Communities:** Millennials
-- **Sets:** Brand Deal Wishlist, Monetization Meeting
+- **Sets:** Birds of a Feather, Generational Trauma
 
 #### Power User · `PowerUser` (NEW 26 November)
-- **Cost** 6 · **Scores** +3 Cash, +3 Influence, **plus 1 Cash and 1 Influence for every Power User bought before it** in
+- **Cost** 15 (pricing model since 8 December; was 6) · **Scores** +3 Cash, +3 Influence, **plus 1 Cash and 1 Influence for every Power User bought before it** in
   the match (by anyone). The first one scores +3/+3, the next +4/+4, then +5/+5... The bonus is stamped on the copy for
   good when it's bought (the shop card shows what the next one gets).
 - **Effect · Levels Up:** the shop holds **4 for every player in the match** (8 in a 2-player match, 16 in 2v2, 4 in
@@ -483,180 +486,180 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   players can still buy theirs in the same round; in a team each player can buy one. Removed and retired copies stay out
   of the stack.
 - **Communities:** Core Fanbase
-- **Sets:** Clickbait Roulette, Brand Deal Wishlist (since 27 November; it was in every shop for a day)
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### PR Manager · `PrManager`
-- **Cost** 6 · **Scores** +3 Cash, −1 Influence
+- **Cost** 7 (pricing model since 8 December; was 6) · **Scores** +3 Cash, −1 Influence
 - **Action · Damage Control:** send random viewers in chat back to the queue (they can join again): **3** at 0
   Gatekeepers points, **6** at 1 point, **everyone else** at 2 points. Never itself. Actions already used stay used.
 - **Communities:** Staff, Gatekeepers
-- **Sets:** Brand Deal Wishlist, Monetization Meeting, Algorithm Magic
+- **Sets:** Revolving Door
 
 #### Highly Risky Collaborator · `HighlyRiskyCollaborator`
-- **Cost** 6 · **Scores** +4 Influence · **Risk** 1
+- **Cost** 8 (pricing model since 8 December; was 6) · **Scores** +4 Influence · **Risk** 1
 - **Effect · #NotHimToo?:** big money, big Risk.
-- **Communities:** Millennials
-- **Sets:** Clickbait Roulette, Monetization Meeting
+- **Communities:** Millennials, Troll Army (Troll Army since 8 December)
+- **Sets:** Generational Trauma
 
 #### Die Hard Fan · `DieHardFan`
-- **Cost** 7 · **Scores** +2 Cash, +1 Influence · **Risk** cancels 1
+- **Cost** 13 (pricing model since 8 December; was 7) · **Scores** +2 Cash, +1 Influence · **Risk** cancels 1
 - **Effect · Uncancellable:** the name only; it works exactly like Normie's cancel.
 - **Communities:** Core Fanbase
-- **Sets:** Clickbait Roulette, Monetization Meeting, Algorithm Magic
+- **Sets:** Going Live, Copy That, Tutorial
 
 #### Chat Arbitrator · `ChatArbitrator`
 - **Cost** 7 · **Scores** −1 Influence
 - **Action · Keep the Peace:** clear the Risk of every risky viewer in chat for the rest of the stream, even if they
   leave and come back.
 - **Communities:** Staff
-- **Sets:** Brand Deal Wishlist
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Risky Orbiter · `RiskyOrbiter`
-- **Cost** 7 · **Scores** +2 Cash, +3 Influence · **Risk** 1
-- **Communities:** Lurkers (since 18 November)
-- **Sets:** Clickbait Roulette, Algorithm Magic (since 18 November)
+- **Cost** 9 (pricing model since 8 December; was 7) · **Scores** +2 Cash, +3 Influence · **Risk** 1
+- **Communities:** Lurkers (since 18 November), Troll Army (since 8 December)
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Distraught Cat · `DistraughtCat`
-- **Cost** 7 · **Scores** nothing printed
+- **Cost** 5 (pricing model since 8 December; was 7) · **Scores** nothing printed
 - **Effect · Everyone Leaves Me:** gains +1 Cash or +1 Influence (at random) for this stream whenever another viewer
   leaves chat or is removed.
 - **Communities:** Gatekeepers (adds to the PR Manager's send-back, and profits from it)
-- **Sets:** Algorithm Magic
+- **Sets:** Revolving Door
 
 #### Dancing Jen · `DancingJen`
-- **Cost** 7 · **Scores** as a group (below) · **Copies** up to 5
+- **Cost** 8 (pricing model since 8 December; was 7) · **Scores** as a group (below) · **Copies** up to 5
 - **Effect · Dance Break:** all Dancing Jens in chat score Cash together: 1 / 4 / 9 / 16 / 25 Cash in total for
   1 / 2 / 3 / 4 / 5 of them. The total is split between the copies, with the remainder on the first one in chat.
   The card says **+X** Cash; the hover pop-up lists X for 1 to 5 in chat (since 2026-11-28).
 - **Communities:** Millennials
-- **Sets:** Going Live
+- **Sets:** Birds of a Feather, Exchange Programme
 
 #### Degen Dog · `DegenDog`
-- **Cost** 7 · **Scores** +1 Cash
+- **Cost** 6 (pricing model since 8 December; was 7) · **Scores** +1 Cash
 - **Effect · Such Synergy:** +1 Cash for each different community in chat (max +5). Other Degen Dogs don't count.
 - **Communities:** none
-- **Sets:** Brand Deal Wishlist
+- **Sets:** Exchange Programme
 
 #### Doomer · `Doomer`
-- **Cost** 7 · **Scores** +1 Cash
+- **Cost** 12 (pricing model since 8 December; was 7) · **Scores** +1 Cash
 - **Effect · Doomscroll:** +2 Cash per Risk in the stream (net Risk, after cancels).
-- **Communities:** Troll Army, Millennials
-- **Sets:** Clickbait Roulette
+- **Communities:** Troll Army, Gen-Z (since 8 December; it was a Millennial)
+- **Sets:** Revolving Door
 
 #### Affiliate · `Affiliate`
-- **Cost** 8 · **Scores** +1 Cash
+- **Cost** 11 (pricing model since 8 December; was 8) · **Scores** +1 Cash
 - **Effect · Checkout Code:** when the stream is scored, a random viewer in chat permanently earns +1 Influence more (up
   to 9 Influence printed). The game picks the viewer (it can be the Affiliate itself), and the +1 already counts in that
   stream.
-- **Communities:** none
-- **Sets:** Brand Deal Wishlist, Monetization Meeting
+- **Communities:** Gen-Z (since 8 December)
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Bot Detector · `BotDetector`
-- **Cost** 8 · **Scores** +1 Cash
+- **Cost** 7 (pricing model since 8 December; was 8) · **Scores** +1 Cash
 - **Action · Bot Removal:** kick two viewers sitting next to each other in chat back to random spots in the queue (the
   Bot Detector can be one of them). They can join again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses)
-- **Sets:** Algorithm Magic
+- **Sets:** Revolving Door, Ghost Town
 
 #### Social Media Manager · `SocialMediaManager`
-- **Cost** 8 · **Scores** +3 Cash, −1 Influence
+- **Cost** 7 (pricing model since 8 December; was 8) · **Scores** +3 Cash, −1 Influence
 - **Action · Sneak Peek:** look at the next viewer in the queue, then let them in or send them back to a random spot in
   the queue (since 7 December; before, they sat out the rest of the stream). This is the same action as the
   Cybersecurity Engineer's.
 - **Communities:** Staff, Voyeurs (Voyeurs points give extra uses)
-- **Sets:** Clickbait Roulette, Monetization Meeting
+- **Sets:** Birds of a Feather
 
 #### Master of Currency · `MasterOfCurrency`
-- **Cost** 12 (8 until 19 November) · **Scores** +1 Influence
+- **Cost** 15 (pricing model since 8 December; was 12) · **Scores** +1 Influence
 - **Effect · Chaos Ladder:** +2 Influence for every viewer in chat who carries Risk (cancelled Risk still counts).
-- **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
-- **Communities:** Troll Army, Boomers
-- **Sets:** Clickbait Roulette
+- **Communities:** Troll Army (left the Boomers on 8 December)
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Whale · `Whale`
-- **Cost** 8 · **Scores** +4 Influence
-- **Effect:** none. It just scores a lot of Influence.
+- **Cost** 8 (9 December; was 12) · **Scores** +4 Cash (9 December; it scored +4 Influence)
+- **Effect:** none. It just scores a lot of Cash.
 - **Communities:** Core Fanbase
-- **Sets:** Going Live, Monetization Meeting
+- **Sets:** Going Live, Ghost Town, Exchange Programme, Copy That
 
 #### Forever Alone · `ForeverAlone`
-- **Cost** 8 · **Scores** +1 Cash
-- **Effect · Table for One:** +10 Cash if he's the only viewer in chat when scored. Otherwise +1 Cash per empty seat.
+- **Cost** 13 (pricing model since 8 December; was 8) · **Scores** +1 Cash
+- **Effect · Table for One:** +1 Cash per empty seat when scored, and +10 Cash more if only Lurkers are left in
+  chat (since 8 December; before, +10 only when alone, otherwise the per-seat Cash).
 - **Communities:** Millennials, Lurkers
-- **Sets:** Algorithm Magic
+- **Sets:** Ghost Town
 
 #### Billionaire Benefactor · `BillionaireBenefactor`
-- **Cost** 9 · **Scores** +4 Influence
-- **Action · Softball Interview** (once per stream for all copies together): every viewer in chat drops to 0 Cash
-  for this stream, and you bank 1 Influence right away for each Billionaire Benefactor in chat.
-- **Communities:** Core Fanbase (since 18 November; it was a Boomer, but its own action would hide Early Retirement)
-- **Sets:** Going Live, Algorithm Magic
+- **Cost** 12 (9 December; was 17) · **Scores** +4 Influence
+- **Effect:** none (9 December: no longer a Boomer, so no Early Retirement). Old money, big Influence.
+- **Communities:** Core Fanbase (again since 9 December; Boomers only on 8 December)
+- **Sets:** Going Live
 
 #### Tech Admin · `TechAdmin`
-- **Cost** 9 · **Scores** +2 Cash
+- **Cost** 8 (pricing model since 8 December; was 9) · **Scores** +2 Cash
 - **Action · Admin Rights:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
   again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses)
-- **Sets:** Algorithm Magic
+- **Sets:** Revolving Door, Ghost Town, Exchange Programme
 
 #### Online Journalist · `OnlineJournalist`
-- **Cost** 11 · **Scores** +2 Cash, +3 Influence
+- **Cost** 19 (pricing model since 8 December; was 11) · **Scores** +2 Cash, +3 Influence
 - **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score right
   away (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
   over the Sub Cap. (Called Online Scandal until 10 November.)
 - **Communities:** Hype Men
-- **Sets:** Brand Deal Wishlist, Algorithm Magic, Tutorial (since 6 December; since 7 December it's the free card the
-  Student Discount buys in the tutorial's third shop)
+- **Sets:** Hype Train
 
 #### Executive PR · `ExecutivePr`
-- **Cost** 15 (11 until 19 November) · **Scores** +1 Cash, −1 Influence
+- **Cost** 13 (pricing model since 8 December; was 15) · **Scores** +1 Cash, −1 Influence
 - **Effect · No Bad Press:** +2 Cash for every viewer in chat who carries Risk (cancelled Risk still counts).
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
+  8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Staff, Boomers
-- **Sets:** Brand Deal Wishlist
+- **Sets:** Generational Trauma
 
 #### Gen Z with Job · `GenZWithJob`
-- **Cost** 12 · **Scores** nothing printed at first
-- **Effect · Secure The Bag:** permanently gains +1 Influence every time they join chat (up to 9 Influence printed), even if the
-  stream then fails.
+- **Cost** 6 (pricing model since 8 December; was 12) · **Scores** nothing printed at first
+- **Effect · Secure The Bag** (since 8 December it grows Cash; Binge Bunny took the Influence growth): permanently
+  gains +1 Cash every time they join chat (up to 9 Cash printed), even if the stream then fails.
 - **Communities:** Gen-Z
-- **Sets:** Clickbait Roulette
+- **Sets:** Revolving Door
 
 #### Legacy Media Mogul · `LegacyMediaMogul` (NEW 18 November)
-- **Cost** 16 (12 until 19 November) · **Scores** +4 Cash, +3 Influence
+- **Cost** 22 (pricing model since 8 December; was 16) · **Scores** +4 Cash, +3 Influence
 - **Effect:** bought a channel to stay relevant. No extra effect: its numbers are the point, and its Early Retirement
   cashes them out twice.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
+  8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Boomers
-- **Sets:** none yet (Open Lobby, Random Mix)
+- **Sets:** Generational Trauma
 
 #### Burner Account · `BurnerAccount` (NEW 5 December)
-- **Cost** 10 · **Scores** +1 Cash · **Risk** 1
-- **Action · Burn It:** the card leaves your Audience **for good** (it doesn't go back to the shop) and you bank its
-  cost, **10 Influence**, straight away. Used from chat during a stream: it leaves chat at once (its Risk goes with it
-  and it doesn't score). Asks first. Can't take your Audience below 5 viewers (like Remove a Viewer).
+- **Cost** 10 (9 December; was 3) · **Scores** +1 Cash · **Risk** 1
+- **Action · Burn It:** you bank **+10 Influence** straight away (9 December: a fixed amount,
+  GameRules.BurnerAccountInfluence; before, its price), then the card leaves your Audience **for good** (it doesn't go
+  back to the shop). Used from chat during a stream: it leaves chat at once (its Risk goes with it and it doesn't
+  score). Asks first. Can't take your Audience below 5 viewers (like Remove a Viewer).
 - **Communities:** Troll Army, Lurkers
-- **Sets:** Monetization Meeting, Algorithm Magic
+- **Sets:** Exchange Programme
 
 #### Clip Reuploader · `ClipReuploader` (NEW 6 December)
-- **Cost** 10 · **Scores** +2 Cash · **Risk** 1
+- **Cost** 13 (9 December; was 8) · **Scores** +2 Cash · **Risk** 1
 - **Action · Copy Paste** (every Copy Pasta viewer has it, from the community): see Copy Pasta in section 4. It turns
-  into another viewer in chat for this stream, or for good while Copy Pasta has its point.
+  into another viewer in chat for this stream, or for good while Copy Pasta has its point (a Trophy viewer too, since
+  9 December).
 - **Communities:** Copy Pasta
-- **Sets:** Brand Deal Wishlist, Algorithm Magic
+- **Sets:** Copy That
 
 #### Parody Account · `ParodyAccount` (NEW 6 December)
-- **Cost** 12 · **Scores** +1 Cash, +2 Influence · **Risk** 1
+- **Cost** 17 (9 December; was 12) · **Scores** +1 Cash, +2 Influence · **Risk** 1
 - **Action · Copy Paste** (every Copy Pasta viewer has it): as the Clip Reuploader.
 - **Communities:** Copy Pasta
-- **Sets:** Brand Deal Wishlist, Algorithm Magic
-- *Prices:* at least 10 because a copy can be a Trophy viewer for one stream, which may be the fourth Trophy that wins.
+- **Sets:** Copy That
+- *Prices:* the Copy Pasta cards cost more since 9 December because a permanent copy can now be a Trophy viewer.
 
 ### 3.3 Trophy viewers
 
@@ -664,71 +667,70 @@ Four of these in one stream that gets scored wins the season. There's no copy li
 them.
 
 #### Big Boomer · `BigBoomer`
-- **Cost** 29 (25 until 19 November) · **Scores** +1 Influence · **Risk** 1
+- **Cost** 32 (pricing model since 8 December; was 29) · **Scores** +1 Influence · **Risk** 1
 - **Effect · Opinion Express:** adds 1 Risk.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
+  8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Boomers
-- **Sets:** Brand Deal Wishlist
+- **Sets:** Generational Trauma
 
 #### Clippo The Clanker · `ClippoTheClanker`
-- **Cost** 25 · **Scores** −2 Cash, −1 Influence
+- **Cost** 28 (pricing model since 8 December; was 25) · **Scores** −2 Cash, −1 Influence
 - **Effect · Market Collapse:** costs 1 Influence and 2 Cash when scored.
 - **Action · Early Retirement** (a Boomer since 19 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
+  8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Staff, Boomers (Boomers since 19 November)
-- **Sets:** Monetization Meeting
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Bigger Star · `BiggerStar`
-- **Cost** 35 · **Scores** nothing
+- **Cost** 33 (pricing model since 8 December; was 35) · **Scores** nothing
 - **Effect · Uplifting:** brings the next viewer from the queue along when joining, who scores right away (since 6
   December; once more per Hype Men point since 7 December) and again with the stream.
 - **Communities:** Hype Men
-- **Sets:** Clickbait Roulette
+- **Sets:** Hype Train, Copy That
 
 #### Precocious Youth · `PrecociousYouth`
-- **Cost** 35 · **Scores** nothing
+- **Cost** 30 (pricing model since 8 December; was 35) · **Scores** nothing
 - **Effect:** none.
 - **Communities:** Gen-Z
-- **Sets:** Going Live
+- **Sets:** Revolving Door, Exchange Programme, Copy That, Tutorial
 
 #### Internet Starpower · `InternetStarpower`
-- **Cost** 45 · **Scores** nothing · **Risk** cancels 1
+- **Cost** 36 (pricing model since 8 December; was 45) · **Scores** nothing · **Risk** cancels 1
 - **Effect · Can Do No Wrong:** cancels 1 Risk while in chat.
-- **Communities:** none
-- **Sets:** Algorithm Magic
+- **Communities:** Millennials (since 8 December)
+- **Sets:** Going Live, Birds of a Feather, Ghost Town, Exchange Programme, Copy That
 
 #### Platform Owner · `PlatformOwner`
-- **Cost** 45 · **Scores** +3 Influence
+- **Cost** 43 (pricing model since 8 December; was 45) · **Scores** +3 Influence
 - **Action · Free The Speech!:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
   again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses; no longer a Boomer since 18 November, it has its own action)
-- **Sets:** Algorithm Magic
+- **Sets:** Revolving Door, Ghost Town
 
 #### Mainstream Celebrity · `MainstreamCelebrity`
-- **Cost** 54 (50 until 19 November) · **Scores** +4 Cash, +1 Influence
+- **Cost** 41 (pricing model since 8 December; was 54) · **Scores** +4 Cash, +1 Influence
 - **Effect · Mass Appeal:** no extra effect.
-- **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
-- **Communities:** Boomers
-- **Sets:** Clickbait Roulette
+- **Communities:** Millennials (since 8 December; it was a Boomer)
+- **Sets:** Birds of a Feather
 
 #### Senior Marketing Manager · `SeniorMarketingManager`
-- **Cost** 50 · **Scores** +5 Cash, −1 Influence
+- **Cost** 38 (pricing model since 8 December; was 50) · **Scores** +5 Cash, −1 Influence
 - **Effect · Product Placement:** no extra effect.
 - **Communities:** Staff, Millennials
-- **Sets:** Monetization Meeting
+- **Sets:** Generational Trauma, Exchange Programme
 
 #### Evangelist · `Evangelist`
-- **Cost** 55 · **Scores** nothing
+- **Cost** 35 (pricing model since 8 December; was 55) · **Scores** nothing
 - **Action · 2-for-1!:** choose any viewer in the queue to join chat, even another Trophy viewer; they score right away
   (since 6 December, as a Hype Man's guest; once more per Hype Men point since 7 December) and again with the stream.
   It needs a free seat (until 7 December a Hype Men spare seat also counted).
 - **Communities:** Hype Men
-- **Sets:** Brand Deal Wishlist
+- **Sets:** Hype Train
 
 ### 3.4 Risky variants (new on 18 November)
 
@@ -740,46 +742,48 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 
 #### Bunker Billionaire · `BunkerBillionaire`
 - **Variant of** Billionaire Isolationist
-- **Cost** 7 (3 until 19 November) · **Scores** +1 Cash · **Risk** 1
+- **Cost** 7 (pricing model since 8 December; also 7 before) · **Scores** +1 Cash · **Risk** 1
 - **Effect · Doomsday Bunker:** +1 Cash for every empty seat in chat when scored.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each), always alone, 50% of the time at 1
-  Boomers point, 25% at 2.
-- **Communities:** Core Fanbase, Boomers, Lurkers
-- **Sets:** none (Open Lobby, Random Mix)
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
+  8 December; before, a Boomer could stay in chat 50% / 25% of the time).
+- **Communities:** Boomers, Lurkers (left the Core Fanbase on 8 December)
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Terminally Online · `TerminallyOnline`
 - **Variant of** Forever Alone
-- **Cost** 5 · **Scores** +1 Cash · **Risk** 1
-- **Effect · Never Logs Off:** +10 Cash if they're the only viewer in chat when scored. Otherwise +1 Cash per empty
-  seat.
+- **Cost** 12 (pricing model since 8 December; was 5) · **Scores** +1 Cash · **Risk** 1
+- **Effect · Never Logs Off** (since 8 December): +2 Cash per empty seat when scored, and +15 Cash more if only
+  Lurkers are left in chat. **Can't be removed:** no kick of any kind, no Remove a Viewer, no Temporary Ban (the
+  pickers show it greyed out). If the only viewers that could be banned are ones like it, there's no Temporary Ban.
 - **Communities:** Millennials, Lurkers
-- **Sets:** none (Open Lobby, Random Mix)
+- **Sets:** Ghost Town
 
 #### Power-Tripping Mod · `PowerTrippingMod`
 - **Variant of** Tech Admin
-- **Cost** 6 · **Scores** +2 Cash · **Risk** 1
+- **Cost** 2 (pricing model since 8 December; was 6) · **Scores** +2 Cash · **Risk** 1
 - **Action · Ban Hammer:** kick one viewer back to a random spot in the queue (it can kick itself, taking its Risk out
   of chat with it). Since 7 December the kicked viewer can join again later in the same stream, Risk and all.
 - **Communities:** Mods (Mods points give extra uses)
-- **Sets:** none (Open Lobby, Random Mix)
+- **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Data Broker · `DataBroker`
 - **Variant of** Social Media Manager (since 7 December it no longer matches it exactly: no Staff, no −1 Influence)
-- **Cost** 5 · **Scores** +3 Cash · **Risk** 1 (the −1 Influence was removed on 7 December)
+- **Cost** 3 (pricing model since 8 December; was 5) · **Scores** +3 Cash · **Risk** 1 (the −1 Influence was removed on 7 December)
 - **Action · Harvest Data:** look at the next viewer in the queue, then let them in or send them back to a random spot in
   the queue (since 7 December; before, they sat out the rest of the stream).
 - **Communities:** Voyeurs (Voyeurs points give extra uses). It left the Staff on 7 December.
-- **Sets:** Going Live (since 18 November); also Open Lobby and Random Mix
+- **Sets:** Birds of a Feather
 
 #### Tabloid Reporter · `TabloidReporter`
 - **Variant of** Online Journalist
-- **Cost** 8 · **Scores** +2 Cash, +3 Influence · **Risk** 1
+- **Cost** 13 (pricing model since 8 December; was 8) · **Scores** +2 Cash, +3 Influence · **Risk** 1
 - **Effect · Exclusive Scoop:** brings the next two viewers from the queue along when joining, who each score right
   away (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
   over the Sub Cap.
 - **Communities:** Hype Men
-- **Sets:** Clickbait Roulette (since 18 November); also Open Lobby and Random Mix
+- **Sets:** Hype Train
 
 ### 3.5 Special event cards (NEW 26 November)
 
@@ -826,8 +830,8 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   who scores twice plays its scoring animation twice. It also applies to a Boomer's Early Retirement scoring.
 - **Cap:** 5 points (50%; 6 different Core Fanbase viewers in chat). It was 3 points (30%) until 18 November.
 - **Members (13):** Loyal Fan, Fish, Whale, Ineffective Troll, Normie, Influential Isolationist, Billionaire
-  Isolationist, Promo Code User, Binge Bunny, Die Hard Fan, Billionaire Benefactor (since 18 November), Bunker
-  Billionaire, Power User (since 26 November).
+  Isolationist, Promo Code User, Binge Bunny, Die Hard Fan, Billionaire Benefactor (since 18 November; a Boomer on 8
+  December only), Bunker Billionaire, Power User (since 26 November).
 
 ### Staff · `Staff`
 - **Rule:** each point adds **+1 Influence** and **+1 Cash** when the stream is scored (the Cash since the small changes). It's
@@ -843,41 +847,44 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   community rolls (Core Fanbase scoring twice), then Staff, Troll Army and Lurkers. It's banked at once (fees too) and
   plays the scoring animation; **the stream goes on** and scores again when it ends. Trophies, the stream's pot,
   investments, Double or Nothing and Checkout Codes wait for the real end.
-- **Retirement:** then the Boomer **retires: it leaves your Audience for good**. The points lower the chance: **100%**
-  at 0 points (one Boomer in chat), **50%** at 1 (two different Boomers), **25%** at 2. A Boomer that stays has used
-  its action for this stream. The game asks before it happens, with the numbers.
-- **Its seat goes too (19 November):** a Boomer that retires takes its seat with it. Its owner's Sub Cap drops by 1 for
-  good (never below 1), so it leaves no empty seat for another viewer. A Boomer that stays keeps its seat. Buying the
-  seat back is a normal Sub Cap upgrade at the next price.
+- **Retirement (8 December):** then the Boomer **always retires: it leaves your Audience for good**. (From 18 November
+  to 8 December the points gave it a 50% / 25% chance to stay.) The game asks first, with the numbers.
+- **Its seat (19 November, changed 8 December):** without the Boomers' point, a Boomer that retires takes its seat with
+  it: its owner's Sub Cap drops by 1 for good (never below 1). **With the point** (2 different Boomers in chat when the
+  action is used), the seat stays: the Boomer and its seat leave the chat, the chat closes up, and a new empty seat
+  pops in at the end. The confirm dialog, toast, log, stream summary and Community Beats chip ("Seat stays" /
+  "-1 seat") say which. Buying a lost seat back is a normal Sub Cap upgrade at the next price.
 - **Every copy goes (19 November):** when the Boomer retires, every other copy of the **exact same card** in chat retires
-  with it, each taking its seat (Sub Cap -1 each) and each leaving a Millennial an inheritance. Other Boomers stay, and
-  so does a risky variant of the card (it's a different card). The chat still scores only once, and one roll decides for
-  all of them. In a team, copies on both sides go, each seat from its own side. Copies in the queue or not drawn this
-  stream stay in your Audience.
-- **Cap:** 2 points (3 different Boomers in chat).
+  with it, each taking its seat (or leaving an empty one with the point) and each leaving a Millennial an inheritance.
+  Other Boomers stay, and so does a risky variant of the card (it's a different card). The chat still scores only once.
+  In a team, copies on both sides go, each seat from its own side. Copies in the queue or not drawn this stream stay
+  in your Audience.
+- **Cap (8 December):** 1 point: the community is on or off. It was 2 points (3 different Boomers).
 - **Gone:** the levels (2 and 4 Boomers), the shop discount on Sub Cap upgrades and the streamer's active, and the 10%
   chance to retire after every scored stream.
 - **Who has the action:** a card's own action wins. So the Boomers with an action of their own left the Boomers on 18
-  November: Billionaire Benefactor joined the Core Fanbase (it would have had no community), and Platform Owner stayed a
-  Mod (a Trophy viewer left with no community wouldn't have joined the Core Fanbase). A card you make a Boomer in the
-  Game Database gets Early Retirement if it has no action of its own.
-- **Members (11):** Paid Sponsorship, Mildly Risky Collaborator, Billionaire Isolationist, Master of Currency,
-  Executive PR, Boomer Troll, Legacy Media Mogul (new), Big Boomer, Clippo The Clanker (since 19 November),
-  Mainstream Celebrity, Bunker Billionaire.
+  November, and Platform Owner stayed a Mod. Billionaire Benefactor was a Boomer on 8 December only; since 9 December
+  it's Core Fanbase again, with no action. A card you make a Boomer in the Game Database gets Early Retirement if it
+  has no action of its own.
+- **Members (7, since 9 December):** Billionaire Isolationist, Bunker Billionaire, Boomer Troll, Executive PR, Legacy
+  Media Mogul, Clippo The Clanker, Big Boomer. Paid Sponsorship, Mildly Risky Collaborator, Master of Currency and
+  Mainstream Celebrity left on 8 December, the Billionaire Benefactor on 9 December.
 
 ### Millennials · `Millennial`
-- **Rule:** each time a Boomer retires, a random Millennial you own **permanently earns +1 Cash**, **+1 more per point**
-  (18 November; it used to inherit +1 once per point).
-- **Cap:** 2 points (+3 Cash; 3 different Millennials in chat when the Boomer retires). You need a Millennial in your
-  Audience; it doesn't have to be in chat. Printed Cash stops growing at 9.
-- **Members (7):** Crypto Bro, Highly Risky Collaborator, Dancing Jen, Doomer, Forever Alone, Senior Marketing
-  Manager, Terminally Online.
+- **Rule:** each time a Boomer retires, a random Millennial you own **permanently earns +1 Cash**, and **+1 Cash and
+  +1 Influence more per point** (Influence since 8 December; before, only +1 Cash per point).
+- **Cap:** 2 points (+3 Cash +2 Influence; 3 different Millennials in chat when the Boomer retires). You need a
+  Millennial in your Audience; it doesn't have to be in chat. Printed values stop growing at 9.
+- **Members (8, since 8 December):** Crypto Bro, Dancing Jen, Highly Risky Collaborator, Forever Alone, Terminally
+  Online, Senior Marketing Manager, Internet Starpower (joined), Mainstream Celebrity (joined). Doomer left for Gen-Z.
 
 ### Gen-Z · `GenZ`
-- **Rule:** after a scored stream, each Gen-Z viewer in chat **permanently gains +1 Cash or +1 Influence** (at random),
-  once per point.
+- **Rule:** when the stream is scored, each Gen-Z viewer in chat **permanently gains +1 Cash or +1 Influence** (at
+  random), once per point. Since 8 December this happens **before** the chat scores, so the growth already counts in
+  that stream (it used to come after).
 - **Cap:** 2 points. Printed values stop growing at 9.
-- **Members (3):** Junior PR Manager, Gen Z with Job, Precocious Youth.
+- **Members (6, since 8 December):** Junior PR Manager, Gen Z with Job, Precocious Youth, Affiliate (joined), Doomer
+  (joined), Binge Bunny (joined).
 
 ### Mods · `Mods`
 - **Rule:** each point gives **one more use of a Mod's removal action** this stream. The extra uses are shared between
@@ -920,19 +927,23 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   scoring once on arrival.
 
 ### Lurkers · `Lurkers` (new on 18 November)
-- **Rule:** when the stream is scored, each point earns **+1 Cash for every empty seat** in chat (the same empty seats
-  the Isolationists count; both halves of a team chat). It flies from the Lurkers chip in Community Beats.
-- **Example:** Sub Cap 8, 5 viewers in chat (3 empty seats), 3 different Lurkers among them (2 points): +6 Cash.
-- **Cap:** 2 points (+2 Cash per empty seat).
-- **Members (6):** Influential Isolationist, Billionaire Isolationist, Risky Orbiter, Forever Alone, Bunker
-  Billionaire, Terminally Online.
+- **Rule:** when the stream is scored, each point earns **+1 Cash and +1 Influence for every empty seat** in chat
+  (Influence since 8 December; the same empty seats the Isolationists count; both halves of a team chat). It flies
+  from the Lurkers chip in Community Beats.
+- **Example:** Sub Cap 8, 5 viewers in chat (3 empty seats), 3 different Lurkers among them (2 points): +6 Cash +6
+  Influence.
+- **Cap:** 2 points (+2 Cash +2 Influence per empty seat).
+- **Members (7):** Influential Isolationist, Billionaire Isolationist, Risky Orbiter, Forever Alone, Bunker
+  Billionaire, Terminally Online, Burner Account.
 
 ### Troll Army · `Trolls`
-- **Rule:** once the community has at least 1 point, a scored stream earns **+2 Cash for every point of Risk** in it.
-  Cancelled Risk counts too. It flies from the Troll Army chip. Deplatformed streams aren't scored, so they get
-  nothing.
-- **Cap:** none. Points beyond the first don't add more.
-- **Members (6):** Ineffective Troll, Influential Troll, Boomer Troll, Hate-Watcher, Master of Currency, Doomer.
+- **Rule (8 December):** a scored stream earns **+X Cash and +X Influence for every point of Risk** in it, where X is
+  the community's points. Cancelled Risk counts too. It flies from the Troll Army chip. Deplatformed streams aren't
+  scored, so they get nothing. (Before 8 December: a flat +2 Cash per Risk from the first point.)
+- **Cap:** 5 points (6 different Troll Army viewers in chat): +5 Cash +5 Influence per Risk.
+- **Members (12, since 8 December):** Ineffective Troll, Ban Speedrunner, Paid Sponsorship (joined), Burner Account,
+  Hate-Watcher, Influential Troll, Mildly Risky Collaborator (joined), Highly Risky Collaborator (joined), Risky Orbiter
+  (joined), Doomer, Boomer Troll, Master of Currency.
 
 ### Voyeurs · `Voyeurs`
 - **Rule:** each point gives **one more use of a Voyeur's peek action** this stream (shared): Read Access, Sneak
@@ -951,9 +962,9 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   every later stream (the game asks first). Because the copier stops counting for Copy Pasta, the community drops back
   to 0 points at once, so **only one of the two** can copy for good; the other copies for this stream only (unless a
   third different Copy Pasta viewer keeps the point). Decided while the copier still counts.
-- **Trophy viewers:** can be copied (a fourth Trophy for one stream can win the season), but a copy of a Trophy viewer
-  **always lasts one stream**, even with the point, so two cheap cards can't mint a permanent Trophy
-  (`Communities.CopyPastaKeepsTrophies = false`).
+- **Trophy viewers (9 December):** can be copied, and with the point the copy is **for good** like any other
+  (`Communities.CopyPastaKeepsTrophies = true`): two Copy Pasta cards can mint a permanent Trophy viewer. From 6 to 8
+  December a Trophy copy always lasted one stream. The Copy Pasta cards' prices went up to match.
 - **Can't copy:** another Copy Pasta viewer, a viewer it already is, a viewer wider than one seat, or a temporary token.
   A temporary card (a token) never copies for good.
 - **Under the hood:** a copy for good is `GuestInstance.Mimic` (the card's bought `Type` stays, so the shop's stock and
@@ -1056,8 +1067,45 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 
 ## 5. Character sets
 
+**The nine Puzzles sets (9 December, the puzzle rework).** The character sets are the Puzzles map's levels, in its
+order, each built around one idea; every one sells Loyal Fan and Fish (Exchange Programme leaves the Loyal Fan out)
+and has at least one Trophy viewer. **Clickbait Roulette (1), Brand Deal Wishlist (2), Monetization Meeting (3) and
+Algorithm Magic (4) are gone**: their ids aren't reused, so their old saves and cleared marks don't count for the new
+levels. Each level's star goals are in `PuzzleLibrary.Defaults` (see PuzzleRework_Guide.md).
+
+| Level | Set (id) | Idea | Viewers in the shop (plus Loyal Fan and Fish) | Trophy viewers |
+|---|---|---|---|---|
+| 1 | **Going Live** (0) | A starter: no actions, a little Risk, good resources | Mildly Risky Collaborator, Whale, Billionaire Benefactor, Die Hard Fan | Internet Starpower |
+| 2 | **Hype Train** (9) | Hype Men and Server Down | Generous Donator, Normie, Tabloid Reporter, Online Journalist | Bigger Star, Evangelist |
+| 3 | **Birds of a Feather** (10) | Group scoring, with peekers to line the group up | Data Broker, Crypto Bro, Cybersecurity Engineer, Social Media Manager, Dancing Jen, Normie | Internet Starpower, Mainstream Celebrity |
+| 4 | **Revolving Door** (11) | Gen-Z cards that grow on every entrance; Mods and Gatekeepers send them round again | Chat Admin, Distraught Cat, Gen Z with Job, Bot Detector, PR Manager, Tech Admin, Doomer, Binge Bunny | Precocious Youth, Platform Owner |
+| 5 | **Generational Trauma** (12) | Boomers retire early, Millennials inherit | Crypto Bro, Highly Risky Collaborator, Normie, Billionaire Isolationist, Boomer Troll, Executive PR, Legacy Media Mogul | Big Boomer, Senior Marketing Manager |
+| 6 | **Ghost Town** (13) | Lurkers-only streams, Mods to empty the chat | Chat Admin, Hate-Watcher, Bot Detector, Whale, Normie, Tech Admin, Forever Alone, Terminally Online | Platform Owner, Internet Starpower |
+| 7 | **Exchange Programme** (14) | Influence is scarce (no Loyal Fan on sale); the Burner Account turns Cash into it | Degen Dog, Whale, Normie, Dancing Jen, Tech Admin, Burner Account (**no Loyal Fan**) | Precocious Youth, Internet Starpower, Senior Marketing Manager |
+| 8 | **Copy That** (15) | Copy Pasta, permanent Trophy copies | Normie, Whale, Clip Reuploader, Die Hard Fan, Parody Account | Precocious Youth, Bigger Star, Internet Starpower |
+| 9 (bonus) | **Random Mix** (5) | Unchanged | see below | 3 random |
+
+**Communities per new set** (the most each can reach with the set's viewers, the starting Audience included):
+
+| Set | Strong communities |
+|---|---|
+| Going Live | Core Fanbase (5 points), Troll Army (1) |
+| Hype Train | Hype Men (3: guests score 4 times on arrival), Core Fanbase (3) |
+| Birds of a Feather | Millennials (3), Voyeurs (2), Core Fanbase (3), Staff (1) |
+| Revolving Door | Mods (3), Gen-Z (3), Gatekeepers (1), Staff (1) |
+| Generational Trauma | Boomers (on), Millennials (2), Troll Army (2), Staff (1) |
+| Ghost Town | Mods (3), Core Fanbase (4), Millennials (2), Lurkers (1) |
+| Exchange Programme | Core Fanbase (3), Millennials (2), Troll Army (1) |
+| Copy That | Core Fanbase (5), Copy Pasta (1) |
+
+Viewers in no set any more (Open Lobby, Random Mix and the custom set only): Producer, Ban Speedrunner, Influential
+Troll, Paid Sponsorship, Influential Isolationist, Junior PR Manager, Marketing Manager, Promo Code User, Account
+Manager, Power User, Chat Arbitrator, Risky Orbiter, Affiliate, Master of Currency, Clippo The Clanker and the risky
+variants other than Data Broker, Tabloid Reporter and Terminally Online.
+
 **How shops work:**
-- **Every shop** sells **Loyal Fan and Fish**, on top of what's listed below (Random Mix included).
+- **Every shop** sells **Loyal Fan and Fish**, on top of what's listed (Random Mix included; Exchange Programme sells
+  no Loyal Fan).
 - **Preset sets:** each one's shop sells the viewers listed.
 - **Random Mix:** sells Loyal Fan, Fish, 13 random regular viewers (at least 3 of them carrying Risk) and 3 random
   Trophy viewers, picked again every season. Until 18 November it was 12 regular viewers with no Risk rule.
@@ -1066,6 +1114,9 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
   at least one Trophy viewer; Loyal Fan and Fish are always in). The last set used is saved between runs. In a lobby the
   host picks it and the others see it. Like Open Lobby, it doesn't count toward progress. Rules: `Core/CustomSet.cs`.
 
+**The tutorial's set, and the sets before 9 December** (Going Live's old list and the four retired sets are kept
+for reference; the history notes below are about them):
+
 | Set | Viewers in the shop (plus Loyal Fan and Fish) | Trophy viewers |
 |---|---|---|
 | **Going Live** (0) | Producer, Chat Admin, Normie, Junior PR Manager, Paid Sponsorship, Mildly Risky Collaborator, Marketing Manager, Promo Code User, Dancing Jen, Billionaire Benefactor, Influential Troll, Whale, **Data Broker** | Precocious Youth |
@@ -1073,7 +1124,7 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 | **Brand Deal Wishlist** (2) | Mildly Risky Collaborator, Affiliate, Chat Arbitrator, PR Manager, Crypto Bro, Binge Bunny, Online Journalist, Executive PR, Normie, Generous Donator, Boomer Troll, Degen Dog, **Paid Sponsorship**, **Power User**, **Parody Account**, **Clip Reuploader** | Evangelist, Big Boomer |
 | **Monetization Meeting** (3) | Social Media Manager, PR Manager, Chat Admin, Affiliate, Crypto Bro, Cybersecurity Engineer, Die Hard Fan, Account Manager, Paid Sponsorship, Highly Risky Collaborator, Billionaire Isolationist, Whale, **Mildly Risky Collaborator**, **Ban Speedrunner**, **Burner Account** | Clippo The Clanker, Senior Marketing Manager |
 | **Algorithm Magic** (4) | Billionaire Benefactor, Online Journalist, Generous Donator, Bot Detector, Influential Isolationist, Billionaire Isolationist, PR Manager, Die Hard Fan, Chat Admin, Tech Admin, Distraught Cat, Forever Alone, **Risky Orbiter**, **Ban Speedrunner**, **Burner Account**, **Parody Account**, **Clip Reuploader** | Platform Owner, Internet Starpower |
-| *Tutorial* (8, hidden) | Chat Admin, Marketing Manager, Die Hard Fan, Online Journalist (since 7 December; Normie, Binge Bunny and Mildly Risky Collaborator left). The Puzzles tutorial's own set (not listed anywhere). Its first four streams start with fixed queues, the rest shuffled: stream 1 Loyal Fan, Fish, Ineffective Troll, Fish, Loyal Fan, Loyal Fan (exactly 5 Cash, 2 Influence, 1 Risk); stream 2 Ineffective Troll, Loyal Fan, Ineffective Troll, Ineffective Troll (ending early is locked, so it's Deplatformed: the Deplatform and Temporary Ban lesson, the ban limited to a viewer carrying Risk); stream 3 Chat Admin, Ineffective Troll, Ineffective Troll, Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan; stream 4 the Marketing Manager and the Loyal Fan it brings in. Streams 1-3 have no community luck (no Core Fanbase double scores), so the money is fixed: after the Chat Admin and the Sub Cap raise in shop 1, shop 2 has 1 Cash and 0 Influence, and nothing to buy (not even a Loyal Fan at 2). The steps make you buy the Chat Admin and +1 Sub Cap in the first shop, the Marketing Manager in the third, and the Online Journalist with the Student Discount; communities and the Hype Men are introduced in the third shop, the Sub Cap in the fourth stream. Won with **3** Trophy viewers in one stream (since 7 December; 4 elsewhere in single player). | Precocious Youth |
+| *Tutorial* (8, hidden) | Chat Admin, Normie, Die Hard Fan (since 9 December; the Marketing Manager and the Online Journalist left with the Hype Men, whose pop-ups are puzzle tips now). The Puzzles tutorial's own set (not listed anywhere). Its first four streams start with fixed queues, the rest shuffled: stream 1 Fish, Loyal Fan, Fish, Ineffective Troll, Fish, Loyal Fan (exactly 5 Cash, 2 Influence, 1 Risk); stream 2 Ineffective Troll, Loyal Fan, Ineffective Troll, Ineffective Troll (ending early is locked, so it's Deplatformed: the Deplatform and Temporary Ban lesson); stream 3 Chat Admin, two Ineffective Trolls (the Chat Admin kicks one to the back of the queue), then Fish and Loyal Fans; stream 4 two Ineffective Trolls, the Normie (its Shield cancels one), then safe viewers, and its Core Fanbase scores twice for certain. The steps buy the Chat Admin (shop 1), nothing (shop 2), the Normie after the communities lesson (shop 3), then Remove a Viewer on an Ineffective Troll, Trophy viewers and the Student Discount's free Precocious Youth (shop 4). The Sub Cap stays 6 through the guided part; raising it is a pop-up afterwards. Won with **3** Trophy viewers in one stream. | Precocious Youth |
 
 **What changed on 6 December:** the **Parody Account** and the **Clip Reuploader** (Copy Pasta) joined **Brand Deal
 Wishlist** and **Algorithm Magic**, the two sets with two Trophy viewers worth copying for a stream (Evangelist / Big
@@ -1148,25 +1199,25 @@ These are how the game behaves today. They look unintended or unfinished:
 11. **The Lurkers have no icon yet** (the placeholder is two eyes peeking over a wall). Give them one in Game Database >
     Communities.
 12. **The five risky variants** (section 3.4) show their original's art until you give them their own in the Game
-    Database, so in chat (where names are hidden) only the Risk badge tells them apart. Two are in preset sets since
-    18 November (Data Broker in Going Live, Tabloid Reporter in Clickbait Roulette); the others only come up in Open
-    Lobby and Random Mix.
-13. **Algorithm Magic** already holds three Lurkers (both Isolationists and Forever Alone), so the Lurkers reach 2
-    points there without any new card.
-14. **The Legacy Media Mogul** (new on 18 November) isn't in any preset set yet, so it only comes up in Open Lobby and
-    Random Mix. Monetization Meeting (Boomers and Millennials) would suit it.
+    Database, so in chat (where names are hidden) only the Risk badge tells them apart. Three are in sets since 9
+    December (Tabloid Reporter in Hype Train, Data Broker in Birds of a Feather, Terminally Online in Ghost Town); the
+    others only come up in Open Lobby, Random Mix and the custom set.
+13. **Ghost Town's Lurkers** are only Forever Alone and Terminally Online (1 point). A Lurkers-only stream needs the
+    chat emptied of everyone else first (the Mods only send viewers back to the queue).
+14. **Fifteen viewers are in no set** since 9 December (section 5): Producer, Ban Speedrunner, Influential Troll, Paid
+    Sponsorship, Power User, Clippo The Clanker... They only come up in Open Lobby, Random Mix and the custom set.
 15. **Trophy Boomers** (Big Boomer, Mainstream Celebrity) have Early Retirement too, so using it can cost a Trophy
     viewer for good. The rule only took Boomers with an action of their own out of the Boomers.
-16. **Algorithm Magic** has only one Boomer left (Billionaire Isolationist), since Billionaire Benefactor and Platform
-    Owner left the Boomers, so its Early Retirement always retires it there.
-17. **The Power User** is in Clickbait Roulette and Brand Deal Wishlist (27 November). It gets strong in a long season
-    (the 10th copy scores +12/+12), and in a set with Core Fanbase points its double scores grow with it.
+16. **Exchange Programme** still gives Influence through the two starting Loyal Fans, the Troll Army (its Influence per
+    Risk) and the Burner Account; only the shop's Loyal Fans are gone.
+17. **The Power User** left the sets with Clickbait Roulette and Brand Deal Wishlist (9 December). It gets strong in a
+    long season (the 10th copy scores +12/+12), so it's only in Random Mix, Open Lobby and custom sets now.
 18. **Hidden auction: a bid of 0 is a pass**, so if nobody bids the reward goes to nobody (the rule said only that the
     highest bid wins). Say if you'd rather a 0-0 tie went to a coin toss for free.
 19. **The special event cards have no community.** Give them one in Game Database > Special Event if you like.
-20. **Copy Pasta and Trophy viewers (6 December):** a copy of a Trophy viewer always lasts one stream, even when Copy
-    Pasta has its point, so two Copy Pasta cards can't turn into a permanent Trophy. Say if you want permanent Trophy
-    copies (`Communities.CopyPastaKeepsTrophies`).
+20. **Copy Pasta and Trophy viewers (9 December):** with the point a Trophy copy is for good, so two Copy Pasta cards
+    can mint a permanent Trophy viewer (Copy That's star asks for 3 permanent copies in one stream).
+    `Communities.CopyPastaKeepsTrophies` switches it back.
 21. **Copy Pasta's new action is ready straight away:** a Copy Pasta card that copies a viewer with an action (a Chat
     Admin, a Boomer's Early Retirement...) can use it the same stream, as a Rickrolled viewer can. Using Copy Paste
     doesn't count as a use for cards that grow with uses (Junior PR Manager).

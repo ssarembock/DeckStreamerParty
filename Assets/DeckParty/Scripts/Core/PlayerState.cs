@@ -385,6 +385,12 @@ namespace DeckParty.Core
         public int FireMarshals;
         public int WinNight;
 
+        /// <summary>
+        /// What this season has pulled off (2026-12-09, state format v22), read by the Puzzles levels' themed stars: see
+        /// <see cref="SeasonFeats"/> for the keys.
+        /// </summary>
+        public readonly Dictionary<int, int> Feats = new Dictionary<int, int>();
+
         // Randomness
         public ulong RngState;
 

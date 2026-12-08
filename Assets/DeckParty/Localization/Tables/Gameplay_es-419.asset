@@ -1512,13 +1512,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091280
-    m_Localized: "Aman el drama. Con {first} espectadores distintos del Ej\xE9rcito
-      troll en el chat, el stream que punt\xFAa gana +{per} {icon:cash} por cada
-      {icon:risk} (el anulado tambi\xE9n cuenta)."
+    m_Localized: "Les encanta el drama. Con {first} espectadores distintos del Ej\xE9rcito
+      troll en el chat, un stream que punt\xFAa gana +{per} {icon:cash} y +{per}
+      {icon:influence} por cada {icon:risk} en \xE9l (el {icon:risk} anulado tambi\xE9n
+      cuenta), y +{per} m\xE1s de cada uno por cada otro distinto (+{top} de cada
+      uno con {maxv})."
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091281
-    m_Localized: "Ahora: +{value} {icon:cash} si el stream punt\xFAa."
+    m_Localized: "Ahora: +{value} {icon:cash} +{influence} {icon:influence} si el
+      stream punt\xFAa."
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091282
@@ -1540,17 +1543,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091286
-    m_Localized: "Dinero viejo, opiniones viejas. Cada Boomer tiene la acci\xF3n
-      <b>Jubilaci\xF3n anticipada</b>: todo el chat punt\xFAa en el acto y el stream
-      sigue; luego el Boomer se desconecta para siempre y se lleva su lugar (cupo
-      -1), igual que todas sus copias en el chat. Solo, siempre se jubila; con {first}
-      Boomers distintos en el chat, solo el {r1}% de las veces, y con {maxv}, el
-      {top}%."
+    m_Localized: "Plata vieja, opiniones viejas. Cada Boomer tiene la acci\xF3n <b>Jubilaci\xF3n
+      anticipada</b>: todo el chat punt\xFAa en el acto y el stream sigue; luego
+      el Boomer se desconecta para siempre, igual que todas las copias de la misma
+      carta en el chat. Normalmente cada uno se lleva su lugar (cupo -1). Con {first}
+      Boomers distintos en el chat (lo m\xE1ximo que punt\xFAa esta comunidad), los
+      lugares se quedan: un lugar vac\xEDo ocupa el de cada uno."
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091287
-    m_Localized: "Ahora: la Jubilaci\xF3n anticipada jubila al Boomer el {value}%
-      de las veces."
+    m_Localized: "Ahora: los Boomers que se jubilan dejan un lugar vac\xEDo (el cupo
+      no baja)."
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091288
@@ -1560,13 +1563,14 @@ MonoBehaviour:
   - m_Id: 675190142091289
     m_Localized: "Siempre en l\xEDnea, esperando la herencia. Cada vez que un Boomer
       se jubila, un Millennial tuyo al azar gana +{base} {icon:cash} para siempre.
-      Con {first} Millennials distintos en el chat es +{per} m\xE1s, +{per} por cada
-      uno extra (+{top} con {maxv})."
+      Con {first} Millennials distintos en el chat tambi\xE9n gana +{per} {icon:cash}
+      y +{inf} {icon:influence}, y lo mismo otra vez por cada otro distinto (+{top}
+      {icon:cash} en total con {maxv})."
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091290
     m_Localized: 'Ahora: un Boomer que se jubila le deja a un Millennial +{value}
-      {icon:cash}.'
+      {icon:cash} +{influence} {icon:influence}.'
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091291
@@ -1675,24 +1679,25 @@ MonoBehaviour:
       cada Boomer tiene la acci\xF3n <b>Jubilaci\xF3n anticipada</b>: todo el chat
       punt\xFAa en el acto y el stream sigue; luego el Boomer y todas sus copias
       en el chat dejan tu audiencia para siempre y cada una se lleva su lugar (cupo
-      -1 por cada una). Solo, siempre se jubila; con 1 punto, solo el 50% de las
-      veces, y con 2, el 25%.\\n{icon:Millennial} <b>Millennials</b>: cuando un Boomer
-      se jubila, un Millennial tuyo al azar gana +1 {icon:cash} para siempre, +1
-      m\xE1s por punto (hasta +3).\\n{icon:GenZ} <b>Gen Z</b>: tras un stream, cada
-      espectador Gen Z crece +1 {icon:cash} o {icon:influence} para siempre por punto
-      (hasta 2).\\n{icon:Mods} <b>Mods</b>: una expulsi\xF3n m\xE1s por punto en
-      este stream.\\n{icon:Gatekeepers} <b>Guardianes</b>: la acci\xF3n de un Guardi\xE1n
+      -1 por cada una). Con 1 punto (el m\xE1ximo) los lugares se quedan: un lugar
+      vac\xEDo ocupa el de cada uno.\\n{icon:Millennial} <b>Millennials</b>: cuando
+      un Boomer se jubila, un Millennial tuyo al azar gana +1 {icon:cash} para siempre,
+      y +1 {icon:cash} +1 {icon:influence} m\xE1s por punto (hasta 2).\\n{icon:GenZ}
+      <b>Gen Z</b>: cuando el stream punt\xFAa, cada espectador Gen Z primero crece
+      +1 {icon:cash} o {icon:influence} para siempre por punto (hasta 2) y ya punt\xFAa
+      con eso.\\n{icon:Mods} <b>Mods</b>: una expulsi\xF3n m\xE1s por punto en este
+      stream.\\n{icon:Gatekeepers} <b>Guardianes</b>: la acci\xF3n de un Guardi\xE1n
       manda a 3 espectadores al azar de vuelta a la fila, a 6 con 1 punto y a todos
       los dem\xE1s con 2.\\n{icon:HypeMen} <b>Animadores</b>: cada espectador que
       traen punt\xFAa una vez al instante, y una vez m\xE1s por punto (hasta 3 m\xE1s).\\n{icon:Lurkers}
-      <b>Fantasmas</b>: cuando el stream punt\xFAa, +1 {icon:cash} por lugar libre
-      por punto (hasta 2).\\n{icon:Trolls} <b>Ej\xE9rcito troll</b>: cuando el stream
-      punt\xFAa, +2 {icon:cash} por cada punto de {icon:risk} en \xE9l (el {icon:risk}
-      anulado cuenta).\\n{icon:Voyeurs} <b>Mirones</b>: un espionaje m\xE1s por punto
-      en este stream (hasta 1).\\n{icon:CopyPasta} <b>Copypasta</b>: cada uno tiene
-      la acci\xF3n <b>Copiar y pegar</b> (volverse otro espectador del chat durante
-      este stream); con 1 punto (el m\xE1ximo) la copia es para siempre, aunque un
-      Trofeo copiado sigue durando un solo stream."
+      <b>Fantasmas</b>: cuando el stream punt\xFAa, +1 {icon:cash} y +1 {icon:influence}
+      por lugar libre por punto (hasta 2).\\n{icon:Trolls} <b>Ej\xE9rcito troll</b>:
+      cuando el stream punt\xFAa, +1 {icon:cash} y +1 {icon:influence} por punto
+      (hasta 5) por cada {icon:risk} en \xE9l (el {icon:risk} anulado cuenta).\\n{icon:Voyeurs}
+      <b>Mirones</b>: un espionaje m\xE1s por punto en este stream (hasta 1).\\n{icon:CopyPasta}
+      <b>Copypasta</b>: cada uno tiene la acci\xF3n <b>Copiar y pegar</b> (volverse
+      otro espectador del chat durante este stream); con 1 punto (el m\xE1ximo) la
+      copia es para siempre, incluso la de un Trofeo."
     m_Metadata:
       m_Items: []
   - m_Id: 736682300358656
@@ -1768,15 +1773,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570112
-    m_Localized: "Empiezan flojos, crecen r\xE1pido. Tras un stream que punt\xFAa,
-      cada espectador Gen Z del chat gana +1 {icon:cash} o +1 {icon:influence} para
-      siempre (al azar): una vez por cada Gen Z distinto en el chat despu\xE9s del
-      primero (hasta {max} veces)."
+    m_Localized: "Empiezan flojos, crecen r\xE1pido. Cuando el stream punt\xFAa,
+      cada espectador Gen Z del chat primero gana +1 {icon:cash} o +1 {icon:influence}
+      para siempre (al azar) y ya punt\xFAa con eso: una vez por cada espectador
+      Gen Z distinto en el chat despu\xE9s del primero (hasta {max} veces)."
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570113
-    m_Localized: 'Ahora: cada espectador Gen Z crece {value} {value:plural:vez|veces}
-      tras el stream.'
+    m_Localized: "Ahora: cada espectador Gen Z crece {value} {value:plural:vez|veces}
+      cuando el stream punt\xFAa."
     m_Metadata:
       m_Items: []
   - m_Id: 1670123028570114
@@ -2172,12 +2177,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6380296380964865
     m_Localized: "Miran desde las sombras. Con {first} Fantasmas distintos en el
-      chat, el stream que punt\xFAa gana +{per} {icon:cash} por cada lugar libre,
-      +{per} m\xE1s por lugar por cada uno extra (+{top} por lugar con {maxv})."
+      chat, un stream que punt\xFAa gana +{per} {icon:cash} y +{per} {icon:influence}
+      por cada lugar vac\xEDo del chat, y +{per} m\xE1s de cada uno por lugar por
+      cada otro distinto (+{top} de cada uno por lugar con {maxv})."
     m_Metadata:
       m_Items: []
   - m_Id: 6380296380964866
-    m_Localized: "Ahora: +{value} {icon:cash} si el stream punt\xFAa."
+    m_Localized: "Ahora: +{value} {icon:cash} +{influence} {icon:influence} si el
+      stream punt\xFAa."
     m_Metadata:
       m_Items: []
   - m_Id: 6388740542521344
@@ -2212,9 +2219,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526835720019968
     m_Localized: "Todo el chat punt\xFAa en el acto y el stream sigue. Luego este
-      Boomer y todas sus copias en el chat se jubilan (dejan tu audiencia para siempre
-      y cada una se lleva su lugar: cupo -1 por cada una): solo, siempre; con {m1}
-      Boomers distintos en el chat, el {r1}% de las veces; con {m2}, el {r2}%."
+      Boomer y todas sus copias en el chat se jubilan: dejan tu audiencia para siempre
+      y cada uno se lleva su lugar (cupo -1 por cada uno), salvo que haya {m1} Boomers
+      distintos en el chat (entonces un lugar vac\xEDo ocupa el de cada uno)."
     m_Metadata:
       m_Items: []
   - m_Id: 6526835761963008
@@ -2342,8 +2349,8 @@ MonoBehaviour:
     m_Localized: "Imitadores. Cada espectador Copypasta tiene la acci\xF3n <b>Copiar
       y pegar</b>: se convierte en otro espectador del chat durante este stream,
       punt\xFAa y act\xFAa como \xE9l, y deja de contar como Copypasta. Con {first}
-      espectadores Copypasta distintos en el chat, la copia es para siempre (un Trofeo
-      copiado sigue durando un solo stream)."
+      espectadores Copypasta distintos en el chat, la copia es para siempre, incluso
+      la de un Trofeo."
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205121
@@ -2356,8 +2363,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560675205123
     m_Localized: "Convi\xE9rtete en otro espectador del chat durante este stream.
-      Con {members} espectadores Copypasta distintos en el chat, para siempre (un
-      Trofeo: solo este stream)."
+      Con {members} espectadores Copypasta distintos en el chat, para siempre (tambi\xE9n
+      un Trofeo)."
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205124
@@ -2443,6 +2450,32 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13320916638580736
     m_Localized: '{viewer} es rechazado y vuelve a la fila.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197232402432
+    m_Localized: No se puede quitar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151168
+    m_Localized: No se puede banear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151169
+    m_Localized: '{0} no se puede quitar.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151170
+    m_Localized: '{0} no se puede banear.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197270151171
+    m_Localized: "{viewer} se desconect\xF3 para siempre. Los Boomers conservaron
+      el lugar: queda uno vac\xEDo en su sitio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722197299511296
+    m_Localized: "{player} te desorden\xF3 el cuarto: {count} {count:plural:espectador
+      quitado volvi\xF3|espectadores quitados volvieron} para este stream."
     m_Metadata:
       m_Items: []
   references:

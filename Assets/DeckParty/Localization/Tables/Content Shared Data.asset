@@ -327,6 +327,78 @@ MonoBehaviour:
     m_Key: venue.stage_asmonpyrite.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 13772972889423872
+    m_Key: scenario.10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784000
+    m_Key: scenario.10.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784001
+    m_Key: scenario.10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784002
+    m_Key: scenario.11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784003
+    m_Key: scenario.11.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784004
+    m_Key: scenario.11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784005
+    m_Key: scenario.12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784006
+    m_Key: scenario.12.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784007
+    m_Key: scenario.12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784008
+    m_Key: scenario.13.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784009
+    m_Key: scenario.13.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784010
+    m_Key: scenario.13.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978304
+    m_Key: scenario.14.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978305
+    m_Key: scenario.14.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978306
+    m_Key: scenario.14.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978307
+    m_Key: scenario.15.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978308
+    m_Key: scenario.15.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978309
+    m_Key: scenario.15.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -113,9 +113,13 @@ namespace DeckParty.UI
             public readonly List<GuestType> Retired = new List<GuestType>();
             /// <summary>Whether each retired Boomer took a Sub Cap seat with it (since 2026-11-19), in the order of <see cref="Retired"/>.</summary>
             public readonly List<bool> RetiredSeats = new List<bool>();
+            /// <summary>Whether the Boomers' point kept each retired Boomer's seat (2026-12-08), in the order of <see cref="Retired"/>.</summary>
+            public readonly List<bool> RetiredKept = new List<bool>();
             public readonly List<GuestType> Heirs = new List<GuestType>();
             /// <summary>The Cash each heir inherited (Millennials: +1 to +3 since 2026-11-18), in the order of <see cref="Heirs"/>.</summary>
             public readonly List<int> HeirAmounts = new List<int>();
+            /// <summary>The Influence each heir inherited (2026-12-08: +1 per Millennials point), in the order of <see cref="Heirs"/>.</summary>
+            public readonly List<int> HeirInfluence = new List<int>();
             public bool ModsReady;
 
             // Server Down (2026-11-28): who is in chat, in joining order, and who brought whom, so the summary can show the last
@@ -301,6 +305,7 @@ namespace DeckParty.UI
                             {
                                 r.Stream.Retired.Add(e.Guest);
                                 r.Stream.RetiredSeats.Add(e.A > 0);
+                                r.Stream.RetiredKept.Add(e.B == 1);
                             }
                             break;
                         case GameEventType.Inheritance:
@@ -308,6 +313,7 @@ namespace DeckParty.UI
                             {
                                 r.Stream.Heirs.Add(e.Guest);
                                 r.Stream.HeirAmounts.Add(e.A);
+                                r.Stream.HeirInfluence.Add(e.C);
                             }
                             break;
                         case GameEventType.ModsShield:
@@ -580,14 +586,18 @@ namespace DeckParty.UI
             {
                 // Since 2026-11-19 a retiring Boomer takes its seat (Sub Cap -1).
                 bool seat = b < stream.RetiredSeats.Count && stream.RetiredSeats[b];
+                // 2026-12-08: the Boomers' point keeps the seat (an empty one takes the Boomer's place).
+                bool kept = b < stream.RetiredKept.Count && stream.RetiredKept[b];
+                string key = kept ? "recap.boomer_retired_kept" : seat ? "recap.boomer_retired_seat" : "recap.boomer_retired";
                 sb.Append(GameIcons.Tag(Community.Boomer)).Append(' ')
-                    .Append(Loc.Get(seat ? "recap.boomer_retired_seat" : "recap.boomer_retired", "viewer", GuestVisuals.NameTag(stream.Retired[b]))).Append('\n');
+                    .Append(Loc.Get(key, "viewer", GuestVisuals.NameTag(stream.Retired[b]))).Append('\n');
             }
             for (int h = 0; h < stream.Heirs.Count; h++)
             {
                 int amount = h < stream.HeirAmounts.Count ? stream.HeirAmounts[h] : Communities.InheritanceCash;
+                int influence = h < stream.HeirInfluence.Count ? stream.HeirInfluence[h] : 0;
                 sb.Append(GameIcons.Tag(Community.Millennial)).Append(' ')
-                    .Append(Loc.Get("recap.inheritance", "viewer", GuestVisuals.NameTag(stream.Heirs[h]), "amount", amount)).Append('\n');
+                    .Append(Loc.Get("recap.inheritance", "viewer", GuestVisuals.NameTag(stream.Heirs[h]), "amount", EventText.Amounts(amount, influence))).Append('\n');
             }
             if (stream.ModsReady) sb.Append(GameIcons.Tag(Community.Mods)).Append(' ').Append(Loc.Get("game.mods_ready")).Append('\n');
             entry.body = sb.ToString().TrimEnd('\n');

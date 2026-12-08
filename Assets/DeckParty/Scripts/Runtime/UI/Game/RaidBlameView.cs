@@ -53,7 +53,7 @@ namespace DeckParty.UI
                 view.gameObject.SetActive(g != null);
                 if (g == null) continue;
                 view.ShowGuest(g, s, false);
-                view.SetClickable(watching == null);
+                view.SetClickable(watching == null && PartyEngine.CanBeBanned(s, g.Id));
                 view.SetHighlight(g.Info.Trouble ? CardHighlight.Selectable : CardHighlight.None);
                 view.SetScale(CardScale);
             }
@@ -111,8 +111,11 @@ namespace DeckParty.UI
                 }
                 var owned = cards[shown++];
                 owned.transform.SetSiblingIndex(shown - 1);
-                owned.Show(g, s, false, clickable);
-                owned.SetUnavailable(false);
+                // Terminally Online (2026-12-08) is shown, greyed out with a note, but can't take the ban.
+                bool banned = PartyEngine.CanBeBanned(s, g.Id);
+                owned.Show(g, s, false, clickable && banned);
+                owned.SetUnavailable(!banned);
+                owned.SetNote(banned ? null : Loc.Get("card.cant_ban"));
             }
             for (int i = shown; i < cards.Count; i++) cards[i].gameObject.SetActive(false);
         }

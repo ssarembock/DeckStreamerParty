@@ -240,6 +240,10 @@ namespace DeckParty
                  "or hide it).")]
         public ViewerFilterLook viewerFilter = new ViewerFilterLook();
 
+        [Tooltip("The donation pop-up (2026-12-08): when a Hype Man's guests score on arrival, the panel at the bottom of the " +
+                 "Stream Chat shows their faces, what they donated and the streamer saying thanks, then fades away.")]
+        public DonationLook donation = new DonationLook();
+
         [NonSerialized] Dictionary<SkinSlot, SkinEntry> m_Lookup;
         [NonSerialized] Dictionary<string, TextColourEntry> m_TextLookup;
 
@@ -309,6 +313,8 @@ namespace DeckParty
             if (tutorial == null) tutorial = new TutorialLook();
             if (streamPopUp == null) streamPopUp = new StreamPopUpLook();
             if (streamAlerts == null) streamAlerts = new StreamAlertLook();
+            if (viewerFilter == null) viewerFilter = new ViewerFilterLook();
+            if (donation == null) donation = new DonationLook();
             m_Lookup = null;
             m_TextLookup = null;
         }

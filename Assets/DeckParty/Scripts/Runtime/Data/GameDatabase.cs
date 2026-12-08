@@ -189,10 +189,11 @@ namespace DeckParty
         [AchievementId] public List<string> emoteUnlocks = new List<string>();
 
         [Header("Stream endings")]
-        [Tooltip("Shown full-screen when Deplatform Risk goes over the limit and the stream ends (the streamer gets deplatformed).")]
+        // 2026-12-08 (user request): no longer shown; Deplatform and Server Down use their text banner. Kept so the art isn't lost.
+        [Tooltip("Unused since 2026-12-08 (was shown full-screen when the streamer got deplatformed).")]
         [FormerlySerializedAs("platformBanImage")]
         public Sprite deplatformImage;
-        [Tooltip("Shown full-screen when chat goes over the Sub Cap and the stream ends.")]
+        [Tooltip("Unused since 2026-12-08 (was shown full-screen when chat went over the Sub Cap).")]
         public Sprite serverDownImage;
 
         [Header("Special event: the hidden auction (multiplayer)")]
@@ -247,9 +248,11 @@ namespace DeckParty
         /// (<see cref="GuestCatalog.WithoutActionBoomers"/>, run on your edits; nothing else changes). 10: Clippo The Clanker
         /// joins the Boomers (2026-11-19; added to its communities, nothing else changes). 11: every viewer that brings others
         /// into chat as it joins is a Hype Man (2026-11-26: the Marketing Manager was the one missing; added, nothing else changes).
-        /// 12: the Data Broker leaves the Staff (2026-12-07; taken off its communities, nothing else changes).
+        /// 12: the Data Broker leaves the Staff (2026-12-07; taken off its communities, nothing else changes). 13: the card
+        /// moves of 2026-12-08 (Boomers trimmed, Troll Army and Gen-Z grow; <see cref="WithCardMoves2026_12_08"/>, run on your edits). 14: Billionaire Benefactor leaves the Boomers for the Core Fanbase
+        /// (2026-12-09; only that card changes).
         /// </summary>
-        public const int CommunityDefaultsRevision = 12;
+        public const int CommunityDefaultsRevision = 14;
 
         /// <summary>Whether a revision's built-in communities replace a roster card's (instead of merging into them).</summary>
         static bool IsRosterTableRevision(int revision) => revision == 3 || revision == 4 || revision == 6 || revision == 7;
@@ -302,6 +305,16 @@ namespace DeckParty
                     if (art.type == GuestType.DataBroker) mask &= ~CommunityMask.Staff;
                     continue;
                 }
+                if (revision == 13)
+                {
+                    mask = WithCardMoves2026_12_08(art.type, mask);
+                    continue;
+                }
+                if (revision == 14)
+                {
+                    if (art.type == GuestType.BillionaireBenefactor) mask = (mask & ~CommunityMask.Boomer) | CommunityMask.CoreFanbase;
+                    continue;
+                }
                 if (IsRosterTableRevision(revision))
                 {
                     if (GuestCatalog.InRoster(art.type)) mask = GuestCatalog.DefaultCommunitiesOf(art.type);
@@ -310,6 +323,40 @@ namespace DeckParty
                 mask |= GuestCatalog.DefaultCommunitiesOf(art.type) & AddedInRevision(revision);
             }
             return mask;
+        }
+
+        /// <summary>
+        /// Revision 13 (2026-12-08): the community moves of that day, applied to your edits (only the named communities change
+        /// on each card; Billionaire Benefactor and Internet Starpower take their new communities outright).
+        /// </summary>
+        static CommunityMask WithCardMoves2026_12_08(GuestType type, CommunityMask mask)
+        {
+            switch (type)
+            {
+                case GuestType.MildlyRiskyCollaborator:
+                case GuestType.PaidSponsorship:
+                    return (mask & ~CommunityMask.Boomer) | CommunityMask.Trolls;
+                case GuestType.MainstreamCelebrity:
+                    return (mask & ~CommunityMask.Boomer) | CommunityMask.Millennial;
+                case GuestType.MasterOfCurrency:
+                    return mask & ~CommunityMask.Boomer;
+                case GuestType.BillionaireIsolationist:
+                case GuestType.BunkerBillionaire:
+                    return mask & ~CommunityMask.CoreFanbase;
+                case GuestType.Doomer:
+                    return (mask & ~CommunityMask.Millennial) | CommunityMask.GenZ;
+                case GuestType.HighlyRiskyCollaborator:
+                case GuestType.RiskyOrbiter:
+                    return mask | CommunityMask.Trolls;
+                case GuestType.BingeBunny:
+                case GuestType.Affiliate:
+                    return mask | CommunityMask.GenZ;
+                case GuestType.BillionaireBenefactor:
+                case GuestType.InternetStarpower:
+                    return GuestCatalog.DefaultCommunitiesOf(type);
+                default:
+                    return mask;
+            }
         }
 
         static GameDatabase s_Instance;

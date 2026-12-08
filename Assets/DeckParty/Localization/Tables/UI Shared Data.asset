@@ -4023,6 +4023,378 @@ MonoBehaviour:
     m_Key: tutorial.go_live_broke.body
     m_Metadata:
       m_Items: []
+  - m_Id: 13477881893306368
+    m_Key: tutorial.info_shield.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443712
+    m_Key: tutorial.info_shield.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443713
+    m_Key: donation.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443714
+    m_Key: donation.many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443715
+    m_Key: donation.thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443716
+    m_Key: sets.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443717
+    m_Key: sets.locked_line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443718
+    m_Key: sets.unlock_level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443719
+    m_Key: sets.unlock_tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443720
+    m_Key: sets.unlock_random
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198759129088
+    m_Key: confirm.early_retirement_body_kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198817849344
+    m_Key: confirm.early_retirement_body_many_kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198817849345
+    m_Key: beats.boomer_seat_kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198817849346
+    m_Key: beats.boomer_seat_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198855598080
+    m_Key: game.boomer_retired_kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198855598081
+    m_Key: recap.boomer_retired_kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198855598082
+    m_Key: game.heat_sub_by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198855598083
+    m_Key: game.taxed_sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958208
+    m_Key: howto.sort_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958209
+    m_Key: howto.sort_high
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958210
+    m_Key: howto.sort_low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958211
+    m_Key: howto.sort_default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958212
+    m_Key: howto.sort_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958213
+    m_Key: players.active_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958214
+    m_Key: tutorial.buy_free_manager.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958215
+    m_Key: tutorial.buy_free_manager.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958216
+    m_Key: tutorial.buy_free_manager.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020785733632
+    m_Key: tutorial.buy_normie.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065280
+    m_Key: tutorial.buy_normie.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065281
+    m_Key: tutorial.buy_normie.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065282
+    m_Key: tutorial.fanbase_stream.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065283
+    m_Key: tutorial.fanbase_stream.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065284
+    m_Key: tutorial.one_away.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065285
+    m_Key: tutorial.one_away.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065286
+    m_Key: tutorial.one_away.body_end
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065287
+    m_Key: tutorial.one_away.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065288
+    m_Key: tutorial.normie_shield.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065289
+    m_Key: tutorial.normie_shield.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065290
+    m_Key: tutorial.fill_fanbase.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065291
+    m_Key: tutorial.fill_fanbase.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065292
+    m_Key: tutorial.remove_intro.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065293
+    m_Key: tutorial.remove_intro.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065294
+    m_Key: tutorial.remove_for_good.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065295
+    m_Key: tutorial.remove_for_good.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065296
+    m_Key: tutorial.remove_for_good.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065297
+    m_Key: tutorial.remove_for_good.pick_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065298
+    m_Key: tutorial.remove_for_good.body_broke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065299
+    m_Key: tutorial.remove_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065300
+    m_Key: tutorial.info_sub_cap.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065301
+    m_Key: tutorial.info_sub_cap.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975913517056
+    m_Key: puzzles.goal_no_deplatform
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237312
+    m_Key: puzzles.goal_no_server_down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237313
+    m_Key: puzzles.goal_copies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237314
+    m_Key: puzzles.goal_cash_reached
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237315
+    m_Key: puzzles.goal_influence_reached
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237316
+    m_Key: puzzles.goal_early_retirements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237317
+    m_Key: puzzles.goal_same_heir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237318
+    m_Key: puzzles.goal_lurker_streams
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237319
+    m_Key: puzzles.goal_kicks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237320
+    m_Key: puzzles.goal_influence_held
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237321
+    m_Key: puzzles.goal_permanent_copies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237322
+    m_Key: puzzles.goal_no_risky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237323
+    m_Key: tip.never_show
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237324
+    m_Key: tip.stars_header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237325
+    m_Key: tip.intro.going_live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237326
+    m_Key: tip.intro.hype_train
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237327
+    m_Key: tip.intro.birds_of_a_feather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237328
+    m_Key: tip.intro.revolving_door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237329
+    m_Key: tip.intro.generational_trauma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237330
+    m_Key: tip.intro.ghost_town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237331
+    m_Key: tip.intro.exchange_programme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237332
+    m_Key: tip.intro.copy_that
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237333
+    m_Key: tip.intro.random_mix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237334
+    m_Key: tip.hype_men.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237335
+    m_Key: tip.hype_men.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237336
+    m_Key: tip.sub_cap.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237337
+    m_Key: tip.sub_cap.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237338
+    m_Key: tip.salary.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237339
+    m_Key: tip.salary.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237340
+    m_Key: tip.peek.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237341
+    m_Key: tip.peek.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237342
+    m_Key: tip.group.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237343
+    m_Key: tip.group.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237344
+    m_Key: tip.rejoin.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237345
+    m_Key: tip.rejoin.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237346
+    m_Key: tip.early_retirement.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237347
+    m_Key: tip.early_retirement.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237348
+    m_Key: tip.lurkers.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237349
+    m_Key: tip.lurkers.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237350
+    m_Key: tip.burner.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237351
+    m_Key: tip.burner.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237352
+    m_Key: tip.copy_pasta.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237353
+    m_Key: tip.copy_pasta.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

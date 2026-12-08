@@ -110,6 +110,36 @@ namespace DeckParty.UI
             if (Item != null) Item.SetUnavailable(unavailable);
         }
 
+        RectTransform m_Note;
+        TMPro.TextMeshProUGUI m_NoteText;
+
+        /// <summary>
+        /// A short note across the card's lower half (2026-12-08: "Can't be removed" on Terminally Online in the ban and Remove a
+        /// Viewer pickers), or none for null/empty. It sits on the holder, so the card's grey-out and tilt leave it alone.
+        /// </summary>
+        public void SetNote(string text)
+        {
+            bool show = !string.IsNullOrEmpty(text);
+            if (!show)
+            {
+                if (m_Note != null) m_Note.gameObject.SetActive(false);
+                return;
+            }
+            if (m_Note == null)
+            {
+                var band = UiFactory.Image("Note", transform, new Color(0.08f, 0.08f, 0.1f, 0.88f), RuntimeSprites.Rounded, true);
+                band.pixelsPerUnitMultiplier = 3f;
+                m_Note = band.rectTransform;
+                UiFactory.Place(m_Note, new Vector2(0.06f, 0.3f), new Vector2(0.94f, 0.3f), new Vector2(0f, -22f), new Vector2(0f, 22f));
+                m_NoteText = UiFactory.Text("Text", m_Note, 20f, Color.white, TMPro.TextAlignmentOptions.Center, header: false);
+                m_NoteText.fontStyle = TMPro.FontStyles.Bold;
+                UiFactory.Stretch(m_NoteText.rectTransform, 4f);
+            }
+            m_Note.gameObject.SetActive(true);
+            m_Note.SetAsLastSibling();
+            m_NoteText.text = text;
+        }
+
         /// <summary>
         /// A viewer card from the catalogue, not one someone owns (2026-11-29: the character set screen and the Custom Set
         /// pop-up): the card's face, its hover pop-up, no price or pile.

@@ -427,7 +427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514200
-    m_Localized: Choose any viewer in your Audience for a Temporary Ban. They'll
+    m_Localized: Choose a viewer from this stream's chat for a Temporary Ban. They'll
       sit out the next stream.
     m_Metadata:
       m_Items: []
@@ -2949,9 +2949,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6526837347409922
-    m_Localized: 'The whole chat scores right now (about {values}) and the stream
+    m_Localized: The whole chat scores right now (about {values}) and the stream
       goes on. Then {viewer} retires and leaves your Audience for good, taking their
-      seat with them (Sub Cap -1 for good): {chance}% chance.'
+      seat with them (Sub Cap -1 for good).
     m_Metadata:
       m_Items: []
   - m_Id: 6526837347409923
@@ -2968,10 +2968,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6908314027384832
-    m_Localized: 'The whole chat scores right now (about {values}) and the stream
+    m_Localized: The whole chat scores right now (about {values}) and the stream
       goes on. Then {viewer} and every copy in chat ({count} in all) retire and leave
-      your Audience for good, each taking their seat (Sub Cap -{count} for good):
-      {chance}% chance.'
+      your Audience for good, each taking their seat (Sub Cap -{count} for good).
     m_Metadata:
       m_Items: []
   - m_Id: 7550884088733696
@@ -3539,9 +3538,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935591
-    m_Localized: You're live! Bring viewers into your chat, end the stream before
-      it goes wrong, and spend what you earn on new viewers. Get {trophies} Trophy
-      viewers {icon:plays} into one stream to win. You have {streams} streams.
+    m_Localized: You're live! Bring viewers into your chat, end the stream to score
+      them, and spend what they earn on new viewers in the shop.
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935592
@@ -3562,9 +3560,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935596
-    m_Localized: 'Everyone in chat scores when the stream ends: {icon:cash} Cash
-      buys new viewers, {icon:influence} Influence buys upgrades. Hover a viewer
-      to read what they do; some have an action you can click.'
+    m_Localized: This is your chat. Everyone in it scores when the stream ends. Hover
+      a viewer to read what they do.
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935597
@@ -3641,8 +3638,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935613
-    m_Localized: 'Pick any viewer in your Audience for a Temporary Ban: they sit
-      out the next stream. A viewer who carries Risk is a good choice.'
+    m_Localized: 'Pick one of the viewers in this stream''s chat for a Temporary
+      Ban: they sit out the next stream. A viewer who carries Risk is a good choice.'
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935614
@@ -3690,8 +3687,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935624
-    m_Localized: Trophy viewers {icon:plays} cost a lot, but get {trophies} of them
-      into one stream that ends well and you win the set.
+    m_Localized: 'Trophy viewers {icon:plays} are how you win: get {trophies} of
+      them into one stream and end it without being Deplatformed, and the set is
+      yours. They cost a lot: the {youth} costs {cost}.'
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935625
@@ -3713,8 +3711,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935629
     m_Localized: 'That''s the basics: build your Audience, push your luck, and stop
-      before it goes wrong. The rest of this stream is yours, and so is the shop.
-      Keep playing this set, or head back to the map for your first real level.'
+      before it goes wrong. The rest is yours: get {trophies} Trophy viewers {icon:plays}
+      into one stream to win this set, or head back to the map for your first real
+      level.'
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935630
@@ -3754,7 +3753,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677268955136
-    m_Localized: '{viewer} leaves your Audience for good and you bank {influence}.'
+    m_Localized: '{viewer} scores {influence} now, then leaves your Audience for
+      good.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315264
@@ -3850,13 +3850,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315286
-    m_Localized: Your first community point!
+    m_Localized: The Core Fanbase
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315287
-    m_Localized: 'Two different {icon:CoreFanbase} Core Fanbase viewers are in your
-      chat: that''s the community''s first point. Now each Core Fanbase viewer has
-      a chance to score twice, and every different one you add raises it.'
+    m_Localized: The ringed cards are {icon:CoreFanbase} Core Fanbase, like most
+      of your starting viewers. With {first} different Core Fanbase viewers in chat,
+      each of them has a {chance}% chance to score twice when the stream ends, and
+      every different one after that raises the chance, up to {top}%.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315288
@@ -3864,8 +3865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315289
-    m_Localized: Keep adding viewers until all {cap} seats are taken, and keep an
-      eye on the Risk.
+    m_Localized: Keep adding viewers until all {cap} seats are taken.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315290
@@ -3936,8 +3936,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761562260652033
-    m_Localized: '{actor}: choose a viewer in chat to copy for good (a Trophy viewer:
-      this stream only).'
+    m_Localized: '{actor}: choose a viewer in chat to copy for good.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761562260652034
@@ -4026,8 +4025,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125456
-    m_Localized: 'Much safer. Now fill your chat: your bigger Sub Cap holds {cap}
-      viewers.'
+    m_Localized: Much safer. Now fill your chat.
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125457
@@ -4048,11 +4046,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125461
     m_Localized: 'Look at the prices: every card costs 0 now, until your next purchase.
-      Grab the {journalist}, a Hype Man who brings two friends at once.'
+      Grab the {youth}, your first Trophy viewer, for nothing (it usually costs {cost}).'
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125462
-    m_Localized: Click the {journalist} to buy it.
+    m_Localized: Click the {youth} to get it for free.
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125463
@@ -4148,8 +4146,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13396097289633792
-    m_Localized: New stream, empty chat. Bring in viewers one at a time, and watch
-      the Risk {icon:risk} at the top of the chat as they arrive.
+    m_Localized: New stream, empty chat. Keep bringing in viewers.
     m_Metadata:
       m_Items: []
   - m_Id: 13396097289633793
@@ -4157,13 +4154,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13396097289633794
-    m_Localized: One more and you're out
+    m_Localized: Deplatform Risk
     m_Metadata:
       m_Items: []
   - m_Id: 13396097289633795
-    m_Localized: 'That''s {now} Risk {icon:risk}: one more and you''re Deplatformed.
-      In a real stream, this is the moment to end it and bank what you have. This
-      time, let''s see what happens: add one more viewer.'
+    m_Localized: 'Some viewers carry Deplatform Risk {icon:risk}, and your chat now
+      has {now}. At {risk}, you''re Deplatformed: the stream ends at once and nobody
+      scores. In a real stream, this is the moment to end it and bank what you have.
+      This time, let''s see what happens: add one more viewer.'
     m_Metadata:
       m_Items: []
   - m_Id: 13396097289633796
@@ -4185,9 +4183,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13396097289633800
-    m_Localized: 'Being Deplatformed costs one more thing: a viewer from your Audience
-      gets a Temporary Ban and sits out your next stream, then comes back. You choose
-      who, so ban one of the ringed viewers who carry Risk {icon:risk}.'
+    m_Localized: 'Being Deplatformed costs one more thing: a viewer from this stream''s
+      chat gets a Temporary Ban and sits out your next stream, then comes back. You
+      choose who, so ban one of the ringed viewers who carry Risk {icon:risk}.'
     m_Metadata:
       m_Items: []
   - m_Id: 13396097289633801
@@ -4200,8 +4198,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13396097289633803
     m_Localized: 'A Deplatformed stream pays nothing, so you still have only {cash}
-      and {influence}: not enough for any viewer or upgrade in the shop. That''s
-      the real price of pushing your luck. All you can do now is go live again.'
+      and {influence}: not enough for any viewer in the shop. That''s the real price
+      of pushing your luck. All you can do now is go live again.'
     m_Metadata:
       m_Items: []
   - m_Id: 13396097289633804
@@ -4216,6 +4214,434 @@ MonoBehaviour:
   - m_Id: 13396097289633806
     m_Localized: Go Live starts your next stream. Your banned viewer sits this one
       out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881893306368
+    m_Localized: Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443712
+    m_Localized: 'See the badge? The {normie} carries a Shield: while it''s in your
+      chat, it cancels 1 Deplatform Risk {icon:risk}, so you can add one more viewer
+      before you''re Deplatformed. Every viewer with a Shield works the same way.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443713
+    m_Localized: '{viewer} donated {amounts}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443714
+    m_Localized: '{count} viewers donated {amounts}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443715
+    m_Localized: Thanks for the Donation!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443716
+    m_Localized: Locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443717
+    m_Localized: 'Locked: {how}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443718
+    m_Localized: Win {set} in Puzzles to unlock it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443719
+    m_Localized: Finish or skip the tutorial in Puzzles to unlock it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13477881939443720
+    m_Localized: Win a {set} season in Puzzles to unlock it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198759129088
+    m_Localized: 'The whole chat scores right now (about {values}) and the stream
+      goes on. Then {viewer} retires and leaves your Audience for good. The Boomers
+      keep the seat: an empty seat takes their place.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198817849344
+    m_Localized: 'The whole chat scores right now (about {values}) and the stream
+      goes on. Then {viewer} and every copy in chat ({count} in all) retire and leave
+      your Audience for good. The Boomers keep the seats: an empty seat takes each
+      one''s place.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198817849345
+    m_Localized: Seat stays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198817849346
+    m_Localized: -1 seat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198855598080
+    m_Localized: '{viewer} logged off for good. The Boomers kept the seat: an empty
+      one takes its place.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198855598081
+    m_Localized: '{viewer} left for good (seat kept)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198855598082
+    m_Localized: '{player} raided you: this stream starts with +{count} {icon:risk}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198855598083
+    m_Localized: '{player} collected a Wealth Tax from you since your last stream:
+      {influence}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958208
+    m_Localized: Sort by price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958209
+    m_Localized: 'Price: high to low'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958210
+    m_Localized: 'Price: low to high'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958211
+    m_Localized: Game order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958212
+    m_Localized: 'Click to switch: high to low, low to high, then back to the game''s
+      order.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958213
+    m_Localized: <b>{power}</b>\n{player} used {streamer}'s active.\n{desc}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958214
+    m_Localized: Too expensive? Not now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958215
+    m_Localized: 'The {manager} usually costs {cost}, more than you have. But look
+      at the prices: every card costs 0 now, until your next purchase. Grab the {manager},
+      a Hype Man who brings a friend into chat.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13722198884958216
+    m_Localized: Click the {manager} to get it for free.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020785733632
+    m_Localized: A safer chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065280
+    m_Localized: The {normie} costs {cost}. It's Core Fanbase too, and it has something
+      special. Buy one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065281
+    m_Localized: Click the {normie} to buy it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065282
+    m_Localized: On air again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065283
+    m_Localized: Your {normie} is in your Audience now. Bring in viewers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065284
+    m_Localized: One away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065285
+    m_Localized: 'That''s {now} Risk {icon:risk}: one away from being Deplatformed.
+      Normally you''d end the stream here, but your {normie} is next in line. Bring
+      it in.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065286
+    m_Localized: 'That''s {now} Risk {icon:risk}: one more and you''re Deplatformed.
+      End the stream now and bank what you have.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065287
+    m_Localized: Add the next viewer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065288
+    m_Localized: Shielded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065289
+    m_Localized: 'The {normie}''s Shield cancelled 1 Risk: you''re back to {net}
+      {icon:risk}. It''s safe to keep adding viewers.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065290
+    m_Localized: Fill it up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065291
+    m_Localized: Now fill your chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065292
+    m_Localized: Remove a Viewer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065293
+    m_Localized: 'Your {icon:CoreFanbase} Core Fanbase came through last stream:
+      every one of them scored twice, so you have {influence}. Here''s another way
+      to cut your Risk: Remove a Viewer takes a card out of your Audience for good,
+      so it never turns up again. It costs {cost} now and {step} {icon:influence}
+      more each time, and your Audience always keeps at least {min} viewers.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065294
+    m_Localized: Out for good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065295
+    m_Localized: 'Remove one of your {troll} cards: its Risk will never come back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065296
+    m_Localized: Click Remove a Viewer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065297
+    m_Localized: Pick a ringed {troll}, then confirm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065298
+    m_Localized: 'You can''t remove anyone right now, and that''s fine: it''s there
+      when you need it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065299
+    m_Localized: Not this one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065300
+    m_Localized: Raise your Sub Cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13762020836065301
+    m_Localized: 'Your Sub Cap is how many viewers fit in your chat: {cap} for now.
+      {icon:influence} Influence raises it by one seat for every stream from now
+      on. It costs {cost} now, a little more each time.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975913517056
+    m_Localized: Win without ever being Deplatformed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237312
+    m_Localized: Win without the server ever going down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237313
+    m_Localized: Score a stream with {count} copies of {viewer} in chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237314
+    m_Localized: Grow one {viewer} to {count} {icon:cash}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237315
+    m_Localized: Grow one {viewer} to {count} {icon:influence}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237316
+    m_Localized: Use {icon:Boomer} Early Retirement {count} times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237317
+    m_Localized: Have the same {icon:Millennial} Millennial inherit {count} times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237318
+    m_Localized: Score {count} streams with only {icon:Lurkers} Lurkers in chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237319
+    m_Localized: Kick {count} viewers back to the queue in one stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237320
+    m_Localized: Have {count} {icon:influence} at once
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237321
+    m_Localized: Copy {count} viewers for good in one stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237322
+    m_Localized: Win with no {icon:risk} viewer left in your Audience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237323
+    m_Localized: Never Show This Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237324
+    m_Localized: Stars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237325
+    m_Localized: Plain viewers, big numbers. Fill the chat, end the stream before
+      {icon:risk} Risk gets you Deplatformed, and save up for the {icon:plays} Trophy
+      viewer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237326
+    m_Localized: '{icon:HypeMen} Hype Men bring friends who score the moment they
+      arrive. Count your seats: when a Hype Man walks into a nearly full chat, the
+      server goes down.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237327
+    m_Localized: 'Dancing Jens and Crypto Bros score as a group: every copy makes
+      the whole group earn more. Buy them in bunches and use the viewers who peek
+      at the queue to get them in together.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237328
+    m_Localized: Kicked viewers go back to the queue and can come in again. Every
+      time Gen Z with Job or Binge Bunny walks in, they grow for good, up to 9.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237329
+    m_Localized: 'Each {icon:Boomer} Boomer can take Early Retirement: the whole
+      chat scores now and the stream goes on. Then the Boomer leaves for good, and
+      a {icon:Millennial} Millennial you own inherits.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237330
+    m_Localized: '{icon:Lurkers} Lurkers love an empty room: they earn for every
+      empty seat, and Forever Alone earns big when only Lurkers are in chat. Use
+      the {icon:Mods} Mods to clear the room.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237331
+    m_Localized: The shop sells no Loyal Fans and almost nobody here earns {icon:influence}.
+      Plan every Sub Cap raise, and burn a Burner Account for +10 {icon:influence}
+      when you need it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237332
+    m_Localized: '{icon:CopyPasta} Copy Pasta viewers copy someone in chat for this
+      stream. Get two different ones in chat and the copy is for good, even of a
+      {icon:plays} Trophy viewer.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237333
+    m_Localized: A new mix of viewers every run, with at least three carrying {icon:risk}
+      Risk. Read the shop and find your plan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237334
+    m_Localized: Hype Men
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237335
+    m_Localized: '{viewer} came in with a {icon:HypeMen} Hype Man and scored right
+      away. More different Hype Men in chat make their guests score more times. Guests
+      take seats too, so watch your Sub Cap.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237336
+    m_Localized: One Seat Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237337
+    m_Localized: 'Your Sub Cap is {cap} and one seat is left. A {icon:HypeMen} Hype
+      Man is still in the queue: if they come in, their friend has no seat and the
+      server goes down. End the stream, or kick someone first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237338
+    m_Localized: On the Payroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237339
+    m_Localized: '{viewer} costs {icon:influence} every time the stream scores. What
+      they earn is worth it, but don''t let your {icon:influence} run dry.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237340
+    m_Localized: Sneak Peek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237341
+    m_Localized: 'You can see who''s next: {viewer}. Approve lets them in. Deny sends
+      them back to a random spot in the queue, so they may still come in later this
+      stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237342
+    m_Localized: Better Together
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237343
+    m_Localized: '{viewer} scores as a group: the more copies in chat, the more each
+      one earns. Point at a card to see every step.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237344
+    m_Localized: Back in the Queue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237345
+    m_Localized: 'A kicked viewer isn''t gone: they go back to a random spot in the
+      queue and can come in again this stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237346
+    m_Localized: Early Retirement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237347
+    m_Localized: '{viewer} can take Early Retirement: the whole chat scores right
+      now and the stream goes on. Then the {icon:Boomer} Boomer leaves your Audience
+      for good, and a {icon:Millennial} Millennial you own inherits.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237348
+    m_Localized: Lurkers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237349
+    m_Localized: '{viewer} earns more for every empty seat when the stream scores,
+      and a big bonus when only {icon:Lurkers} Lurkers are in chat. Sometimes less
+      is more.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237350
+    m_Localized: Burn It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237351
+    m_Localized: '{viewer} can Burn It: you bank +10 {icon:influence} at once, then
+      the card leaves your Audience for good.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237352
+    m_Localized: Copy Pasta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772975972237353
+    m_Localized: '{viewer} can Copy Paste: it turns into another viewer in chat for
+      this stream. With two different {icon:CopyPasta} Copy Pasta viewers in chat,
+      the copy is for good, Trophy viewers included.'
     m_Metadata:
       m_Items: []
   references:

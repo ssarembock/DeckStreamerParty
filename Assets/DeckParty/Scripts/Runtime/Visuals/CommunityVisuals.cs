@@ -24,7 +24,7 @@ namespace DeckParty
             {
                 case Community.CoreFanbase: per = Communities.CoreFanbasePercentPerPoint; break;
                 case Community.Staff: per = Communities.StaffInfluencePerPoint; break;
-                case Community.Trolls: per = Communities.TrollArmyCashPerRisk; break;
+                case Community.Trolls: per = Communities.TrollArmyPerRiskPerPoint; break;
                 case Community.Content: per = Communities.ContentPercentPerPoint; break;
                 case Community.HypeMen: per = Communities.HypeMenScoringsPerPoint; break;
                 case Community.Lurkers: per = Communities.LurkersCashPerSpace; break;
@@ -48,8 +48,8 @@ namespace DeckParty
                 ("first", Communities.MembersForFirstPoint),
                 ("top", Communities.Effect(community, max)),
                 ("retire", Communities.BoomerRetirePercent),
-                // Boomers (2026-11-18): Early Retirement's chance to retire the Boomer at 1 point. Millennials: the inheritance with no points.
-                ("r1", Communities.BoomerRetireChance(1)),
+                // Millennials (2026-12-08): the Influence an heir also gets per point.
+                ("inf", Communities.InheritanceInfluencePerPoint),
                 // Staff (2026-11-18): the Cash it also pays per point and at the top.
                 ("cashper", Communities.StaffCashPerPoint),
                 ("topcash", Communities.StaffCash(max)),
@@ -90,21 +90,32 @@ namespace DeckParty
             else if (points > 0)
             {
                 int value = Communities.Effect(community, points);
+                int influence = 0;
                 // Extra action uses: how many are left right now.
                 if (community == Community.Mods || community == Community.Marketers || community == Community.Voyeurs)
                     value = PartyEngine.ExtraUsesLeft(state, community);
-                // Troll Army: the Cash this stream's Risk would bring right now.
+                // Troll Army: the Cash and Influence this stream's Risk would bring right now (both since 2026-12-08).
                 else if (community == Community.Trolls)
+                {
                     value = PartyEngine.TrollArmyCash(state);
-                // Lurkers: the Cash this stream's empty spaces would bring right now.
+                    influence = PartyEngine.TrollArmyInfluence(state);
+                }
+                // Lurkers: the Cash and Influence this stream's empty spaces would bring right now.
                 else if (community == Community.Lurkers)
+                {
                     value = PartyEngine.LurkersCash(state);
+                    influence = PartyEngine.LurkersInfluence(state);
+                }
                 // Hype Men (2026-12-07): how many times a viewer they bring in scores on arrival right now.
                 else if (community == Community.HypeMen)
                     value = Communities.HypeArrivalScorings(points);
-                // Copy Pasta: the next Copy Paste is for good ({value} unused).
+                // Millennials (2026-12-08): what an heir gets now, Cash and Influence.
+                else if (community == Community.Millennial)
+                    influence = Communities.InheritanceInfluence(points);
+                // Copy Pasta: the next Copy Paste is for good ({value} unused). Boomers: the seat stays ({value} unused).
                 // Staff also pays Cash ({cash}; 2026-11-18).
-                now = Loc.Get($"community.{community}.now", ("value", value), ("cash", community == Community.Staff ? Communities.StaffCash(points) : 0));
+                now = Loc.Get($"community.{community}.now", ("value", value), ("influence", influence),
+                    ("cash", community == Community.Staff ? Communities.StaffCash(points) : 0));
             }
             return tip.Section().Good(now);
         }
@@ -144,14 +155,28 @@ namespace DeckParty
                 // Per point while nobody's here, the stream's total once there are points.
                 case Community.Staff:
                     return $"+{Communities.StaffInfluence(Mathf.Max(1, points))}{influence} +{Communities.StaffCash(Mathf.Max(1, points))}{cash}";
-                // Cash per point of Risk.
-                case Community.Trolls: return $"+{Communities.TrollArmyCashPerRisk}{cash}/{GameIcons.Tag(ResourceIcon.Risk)}";
-                // Cash per empty space (per point while nobody's here).
-                case Community.Lurkers: return $"+{Communities.LurkersPerSpace(Mathf.Max(1, points))}{cash}" + Loc.Get("beats.per_space");
+                // Cash and Influence per point of Risk (2026-12-08: X each, X = points; per point while nobody's here).
+                case Community.Trolls:
+                {
+                    int per = Communities.TrollArmyPerRisk(Mathf.Max(1, points));
+                    return $"+{per}{cash}+{per}{influence}/{GameIcons.Tag(ResourceIcon.Risk)}";
+                }
+                // Cash and Influence per empty space (2026-12-08; per point while nobody's here).
+                case Community.Lurkers:
+                {
+                    int per = Communities.LurkersPerSpace(Mathf.Max(1, points));
+                    return $"+{per}{cash}+{per}{influence}" + Loc.Get("beats.per_space");
+                }
+                // Boomers (2026-12-08): on or off. With the point, Early Retirement keeps the seat.
+                case Community.Boomer: return Loc.Get(Communities.BoomerKeepsSeat(points) ? "beats.boomer_seat_kept" : "beats.boomer_seat_lost");
                 case Community.ShopControl: return $"-{Communities.ShopControlDiscount(Mathf.Max(1, points))}{cash}";
                 case Community.Saboteurs: return $"+{Communities.SabotageAmount(Mathf.Max(1, points))}{cash}";
-                // The Cash a retiring Boomer leaves a Millennial (+1, +2, +3).
-                case Community.Millennial: return $"+{Communities.InheritanceAmount(points)}{cash}";
+                // What a retiring Boomer leaves a Millennial (+1 Cash, then +1 Cash and +1 Influence more per point; 2026-12-08).
+                case Community.Millennial:
+                {
+                    int extra = Communities.InheritanceInfluence(points);
+                    return $"+{Communities.InheritanceAmount(points)}{cash}" + (extra > 0 ? $"+{extra}{influence}" : "");
+                }
                 // Viewers a Gatekeeper sends back now: 3, 6 or everyone.
                 case Community.Gatekeepers:
                 {

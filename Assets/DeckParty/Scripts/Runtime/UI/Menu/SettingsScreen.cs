@@ -62,6 +62,8 @@ namespace DeckParty.UI
                 ProgressStore.ResetAll();
                 // The Puzzles map's stars and unlocks are progress too (2026-12-05).
                 PuzzleProgress.ResetAll();
+                // Puzzle tips hidden with "Never Show This Again" show again (2026-12-09).
+                PuzzleTipsStore.ResetAll();
                 // Every save (one per Puzzles level, Free Play set and the Endless run, 2026-12-05).
                 SaveSystem.DeleteAll();
                 ToastView.Show(Loc.Get("settings.reset_done"), ToastKind.Success);

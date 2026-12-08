@@ -132,6 +132,17 @@ namespace DeckParty.EditorTools
                 library.ResetToDefaults();
                 EditorUtility.SetDirty(library);
             }
+            else if (library.revision < PuzzleLibrary.CurrentRevision)
+            {
+                // 2026-12-09: the nine-level rework with themed stars replaces older level lists (the lock setting and any
+                // level pictures whose level is still there are kept).
+                bool locked = library.lockProgression;
+                library.ResetToDefaults();
+                library.lockProgression = locked;
+                EditorUtility.SetDirty(library);
+                PuzzleLibrary.ClearCache();
+                Debug.Log("[DeckParty] Puzzle Library updated to the 2026-12-09 levels (nine levels with themed stars).");
+            }
             return library;
         }
 

@@ -23,7 +23,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 500383744
-    m_Localized: "Espectador inicial b\xE1sico. Sempre aparece."
+    m_Localized: "Espectador inicial b\xE1sico que banca os seus primeiros aumentos
+      de limite."
     m_Metadata:
       m_Items: []
   - m_Id: 500383745
@@ -31,7 +32,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 500383746
-    m_Localized: 'Sem firula: rende muita {icon:influence}.'
+    m_Localized: 'Sem firula: rende muita {icon:cash}.'
     m_Metadata:
       m_Items: []
   - m_Id: 500383747
@@ -259,8 +260,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 504578066
-    m_Localized: "Mesa pra um: +10 {icon:cash} se ele for o \xFAnico espectador quando
-      a live acabar. Sen\xE3o, +1 {icon:cash} por vaga vazia."
+    m_Localized: "Mesa pra um: +1 {icon:cash} por vaga vazia ao pontuar, e +10 {icon:cash}
+      a mais se s\xF3 sobrarem Fantasmas no chat."
     m_Metadata:
       m_Items: []
   - m_Id: 504578067
@@ -982,9 +983,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262532
-    m_Localized: "A\xE7\xE3o (uma vez por live entre todos): cada espectador do chat
-      cai pra 0 {icon:cash} nesta live, e voc\xEA recebe 1 {icon:influence} na hora
-      por cada Benfeitor bilion\xE1rio no chat."
+    m_Localized: Dinheiro velho, muita {icon:influence}. Sem firula.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262533
@@ -1027,8 +1026,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456771
-    m_Localized: "Toca do coelho algor\xEDtmica: +1 {icon:cash} por cada F\xE3 de
-      carteirinha no chat."
+    m_Localized: "Toca do coelho algor\xEDtmica: ganha +1 {icon:influence} pra sempre
+      toda vez que entra no chat (at\xE9 9 {icon:influence}), mesmo se a live acabar
+      mal."
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456772
@@ -1076,8 +1076,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456782
-    m_Localized: "Garantir o dele: ganha +1 {icon:influence} pra sempre toda vez
-      que entra no chat (at\xE9 9 {icon:influence}), mesmo se a live acabar mal."
+    m_Localized: "Garantir o dele: ganha +1 {icon:cash} pra sempre toda vez que entra
+      no chat (at\xE9 9 {icon:cash}), mesmo se a live acabar mal."
     m_Metadata:
       m_Items: []
   - m_Id: 736681897705472
@@ -1160,8 +1160,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868738859008
-    m_Localized: "Espectador inicial b\xE1sico que banca os seus primeiros aumentos
-      de limite."
+    m_Localized: "Espectador inicial b\xE1sico. Sempre aparece."
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441920
@@ -1213,8 +1212,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943298
-    m_Localized: "Nunca fica offline: +10 {icon:cash} se for o \xFAnico espectador
-      quando a live acabar. Sen\xE3o, +1 {icon:cash} por vaga vazia."
+    m_Localized: "Nunca desconecta: +2 {icon:cash} por vaga vazia ao pontuar, e +15
+      {icon:cash} a mais se s\xF3 sobrarem Fantasmas no chat. N\xE3o pode ser removido,
+      expulso nem banido."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943299
@@ -1296,7 +1296,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675159220224
     m_Localized: "Tire-o com \xABRemover um espectador\xBB na loja e o clipe do ban
-      viraliza: voc\xEA ganha em {icon:cash} o que a remo\xE7\xE3o custou."
+      viraliza: voc\xEA ganha em {icon:cash} o dobro do que a remo\xE7\xE3o custou."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220225
@@ -1304,8 +1304,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220226
-    m_Localized: "A\xE7\xE3o: queime a conta. Ela sai da sua audi\xEAncia de vez
-      e voc\xEA ganha o custo dela (10) em {icon:influence}."
+    m_Localized: "A\xE7\xE3o: queime a conta. Voc\xEA ganha +10 {icon:influence}
+      na hora e depois ela sai da sua audi\xEAncia de vez."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220227
@@ -1318,8 +1318,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560155111424
     m_Localized: "Copiar e colar: vira outro espectador do chat nesta live. Com 2
-      espectadores {icon:CopyPasta} Copypasta diferentes no chat, \xE9 pra sempre
-      (um Trof\xE9u copiado dura s\xF3 uma live)."
+      espectadores {icon:CopyPasta} Copypasta diferentes no chat, \xE9 pra sempre,
+      at\xE9 um Trof\xE9u."
     m_Metadata:
       m_Items: []
   - m_Id: 12761560155111425
@@ -1328,8 +1328,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560155111426
     m_Localized: "Copiar e colar: vira outro espectador do chat nesta live. Com 2
-      espectadores {icon:CopyPasta} Copypasta diferentes no chat, \xE9 pra sempre
-      (um Trof\xE9u copiado dura s\xF3 uma live)."
+      espectadores {icon:CopyPasta} Copypasta diferentes no chat, \xE9 pra sempre,
+      at\xE9 um Trof\xE9u."
     m_Metadata:
       m_Items: []
   references:

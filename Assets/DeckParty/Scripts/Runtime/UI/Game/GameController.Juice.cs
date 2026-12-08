@@ -34,6 +34,33 @@ namespace DeckParty.UI
             Fx.Play(FxCue.RiskPip, hud.RiskAnchor, intensity);
         }
 
+        int m_PendingSeatPops;
+
+        /// <summary>
+        /// Boomers (2026-12-08): a retiring Boomer whose seat the community keeps. The chat is redrawn without it (the others
+        /// close up), then a fresh empty seat pops in at the end, one per Boomer.
+        /// </summary>
+        void PopEmptySeatsSoon()
+        {
+            m_PendingSeatPops++;
+            if (m_PendingSeatPops == 1) StartCoroutine(PopEmptySeatsLater());
+        }
+
+        IEnumerator PopEmptySeatsLater()
+        {
+            // The redraw comes after the events (and a scoring sequence may still be on screen).
+            yield return null;
+            while (m_Scoring) yield return null;
+            yield return null;
+            int count = m_PendingSeatPops;
+            m_PendingSeatPops = 0;
+            if (house != null && count > 0)
+            {
+                house.PopNewEmptySeats(count);
+                AudioService.Play(Sfx.Notify, 0.5f);
+            }
+        }
+
         /// <summary>
         /// The next stream pop-up (2026-12-05): the menu bar's stream icon and "<paramref name="night"/> - 1 / total" rolling over to
         /// "<paramref name="night"/> / total". False when UI Skin > Next stream pop-up is switched off (the caller shows the old banner).
@@ -55,6 +82,41 @@ namespace DeckParty.UI
             if (ShowStreamCount(night, s.TotalNights, whose) || banner == null) return;
             string left = s.NightsRemaining > 0 ? Loc.Get("game.nights_left", "count", s.NightsRemaining) : Loc.Get("game.final_night");
             banner.Show(Loc.Get("game.night_banner", "night", night), whose == null ? left : Loc.Get("game.whose_stream", "player", whose) + "  -  " + left, UIPalette.Purple, 1.0f);
+        }
+
+        // ------------------------------------------------------------------ rival actives that hit you (2026-12-08)
+        // A rival's active that hits your season is called out at the start of your next stream, after the stream count:
+        // Fate's Raid (HeatApplied, which the engine raises then), EthicalFboi's Wealth Tax (paid at once, so the hit waits
+        // here until your next stream starts) and AsmonPyrite's Unclean The Room (RoomUncleaned). Keyed by board: couch
+        // seats each have their own.
+
+        sealed class RivalHits
+        {
+            public string RaidedBy;
+            public string TaxedBy;
+            public int Taxed;
+            public string UncleanedBy;
+        }
+
+        readonly Dictionary<int, RivalHits> m_RivalHits = new Dictionary<int, RivalHits>();
+
+        RivalHits HitsForThisBoard()
+        {
+            int key = IsCouch ? m_Local.ActiveSeat : 0;
+            if (!m_RivalHits.TryGetValue(key, out var hits)) m_RivalHits[key] = hits = new RivalHits();
+            return hits;
+        }
+
+        /// <summary>Your stream started: a Wealth Tax paid since your last stream is called out now (after the stream count).</summary>
+        void AnnounceTaxHit()
+        {
+            var hits = HitsForThisBoard();
+            if (hits.Taxed <= 0 || banner == null) return;
+            banner.ShowAfter(Loc.Get("power.taxed_title"),
+                Loc.Get("game.taxed_sub", "player", hits.TaxedBy ?? Loc.Get("common.rival"), "influence", GuestVisuals.InfluenceText(-hits.Taxed)),
+                StreamerVisuals.Color(StreamerType.EthicalFboi), 1.5f);
+            hits.Taxed = 0;
+            hits.TaxedBy = null;
         }
 
         /// <summary>Banners, sounds and effects for events on the board being shown. <paramref name="who"/> is null for your own stream.</summary>
@@ -94,9 +156,22 @@ namespace DeckParty.UI
                             break;
                         }
                         AnnounceStream(s, e.A, whose);
+                        if (who == null) AnnounceTaxHit();
                         Consider(Sfx.Notify, 1);
                         break;
                     }
+                    // A rival's Raid / Wealth Tax landed on your season: remembered for your next stream's start.
+                    case GameEventType.RaidReceived:
+                        if (who == null) HitsForThisBoard().RaidedBy = EventText.PlayerLabel(e.B);
+                        break;
+                    case GameEventType.TaxPaid:
+                        if (who == null)
+                        {
+                            var hits = HitsForThisBoard();
+                            hits.Taxed += e.A;
+                            hits.TaxedBy = EventText.PlayerLabel(e.B);
+                        }
+                        break;
                     case GameEventType.GuestArrived:
                         m_Arrivals.Add(e.GuestId);
                         if (GuestCatalog.Get(e.Guest).IsDiamond)
@@ -124,6 +199,13 @@ namespace DeckParty.UI
                         break;
                     case GameEventType.ScoredNow:
                     {
+                        // A paced move (2026-12-08, GameController.Staging): its scorings play after the newcomer pops in,
+                        // counting the menu bar up as the chips land.
+                        if (m_StagedScores != null)
+                        {
+                            m_StagedScores.Add(e);
+                            break;
+                        }
                         // Banked mid-stream (Crypto Guy, a Hype Man's guest): the take flies straight to the wallet. A Hype
                         // Man's guest scores once more per Hype Men point (2026-12-07): each repeat is its own event, in a
                         // row, so its chips follow a beat later, marked x2, x3...
@@ -179,26 +261,21 @@ namespace DeckParty.UI
                         Consider(Sfx.Ability, 8);
                         break;
                     case GameEventType.PoliceRaid:
-                    {
-                        string sub = who == null ? Loc.Get("game.banned_sub") : Loc.Get("game.banned_sub_other", "player", who);
-                        // Your Deplatform image when there is one, otherwise the text banner.
-                        if (outcomeSplash == null || !outcomeSplash.Show(GameDatabase.Instance.deplatformImage, Terms.Raid + "\n<size=55%>" + sub + "</size>", UIPalette.Red))
-                            banner.Show(Terms.Raid, sub, UIPalette.Red, 1.6f);
+                        // No pop-up at all (2026-12-09, user request): the image went on 2026-12-08, and the DEPLATFORMED!
+                        // banner now too, because it covered the Temporary Ban picker. The picker (titled DEPLATFORMED!) opens
+                        // straight away; the board still shakes and flashes. A rival's Deplatform shows on their Players
+                        // panel card (PlayersPanelAlert).
                         Deplatformed();
                         if (facecam != null) facecam.React(CharacterState.Hit);
                         Consider(Sfx.Raid, 9);
                         break;
-                    }
                     case GameEventType.FireMarshal:
-                    {
-                        string sub = Loc.Get("game.server_down_sub", "filled", e.A, "cap", e.B);
-                        if (outcomeSplash == null || !outcomeSplash.Show(GameDatabase.Instance.serverDownImage, Terms.Overload + "\n<size=55%>" + sub + "</size>", UIPalette.Orange))
-                            banner.Show(Terms.Overload, sub, UIPalette.Orange, 1.6f);
+                        // No pop-up either (2026-12-09, user request): the stream summary shows the Server Down and the last
+                        // viewers in (ServerDownStrip).
                         ServerDown();
                         if (facecam != null) facecam.React(CharacterState.Hit);
                         Consider(Sfx.FireMarshal, 9);
                         break;
-                    }
                     // --- communities ---
                     case GameEventType.CommunityBonus:
                         if (e.C == 0) m_Pulses.Add(e.GuestId);
@@ -243,13 +320,22 @@ namespace DeckParty.UI
                                 : (e.B > 0 ? "game.unclean_received" : "game.unclean_received_none");
                             ToastView.Show(Loc.Get(key, "count", e.B, "player", e.A < 0 ? string.Empty : EventText.PlayerLabel(e.A)),
                                 e.A < 0 || e.B == 0 ? ToastKind.Info : ToastKind.Warning);
+                            if (e.A >= 0) HitsForThisBoard().UncleanedBy = EventText.PlayerLabel(e.A);
                         }
                         Consider(Sfx.Notify, 4);
                         break;
                     case GameEventType.RoomUncleaned:
-                        // A toast, not a banner: it comes with the stream's start and its stream-count pop-up.
+                        // 2026-12-08: a callout after the stream count (it used to be a toast, so it wouldn't cut the count off).
                         if (who == null)
-                            ToastView.Show(GuestVisuals.Colored(Loc.Get("game.room_uncleaned", "count", e.A), StreamerVisuals.Color(Core.StreamerType.AsmonPyrite)), ToastKind.Warning);
+                        {
+                            var hits = HitsForThisBoard();
+                            string sub = hits.UncleanedBy != null
+                                ? Loc.Get("game.room_uncleaned_by", "player", hits.UncleanedBy, "count", e.A)
+                                : Loc.Get("game.room_uncleaned", "count", e.A);
+                            hits.UncleanedBy = null;
+                            if (banner != null)
+                                banner.ShowAfter(Loc.Get("power.uncleaned_title"), sub, StreamerVisuals.Color(Core.StreamerType.AsmonPyrite), 1.5f);
+                        }
                         Consider(Sfx.Notify, 5);
                         break;
                     case GameEventType.BotsArrived:
@@ -289,11 +375,14 @@ namespace DeckParty.UI
                         // Satire, not subtle: a Boomer leaves the Audience for good.
                         if (who == null)
                         {
-                            // Since 2026-11-19 its seat goes too (Sub Cap -1), unless the Sub Cap was already at its minimum.
-                            ToastView.Show(GameIcons.Tag(Community.Boomer) + " " + Loc.Get(e.A > 0 ? "game.boomer_retired_seat" : "game.boomer_retired",
-                                "viewer", GuestVisuals.NameTag(e.Guest)), ToastKind.Warning);
+                            // Since 2026-11-19 its seat goes too (Sub Cap -1), unless the Sub Cap was already at its minimum;
+                            // since 2026-12-08 the Boomers' point keeps it (B = 1: an empty seat takes its place).
+                            string key = e.B == 1 ? "game.boomer_retired_kept" : e.A > 0 ? "game.boomer_retired_seat" : "game.boomer_retired";
+                            ToastView.Show(GameIcons.Tag(Community.Boomer) + " " + Loc.Get(key, "viewer", GuestVisuals.NameTag(e.Guest)), ToastKind.Warning);
                             effects.Flash(CommunityVisuals.Color(Community.Boomer));
                         }
+                        // The seat stays: the chat closes up and a fresh empty seat pops in at the end (once the chat is redrawn).
+                        if (e.B == 1) PopEmptySeatsSoon();
                         Consider(Sfx.Defeat, 6);
                         break;
                     case GameEventType.EarlyRetirement:
@@ -317,8 +406,10 @@ namespace DeckParty.UI
                     case GameEventType.Inheritance:
                         if (who == null)
                         {
-                            ToastView.Show(GameIcons.Tag(Community.Millennial) + " " + Loc.Get("game.inheritance", "viewer", GuestVisuals.NameTag(e.Guest), "amount", GuestVisuals.CashText(e.A)), ToastKind.Success);
-                            effects.FloatText(GameIcons.Tag(Community.Millennial) + " " + GuestVisuals.CashText(e.A), new Vector2(0f, -40f), 40f);
+                            // 2026-12-08: Cash and Influence (C), both for good.
+                            string inherited = EventText.Amounts(e.A, e.C);
+                            ToastView.Show(GameIcons.Tag(Community.Millennial) + " " + Loc.Get("game.inheritance", "viewer", GuestVisuals.NameTag(e.Guest), "amount", inherited), ToastKind.Success);
+                            effects.FloatText(GameIcons.Tag(Community.Millennial) + " " + inherited, new Vector2(0f, -40f), 40f);
                         }
                         Consider(Sfx.Coin, 6);
                         break;
@@ -364,18 +455,31 @@ namespace DeckParty.UI
                         break;
                     }
                     case GameEventType.HeatApplied:
-                        banner.Show(Loc.Get("power.raided_title"), Loc.Get("game.heat_sub", "count", e.A), UIPalette.Red, 1.4f);
+                    {
+                        // After the stream count (2026-12-08), naming the raider when this client saw the Raid land.
+                        string raider = null;
+                        if (who == null)
+                        {
+                            var hits = HitsForThisBoard();
+                            raider = hits.RaidedBy;
+                            hits.RaidedBy = null;
+                        }
+                        banner.ShowAfter(Loc.Get("power.raided_title"),
+                            raider != null ? Loc.Get("game.heat_sub_by", "player", raider, "count", e.A) : Loc.Get("game.heat_sub", "count", e.A),
+                            UIPalette.Red, 1.4f);
                         PlayRiskPip(1.5f);
                         Consider(Sfx.Raid, 6);
                         break;
+                    }
                     // --- Special event: the hidden auction (2026-11-26) ---
+                    // Both come at a stream's start: after the stream count (2026-12-08).
                     case GameEventType.AuctionRiskApplied:
-                        banner.Show(Loc.Get("auction.risk_banner"), Loc.Get("auction.risk_banner_sub", "count", e.A, "left", e.B), UIPalette.Red, 1.4f);
+                        banner.ShowAfter(Loc.Get("auction.risk_banner"), Loc.Get("auction.risk_banner_sub", "count", e.A, "left", e.B), UIPalette.Red, 1.4f);
                         PlayRiskPip(1.5f);
                         Consider(Sfx.Raid, 6);
                         break;
                     case GameEventType.AuctionShieldApplied:
-                        banner.Show(Loc.Get("auction.shield_banner"), Loc.Get("auction.shield_banner_sub", "count", e.A, "left", e.B), UIPalette.Teal, 1.4f);
+                        banner.ShowAfter(Loc.Get("auction.shield_banner"), Loc.Get("auction.shield_banner_sub", "count", e.A, "left", e.B), UIPalette.Teal, 1.4f);
                         Consider(Sfx.Notify, 5);
                         break;
                     case GameEventType.AuctionWon:
@@ -423,7 +527,9 @@ namespace DeckParty.UI
                         Consider(Sfx.Coin, 6);
                         break;
                     case GameEventType.AccountBurned:
-                        if (who == null)
+                        // Since 2026-12-09 Burn It is a mid-stream scoring: its +10 flies from the card (ScoredNow, paced in
+                        // GameController.Staging). The floating text is only for when the scoring sequence is switched off.
+                        if (who == null && !FxLibrary.Current.scoringSequence)
                         {
                             effects.FloatText(GuestVisuals.Colored(Loc.Get("game.account_burned", "influence", GuestVisuals.InfluenceText(e.A)), UIPalette.Orange),
                                 new Vector2(0f, -120f), 40f);
@@ -596,6 +702,13 @@ namespace DeckParty.UI
 
         void PlayCardAnimations(PlayerState s, IReadOnlyList<GameEvent> events)
         {
+            AnimateCards(s);
+            if (s.Phase == GamePhase.Party) m_LastLive = s.Clone();
+        }
+
+        /// <summary>The arrivals pop in and the touched cards pulse (from the last <see cref="ProcessEvents"/>).</summary>
+        void AnimateCards(PlayerState s)
+        {
             float delay = 0f;
             foreach (var id in m_Arrivals)
             {
@@ -612,8 +725,6 @@ namespace DeckParty.UI
                 var card = house.FindCard(id);
                 if (card != null) card.PlayPulse();
             }
-
-            if (s.Phase == GamePhase.Party) m_LastLive = s.Clone();
         }
 
         // ------------------------------------------------------------------ C13: the end-of-stream scoring sequence
@@ -866,7 +977,11 @@ namespace DeckParty.UI
             for (float t = 0f; t < seconds && !m_SkipScoring; t += Time.unscaledDeltaTime) yield return null;
         }
 
-        void SkipScoring() => m_SkipScoring = true;
+        void SkipScoring()
+        {
+            m_SkipScoring = true;
+            m_SkipFrame = Time.frameCount;
+        }
 
         /// <summary>
         /// Multiplayer (2026-11-28): another board comes on screen in the middle of a scoring sequence. The sequence belongs to
@@ -876,7 +991,16 @@ namespace DeckParty.UI
         /// </summary>
         void StopScoring()
         {
+            // The donation pop-up (2026-12-08) belongs to the board too, even after its move finished playing.
+            if (anxiety != null) anxiety.EndDonation();
             if (!m_Scoring) return;
+            // A paced move (GameController.Staging): drop it; the new board renders from its own state.
+            if (m_Staging)
+            {
+                FinishStaging(false);
+                m_AfterSequence = false;
+                return;
+            }
             if (m_ScoringRoutine != null) StopCoroutine(m_ScoringRoutine);
             m_ScoringRoutine = null;
             m_Scoring = false;

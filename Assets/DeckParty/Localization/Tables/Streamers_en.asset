@@ -679,6 +679,10 @@ MonoBehaviour:
     m_Localized: I'm not cleaning it. It's a lifestyle.
     m_Metadata:
       m_Items: []
+  - m_Id: 13722196267712512
+    m_Localized: ROOM UNCLEANED!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -682,6 +682,10 @@ MonoBehaviour:
     m_Localized: No voy a limpiar. Es un estilo de vida.
     m_Metadata:
       m_Items: []
+  - m_Id: 13722196267712512
+    m_Localized: "\xA1CUARTO DESORDENADO!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

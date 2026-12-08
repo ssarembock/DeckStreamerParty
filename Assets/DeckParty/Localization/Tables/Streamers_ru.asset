@@ -810,6 +810,10 @@ MonoBehaviour:
       \u042D\u0442\u043E \u043E\u0431\u0440\u0430\u0437 \u0436\u0438\u0437\u043D\u0438."
     m_Metadata:
       m_Items: []
+  - m_Id: 13722196267712512
+    m_Localized: "\u041A\u041E\u041C\u041D\u0410\u0422\u0410 \u0417\u0410\u0425\u041B\u0410\u041C\u041B\u0415\u041D\u0410!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

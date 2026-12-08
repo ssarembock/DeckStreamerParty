@@ -684,6 +684,10 @@ MonoBehaviour:
     m_Localized: "N\xE3o vou limpar. \xC9 um estilo de vida."
     m_Metadata:
       m_Items: []
+  - m_Id: 13722196267712512
+    m_Localized: "QUARTO BAGUN\xC7ADO!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

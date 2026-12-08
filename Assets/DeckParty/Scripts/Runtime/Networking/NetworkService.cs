@@ -133,8 +133,16 @@ namespace DeckParty.Networking
         /// deckparty-38: the Mods' kicks and a peek's Deny send viewers back to the queue, a Temporary Ban can go to any card
         /// in the Audience, the Data Broker has no Staff and 0 Influence (2026-12-07, later; state format unchanged; this
         /// version was never released before the peek change, so it wasn't bumped again).
+        /// deckparty-39: the Temporary Ban is back to the viewers in this stream's chat only (2026-12-08; state format
+        /// unchanged).
+        /// deckparty-40: the pricing model (card prices computed from their rules), community moves, Troll Army / Lurkers /
+        /// Millennials / Boomers rules, Terminally Online can't be removed, Ban Speedrunner pays double, and NetPlayer.PowerUses
+        /// for the Players panel's active badge (2026-12-08; state format unchanged).
+        /// deckparty-41: Fish / Loyal Fan swap, Whale +4 Cash, Billionaire Benefactor Core Fanbase, Burner Account +10 Influence,
+        /// Copy Pasta keeps Trophy copies, the nine puzzle sets (old sets 1-4 removed) and the season feats (state format 22,
+        /// 2026-12-09).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-38";
+        public const string ProtocolVersion = "deckparty-41";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

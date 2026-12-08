@@ -25,7 +25,7 @@ namespace DeckParty.EditorTools
         /// <summary>The stream art fields, drawn in their own section (and left out of the generic list at the bottom).</summary>
         static readonly string[] s_StreamArt =
         {
-            "viewerEmojis", "emotes", "deplatformImage", "serverDownImage", "communityIcons",
+            "viewerEmojis", "emotes", "communityIcons",
         };
 
         /// <summary>Fields drawn elsewhere or no longer used (the V5 Stream Chat window replaced the chat bubble and its tail).</summary>
@@ -35,6 +35,8 @@ namespace DeckParty.EditorTools
             "mainMenuBackgrounds", "mainMenuBackgroundSeconds", "mainMenuBackgroundDim",
             // The chat footer picture was removed (the footer band now only holds the near-deplatform warning).
             "chatFooterImage",
+            // 2026-12-08: Deplatform and Server Down show only their text banner (the pictures are kept in the asset, unused).
+            "deplatformImage", "serverDownImage",
             // Drawn next to each emote in Stream Art.
             "emoteUnlocks",
             // Drawn in the Special Event section (2026-11-26).

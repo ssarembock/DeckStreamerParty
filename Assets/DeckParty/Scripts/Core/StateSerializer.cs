@@ -26,9 +26,9 @@ namespace DeckParty.Core
         /// stream's), and the one-per-shop cards bought in this shop (the Power User, 2026-11-26). v19: the Student's free
         /// buys and the React Content / Collab Symphony actives armed for this stream (2026-12-05). v20: the viewer each Copy
         /// Pasta card copied for good (2026-12-06). v21: the cards taken out with Remove a Viewer and Unclean The Room waiting
-        /// for the next stream (AsmonPyrite, 2026-12-07).
+        /// for the next stream (AsmonPyrite, 2026-12-07). v22: the season's feats for the Puzzles levels' themed stars (2026-12-09).
         /// </summary>
-        const byte FormatVersion = 21;
+        const byte FormatVersion = 22;
         const byte OldestReadableVersion = 2;
         const int MaxListLength = 4096;
 
@@ -202,6 +202,17 @@ namespace DeckParty.Core
                     w.Write(card.Wolf);
                 }
                 w.Write(s.IncomingUnclean);
+
+                // v22: the season's feats (the Puzzles levels' themed stars, 2026-12-09), in key order
+                var featKeys = new List<int>(s.Feats.Keys);
+                featKeys.Sort();
+                int featCount = Math.Min(MaxListLength, featKeys.Count);
+                w.Write((ushort)featCount);
+                for (int i = 0; i < featCount; i++)
+                {
+                    w.Write(featKeys[i]);
+                    w.Write(s.Feats[featKeys[i]]);
+                }
 
                 int eventCount = events != null ? events.Count : 0;
                 w.Write((ushort)eventCount);
@@ -468,6 +479,17 @@ namespace DeckParty.Core
                         s.ShopRemoved.Add(card);
                     }
                     s.IncomingUnclean = r.ReadBoolean();
+                }
+
+                // v21 and older: no feats recorded (a season carried on from an older save starts counting now).
+                if (version >= 22)
+                {
+                    int feats = ReadCount(r);
+                    for (int i = 0; i < feats; i++)
+                    {
+                        int key = r.ReadInt32();
+                        s.Feats[key] = r.ReadInt32();
+                    }
                 }
 
                 int eventCount = ReadCount(r);

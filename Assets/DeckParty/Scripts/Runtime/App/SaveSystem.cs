@@ -24,6 +24,9 @@ namespace DeckParty
 
         public static bool IsPuzzle(string slot) => slot != null && slot.StartsWith(PuzzlePrefix, StringComparison.Ordinal);
 
+        /// <summary>The Puzzles level id a puzzle save belongs to (level ids are plain letters, digits and underscores), else null.</summary>
+        public static string PuzzleLevelOf(string slot) => IsPuzzle(slot) ? slot.Substring(PuzzlePrefix.Length) : null;
+
         /// <summary>The save a launch plays into, or null when the season isn't saved (tutorial, Versus the AI, couch play).</summary>
         public static string ForLaunch(SinglePlayerLaunch launch, PlayerState state)
         {

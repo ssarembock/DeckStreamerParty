@@ -54,17 +54,25 @@ namespace DeckParty.UI
         public SinglePlayerMode Mode { get; set; }
 
         /// <summary>
-        /// The puzzle map's Free Play (2026-12-05): only the sets opened on the map are listed (plus Open Lobby and the Custom
-        /// Set, which aren't levels); Back goes back to the map, and so does the season when it ends.
+        /// The puzzle map's Free Play (2026-12-05): Back goes back to the map, and so does the season when it ends.
         /// </summary>
         public bool FreePlay { get; set; }
 
-        /// <summary>Free Play hides the sets whose level on the map is still locked.</summary>
-        bool Listed(ScenarioDefinition scenario)
+        /// <summary>
+        /// Free Play, Endless, Versus the AI and Couch Competitive only play the sets reached on the Puzzles map (2026-12-08,
+        /// <see cref="SetUnlocks"/>). Every set is listed; the others show locked, with how to open them.
+        /// </summary>
+        bool Gated => FreePlay || Mode != SinglePlayerMode.Puzzles;
+
+        bool Locked(int scenarioId) => Gated && !SetUnlocks.IsUnlocked(scenarioId);
+
+        /// <summary>The first set that isn't locked (Going Live once the tutorial is done), for a screen opening on a locked one.</summary>
+        int FirstOpen(int wanted)
         {
-            if (!FreePlay) return true;
-            int level = PuzzleLibrary.Current.IndexOfScenario(scenario.Id);
-            return level < 0 || PuzzleProgress.IsUnlocked(level);
+            if (!Locked(wanted)) return wanted;
+            foreach (var scenario in ScenarioCatalog.All)
+                if (!Locked(scenario.Id)) return scenario.Id;
+            return wanted;
         }
 
         void Awake()
@@ -106,7 +114,8 @@ namespace DeckParty.UI
             m_Custom = CustomSetStore.Load();
             BuildScenarioList();
             HideStreamSetup();
-            Select(m_Selected >= 0 ? m_Selected : AppSettings.LastScenario);
+            // The screen opens on a set it can play (a locked one can still be clicked to see how to open it).
+            Select(FirstOpen(m_Selected >= 0 ? m_Selected : AppSettings.LastScenario));
         }
 
         protected override void OnHide() => CustomSetView.Cancel();
@@ -127,19 +136,21 @@ namespace DeckParty.UI
             for (int i = 0; i < m_Items.Count; i++)
             {
                 var scenario = ScenarioCatalog.All[i];
-                m_Items[i].gameObject.SetActive(Listed(scenario));
+                m_Items[i].gameObject.SetActive(true);
                 // The buttons show each set's name and tagline only (2026-11-21: no "streak" note); the streak is in the
                 // details. The custom set says how many viewers it has, and is never "cleared" (it doesn't count).
                 string extra = scenario.IsCustom && m_Custom != null ? Loc.Get("single.custom_count", "count", m_Custom.Count) : null;
                 m_Items[i].Bind(scenario, !scenario.IsCustom && ProgressStore.IsCleared(scenario.Id), extra);
+                int id = scenario.Id;
+                m_Items[i].SetLocked(Locked(id), () => SetUnlocks.HowToUnlock(id));
             }
         }
 
-        /// <summary>A set in the list was clicked: shown on the right. The Custom Set also opens its pop-up.</summary>
+        /// <summary>A set in the list was clicked: shown on the right. The Custom Set also opens its pop-up (once it's open).</summary>
         void OnScenarioClicked(int scenarioId)
         {
             Select(scenarioId);
-            if (scenarioId == ScenarioCatalog.CustomScenarioId) EditCustomSet();
+            if (scenarioId == ScenarioCatalog.CustomScenarioId && !Locked(scenarioId)) EditCustomSet();
         }
 
         void EditCustomSet()
@@ -155,15 +166,8 @@ namespace DeckParty.UI
         void Select(int scenarioId)
         {
             var scenario = ScenarioCatalog.Get(scenarioId);
-            // Free Play: a set still locked on the map isn't listed, so the first listed one instead.
-            if (!Listed(scenario))
-                foreach (var listed in ScenarioCatalog.All)
-                    if (Listed(listed))
-                    {
-                        scenario = listed;
-                        break;
-                    }
             m_Selected = scenario.Id;
+            bool locked = Locked(scenario.Id);
             foreach (var item in m_Items) item.SetSelected(item.ScenarioId == m_Selected);
 
             titleLabel.text = ContentText.ScenarioName(scenario.Id);
@@ -197,12 +201,15 @@ namespace DeckParty.UI
                 Mode == SinglePlayerMode.Couch ? GameRules.CompetitiveStreams : GameRules.DefaultNights));
             // The streamer is picked last, after Start (like a fighting game), so it isn't shown here.
             // A season in progress for this choice (its own save, 2026-12-05): Start says Continue, and Restart shows.
-            string saved = SaveSystem.Describe(SlotFor(scenario.Id));
+            string saved = locked ? null : SaveSystem.Describe(SlotFor(scenario.Id));
             if (saved != null) progress.Append('\n').Append($"<color=#6BE38B>{Loc.Get("single.in_progress", "save", saved)}</color>");
+            // Not reached on the Puzzles map yet (2026-12-08): how to open it, and no Start.
+            if (locked) progress.Append('\n').Append($"<color=#FFA24A>{Loc.Get("sets.locked_line", "how", SetUnlocks.HowToUnlock(scenario.Id) ?? string.Empty)}</color>");
             progressLabel.text = progress.ToString();
             ShowSaveButtons(saved != null);
+            startButton.interactable = !locked;
 
-            if (editSetButton != null) editSetButton.gameObject.SetActive(scenario.IsCustom);
+            if (editSetButton != null) editSetButton.gameObject.SetActive(scenario.IsCustom && !locked);
             if (scenario.IsRandom)
             {
                 // A fresh random set each time: nothing to show yet.
@@ -365,6 +372,7 @@ namespace DeckParty.UI
         /// <summary>Start, or Continue the set's season in progress.</summary>
         void StartOrContinue()
         {
+            if (RefuseLocked()) return;
             string slot = SlotFor(m_Selected);
             if (slot != null && SaveSystem.HasSave(slot))
             {
@@ -392,8 +400,18 @@ namespace DeckParty.UI
                 StartSeason, Loc.Get("single.restart"), Loc.Get("common.cancel"));
         }
 
+        /// <summary>A locked set can't start (a pad press or a key can reach Start even while it's greyed out): says why.</summary>
+        bool RefuseLocked()
+        {
+            if (!Locked(m_Selected)) return false;
+            ToastView.Show(Loc.Get("sets.locked_line", "how", SetUnlocks.HowToUnlock(m_Selected) ?? string.Empty), ToastKind.Warning);
+            AudioService.Play(Sfx.Error);
+            return true;
+        }
+
         void StartSeason()
         {
+            if (RefuseLocked()) return;
             bool custom = m_Selected == ScenarioCatalog.CustomScenarioId;
             var launch = new SinglePlayerLaunch
             {

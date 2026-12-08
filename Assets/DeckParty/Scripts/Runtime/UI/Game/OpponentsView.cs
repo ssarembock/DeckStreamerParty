@@ -89,6 +89,9 @@ namespace DeckParty.UI
                 if (TrackOutcome(p.ClientId, p.Connected ? StreamOutcomeOf(p.GamePhase, (PartyOutcome)p.LastOutcome) : PartyOutcome.None, p.Night,
                         yours, alerted, m_Rows[i], p.DisplayName, color))
                     alertedTeams.Add(p.Team);
+                // Their streamer's active (2026-12-08): an alert above the card, the icon in the card until their next stream is over.
+                TrackActive(p.ClientId, p.Connected ? p.PowerUses : 0, p.Night, p.GamePhase, p.ClientId == session.LocalClientId,
+                    m_Rows[i], p.DisplayName, color, (StreamerType)p.Streamer);
                 // A card (2026-12-07); Take Turns keeps room for the presence line under the icons.
                 m_Rows[i].FitCard(players.Count, mode == MatchMode.Turns);
             }
@@ -128,6 +131,39 @@ namespace DeckParty.UI
             return alert;
         }
 
+        // ================================================================== streamer actives (2026-12-08)
+
+        /// <summary>Active uses seen per player, and the stream number they last used it at (the shop after that stream).</summary>
+        readonly Dictionary<ulong, int> m_SeenUses = new Dictionary<ulong, int>();
+        readonly Dictionary<ulong, int> m_ActiveNight = new Dictionary<ulong, int>();
+
+        /// <summary>
+        /// A player's streamer active: when their use count goes up since the last render (not on the first sight of them), the
+        /// panel's alert pops up above their card and its icon lands in the card's row of icons. The icon stays through the
+        /// shop it was used in and their next stream, which is when it takes effect; it goes once that stream is over.
+        /// Your own uses get the icon without the alert (you just pressed the button).
+        /// </summary>
+        void TrackActive(ulong id, int uses, int night, GamePhase phase, bool isLocal, PlayerRowView row, string name, Color colour, StreamerType streamer)
+        {
+            bool known = m_SeenUses.TryGetValue(id, out int seen);
+            m_SeenUses[id] = uses;
+            bool fresh = known && uses > seen;
+            if (fresh) m_ActiveNight[id] = night;
+
+            bool show = false;
+            if (m_ActiveNight.TryGetValue(id, out int used))
+            {
+                // Used in the shop after stream "used": shown in that shop and through stream used + 1.
+                show = (night == used && phase != GamePhase.Party) || (night == used + 1 && phase == GamePhase.Party);
+                if (!show && night > used) m_ActiveNight.Remove(id);
+            }
+            var look = StreamAlertLook.OrDefault;
+            bool alert = fresh && show && look.alert && !isLocal && isActiveAndEnabled;
+            row.SetActiveBadge(show, streamer, alert);
+            if (alert) PlayersPanelAlert.On((RectTransform)transform).PlayActive(name, colour, streamer, row);
+            else if (fresh && show) row.PopActiveBadge();
+        }
+
         /// <summary>Multiplayer presence: what a player is doing right now ("choosing Trollface's target..."), or null.</summary>
         public Func<ulong, string> PresenceLine;
 
@@ -146,6 +182,10 @@ namespace DeckParty.UI
             public PartyOutcome Outcome;
             /// <summary>The stream that outcome belongs to.</summary>
             public int Night;
+            /// <summary>Times the row's streamer active has been used (2026-12-08: the active alert and icon).</summary>
+            public int PowerUses;
+            /// <summary>The row's season phase (the active icon goes when the stream after the use is over).</summary>
+            public GamePhase Phase;
         }
 
         /// <summary>Versus the AI (2026-11-16): the panel lists you and the AI from local states (no network session).</summary>
@@ -173,6 +213,7 @@ namespace DeckParty.UI
                 m_Rows[i].SetMute(false, false);
                 // Couch play and Versus the AI: the same badge and alert as online (keyed by the row's place).
                 TrackOutcome(LocalRowKey + (ulong)i, row.Outcome, row.Night, row.IsLocal, false, m_Rows[i], row.Name, row.Color);
+                TrackActive(LocalRowKey + (ulong)i, row.PowerUses, row.Night, row.Phase, row.IsLocal, m_Rows[i], row.Name, row.Color, row.Streamer);
                 // A card (2026-12-07), with room for the turn note / the AI's last stream under the icons.
                 m_Rows[i].FitCard(rows.Count, true);
             }

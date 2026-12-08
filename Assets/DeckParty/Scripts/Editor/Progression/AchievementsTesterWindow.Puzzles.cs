@@ -23,6 +23,7 @@ namespace DeckParty.EditorTools
         bool m_ShowPuzzlePlay = true;
         int m_SimulateStream = 12;
         bool m_SimulateClean = true;
+        bool m_SimulateFeats = true;
 
         void DrawPuzzlesPage()
         {
@@ -52,7 +53,7 @@ namespace DeckParty.EditorTools
                 if (GUILayout.Button("Refresh", GUILayout.Width(80))) ReloadFromDisk();
             }
             if (AssetDatabase.LoadAssetAtPath<PuzzleLibrary>(DeckPartyPaths.PuzzleLibrary) == null)
-                EditorGUILayout.HelpBox("There's no Puzzle Library asset yet: the game uses the built-in levels (the tutorial, the five sets, " +
+                EditorGUILayout.HelpBox("There's no Puzzle Library asset yet: the game uses the built-in levels (the tutorial, eight puzzle sets, " +
                                         "Random Mix). Select Puzzle Library (or run Build Everything) to create it and edit the levels.", MessageType.Info);
 
             Section(ref m_ShowPuzzleSwitches, "Unlocks", DrawPuzzleSwitches);
@@ -63,11 +64,14 @@ namespace DeckParty.EditorTools
             EditorGUILayout.Space(10);
             if (GUILayout.Button("Reset all puzzle progress on this PC") &&
                 EditorUtility.DisplayDialog("Reset puzzle progress?",
-                    "Clears every level's stars, plays and unlocks (and the five sets' cleared marks) on this PC. Only the tutorial stays open.",
+                    "Clears every level's stars, plays and unlocks (and the puzzle sets' cleared marks) on this PC. Only the tutorial stays open.",
                     "Reset", "Cancel"))
             {
                 PuzzleProgress.ResetAll();
             }
+            if (GUILayout.Button(new GUIContent($"Show every puzzle tip again ({PuzzleTipsStore.HiddenCount} hidden with Never Show This Again)",
+                    "Clears PlayerPrefs dp.tips.never.v1: every level's intro and context tips show again.")))
+                PuzzleTipsStore.ResetAll();
         }
 
         void DrawPuzzleSwitches()
@@ -117,8 +121,8 @@ namespace DeckParty.EditorTools
         static PuzzleStars AllStarsOf(PuzzleLevel level)
         {
             var stars = PuzzleStars.Cleared;
-            if (level.fastWinStream > 0) stars |= PuzzleStars.Fast;
-            if (level.cleanRunStar) stars |= PuzzleStars.Clean;
+            if (level.secondStar != null && level.secondStar.IsSet) stars |= PuzzleStars.Second;
+            if (level.thirdStar != null && level.thirdStar.IsSet) stars |= PuzzleStars.Third;
             return stars;
         }
 
@@ -128,6 +132,8 @@ namespace DeckParty.EditorTools
             {
                 m_SimulateStream = EditorGUILayout.IntSlider(new GUIContent("Simulated win on stream", "Simulate win reports a season won on this stream."), m_SimulateStream, 1, 25);
                 m_SimulateClean = EditorGUILayout.ToggleLeft(new GUIContent("never Deplatformed / Server Down", "Simulate win with a clean run."), m_SimulateClean, GUILayout.Width(220));
+                m_SimulateFeats = EditorGUILayout.ToggleLeft(new GUIContent("level's feats done",
+                    "Simulate win also meets the level's themed star goals (copies in a stream, kicks, inheritances...)."), m_SimulateFeats, GUILayout.Width(140));
             }
             EditorGUILayout.Space(4);
 
@@ -164,8 +170,8 @@ namespace DeckParty.EditorTools
                         else
                         {
                             DrawStarToggle(i, PuzzleStars.Cleared, "Clear");
-                            if (level.fastWinStream > 0) DrawStarToggle(i, PuzzleStars.Fast, $"By stream {level.fastWinStream}");
-                            if (level.cleanRunStar) DrawStarToggle(i, PuzzleStars.Clean, "Clean");
+                            if (level.secondStar != null && level.secondStar.IsSet) DrawStarToggle(i, PuzzleStars.Second, level.secondStar.Summary());
+                            if (level.thirdStar != null && level.thirdStar.IsSet) DrawStarToggle(i, PuzzleStars.Third, level.thirdStar.Summary());
                             if (GUILayout.Button(new GUIContent("All stars", "Done with every star."), GUILayout.Width(70))) PuzzleProgress.SetStars(i, AllStarsOf(level));
                             if (GUILayout.Button(new GUIContent("Not done", "No stars, not done (and the set's cleared mark goes)."), GUILayout.Width(70))) PuzzleProgress.SetComplete(i, false);
                             if (GUILayout.Button(new GUIContent("Simulate win", "Reports a won season on this level's set exactly as the game does (stars, best win, plays, achievements)."), GUILayout.Width(95)))
@@ -206,10 +212,39 @@ namespace DeckParty.EditorTools
             state.Night = m_SimulateStream;
             state.WinNight = m_SimulateStream;
             state.Raids = m_SimulateClean ? 0 : 1;
-            state.FireMarshals = 0;
+            state.FireMarshals = m_SimulateClean ? 0 : 1;
+            // Without the feats, the starting Audience's risky Ineffective Trolls stay (Random Mix's "no risky viewer" fails).
+            if (m_SimulateFeats)
+            {
+                SimulateFeat(state, level.secondStar);
+                SimulateFeat(state, level.thirdStar);
+            }
             ProgressStore.RecordSeason(level.scenarioId, true);
             PuzzleProgress.RecordSeason(state);
             Achievements.ReportGameFinished(false, false);
+        }
+
+        /// <summary>Writes the feat a star goal reads into a simulated season, as if it had been pulled off.</summary>
+        static void SimulateFeat(PlayerState state, PuzzleGoal goal)
+        {
+            if (goal == null) return;
+            int need = Mathf.Max(1, goal.target);
+            switch (goal.kind)
+            {
+                case PuzzleGoalKind.CopiesInStream: SeasonFeats.Raise(state, SeasonFeat.MostCopiesScored, need, (int)goal.viewer); break;
+                case PuzzleGoalKind.CashReached: SeasonFeats.Raise(state, SeasonFeat.TopCash, need, (int)goal.viewer); break;
+                case PuzzleGoalKind.InfluenceReached: SeasonFeats.Raise(state, SeasonFeat.TopInfluence, need, (int)goal.viewer); break;
+                case PuzzleGoalKind.EarlyRetirements: SeasonFeats.Raise(state, SeasonFeat.EarlyRetirements, need); break;
+                case PuzzleGoalKind.SameHeir: SeasonFeats.Raise(state, SeasonFeat.MostInheritances, need); break;
+                case PuzzleGoalKind.LurkerStreams: SeasonFeats.Raise(state, SeasonFeat.LurkerStreams, need); break;
+                case PuzzleGoalKind.KicksInStream: SeasonFeats.Raise(state, SeasonFeat.MostKicks, need); break;
+                case PuzzleGoalKind.InfluenceHeld: SeasonFeats.Raise(state, SeasonFeat.MostInfluenceHeld, need); break;
+                case PuzzleGoalKind.PermanentCopiesInStream: SeasonFeats.Raise(state, SeasonFeat.MostPermanentCopies, need); break;
+                case PuzzleGoalKind.NoRiskyAudience: state.Rolodex.RemoveAll(g => g.BaseInfo.Trouble); break;
+                case PuzzleGoalKind.NeverDeplatformed: state.Raids = 0; break;
+                case PuzzleGoalKind.NeverServerDown: state.FireMarshals = 0; break;
+                case PuzzleGoalKind.CleanRun: state.Raids = state.FireMarshals = 0; break;
+            }
         }
 
         void DrawPuzzlePlay()

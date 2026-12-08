@@ -27,8 +27,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 433274881
-    m_Localized: 'A gentle first season: cheap regulars, staff to run the room and
-      a single {icon:plays} to collect.'
+    m_Localized: 'Your first broadcast: plain viewers with big numbers, a little
+      {icon:risk} Risk, two viewers who cancel it and one {icon:plays} Trophy viewer
+      to collect. No actions to learn.'
     m_Metadata:
       m_Items: []
   - m_Id: 433274882
@@ -285,22 +286,21 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416590672904196
     m_Localized: 'A small set for your first streams: a viewer who kicks others back
-      to the queue, two {icon:HypeMen} Hype Men who bring friends, one who cancels
-      Risk, and a Trophy viewer to aim for.'
+      to the queue, two who cancel Risk, and a Trophy viewer to aim for.'
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904197
-    m_Localized: Comment Section
+    m_Localized: Hype Train
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904198
-    m_Localized: Don't feed the trolls
+    m_Localized: Everyone brings a friend
     m_Metadata:
       m_Items: []
   - m_Id: 416590672904199
-    m_Localized: '{icon:Trolls} Trolls pay out even when you get deplatformed. Ride
-      the risk with the Chat Arbitrator on standby, and in multiplayer let Clippo
-      The Clanker''s {icon:Bots} Bots spam the next streamer.'
+    m_Localized: '{icon:HypeMen} Hype Men bring viewers in and score them the moment
+      they arrive, so the chat fills fast. Watch your Sub Cap: one viewer too many
+      and the server goes down.'
     m_Metadata:
       m_Items: []
   - m_Id: 6388738986434560
@@ -353,6 +353,90 @@ MonoBehaviour:
   - m_Id: 13108559043837952
     m_Localized: Takeout boxes, a sticky keyboard and a mouse nobody has seen since
       the last patch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972889423872
+    m_Localized: Birds of a Feather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784000
+    m_Localized: Together they're unstoppable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784001
+    m_Localized: 'Dancing Jens dance for {icon:cash} and Crypto Bros pump {icon:influence}:
+      the more copies in chat, the more each one earns. Peek at the queue to bring
+      the flock together.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784002
+    m_Localized: Revolving Door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784003
+    m_Localized: In, out, and in again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784004
+    m_Localized: '{icon:Mods} Mods and {icon:Gatekeepers} Gatekeepers send viewers
+      back to the queue, and every time Gen Z with Job or Binge Bunny walks back
+      in, they grow for good.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784005
+    m_Localized: Generational Trauma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784006
+    m_Localized: OK, Boomer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784007
+    m_Localized: '{icon:Boomer} Boomers cash out the whole chat with Early Retirement,
+      then leave for good, and a {icon:Millennial} Millennial you own inherits every
+      time. Who gets the family fortune?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784008
+    m_Localized: Ghost Town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784009
+    m_Localized: Nobody here but us
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972918784010
+    m_Localized: '{icon:Lurkers} Lurkers earn from every empty seat, and Forever
+      Alone wants the room to itself. Let the {icon:Mods} Mods clear the chat, but
+      they only send viewers back to the queue.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978304
+    m_Localized: Exchange Programme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978305
+    m_Localized: Cash in, Influence out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978306
+    m_Localized: 'Almost nobody here earns {icon:influence}, and the shop sells no
+      Loyal Fans. Turn your {icon:cash} into it: a Burner Account burns for +10 {icon:influence}
+      at once.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978307
+    m_Localized: Copy That
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978308
+    m_Localized: Fake it till you make it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13772972922978309
+    m_Localized: '{icon:CopyPasta} Copy Pasta viewers turn into someone else in chat.
+      With two different ones in chat the copy is for good, even of a {icon:plays}
+      Trophy viewer.'
     m_Metadata:
       m_Items: []
   references:

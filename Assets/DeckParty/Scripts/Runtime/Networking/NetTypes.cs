@@ -398,6 +398,11 @@ namespace DeckParty.Networking
         public int Trophies;
         /// <summary>The streamer pick before a match: this player has locked in (their pick is <see cref="Streamer"/>).</summary>
         public bool StreamerLocked;
+        /// <summary>
+        /// Times this player has used their streamer's active this match (2026-12-08): the Players panel notices it going up
+        /// and shows the active's alert above their card.
+        /// </summary>
+        public byte PowerUses;
 
         public static NetPlayer Create(ulong clientId, string name, byte colorIndex, byte streamer = 0, byte platformKind = 0, string platformUserId = null)
         {
@@ -458,6 +463,7 @@ namespace DeckParty.Networking
             serializer.SerializeValue(ref Member);
             serializer.SerializeValue(ref Trophies);
             serializer.SerializeValue(ref StreamerLocked);
+            serializer.SerializeValue(ref PowerUses);
         }
 
         public bool Equals(NetPlayer o)
@@ -467,7 +473,7 @@ namespace DeckParty.Networking
                    Cash == o.Cash && Influence == o.Influence && Capacity == o.Capacity && Guests == o.Guests && DiamondsOwned == o.DiamondsOwned &&
                    DiamondsInHouse == o.DiamondsInHouse && BestDiamonds == o.BestDiamonds && Trouble == o.Trouble && TotalCash == o.TotalCash &&
                    WinNight == o.WinNight && Rank == o.Rank && LastOutcome == o.LastOutcome && Watchers == o.Watchers &&
-                   PlatformUserId.Equals(o.PlatformUserId) && PlatformKind == o.PlatformKind && StreamerMask == o.StreamerMask && Team == o.Team && Member == o.Member && Trophies == o.Trophies && StreamerLocked == o.StreamerLocked;
+                   PlatformUserId.Equals(o.PlatformUserId) && PlatformKind == o.PlatformKind && StreamerMask == o.StreamerMask && Team == o.Team && Member == o.Member && Trophies == o.Trophies && StreamerLocked == o.StreamerLocked && PowerUses == o.PowerUses;
         }
 
         public override bool Equals(object obj) => obj is NetPlayer other && Equals(other);

@@ -663,6 +663,10 @@ MonoBehaviour:
     m_Key: streamer.AsmonPyrite.quote
     m_Metadata:
       m_Items: []
+  - m_Id: 13722196267712512
+    m_Key: power.uncleaned_title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

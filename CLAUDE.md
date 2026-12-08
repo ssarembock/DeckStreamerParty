@@ -52,9 +52,22 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   for Core Fanbase / first Trophy / Remove a Viewer / Deplatform / Server Down, struck-out prices under Student
   Discount, the new streamer AsmonPyrite and Unclean The Room), `ModsBansAndPlayersPanel_Guide.md` (7 December, third
   batch: Mods' kicks and the Voyeurs' peek Deny send viewers back to a random spot in the queue, the Deplatform
-  Temporary Ban offers the whole Audience,
+  Temporary Ban offers the whole Audience (back to the chat on 8 December),
   Data Broker in Voyeurs only with 0 Influence, the stream pop-up before tutorial panels, the "You can win right now!"
   pop-up, a 3-Trophy tutorial, even streamer-select rows, player cards in the Players panel, the alert icon flying
   into the card; section 10, fourth batch: the tutorial's forced Deplatform stream 2 with the Temporary Ban, the
   nothing-to-buy shop 2 (stream 1 pays exactly 5 Cash, 1 left after the Chat Admin), no luck in tutorial streams 1-3,
-  no free-play Deplatform pop-up).
+  no free-play Deplatform pop-up), `PacingDonationsAndSetLocks_Guide.md` (8 December: tutorial moves wait for their
+  panel, Skip only on the first panel, the one-time Shield pop-up, the Temporary Ban back to this stream's chat, paced
+  brought-in guests and a beat before DEPLATFORMED (FX Library > Pacing), mid-stream scorings fly to the menu bar, the
+  Hype Men donation pop-up in the warning panel (UI Skin > Donation pop-up), character sets locked outside Puzzles
+  until reached on the map), `PricingCommunitiesAndActives_Guide.md` (8 December, second batch: no donation pop-up
+  over the Risk warning, shorter Deplatform beat and no Deplatform / Server Down pictures, community moves (DB revision
+  13), Troll Army / Lurkers / Millennials pay Cash and Influence, Boomers on/off with the seat kept, Gen-Z grows at
+  scoring, Terminally Online can't be removed, the tutorial's free Marketing Manager, the active badge on Players panel
+  cards, rival Raid / Wealth Tax / Unclean banners at your next stream, the How to Play price sorter),
+  `PricingModel.md` (how every card's price is computed, GuestPricing.cs, the full price table) and
+  `PuzzleRework_Guide.md` (9 December: Loyal Fan / Fish swap, Whale +4 Cash, Billionaire Benefactor Core Fanbase,
+  Burner Account +10 Influence, permanent Trophy copies, no Deplatformed / Server Down pop-ups, the tutorial over four
+  guided streams, the nine Puzzles levels with themed star goals (SeasonFeats, PuzzleGoal), puzzle tips with Never Show
+  This Again, the tester's feats toggle).

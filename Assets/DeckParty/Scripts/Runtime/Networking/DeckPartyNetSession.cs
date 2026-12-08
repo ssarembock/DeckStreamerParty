@@ -1382,6 +1382,8 @@ namespace DeckParty.Networking
                 p.TotalCash = s.TotalCashEarned;
                 p.WinNight = (byte)Mathf.Clamp(s.WinNight, 0, 255);
                 p.LastOutcome = (byte)s.LastOutcome;
+                // 2026-12-08: the Players panel's active alert (teams: this member's own streamer).
+                p.PowerUses = (byte)Mathf.Clamp(s.PowerUsesOf(s.IsTeam ? p.Member : 0), 0, 255);
             }
             p.ReadyNextNight = m_ReadyNextNight.Contains(clientId);
             p.ReadyForShop = m_ReadyForShop.Contains(clientId);
@@ -1614,8 +1616,12 @@ namespace DeckParty.Networking
         }
 
         /// <summary>A random viewer from the ones who could take the Temporary Ban.</summary>
-        static int RandomSuspect(PlayerState s) =>
-            s.RaidSuspects.Count > 0 ? s.RaidSuspects[UnityEngine.Random.Range(0, s.RaidSuspects.Count)] : -1;
+        static int RandomSuspect(PlayerState s)
+        {
+            // Only the ones who can take it (Terminally Online can't, 2026-12-08).
+            var suspects = PartyEngine.BannableSuspects(s);
+            return suspects.Count > 0 ? suspects[UnityEngine.Random.Range(0, suspects.Count)] : -1;
+        }
 
         /// <summary>
         /// Take Turns: a timer ran out. The stream timer finishes the stream (then the shop timer starts); the shop timer

@@ -36,13 +36,26 @@ namespace DeckParty.EditorTools
             "The card shakes slightly while the icon is added after Cash / Influence / Trophies, and DEPLATFORMED / SERVER DOWN " +
             "shows left of it over those icons for Reason Seconds, then fades to reveal them. The icon stays until their next " +
             "stream starts. " +
-            "The badge icons are the entries Deplatformed / Server Down badge icon (Players section below).";
+            "The badge icons are the entries Deplatformed / Server Down badge icon (Players section below). " +
+            "Since 2026-12-08 a streamer active works the same way: when another player uses theirs, an alert with the active's " +
+            "name pops up just above their card and its icon (the Action button icon entry) flies into the card's icon row, where " +
+            "it stays through that shop and their next stream. Your own uses get the icon without the alert. Alert switches " +
+            "both alerts off (the badges still show).";
+
+        const string DonationHelp =
+            "In a stream, when a Hype Man brings guests in and they score on arrival: their takes fly up to the menu bar as at " +
+            "the end of a stream, and the panel at the bottom of the Stream Chat (the \"one more Risk\" warning) becomes a donation " +
+            "alert for a moment: the guests' faces and what they donated on top, the streamer on the left and \"Thanks for the " +
+            "Donation!\" underneath. Then it fades away. While the \"one more Risk\" warning is up, the warning stays and only the " +
+            "takes fly up (2026-12-08); if the warning comes up during a donation, the panel goes back to it. It doesn't shake " +
+            "while it shows. The pause before each guest comes in, and before DEPLATFORMED, are in the FX Library (Pacing).";
 
         bool m_ShowPuzzleMap;
         bool m_ShowTutorial;
         bool m_ShowStreamPopUp;
         bool m_ShowStreamAlerts;
         bool m_ShowViewerFilter;
+        bool m_ShowDonation;
 
         void DrawPuzzleSections()
         {
@@ -58,11 +71,13 @@ namespace DeckParty.EditorTools
             EditorGUILayout.Space(6);
             DrawLook(ref m_ShowStreamPopUp, "streamPopUp", "Next stream pop-up", StreamPopUpHelp, skin => skin.streamPopUp = new StreamPopUpLook());
             EditorGUILayout.Space(6);
-            DrawLook(ref m_ShowStreamAlerts, "streamAlerts", "Players panel alerts (Deplatformed / Server Down)", StreamAlertHelp,
+            DrawLook(ref m_ShowStreamAlerts, "streamAlerts", "Players panel alerts (Deplatformed / Server Down / actives)", StreamAlertHelp,
                 skin => skin.streamAlerts = new StreamAlertLook());
             EditorGUILayout.Space(6);
             DrawLook(ref m_ShowViewerFilter, "viewerFilter", "How to Play viewer filter", ViewerFilterHelp,
                 skin => skin.viewerFilter = new ViewerFilterLook());
+            EditorGUILayout.Space(6);
+            DrawLook(ref m_ShowDonation, "donation", "Donation pop-up (Hype Men)", DonationHelp, skin => skin.donation = new DonationLook());
         }
 
         /// <summary>

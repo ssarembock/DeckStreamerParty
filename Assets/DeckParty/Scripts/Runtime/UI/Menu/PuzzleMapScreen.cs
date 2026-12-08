@@ -949,7 +949,7 @@ namespace DeckParty.UI
                 n.Stars[s].gameObject.SetActive(shown);
                 if (!shown) continue;
                 n.Stars[s].sprite = starSprite;
-                n.Stars[s].color = StarEarned(stars, s) ? look.starColour : look.starEmptyColour;
+                n.Stars[s].color = StarEarned(i, stars, s) ? look.starColour : look.starEmptyColour;
             }
             n.StarsRow.gameObject.SetActive(max > 0 && open);
 
@@ -959,16 +959,8 @@ namespace DeckParty.UI
             n.NameRect.anchoredPosition = new Vector2(0f, max > 0 && open ? -look.nodeSize * 0.32f - 8f : -10f);
         }
 
-        /// <summary>Stars in goal order: the first is Cleared, the second Fast, the third Clean (only the goals a level has).</summary>
-        static bool StarEarned(PuzzleStars stars, int slot)
-        {
-            switch (slot)
-            {
-                case 0: return (stars & PuzzleStars.Cleared) != 0;
-                case 1: return (stars & PuzzleStars.Fast) != 0;
-                default: return (stars & PuzzleStars.Clean) != 0;
-            }
-        }
+        /// <summary>Stars in goal order: the first is the win, then the level's star goals (only the goals it has).</summary>
+        static bool StarEarned(int index, PuzzleStars stars, int slot) => (stars & PuzzleProgress.StarInSlot(index, slot)) != 0;
 
         /// <summary>The level's number on the map (the tutorial doesn't count).</summary>
         int LevelNumber(int index)
@@ -1084,10 +1076,10 @@ namespace DeckParty.UI
                 bool shown = g < max;
                 m_GoalRows[g].gameObject.SetActive(shown);
                 if (!shown) continue;
-                bool earned = StarEarned(stars, g);
+                bool earned = StarEarned(i, stars, g);
                 m_GoalStars[g].sprite = starSprite;
                 m_GoalStars[g].color = earned ? look.starColour : look.starEmptyColour;
-                m_GoalTexts[g].text = GoalText(level, g);
+                m_GoalTexts[g].text = GoalText(i, level, g);
                 m_GoalTexts[g].color = earned ? look.goalDone : look.cardText;
             }
 
@@ -1131,16 +1123,13 @@ namespace DeckParty.UI
             LayoutRebuilder.MarkLayoutForRebuild(m_Card);
         }
 
-        string GoalText(PuzzleLevel level, int goal)
+        string GoalText(int index, PuzzleLevel level, int goal)
         {
-            switch (goal)
-            {
-                // The tutorial is won with 3 (2026-12-07), every other level with 4.
-                case 0: return Loc.Get("puzzles.goal_clear", "trophies", level.tutorial ? GameRules.TutorialTrophiesToWin : GameRules.DiamondsToWin);
-                case 1:
-                    return level.fastWinStream > 0 ? Loc.Get("puzzles.goal_fast", "stream", level.fastWinStream) : Loc.Get("puzzles.goal_clean");
-                default: return Loc.Get("puzzles.goal_clean");
-            }
+            // The tutorial is won with 3 (2026-12-07), every other level with 4.
+            if (goal <= 0) return Loc.Get("puzzles.goal_clear", "trophies", level.tutorial ? GameRules.TutorialTrophiesToWin : GameRules.DiamondsToWin);
+            // 2026-12-09: each level's own star goals.
+            var star = PuzzleProgress.GoalInSlot(index, goal);
+            return star != null ? star.Describe() : string.Empty;
         }
 
         void PaintPreview(PuzzleLevel level, PuzzleMapLook look, Color colour)
@@ -1570,7 +1559,7 @@ namespace DeckParty.UI
             var have = ShownStars(i);
             for (int slot = 0; slot < 3; slot++)
             {
-                var bit = slot == 0 ? PuzzleStars.Cleared : slot == 1 ? PuzzleStars.Fast : PuzzleStars.Clean;
+                var bit = PuzzleProgress.StarInSlot(i, slot);
                 if ((unshown & bit) == 0) continue;
                 have |= bit;
                 m_ShownStars[i] = have;

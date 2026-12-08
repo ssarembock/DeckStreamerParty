@@ -23,7 +23,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 500383744
-    m_Localized: "Espectador inicial b\xE1sico. Siempre est\xE1."
+    m_Localized: "Espectador inicial b\xE1sico que paga tus primeras ampliaciones
+      de cupo."
     m_Metadata:
       m_Items: []
   - m_Id: 500383745
@@ -31,7 +32,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 500383746
-    m_Localized: 'Sin rodeos: da mucha {icon:influence}.'
+    m_Localized: 'Sin rodeos: da mucha {icon:cash}.'
     m_Metadata:
       m_Items: []
   - m_Id: 500383747
@@ -259,8 +260,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 504578066
-    m_Localized: "Mesa para uno: +10 {icon:cash} si es el \xFAnico espectador cuando
-      termina el stream. Si no, +1 {icon:cash} por lugar vac\xEDo."
+    m_Localized: "Mesa para uno: +1 {icon:cash} por lugar vac\xEDo al puntuar, y
+      +10 {icon:cash} m\xE1s si en el chat solo quedan Fantasmas."
     m_Metadata:
       m_Items: []
   - m_Id: 504578067
@@ -982,9 +983,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262532
-    m_Localized: "Acci\xF3n (una vez por stream entre todos): cada espectador del
-      chat baja a 0 {icon:cash} en este stream, y cobras 1 {icon:influence} al instante
-      por cada Benefactor multimillonario en el chat."
+    m_Localized: Plata vieja, mucha {icon:influence}. Sin rodeos.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262533
@@ -1027,8 +1026,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456771
-    m_Localized: "Madriguera algor\xEDtmica: +1 {icon:cash} por cada Fan incondicional
-      en el chat."
+    m_Localized: "Madriguera algor\xEDtmica: gana +1 {icon:influence} para siempre
+      cada vez que entra al chat (hasta 9 {icon:influence}), aunque el stream termine
+      mal."
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456772
@@ -1076,8 +1076,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456782
-    m_Localized: 'Asegurar la plata: gana +1 {icon:influence} para siempre cada vez
-      que entra al chat (hasta 9 {icon:influence}), aunque el stream termine mal.'
+    m_Localized: 'Asegurar la plata: gana +1 {icon:cash} para siempre cada vez que
+      entra al chat (hasta 9 {icon:cash}), aunque el stream termine mal.'
     m_Metadata:
       m_Items: []
   - m_Id: 736681897705472
@@ -1159,8 +1159,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868738859008
-    m_Localized: "Espectador inicial b\xE1sico que paga tus primeras ampliaciones
-      de cupo."
+    m_Localized: "Espectador inicial b\xE1sico. Siempre est\xE1."
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441920
@@ -1213,8 +1212,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943298
-    m_Localized: "Nunca se desconecta: +10 {icon:cash} si es el \xFAnico espectador
-      cuando termina el stream. Si no, +1 {icon:cash} por lugar vac\xEDo."
+    m_Localized: "Nunca se desconecta: +2 {icon:cash} por lugar vac\xEDo al puntuar,
+      y +15 {icon:cash} m\xE1s si en el chat solo quedan Fantasmas. No se puede quitar,
+      echar ni banear."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943299
@@ -1297,7 +1297,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675159220224
     m_Localized: "Qu\xEDtalo con \xABQuitar un espectador\xBB en la tienda y el clip
-      del baneo se hace viral: recibes en {icon:cash} lo que cost\xF3 quitarlo."
+      del baneo se hace viral: recibes en {icon:cash} el doble de lo que cost\xF3
+      quitarlo."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220225
@@ -1305,8 +1306,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220226
-    m_Localized: "Acci\xF3n: quema la cuenta. Deja tu audiencia para siempre y recibes
-      su costo (10) en {icon:influence}."
+    m_Localized: "Acci\xF3n: quema la cuenta. Recibes +10 {icon:influence} al instante
+      y luego deja tu audiencia para siempre."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220227
@@ -1320,7 +1321,7 @@ MonoBehaviour:
   - m_Id: 12761560155111424
     m_Localized: 'Copiar y pegar: se convierte en otro espectador del chat durante
       este stream. Con 2 espectadores {icon:CopyPasta} Copypasta distintos en el
-      chat, es para siempre (un Trofeo copiado dura un solo stream).'
+      chat, es para siempre, incluso un Trofeo.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560155111425
@@ -1330,7 +1331,7 @@ MonoBehaviour:
   - m_Id: 12761560155111426
     m_Localized: 'Copiar y pegar: se convierte en otro espectador del chat durante
       este stream. Con 2 espectadores {icon:CopyPasta} Copypasta distintos en el
-      chat, es para siempre (un Trofeo copiado dura un solo stream).'
+      chat, es para siempre, incluso un Trofeo.'
     m_Metadata:
       m_Items: []
   references:

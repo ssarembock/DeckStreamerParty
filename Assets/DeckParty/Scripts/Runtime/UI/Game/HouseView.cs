@@ -106,6 +106,21 @@ namespace DeckParty.UI
 
         Vector2 CellAt(float scale) => Design * scale;
 
+        /// <summary>
+        /// Pops the last <paramref name="count"/> empty seats in (2026-12-08: a Boomer retires and the Boomers keep its seat: the
+        /// Boomer and its seat go, the chat closes up and a fresh empty seat appears at the end).
+        /// </summary>
+        public void PopNewEmptySeats(int count)
+        {
+            for (int i = m_Cards.Count - 1; i >= 0 && count > 0; i--)
+            {
+                var card = m_Cards[i];
+                if (card == null || !card.gameObject.activeInHierarchy || !card.IsEmpty) continue;
+                UITween.PopIn(this, card.AnimRoot, 0.38f, 0.12f, 0.15f);
+                count--;
+            }
+        }
+
         public void Render(PlayerState s)
         {
             m_State = s;

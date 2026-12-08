@@ -59,7 +59,7 @@ namespace DeckParty.UI
         /// Approve / Deny choice for a peeked viewer (those two have no pad buttons of their own).
         /// </summary>
         bool PadOverlayOpen =>
-            Targeting || ModalDialog.IsOpen || picker.IsOpen || rolodex.IsOpen || pauseMenu.IsOpen || PadPeekOpen ||
+            Targeting || ModalDialog.IsOpen || picker.IsOpen || rolodex.IsOpen || pauseMenu.IsOpen || PadPeekOpen || TipOpen ||
             (roundSummary != null && roundSummary.IsOpen) || (raidBlame != null && raidBlame.gameObject.activeInHierarchy);
 
         /// <summary>The Approve / Deny choice for a peeked viewer is up.</summary>

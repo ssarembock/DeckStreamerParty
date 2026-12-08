@@ -12,11 +12,14 @@ namespace DeckParty.Core
     {
         const int InfectionCash = 2;
 
-        /// <summary>The Audience every season starts with. These copies don't come out of the shared shop.</summary>
+        /// <summary>
+        /// The Audience every season starts with. These copies don't come out of the shared shop. 2026-12-09 (user request): 4
+        /// Fish (+1 Cash each) and 2 Loyal Fans (+1 Influence each); the two starters swapped stats, so the game plays the same.
+        /// </summary>
         static readonly (GuestType type, int count)[] s_StartingAudience =
         {
-            (GuestType.LoyalFan, 4),
-            (GuestType.Fish, 2),
+            (GuestType.Fish, 4),
+            (GuestType.LoyalFan, 2),
             (GuestType.IneffectiveTroll, 5),
         };
 
@@ -274,6 +277,32 @@ namespace DeckParty.Core
             return false;
         }
 
+        /// <summary>
+        /// Terminally Online (2026-12-08) never leaves: no chat kick, no Remove a Viewer, no Temporary Ban. A viewer that is
+        /// Terminally Online this stream (a Copy Pasta copy) counts too.
+        /// </summary>
+        public static bool IsUnremovable(GuestInstance g) =>
+            g != null && (GuestCatalog.CantBeRemoved(g.Identity) || GuestCatalog.CantBeRemoved(g.Kind));
+
+        /// <summary>No viewer's action can push this guest out of the chat (Overly Attached Girlfriend or Terminally Online).</summary>
+        public static bool CantBeKicked(PlayerState s, GuestInstance g) => IsProtected(s, g) || IsUnremovable(g);
+
+        /// <summary>Whether the Temporary Ban may pick this suspect (Terminally Online can't be banned).</summary>
+        public static bool CanBeBanned(PlayerState s, int guestId)
+        {
+            var g = s.Find(guestId);
+            return g != null && s.RaidSuspects.Contains(guestId) && !IsUnremovable(g);
+        }
+
+        /// <summary>The Temporary Ban's suspects that can actually be picked, in order.</summary>
+        public static List<int> BannableSuspects(PlayerState s)
+        {
+            var list = new List<int>(s.RaidSuspects.Count);
+            foreach (var id in s.RaidSuspects)
+                if (CanBeBanned(s, id)) list.Add(id);
+            return list;
+        }
+
         /// <summary>The guest this Overly Attached Girlfriend is attached to, if they're still here.</summary>
         public static GuestInstance AttachedPartner(PlayerState s, GuestInstance oag)
         {
@@ -294,6 +323,8 @@ namespace DeckParty.Core
             public int Empty;
             public bool Full;
             public int Guests;
+            /// <summary>Every viewer in chat is a Lurker (Forever Alone / Terminally Online's bonus, 2026-12-08).</summary>
+            public bool OnlyLurkers;
             public int ChungusBonus;
             public int Sufferers;
             public bool[] Suffering;
@@ -409,9 +440,11 @@ namespace DeckParty.Core
             };
 
             var communities = CommunityMask.None;
+            ctx.OnlyLurkers = true;
             foreach (var g in guests)
             {
                 if (g == null) continue;
+                if (!GuestCatalog.InCommunity(g.Kind, Community.Lurkers)) ctx.OnlyLurkers = false;
                 switch (g.Kind)
                 {
                     case GuestType.DegenDog: ctx.Doges++; break;
@@ -478,8 +511,14 @@ namespace DeckParty.Core
                     cash += 2 * ctx.NetTrouble;
                     break;
                 case GuestType.ForeverAlone:
-                    cash += ctx.Guests == 1 ? GameRules.ForeverAloneSoloBonus : ctx.Empty;
+                {
+                    // 2026-12-08: the bonus needs only Lurkers left in chat (not Forever Alone alone), and the empty
+                    // spaces always pay. Terminally Online (its risky variant) has bigger numbers and can't be removed.
+                    bool terminally = g.Kind == GuestType.TerminallyOnline;
+                    if (ctx.OnlyLurkers) cash += terminally ? GameRules.TerminallyOnlineSoloBonus : GameRules.ForeverAloneSoloBonus;
+                    cash += ctx.Empty * (terminally ? GameRules.TerminallyOnlinePerSpace : GameRules.ForeverAlonePerSpace);
                     break;
+                }
                 case GuestType.UgandanKnuckles:
                     cash += ctx.Knuckles - 1;
                     break;
@@ -506,9 +545,7 @@ namespace DeckParty.Core
                 case GuestType.BillionaireIsolationist:
                     cash += ctx.Empty;
                     break;
-                case GuestType.BingeBunny:
-                    cash += ctx.LoyalFans;
-                    break;
+                // Binge Bunny (2026-12-08) no longer scores per Loyal Fan: it grows on every entrance (OnArrival).
                 case GuestType.MasterOfCurrency:
                     influence += GameRules.PerRiskyViewerBonus * ctx.Troublemakers;
                     break;
@@ -571,6 +608,8 @@ namespace DeckParty.Core
             var scores = CommunityScores(s);
             Communities.FixedRewards(scores, out int communityCash, out int communityInfluence);
             cash += communityCash + Communities.StaffCash(scores[(int)Community.Staff]) + TrollArmyCash(s, scores) + LurkersCash(s, scores);
+            // Troll Army and Lurkers pay Influence too (2026-12-08).
+            influence += TrollArmyInfluence(s, scores) + LurkersInfluence(s, scores);
             // React Content armed: the newest viewer in chat scores again.
             if (s.PartyReact)
             {
@@ -603,17 +642,30 @@ namespace DeckParty.Core
             }
             var scores = CommunityScores(s);
             cash += Communities.StaffCash(scores[(int)Community.Staff]) + TrollArmyCash(s, scores) + LurkersCash(s, scores);
-            influence += Communities.StaffInfluence(scores[(int)Community.Staff]);
+            influence += Communities.StaffInfluence(scores[(int)Community.Staff]) + TrollArmyInfluence(s, scores) + LurkersInfluence(s, scores);
         }
 
-        /// <summary>The chance (%) that a Boomer's Early Retirement retires it right now, from the Boomers' points in chat.</summary>
+        /// <summary>The chance (%) that a Boomer's Early Retirement retires it right now: always 100 since 2026-12-08.</summary>
         public static int EarlyRetirementChance(PlayerState s) => Communities.BoomerRetireChance(CommunityScore(s, Community.Boomer));
 
-        /// <summary>Troll Army's Cash if the stream were scored now: +2 per point of Risk, cancelled Risk included.</summary>
+        /// <summary>
+        /// Boomers (2026-12-08): whether a Boomer using Early Retirement right now keeps its seat (two different Boomers in
+        /// chat). Otherwise it takes its seat with it.
+        /// </summary>
+        public static bool EarlyRetirementKeepsSeat(PlayerState s) => Communities.BoomerKeepsSeat(CommunityScore(s, Community.Boomer));
+
+        /// <summary>Troll Army's Cash if the stream were scored now: +1 per point of Risk per community point (up to +5), cancelled Risk included.</summary>
         public static int TrollArmyCash(PlayerState s, int[] scores = null)
         {
             scores = scores ?? CommunityScores(s);
             return Communities.TrollArmyCash(scores[(int)Community.Trolls], TroubleTotal(s));
+        }
+
+        /// <summary>Troll Army's Influence if the stream were scored now (2026-12-08: the same as its Cash).</summary>
+        public static int TrollArmyInfluence(PlayerState s, int[] scores = null)
+        {
+            scores = scores ?? CommunityScores(s);
+            return Communities.TrollArmyInfluence(scores[(int)Community.Trolls], TroubleTotal(s));
         }
 
         /// <summary>
@@ -624,6 +676,13 @@ namespace DeckParty.Core
         {
             scores = scores ?? CommunityScores(s);
             return Communities.LurkersCash(scores[(int)Community.Lurkers], s.EmptySpaces);
+        }
+
+        /// <summary>The Lurkers' Influence if the stream were scored now (2026-12-08: the same as their Cash).</summary>
+        public static int LurkersInfluence(PlayerState s, int[] scores = null)
+        {
+            scores = scores ?? CommunityScores(s);
+            return Communities.LurkersInfluence(scores[(int)Community.Lurkers], s.EmptySpaces);
         }
 
         /// <summary>Influence the Affiliates' Checkout Codes would add to this stream if it were scored now (+1 each, while anyone can still grow).</summary>
@@ -850,18 +909,18 @@ namespace DeckParty.Core
             switch (kind)
             {
                 case AbilityKind.Boot:
-                    return !IsProtected(s, target);
+                    return !CantBeKicked(s, target);
                 case AbilityKind.Troll:
                 case AbilityKind.PlayOff:
                 case AbilityKind.Refund:
-                    return !self && !IsProtected(s, target);
+                    return !self && !CantBeKicked(s, target);
                 case AbilityKind.Bombard:
-                    return !self && !IsProtected(s, target) && (chosen == null || chosen.Count < 3);
+                    return !self && !CantBeKicked(s, target) && (chosen == null || chosen.Count < 3);
                 case AbilityKind.Mog:
                 case AbilityKind.Arson:
                     return !self;
                 case AbilityKind.Strike:
-                    return !self && (target.StrikeCount < 2 || !IsProtected(s, target));
+                    return !self && (target.StrikeCount < 2 || !CantBeKicked(s, target));
                 case AbilityKind.Rickroll:
                     return !self && !target.Info.IsDiamond && RickrollChoices(s, target).Count > 0;
                 case AbilityKind.CopyPaste:
@@ -879,7 +938,7 @@ namespace DeckParty.Core
                     return PrintedInfluence(target) < GameRules.PermanentInfluenceCap;
                 case AbilityKind.BootPair:
                 {
-                    if (IsProtected(s, target)) return false;
+                    if (CantBeKicked(s, target)) return false;
                     if (chosen == null || chosen.Count == 0) return HasPairPartner(s, candidateId);
                     return chosen.Count == 1 && AreNeighbours(s, chosen[0], candidateId);
                 }
@@ -922,7 +981,7 @@ namespace DeckParty.Core
                 int j = index + offset;
                 if (index < 0 || j < 0 || j >= seats.Count) continue;
                 var neighbour = s.Find(seats[j]);
-                if (neighbour != null && !neighbour.Immune && !IsProtected(s, neighbour)) return true;
+                if (neighbour != null && !neighbour.Immune && !CantBeKicked(s, neighbour)) return true;
             }
             return false;
         }
@@ -984,7 +1043,7 @@ namespace DeckParty.Core
         {
             if (!s.AttractionPending || candidateId == s.AttractionActor || !s.House.Contains(candidateId)) return false;
             var g = s.Find(candidateId);
-            return g != null && !g.Immune && !IsProtected(s, g);
+            return g != null && !g.Immune && !CantBeKicked(s, g);
         }
 
         /// <summary>Success Kid can reroll the most recent random arrival while they're still here.</summary>
@@ -992,7 +1051,7 @@ namespace DeckParty.Core
         {
             if (s.LastRandomArrival < 0 || !s.House.Contains(s.LastRandomArrival) || s.Pool.Count == 0) return false;
             var g = s.Find(s.LastRandomArrival);
-            return g != null && !g.Immune && !IsProtected(s, g);
+            return g != null && !g.Immune && !CantBeKicked(s, g);
         }
 
         /// <summary>
@@ -1158,6 +1217,8 @@ namespace DeckParty.Core
             var g = s.Find(guestId);
             if (g == null || g.Temporary) return CommandResult.Fail(Err.Of("err.unknown_viewer"));
             if (!s.Owns(g, member)) return CommandResult.Fail(Err.Of("err.partners_viewer"));
+            // Terminally Online (2026-12-08) never leaves your Audience.
+            if (GuestCatalog.CantBeRemoved(g.Identity)) return CommandResult.Fail(Err.Of("err.cant_remove", Err.Guest(g.Identity)));
 
             int cost = RemovalCost(s, member);
             s.Influence -= cost;
@@ -1168,12 +1229,14 @@ namespace DeckParty.Core
             s.ShopRemoved.Add(RemovedCard.Of(g));
             LeaveForGood(s, g);
             Emit(ev, GameEventType.GuestDismissed, g, cost);
-            // Ban Speedrunner (2026-12-05): the ban clip goes viral, and what the removal cost comes back as Cash.
+            // Ban Speedrunner (2026-12-05): the ban clip goes viral, and twice what the removal cost comes back as Cash
+            // (2026-12-08; it was the price itself).
             if (GuestCatalog.BehavesAs(g.Identity) == GuestType.BanSpeedrunner && cost > 0)
             {
-                s.Cash += cost;
-                s.TotalCashEarned += cost;
-                Emit(ev, GameEventType.BanClipViral, g, cost, 0, member);
+                int paid = cost * GameRules.BanClipMultiplier;
+                s.Cash += paid;
+                s.TotalCashEarned += paid;
+                Emit(ev, GameEventType.BanClipViral, g, paid, 0, member);
             }
             return CommandResult.Success;
         }
@@ -1216,13 +1279,13 @@ namespace DeckParty.Core
                 if (id != s.BannedThisParty) s.Pool.Add(id);
             }
             Shuffle(s, s.Pool);
-            // The tutorial's four guided streams always deal the same opening, so every step of them reads true.
+            // The tutorial's four guided streams always deal the same queue, so every step of them reads true.
             if (ScenarioCatalog.IsTutorial(s.ScenarioId))
             {
                 if (s.Night == 1) ArrangeQueue(s, TutorialOpening);
                 else if (s.Night == 2) ArrangeQueue(s, TutorialDeplatformStream);
                 else if (s.Night == 3) ArrangeQueue(s, TutorialAdminStream);
-                else if (s.Night == 4) ArrangeQueue(s, TutorialHypeStream);
+                else if (s.Night == 4) ArrangeQueue(s, TutorialFanbaseStream);
             }
 
             s.Phase = GamePhase.Party;
@@ -1246,6 +1309,8 @@ namespace DeckParty.Core
 
         static void ClearParty(PlayerState s)
         {
+            // Puzzle feats (2026-12-09): growth reached, and this stream's counters reset.
+            SeasonFeats.StreamEnded(s);
             s.House.Clear();
             s.Pool.Clear();
             s.Excluded.Clear();
@@ -1287,15 +1352,22 @@ namespace DeckParty.Core
             s.Rolodex.RemoveAll(g => g.Temporary);
         }
 
+        // The tutorial's money is fixed (2026-12-09, Fish +1 Cash and Loyal Fan +1 Influence since the swap). The Sub Cap
+        // stays 6 for the whole guided part (raising it is a pop-up after it), and:
+        //   stream 1  5 Cash 2 Influence  -> shop 1 buys the Chat Admin (4): 1 Cash 2 Influence
+        //   stream 2  Deplatformed, 0     -> shop 2 can't afford a viewer (a Fish costs 2)
+        //   stream 3  7 Cash -1 Influence -> shop 3 buys the Normie (8): 0 Cash 1 Influence
+        //   stream 4  Core Fanbase scores twice for certain (TutorialFanbasePayoff): +4 Influence from the two Loyal Fans
+        //             -> shop 4 removes an Ineffective Troll (5 Influence), then Student Discount (free) and the free Trophy.
+
         /// <summary>
-        /// The tutorial's first queue (2026-12-05; one Ineffective Troll since 2026-12-07, fourth batch): Loyal Fan, Fish (the
-        /// first Core Fanbase point), Ineffective Troll, Fish, Loyal Fan, Loyal Fan. That fills the starting Sub Cap of 6 with
-        /// 1 Risk and scores exactly 5 Cash and 2 Influence: the Chat Admin (4) leaves 1 Cash and the Sub Cap raise (2) leaves
-        /// 0 Influence, so after the Deplatform in stream 2 not even a Loyal Fan (2) is affordable.
+        /// The tutorial's first queue (2026-12-09): Fish, Loyal Fan, Fish, Ineffective Troll, Fish, Loyal Fan. That fills the
+        /// starting Sub Cap of 6 with 1 Risk and scores exactly 5 Cash and 2 Influence: the Chat Admin (4) leaves 1 Cash, so
+        /// after the Deplatform in stream 2 no viewer is affordable (a Fish costs 2).
         /// </summary>
         public static readonly GuestType[] TutorialOpening =
         {
-            GuestType.LoyalFan, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.Fish, GuestType.LoyalFan, GuestType.LoyalFan,
+            GuestType.Fish, GuestType.LoyalFan, GuestType.Fish, GuestType.IneffectiveTroll, GuestType.Fish, GuestType.LoyalFan,
         };
 
         /// <summary>
@@ -1309,35 +1381,43 @@ namespace DeckParty.Core
         };
 
         /// <summary>
-        /// The tutorial's third queue (the second until the Deplatform stream came before it, 2026-12-07): the Chat Admin
-        /// bought in the first shop comes in first, then two Ineffective Trolls (2 Risk). The Chat Admin kicks one of them back
-        /// to the queue, and Loyal Fan, Fish, Loyal Fan, Fish, Loyal Fan fill the Sub Cap of 7. That stream banks at least 6
-        /// Cash, so the next shop can always afford the Marketing Manager (5).
+        /// The tutorial's third queue (2026-12-09): the Chat Admin bought in the first shop comes in first, then two Ineffective
+        /// Trolls (2 Risk). The Chat Admin kicks one of them to the back of the queue (guided streams, see
+        /// <see cref="ReturnToPool"/>), and four Fish fill the Sub Cap of 6, so no other Risk comes in. That stream banks
+        /// 7 Cash (and -1 Influence for the Chat Admin): with the 1 Cash left over, exactly the Normie's 8.
         /// </summary>
         public static readonly GuestType[] TutorialAdminStream =
         {
             GuestType.ChatAdmin, GuestType.IneffectiveTroll, GuestType.IneffectiveTroll,
-            GuestType.LoyalFan, GuestType.Fish, GuestType.LoyalFan, GuestType.Fish, GuestType.LoyalFan,
+            GuestType.Fish, GuestType.Fish, GuestType.Fish, GuestType.Fish, GuestType.LoyalFan, GuestType.LoyalFan,
         };
 
         /// <summary>
-        /// The tutorial's fourth queue (the third until 2026-12-07, fourth batch): the Marketing Manager bought in the shop
-        /// before comes in first and brings the Loyal Fan behind it, who scores on arrival. Then the Sub Cap is explained (Hype
-        /// Men's guests can push a full chat past it) and the guided part ends; the rest of the queue is shuffled as usual.
+        /// The tutorial's fourth queue (2026-12-09): two Ineffective Trolls (2 Risk, one short of a Deplatform), then the Normie
+        /// bought in shop 3 (its Shield cancels 1), then Loyal Fan, Loyal Fan, Fish and the rest of the safe viewers; the other
+        /// Ineffective Trolls wait at the back, so nothing else carries Risk this stream. Its Core Fanbase (Normie, Loyal Fan,
+        /// Fish) scores twice for certain (<see cref="TutorialFanbasePayoff"/>).
         /// </summary>
-        public static readonly GuestType[] TutorialHypeStream =
+        public static readonly GuestType[] TutorialFanbaseStream =
         {
-            GuestType.MarketingManager, GuestType.LoyalFan,
+            GuestType.IneffectiveTroll, GuestType.IneffectiveTroll, GuestType.Normie,
+            GuestType.LoyalFan, GuestType.LoyalFan, GuestType.Fish, GuestType.Fish, GuestType.Fish, GuestType.Fish, GuestType.ChatAdmin,
         };
 
         /// <summary>
         /// The tutorial's first streams score exactly what the cards say (2026-12-07, fourth batch): no community luck (the
-        /// Core Fanbase's double scores) until the tutorial has explained communities. That keeps its money fixed: 5 Cash and
-        /// 2 Influence from stream 1, 1 Cash and 0 Influence left after the first shop, so the shop after the Deplatform really
-        /// can't afford anything.
+        /// Core Fanbase's double scores) until the tutorial has explained communities. That keeps its money fixed (see above).
         /// </summary>
         public static bool SteadyTutorialStream(PlayerState s) =>
             s != null && ScenarioCatalog.IsTutorial(s.ScenarioId) && s.Night <= GameRules.TutorialSteadyStreams;
+
+        /// <summary>The tutorial's stream after the communities lesson (2026-12-09): its Core Fanbase scores twice for certain.</summary>
+        public static bool TutorialFanbasePayoff(PlayerState s) =>
+            s != null && ScenarioCatalog.IsTutorial(s.ScenarioId) && s.Night == GameRules.TutorialFanbaseStream;
+
+        /// <summary>One of the tutorial's guided streams (2026-12-09): fixed queues, kicked viewers go to the back of the queue.</summary>
+        public static bool GuidedTutorialStream(PlayerState s) =>
+            s != null && ScenarioCatalog.IsTutorial(s.ScenarioId) && s.Night <= GameRules.TutorialGuidedStreams;
 
         // ------------------------------------------------------------------ AsmonPyrite: Unclean The Room (2026-12-07)
 
@@ -1426,9 +1506,17 @@ namespace DeckParty.Core
             }
         }
 
-        /// <summary>Puts a guest back into the waiting line at a random position.</summary>
+        /// <summary>
+        /// Puts a guest back into the waiting line at a random position (the tutorial's guided streams: at the back, 2026-12-09,
+        /// so the viewers still to come are the ones its steps expect).
+        /// </summary>
         static void ReturnToPool(PlayerState s, int id)
         {
+            if (GuidedTutorialStream(s))
+            {
+                s.Pool.Add(id);
+                return;
+            }
             int index = DeterministicRandom.Range(ref s.RngState, s.Pool.Count + 1);
             s.Pool.Insert(index, id);
         }
@@ -1568,6 +1656,7 @@ namespace DeckParty.Core
             s.TotalCashEarned += Math.Max(0, cash);
             s.Influence += influence;
             s.TotalInfluenceEarned += Math.Max(0, influence);
+            SeasonFeats.Banked(s);
             if (s.Influence >= 0) return;
             int unpaid = -s.Influence;
             int penalty = unpaid * GameRules.InfluenceShortfallCashPenalty;
@@ -1622,12 +1711,23 @@ namespace DeckParty.Core
                     Emit(ev, GameEventType.MoodFlipped, g, g.Wolf ? 1 : 0);
                     break;
 
-                case GuestType.GenZWithJob:
-                    // Secure The Bag: +1 Influence for good on every entrance, up to the cap, even if the stream fails later.
+                case GuestType.BingeBunny:
+                    // Binge Bunny (2026-12-08: the Gen Z with Job's old rule): +1 Influence for good on every entrance, up
+                    // to the cap, even if the stream fails later.
                     if (PrintedInfluence(g) < GameRules.PermanentInfluenceCap)
                     {
                         g.BonusInfluence++;
                         Emit(ev, GameEventType.InfluenceBoosted, g, 1, g.BonusInfluence);
+                    }
+                    break;
+
+                case GuestType.GenZWithJob:
+                    // Secure The Bag (2026-12-08): +1 Cash for good on every entrance (it was Influence), up to the cap,
+                    // even if the stream fails later.
+                    if (PrintedCash(g) < GameRules.PermanentInfluenceCap)
+                    {
+                        g.BonusCash++;
+                        Emit(ev, GameEventType.PermanentChange, g, 1, g.BonusCash);
                     }
                     break;
             }
@@ -1797,6 +1897,7 @@ namespace DeckParty.Core
         {
             var g = s.Find(id);
             if (g == null || !s.House.Contains(id)) return false;
+            if (attempt && IsUnremovable(g)) return false;
             if (attempt && TryShield(g, ev)) return false;
 
             int trouble = GuestTrouble(s, g);
@@ -1942,23 +2043,28 @@ namespace DeckParty.Core
             SoftLanding(s, ev);
             DoubleDownLoss(s, ev);
             s.Streak = 0;
-            // The Temporary Ban (2026-12-07): any card in the Audience can take it, not only the viewers in chat. Those come
-            // first (in chat order), then the rest of the Audience. Temporary copies (Bots, returned cards) can't.
+            // The Temporary Ban goes to one of the viewers in this stream's chat (in chat order). From 2026-12-07 any card in
+            // the Audience could take it; on 2026-12-08 (user request) it went back to the chat only. Temporary copies (Bots,
+            // returned cards) can't; with nobody else in chat there's no ban.
             s.RaidSuspects.Clear();
             foreach (var id in s.House)
             {
                 var g = s.Find(id);
                 if (g != null && !g.Temporary) s.RaidSuspects.Add(id);
             }
-            foreach (var g in s.Rolodex)
-                if (g != null && !g.Temporary && !s.RaidSuspects.Contains(g.Id)) s.RaidSuspects.Add(g.Id);
             s.Raids++;
             RecordOutcome(s, PartyOutcome.Raid, 0, 0, DiamondsPresent(s), 0);
             Emit(ev, GameEventType.PoliceRaid, null, trouble);
             ClearParty(s);
 
+            // Terminally Online (2026-12-08) stays in the list, so the ban picker can show it greyed out, but can't be picked;
+            // with nobody else to ban there's no ban.
             if (s.IsFinalNight) FinishDefeat(s, ev);
-            else if (s.RaidSuspects.Count == 0) s.Phase = GamePhase.Planning;
+            else if (BannableSuspects(s).Count == 0)
+            {
+                s.RaidSuspects.Clear();
+                s.Phase = GamePhase.Planning;
+            }
             else s.Phase = GamePhase.RaidBlame;
             return true;
         }
@@ -2021,7 +2127,7 @@ namespace DeckParty.Core
 
                 case AbilityKind.Boot:
                     // The Mods' kick (2026-12-07): back to a random spot in the queue, so the viewer can join again this stream.
-                    RemoveFromParty(s, a, LeaveReason.SentOutside, actorId, true, ev);
+                    if (RemoveFromParty(s, a, LeaveReason.SentOutside, actorId, true, ev)) SeasonFeats.Kicked(s, 1);
                     CheckRaid(s, ev);
                     break;
 
@@ -2311,9 +2417,12 @@ namespace DeckParty.Core
 
                 case AbilityKind.BootPair:
                     // The Bot Detector is a Mod too (2026-12-07): both go back to random spots in the queue.
-                    RemoveFromParty(s, a, LeaveReason.SentOutside, actorId, true, ev);
-                    if (s.Phase == GamePhase.Party) RemoveFromParty(s, b, LeaveReason.SentOutside, actorId, true, ev);
+                {
+                    int kicked = RemoveFromParty(s, a, LeaveReason.SentOutside, actorId, true, ev) ? 1 : 0;
+                    if (s.Phase == GamePhase.Party && RemoveFromParty(s, b, LeaveReason.SentOutside, actorId, true, ev)) kicked++;
+                    SeasonFeats.Kicked(s, kicked);
                     CheckRaid(s, ev);
+                }
                     break;
 
                 case AbilityKind.Interview:
@@ -2362,6 +2471,7 @@ namespace DeckParty.Core
                     int count = SendBackCount(s, actor);
                     var others = new List<int>(s.House);
                     others.Remove(actorId);
+                    others.RemoveAll(id => IsUnremovable(s.Find(id)));
                     int sent = 0;
                     for (int k = 0; k < count && others.Count > 0 && s.Phase == GamePhase.Party; k++)
                     {
@@ -2452,6 +2562,8 @@ namespace DeckParty.Core
             // Affiliates' Checkout Codes first, so the +1 Influence already counts in this stream's score.
             ApplyCheckoutCodes(s, ev);
             var scores = CommunityScores(s);
+            // Gen-Z (2026-12-08): the growth happens as the stream is scored, before the chat scores, so it counts now.
+            GrowGenZ(s, scores, ev);
             ScoreChat(s, scores, false, out int cash, out int influence, ev);
 
             // Memetics Division: the whole chat scores again, every roll made afresh.
@@ -2508,6 +2620,9 @@ namespace DeckParty.Core
             s.TotalInfluenceEarned += Math.Max(0, influence);
             s.SuccessfulParties++;
             s.BestDiamonds = Math.Max(s.BestDiamonds, diamonds);
+            // Puzzle feats: the chat as it was scored, and the Influence now banked.
+            SeasonFeats.StreamScored(s);
+            SeasonFeats.Banked(s);
             RecordOutcome(s, PartyOutcome.Success, cash, influence, diamonds, penalty);
             Emit(ev, GameEventType.PartyEnded, null, cash, influence, diamonds);
 
@@ -2540,10 +2655,28 @@ namespace DeckParty.Core
         }
 
         /// <summary>
-        /// What a scored stream's communities leave behind: Gen-Z viewers grow for good, Boomers (and the retired Shop Control)
-        /// discount the coming shop, and the retired Saboteurs aim a surcharge at the rivals (the host delivers it).
+        /// What a scored stream's communities leave behind: Boomers (and the retired Shop Control) discount the coming shop,
+        /// and the retired Saboteurs aim a surcharge at the rivals (the host delivers it). The Gen-Z growth moved to the
+        /// scoring itself on 2026-12-08 (<see cref="GrowGenZ"/>).
         /// </summary>
         static void CommunityAftermath(PlayerState s, int[] scores, List<GameEvent> ev)
+        {
+            // The Mods' old rule (a chance to cancel 1 Risk next stream) retired on 2026-11-16: Mods give extra removal uses now.
+
+            // The Boomers' shop discount (Sub Cap upgrades and the active) retired on 2026-11-18.
+            s.ExpansionDiscount = 0;
+            s.RecruitDiscount = Communities.ShopControlDiscount(scores[(int)Community.ShopControl]);
+            if (s.RecruitDiscount > 0) Emit(ev, GameEventType.ShopPerk, null, (int)Community.ShopControl, s.RecruitDiscount);
+            s.SabotageOut = Communities.SabotageAmount(scores[(int)Community.Saboteurs]);
+            if (s.SabotageOut > 0) Emit(ev, GameEventType.ShopPerk, null, (int)Community.Saboteurs, s.SabotageOut);
+        }
+
+        /// <summary>
+        /// Gen-Z's permanent growth (2026-12-08: as the stream is scored, before the chat scores, so it already counts; it used
+        /// to come after the scoring): each Gen-Z viewer in chat gains +1 Cash or +1 Influence for good (at random) per point,
+        /// up to <see cref="GameRules.PermanentInfluenceCap"/> of each.
+        /// </summary>
+        static void GrowGenZ(PlayerState s, int[] scores, List<GameEvent> ev)
         {
             int growth = Communities.GenZGrowth(scores[(int)Community.GenZ]);
             if (growth > 0)
@@ -2574,16 +2707,6 @@ namespace DeckParty.Core
                     if (cash + influence > 0) Emit(ev, GameEventType.GenZGrowth, g, cash, influence);
                 }
             }
-
-            // The Mods' old rule (a chance to cancel 1 Risk next stream) retired on 2026-11-16: Mods give extra removal uses now.
-
-            // The Boomers' shop discount (Sub Cap upgrades and the active) retired on 2026-11-18: their points lower the
-            // chance that Early Retirement retires them instead.
-            s.ExpansionDiscount = 0;
-            s.RecruitDiscount = Communities.ShopControlDiscount(scores[(int)Community.ShopControl]);
-            if (s.RecruitDiscount > 0) Emit(ev, GameEventType.ShopPerk, null, (int)Community.ShopControl, s.RecruitDiscount);
-            s.SabotageOut = Communities.SabotageAmount(scores[(int)Community.Saboteurs]);
-            if (s.SabotageOut > 0) Emit(ev, GameEventType.ShopPerk, null, (int)Community.Saboteurs, s.SabotageOut);
         }
 
         /// <summary>
@@ -2591,32 +2714,31 @@ namespace DeckParty.Core
         /// in joining order with the community rolls (Core Fanbase encores...), then the stream-wide community rewards
         /// (Staff, Troll Army, Lurkers). It's banked at once (fees included, as at the end of a stream), and the stream goes
         /// on, to be scored again when it ends. Trophies, the stream's pot, investments and end-of-stream effects (Gen-Z
-        /// growth, streaks, a win) wait for the real end. Then the Boomer retires (leaves your Audience for good) with the
-        /// Boomers' chance from before it acted (<see cref="Communities.BoomerRetireChance"/>: 100% / 50% / 25%), and a
-        /// retiring Boomer leaves a Millennial an inheritance.
+        /// growth, streaks, a win) wait for the real end. Then the Boomer retires (leaves your Audience for good) and leaves
+        /// a Millennial an inheritance.
         /// <para>
         /// Since 2026-11-19 every copy of the same card in chat retires with it (<see cref="EarlyRetirementGroup"/>: the exact
-        /// viewer type, not other Boomers). The chat still scores once, and one roll decides for all of them. Each one takes
-        /// its seat and leaves an inheritance.
+        /// viewer type, not other Boomers). The chat still scores once. Each one leaves an inheritance.
+        /// </para>
+        /// <para>
+        /// 2026-12-08 (user request): it always retires (the 50% / 25% chances to stay are gone), and the Boomers community
+        /// decides the seat: with two different Boomers in chat when it's used, every retiring Boomer keeps its seat (the
+        /// card goes, and its empty seat moves to the end of the chat); otherwise each takes its seat with it (Sub Cap -1).
         /// </para>
         /// </summary>
         static void EarlyRetirement(PlayerState s, GuestInstance boomer, List<GameEvent> ev)
         {
             var scores = CommunityScores(s);
-            int retireChance = Communities.BoomerRetireChance(scores[(int)Community.Boomer]);
+            bool keepSeats = Communities.BoomerKeepsSeat(scores[(int)Community.Boomer]);
             int millennialPoints = scores[(int)Community.Millennial];
 
             ScoreChat(s, scores, false, out int cash, out int influence, ev);
             Bank(s, cash, influence, ev);
             Emit(ev, GameEventType.EarlyRetirement, boomer, cash, influence);
+            SeasonFeats.EarlyRetirementUsed(s);
 
-            if (!Roll(s, retireChance))
-            {
-                Emit(ev, GameEventType.BoomerStayed, boomer, retireChance);
-                return;
-            }
             foreach (var retiring in EarlyRetirementGroup(s, boomer))
-                RetireBoomer(s, retiring, millennialPoints, ev);
+                RetireBoomer(s, retiring, millennialPoints, ev, keepSeats);
             // A Boomer that cancelled Risk takes its cancel with it.
             CheckRaid(s, ev);
         }
@@ -2661,16 +2783,20 @@ namespace DeckParty.Core
         }
 
         /// <summary>
-        /// Burner Account's Burn It (2026-12-05): the card leaves the chat and the Audience for good (its Risk goes with it,
-        /// and it doesn't score this stream) and you bank its printed cost as Influence straight away.
+        /// Burner Account's Burn It (2026-12-05; reworked 2026-12-09, user request): the card scores
+        /// <see cref="GameRules.BurnerAccountInfluence"/> Influence on the spot (a mid-stream scoring: its take flies to the menu
+        /// bar), then leaves the chat and the Audience for good (its Risk goes with it, and it doesn't score again at the end).
+        /// Before, it banked its price as Influence without a scoring.
         /// </summary>
         static void BurnAccount(PlayerState s, GuestInstance card, List<GameEvent> ev)
         {
-            int banked = Math.Max(0, card.Info.Cost);
+            int banked = GameRules.BurnerAccountInfluence;
+            // Scored first, while it's still in chat (the client plays its Score animation before it goes).
+            Emit(ev, GameEventType.ScoredNow, card, 0, banked, -1);
+            Bank(s, 0, banked, ev);
             if (s.House.Contains(card.Id)) RemoveFromParty(s, card.Id, LeaveReason.Gone, -1, false, ev);
             LeaveForGood(s, card);
             Emit(ev, GameEventType.AccountBurned, card, banked);
-            Bank(s, 0, banked, ev);
             // Its Risk left with it.
             CheckRaid(s, ev);
         }
@@ -2693,6 +2819,7 @@ namespace DeckParty.Core
             {
                 card.Mimic = (byte)into;
                 card.Disguise = GuestInstance.NoDisguise;
+                SeasonFeats.CopiedForGood(s);
             }
             else
             {
@@ -2728,21 +2855,24 @@ namespace DeckParty.Core
         /// <summary>
         /// A Boomer leaves chat and your Audience for good, and the game too: it doesn't go back to the shop (a temporary copy
         /// just leaves). Then a random Millennial you own
-        /// inherits +1 Cash for good, +1 more per Millennials point (<see cref="Communities.InheritanceAmount"/>, up to
-        /// <see cref="GameRules.PermanentInfluenceCap"/> printed Cash). Without a Millennial nothing is inherited.
+        /// inherits +1 Cash for good, +1 Cash and +1 Influence more per Millennials point (<see cref="Communities.InheritanceAmount"/>
+        /// and <see cref="Communities.InheritanceInfluence"/>, each up to <see cref="GameRules.PermanentInfluenceCap"/> printed).
+        /// Without a Millennial nothing is inherited.
         /// <para>
         /// The Boomer's seat goes with it (2026-11-19, a penalty for using Early Retirement): its owner's Sub Cap drops by 1
-        /// for good (never below 1), so it leaves no empty seat behind for another viewer.
+        /// for good (never below 1), so it leaves no empty seat behind for another viewer. Not when
+        /// <paramref name="keepSeat"/> (2026-12-08: the Boomers community was on when Early Retirement was used): then the
+        /// chat closes up and the free seat is the last one.
         /// </para>
         /// </summary>
-        static void RetireBoomer(PlayerState s, GuestInstance boomer, int millennialPoints, List<GameEvent> ev)
+        static void RetireBoomer(PlayerState s, GuestInstance boomer, int millennialPoints, List<GameEvent> ev, bool keepSeat = false)
         {
             int id = boomer.Id;
             int seatsLost = 0;
             if (s.House.Contains(id))
             {
                 // A Boomer back for one stream (AsmonPyrite's Unclean The Room) was removed already: it takes no seat with it.
-                if (!boomer.Temporary)
+                if (!boomer.Temporary && !keepSeat)
                 {
                     int side = s.IsTeam ? boomer.Owner : 0;
                     int before = s.CapacityOf(side);
@@ -2752,17 +2882,28 @@ namespace DeckParty.Core
                 RemoveFromParty(s, id, LeaveReason.Gone, -1, false, ev);
             }
             LeaveForGood(s, boomer);
-            Emit(ev, GameEventType.BoomerRetired, boomer, seatsLost);
+            // B = 1: the Boomers community kept the seat (2026-12-08).
+            Emit(ev, GameEventType.BoomerRetired, boomer, seatsLost, keepSeat && !boomer.Temporary ? 1 : 0);
 
+            // The heir: a random Millennial you own with room to grow (in Cash, or in Influence when the points add some).
+            int influenceShare = Communities.InheritanceInfluence(millennialPoints);
             var heirs = new List<GuestInstance>();
             foreach (var g in s.Rolodex)
-                if (!g.Temporary && GuestCatalog.InCommunity(g.Identity, Community.Millennial) && g.BaseInfo.Cash + g.BonusCash < GameRules.PermanentInfluenceCap)
-                    heirs.Add(g);
+            {
+                if (g.Temporary || !GuestCatalog.InCommunity(g.Identity, Community.Millennial)) continue;
+                bool cashRoom = g.BaseInfo.Cash + g.BonusCash < GameRules.PermanentInfluenceCap;
+                bool influenceRoom = influenceShare > 0 && g.BaseInfo.Influence + g.BonusInfluence < GameRules.PermanentInfluenceCap;
+                if (cashRoom || influenceRoom) heirs.Add(g);
+            }
             if (heirs.Count == 0) return;
             var heir = heirs[DeterministicRandom.Range(ref s.RngState, heirs.Count)];
-            int amount = Math.Min(Communities.InheritanceAmount(millennialPoints), GameRules.PermanentInfluenceCap - (heir.BaseInfo.Cash + heir.BonusCash));
+            int amount = Math.Max(0, Math.Min(Communities.InheritanceAmount(millennialPoints), GameRules.PermanentInfluenceCap - (heir.BaseInfo.Cash + heir.BonusCash)));
+            int influenceAmount = Math.Max(0, Math.Min(influenceShare, GameRules.PermanentInfluenceCap - (heir.BaseInfo.Influence + heir.BonusInfluence)));
             heir.BonusCash += amount;
-            Emit(ev, GameEventType.Inheritance, heir, amount, heir.BonusCash);
+            heir.BonusInfluence += influenceAmount;
+            SeasonFeats.Inherited(s, heir);
+            // A = Cash, B = the new permanent Cash bonus, C = Influence (2026-12-08).
+            Emit(ev, GameEventType.Inheritance, heir, amount, heir.BonusCash, influenceAmount);
         }
 
         /// <summary>GuestScored C for the second scoring of a viewer who scores twice (Core Fanbase), so it plays again.</summary>
@@ -2815,6 +2956,13 @@ namespace DeckParty.Core
             int fanEncore = Communities.CoreFanbaseEncoreChance(scores[(int)Community.CoreFanbase]);
             int finance = Communities.FinanceDoubleChance(scores[(int)Community.FinanceBros]);
             int clout = Communities.CloutChance(scores[(int)Community.Clout]);
+            // The tutorial's stream after the communities lesson (2026-12-09): the Core Fanbase comes through for certain (every
+            // member scores twice) and nothing else rolls, so the next shop can afford the guided Remove a Viewer.
+            if (TutorialFanbasePayoff(s))
+            {
+                doom = silence = contentEncore = finance = clout = 0;
+                fanEncore = 100;
+            }
             if (doom + silence + contentEncore + fanEncore + finance + clout == 0) return;
             // The tutorial's first streams have no luck: what the cards show is what they score.
             if (SteadyTutorialStream(s)) return;
@@ -2905,19 +3053,24 @@ namespace DeckParty.Core
                 Emit(ev, GameEventType.CommunityReward, null, (int)Community.Staff, staffCash, staffInfluence);
             }
 
+            // Troll Army (2026-12-08): +X Cash and +X Influence per Risk (cancelled Risk counts), X = its points (max 5).
             int trollCash = TrollArmyCash(s, scores);
-            if (trollCash > 0)
+            int trollInfluence = TrollArmyInfluence(s, scores);
+            if (trollCash > 0 || trollInfluence > 0)
             {
                 cash += trollCash;
-                Emit(ev, GameEventType.CommunityReward, null, (int)Community.Trolls, trollCash, 0);
+                influence += trollInfluence;
+                Emit(ev, GameEventType.CommunityReward, null, (int)Community.Trolls, trollCash, trollInfluence);
             }
 
-            // Lurkers (2026-11-18): +1 Cash per empty space per point.
+            // Lurkers (2026-12-08): +X Cash and +X Influence per empty space, X = its points (max 2).
             int lurkersCash = LurkersCash(s, scores);
-            if (lurkersCash > 0)
+            int lurkersInfluence = LurkersInfluence(s, scores);
+            if (lurkersCash > 0 || lurkersInfluence > 0)
             {
                 cash += lurkersCash;
-                Emit(ev, GameEventType.CommunityReward, null, (int)Community.Lurkers, lurkersCash, 0);
+                influence += lurkersInfluence;
+                Emit(ev, GameEventType.CommunityReward, null, (int)Community.Lurkers, lurkersCash, lurkersInfluence);
             }
 
             int chance = Communities.ZoomerChance(scores[(int)Community.Zoomer]);
@@ -2998,6 +3151,7 @@ namespace DeckParty.Core
         {
             if (s.Phase != GamePhase.RaidBlame) return CommandResult.Fail(Err.Of("err.nobody_to_ban"));
             if (!s.RaidSuspects.Contains(guestId) || s.Find(guestId) == null) return CommandResult.Fail(Err.Of("err.not_banned"));
+            if (!CanBeBanned(s, guestId)) return CommandResult.Fail(Err.Of("err.cant_ban", Err.Guest(s.Find(guestId).Identity)));
 
             s.BannedNextParty = guestId;
             s.LastBlamedId = guestId;

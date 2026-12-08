@@ -144,6 +144,20 @@ namespace DeckParty
             return Mathf.Clamp01(0.5f - (Mathf.Min(a, b) - 4.5f));
         }));
 
+        static Sprite s_SortBars;
+
+        /// <summary>
+        /// Three rounded bars, longest on top (2026-12-08: the How to Play price sorter; flip it upside down for low to high).
+        /// </summary>
+        public static Sprite SortBars => s_SortBars != null ? s_SortBars : (s_SortBars = Build("dp_sort_bars", 64, Vector4.zero, (x, y) =>
+        {
+            var p = new Vector2(x, y) * 32f;
+            float a = Segment(p, new Vector2(-21, 15), new Vector2(21, 15));
+            float b = Segment(p, new Vector2(-21, 0), new Vector2(7, 0));
+            float c = Segment(p, new Vector2(-21, -15), new Vector2(-7, -15));
+            return Mathf.Clamp01(0.5f - (Mathf.Min(a, Mathf.Min(b, c)) - 4.5f));
+        }));
+
         static Sprite s_Tick;
 
         /// <summary>A bold tick (the Custom Set pop-up's "picked" badge while the UI Skin has no picture for it).</summary>

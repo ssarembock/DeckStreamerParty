@@ -86,6 +86,17 @@ namespace DeckParty
         public bool presenceSignals = true;
         public bool streamerAnxiety = true;
 
+        [Header("Pacing (2026-12-08)")]
+        [Tooltip("Seconds before each guest a viewer brings in joins the chat (Hype Men, the Producer, Fetch...), so they arrive " +
+                 "one after another instead of all at once (Fast Animations halves it). 0 = all at once.")]
+        [Range(0f, 2f)] public float broughtInPause = 0.5f;
+        [Tooltip("Seconds between a guest popping into the chat and their take (a Hype Man's guest scoring on arrival) flying to " +
+                 "the menu bar.")]
+        [Range(0f, 1.5f)] public float arrivalScorePause = 0.35f;
+        [Tooltip("Seconds the chat stays on screen with the full Risk meter before DEPLATFORMED, after the viewer who pushed it " +
+                 "over comes in. 0 = at once. (0.6 since the 2026-12-08 follow-up; it was 1, a bit long.)")]
+        [Range(0f, 3f)] public float deplatformPause = 0.6f;
+
         [Header("Nice-to-haves")]
         [Tooltip("N1: signature effects and stamps for every viewer action and arrival special.")]
         public bool signatureEffects = true;

@@ -97,6 +97,9 @@ namespace DeckParty.UI
 
         public bool IsShowing => m_Shown;
 
+        /// <summary>A step's panel is on screen right now (shown, and not hidden for a moment by a pop-up or the scoring).</summary>
+        public bool IsVisible => m_Shown && !m_Hidden;
+
         // ================================================================== creating
 
         public static TutorialOverlay Create()

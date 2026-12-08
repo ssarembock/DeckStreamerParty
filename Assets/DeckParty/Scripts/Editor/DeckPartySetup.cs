@@ -101,6 +101,18 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Mods, Bans and Players Panel Guide", priority = 73)]
         public static void OpenModsBansGuide() => OpenDoc("ModsBansAndPlayersPanel_Guide.md");
 
+        [MenuItem("Deck Party/Open Pacing, Donations and Set Locks Guide", priority = 74)]
+        public static void OpenPacingGuide() => OpenDoc("PacingDonationsAndSetLocks_Guide.md");
+
+        [MenuItem("Deck Party/Open Pricing, Communities and Actives Guide", priority = 75)]
+        public static void OpenPricingGuide() => OpenDoc("PricingCommunitiesAndActives_Guide.md");
+
+        [MenuItem("Deck Party/Open Pricing Model", priority = 76)]
+        public static void OpenPricingModel() => OpenDoc("PricingModel.md");
+
+        [MenuItem("Deck Party/Open Puzzle Rework Guide (nine levels, star goals, tips)", priority = 77)]
+        public static void OpenPuzzleReworkGuide() => OpenDoc("PuzzleRework_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

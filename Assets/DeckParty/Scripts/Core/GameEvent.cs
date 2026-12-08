@@ -95,8 +95,8 @@ namespace DeckParty.Core
 
         // V5 communities
         ActionRefreshed = 68,  // Mods / Marketers / Voyeurs: the action can be used again. Guest = actor, A = Community, B = extra uses left
-        BoomerRetired = 69,    // A Boomer left your Audience for good (since 2026-11-18 after its Early Retirement, during the stream). Guest = the Boomer (no longer owned), A = Sub Cap seats it took with it (1, or 0 at the minimum Sub Cap; since 2026-11-19)
-        Inheritance = 70,      // Millennials: a Millennial inherited from a Boomer. Guest = Millennial, A = Cash gained, B = new permanent Cash bonus (Influence until 2026-11-16)
+        BoomerRetired = 69,    // A Boomer left your Audience for good (since 2026-11-18 after its Early Retirement, during the stream). Guest = the Boomer (no longer owned), A = Sub Cap seats it took with it (1, or 0 at the minimum Sub Cap; since 2026-11-19), B = 1 when the Boomers community kept its seat (2026-12-08)
+        Inheritance = 70,      // Millennials: a Millennial inherited from a Boomer. Guest = Millennial, A = Cash gained, B = new permanent Cash bonus (Influence until 2026-11-16), C = Influence gained (2026-12-08)
         GenZGrowth = 71,       // Gen-Z: a viewer grew for good. Guest, A = Cash gained, B = Influence gained
         ModsShield = 72,       // Retired 2026-11-16 (the Mods' old rule): A = 1: your next stream will start with 1 Risk cancelled (B = chance %); A = 2: applied as this stream starts
         ShopPerk = 73,         // A stream earned a shop effect. A = Community (Boomer, ShopControl, Saboteurs), B = amount
