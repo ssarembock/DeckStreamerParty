@@ -124,18 +124,11 @@ namespace DeckParty.UI
                     PowerUses = rival.PowerUses, Phase = rival.Phase,
                 },
             };
-            opponents.RenderLocal(Loc.Get("players.title_versus"), rows);
+            opponents.RenderLocal(Loc.Get("players.title"), rows); // "Streamers", no mode name (2026-12-09)
         }
 
-        static string ResourceLine(PlayerState s, string extra)
-        {
-            var sb = new StringBuilder();
-            sb.Append(GameIcons.Amount(ResourceIcon.Cash, s.Cash)).Append("   ")
-              .Append(GameIcons.Amount(ResourceIcon.Influence, s.Influence)).Append("   ")
-              .Append(GameIcons.Tag(ResourceIcon.Plays)).Append(' ').Append(s.DiamondsOwned());
-            if (!string.IsNullOrEmpty(extra)) sb.Append('\n').Append(GuestVisuals.Colored(extra, UIPalette.TextDim));
-            return sb.ToString();
-        }
+        /// <summary>A local season's Players panel line: the same icons as online (Cash, Influence, Trophy viewers, Sub Cap), then <paramref name="extra"/>.</summary>
+        static string ResourceLine(PlayerState s, string extra) => OpponentsView.PanelLine(s, extra);
 
         // ================================================================== teams
 

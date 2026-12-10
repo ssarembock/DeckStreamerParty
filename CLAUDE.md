@@ -70,4 +70,10 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   `PuzzleRework_Guide.md` (9 December: Loyal Fan / Fish swap, Whale +4 Cash, Billionaire Benefactor Core Fanbase,
   Burner Account +10 Influence, permanent Trophy copies, no Deplatformed / Server Down pop-ups, the tutorial over four
   guided streams, the nine Puzzles levels with themed star goals (SeasonFeats, PuzzleGoal), puzzle tips with Never Show
-  This Again, the tester's feats toggle).
+  This Again, the tester's feats toggle) and `PuzzleMapAndStaff_Guide.md` (9 December, second batch: the Producer a Hype
+  Man, Revolving Door without Mods, the Staff level Corporate Synergy, the simpler map card with combo pills and key
+  viewers, no intro pop-up, the wider map; section 9: 3 / 6 / 9 key viewers cycling three at a time, the quicker walk; section 10: the Random Mix win streak on
+  the map card, the Has Active shop / How to Play filter) and `MenuBarAndPressedButtons_Guide.md` (9 December, fifth batch: no
+  platform logo in the menu bar, no bases under Add Viewer / End the Stream, pressed backgrounds for those buttons and
+  the shop toolbar, the "Streamers" panel title (centred with its icon, no mode tag) and line, the Sub Cap on Players panel cards, no puzzle map
+  controls hint; section 6: icon offsets up/down at rest and pressed for those buttons; section 7 (10 December): your button art in its own colours, Unavailable opacity, the Power User at 8, and Own dividers in Site Colours).

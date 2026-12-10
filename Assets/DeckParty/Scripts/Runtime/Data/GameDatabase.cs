@@ -250,9 +250,10 @@ namespace DeckParty
         /// into chat as it joins is a Hype Man (2026-11-26: the Marketing Manager was the one missing; added, nothing else changes).
         /// 12: the Data Broker leaves the Staff (2026-12-07; taken off its communities, nothing else changes). 13: the card
         /// moves of 2026-12-08 (Boomers trimmed, Troll Army and Gen-Z grow; <see cref="WithCardMoves2026_12_08"/>, run on your edits). 14: Billionaire Benefactor leaves the Boomers for the Core Fanbase
-        /// (2026-12-09; only that card changes).
+        /// (2026-12-09; only that card changes). 15: the Producer joins the Hype Men (2026-12-09, second batch: its Shoutout's
+        /// viewer scores on arrival; added, nothing else changes).
         /// </summary>
-        public const int CommunityDefaultsRevision = 14;
+        public const int CommunityDefaultsRevision = 15;
 
         /// <summary>Whether a revision's built-in communities replace a roster card's (instead of merging into them).</summary>
         static bool IsRosterTableRevision(int revision) => revision == 3 || revision == 4 || revision == 6 || revision == 7;
@@ -313,6 +314,11 @@ namespace DeckParty
                 if (revision == 14)
                 {
                     if (art.type == GuestType.BillionaireBenefactor) mask = (mask & ~CommunityMask.Boomer) | CommunityMask.CoreFanbase;
+                    continue;
+                }
+                if (revision == 15)
+                {
+                    if (art.type == GuestType.Producer) mask |= CommunityMask.HypeMen;
                     continue;
                 }
                 if (IsRosterTableRevision(revision))

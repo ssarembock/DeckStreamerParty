@@ -70,10 +70,12 @@ namespace DeckParty.Core
         public const int GhostTownScenarioId = 13;
         public const int ExchangeProgrammeScenarioId = 14;
         public const int CopyThatScenarioId = 15;
+        /// <summary>The Staff level (2026-12-09, second batch), played just before Copy That on the Puzzles map.</summary>
+        public const int CorporateSynergyScenarioId = 16;
         /// <summary>The tutorial always deals the same viewers, so its steps read the same for everyone.</summary>
         public const uint TutorialSeed = 20261205u;
-        /// <summary>Preset character sets (the eight puzzle sets; Random Mix, Open Lobby and the custom set aren't presets).</summary>
-        public const int PresetCount = 8;
+        /// <summary>Preset character sets (the nine puzzle sets; Random Mix, Open Lobby and the custom set aren't presets).</summary>
+        public const int PresetCount = 9;
 
         /// <summary>Random Mix: regular viewers drawn (13 since 2026-11-18, it was 12), at least <see cref="RandomRiskyGuests"/> of them carrying Risk.</summary>
         const int RandomRegularGuests = 13;
@@ -94,12 +96,15 @@ namespace DeckParty.Core
         //  1 Going Live: a starter set, no actions, little Risk, good resources.
         //  2 Hype Train: the Normie and every Hype Man but the Marketing Manager (Hype Men, Server Down).
         //  3 Birds of a Feather: Dancing Jen and Crypto Bro (group scoring) with the peek viewers to line them up.
-        //  4 Revolving Door: Gen-Z cards that grow on every entrance, and Mods and Gatekeepers to send them round again.
+        //  4 Revolving Door: Gen-Z cards that grow on every entrance, and Gatekeepers to send them round again (2026-12-09,
+        //    second batch: no Mods any more; every Gen-Z card and both Gatekeepers, the Normie for the starting trolls).
         //  5 Generational Trauma: Boomers retire early, Millennials inherit.
         //  6 Ghost Town: Forever Alone and Terminally Online (the only Lurkers) with Mods to empty the chat.
         //  7 Exchange Programme: no shop card brings Influence; the Burner Account is the reliable source.
-        //  8 Copy That: Copy Pasta accounts copy Trophy viewers for good.
-        //  9 Random Mix (bonus): unchanged.
+        //  8 Corporate Synergy (2026-12-09, second batch): Staff on a salary (they cost Influence when scored) and the Staff
+        //    community that pays it back; the Producer and the Marketing Manager are Hype Men too.
+        //  9 Copy That: Copy Pasta accounts copy Trophy viewers for good.
+        // 10 Random Mix (bonus): unchanged.
         static readonly ScenarioDefinition[] s_All =
         {
             new ScenarioDefinition(GoingLiveScenarioId, "Going Live", "Your first broadcast",
@@ -125,12 +130,15 @@ namespace DeckParty.Core
                     GuestType.InternetStarpower, GuestType.MainstreamCelebrity,
                 }),
             new ScenarioDefinition(RevolvingDoorScenarioId, "Revolving Door", "In, out, and in again",
-                "Gen-Z viewers grow every time they join chat. Mods kick them back to the queue and Gatekeepers shuffle the room, so they can come in again.",
+                "Gatekeepers send viewers back to the queue, and every time Gen Z with Job or Binge Bunny walks back in, they grow for good.",
                 "studio_stage", new[]
                 {
-                    GuestType.ChatAdmin, GuestType.DistraughtCat, GuestType.GenZWithJob, GuestType.BotDetector, GuestType.PrManager,
-                    GuestType.TechAdmin, GuestType.Doomer, GuestType.BingeBunny,
-                    GuestType.PrecociousYouth, GuestType.PlatformOwner,
+                    // Gen-Z: Gen Z with Job, Binge Bunny, Junior PR Manager, Doomer, Affiliate, Precocious Youth. Gatekeepers: PR
+                    // Manager and Distraught Cat (the only two). The Normie is the one card for the starting trolls' Risk, now
+                    // that no Mod can kick them; the Evangelist fetches a viewer back from the queue.
+                    GuestType.Normie, GuestType.DistraughtCat, GuestType.GenZWithJob, GuestType.JuniorPrManager, GuestType.PrManager,
+                    GuestType.Doomer, GuestType.BingeBunny, GuestType.Affiliate,
+                    GuestType.PrecociousYouth, GuestType.Evangelist,
                 }),
             new ScenarioDefinition(GenerationalTraumaScenarioId, "Generational Trauma", "OK, Boomer",
                 "Boomers cash out a whole stream with Early Retirement and log off for good, and a Millennial inherits every time one does.",
@@ -156,6 +164,16 @@ namespace DeckParty.Core
                     GuestType.BurnerAccount,
                     GuestType.PrecociousYouth, GuestType.InternetStarpower, GuestType.SeniorMarketingManager,
                 }, notSold: new[] { GuestType.LoyalFan }),
+            new ScenarioDefinition(CorporateSynergyScenarioId, "Corporate Synergy", "This meeting could have been an email",
+                "Staff draw a salary: most cost Influence every time the stream scores. Hire a whole department, though, and the Staff community soon makes up for the payroll.",
+                "studio_stage", new[]
+                {
+                    // Staff (the Producer and the Marketing Manager are Hype Men too), the Influential Troll's Risk for the Chat
+                    // Arbitrator to calm, and two Staff Trophy viewers.
+                    GuestType.Producer, GuestType.ChatAdmin, GuestType.JuniorPrManager, GuestType.MarketingManager,
+                    GuestType.AccountManager, GuestType.ChatArbitrator, GuestType.InfluentialTroll,
+                    GuestType.ClippoTheClanker, GuestType.SeniorMarketingManager,
+                }),
             new ScenarioDefinition(CopyThatScenarioId, "Copy That", "Fake it till you make it",
                 "Copy Pasta accounts become another viewer, and with two different ones in chat the copy is for good, Trophy viewers included.",
                 "studio_stage", new[]

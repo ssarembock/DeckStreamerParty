@@ -22,6 +22,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 1
     color: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PanelAlt
     slot: 1
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -29,6 +31,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 1
     color: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: Button
     slot: 2
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -36,6 +40,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: ButtonPrimary
     slot: 3
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -43,6 +49,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: ButtonDanger
     slot: 4
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -50,6 +58,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: CardFrame
     slot: 5
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -57,6 +67,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: CardFrameStar
     slot: 6
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -64,6 +76,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: SlotEmpty
     slot: 7
     sprite: {fileID: 21300000, guid: ca4ebe5aa006e624eb01053f6af7faba, type: 3}
@@ -71,6 +85,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: Badge
     slot: 8
     sprite: {fileID: 21300000, guid: 2cc456fa3b67f864d84d257a1d411117, type: 3}
@@ -78,6 +94,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: Circle
     slot: 9
     sprite: {fileID: 21300000, guid: f8263e07f675e924caf942350b8ed5a6, type: 3}
@@ -85,6 +103,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconCash
     slot: 10
     sprite: {fileID: -5782373066700672596, guid: 5ef61ae07992c3e42a631f6f13366e7c, type: 3}
@@ -92,6 +112,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconInfluence
     slot: 11
     sprite: {fileID: 5259797187536515068, guid: 3e3a23a9b1cfb184786c32e531bb1644, type: 3}
@@ -99,6 +121,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconTrouble
     slot: 12
     sprite: {fileID: 3480350768097531997, guid: 89c5e8e60b74f1e489198750850a232f, type: 3}
@@ -106,6 +130,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconStar
     slot: 13
     sprite: {fileID: 9197050228399363396, guid: 907d044914a5e3e49af9591c316d8bb6, type: 3}
@@ -113,6 +139,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconCancel
     slot: 14
     sprite: {fileID: 7878951576011287232, guid: 27b7e77ce949e7540abb40f98dab63be, type: 3}
@@ -120,13 +148,17 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconDoor
     slot: 15
-    sprite: {fileID: 6829702515308742213, guid: 813d5d9850ed6924d90b6641628a7562, type: 3}
+    sprite: {fileID: -6106086786318128695, guid: a5591b91a4b7e754fb9d91c14b967801, type: 3}
     imageType: 0
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconCrown
     slot: 16
     sprite: {fileID: 21300000, guid: 0f6616cb785646f4fa947a308056ef33, type: 3}
@@ -134,6 +166,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconCheck
     slot: 17
     sprite: {fileID: -6800405758771077582, guid: 0afa923c32813da49b066a3a51762974, type: 3}
@@ -141,6 +175,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: Logo
     slot: 18
     sprite: {fileID: 21300000, guid: da505969f80b7c143a9c5542942c2a50, type: 3}
@@ -148,6 +184,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 1
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: InputField
     slot: 19
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -155,6 +193,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: TopBar
     slot: 20
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -162,6 +202,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 1
     color: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: Tooltip
     slot: 21
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -169,6 +211,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: ScrollHandle
     slot: 22
     sprite: {fileID: 21300000, guid: 2cc456fa3b67f864d84d257a1d411117, type: 3}
@@ -176,6 +220,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: Glow
     slot: 23
     sprite: {fileID: 21300000, guid: 051017e75a06c794c835740359196f21, type: 3}
@@ -183,6 +229,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: ButtonSecondary
     slot: 24
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -190,6 +238,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconAddViewer
     slot: 25
     sprite: {fileID: -1770117687462734149, guid: 19bfd8f95cda1424b8608f6147b38b95, type: 3}
@@ -197,6 +247,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconEndStream
     slot: 26
     sprite: {fileID: 1009792764172386501, guid: 3e0216dfe96d5144b9355c6683feed90, type: 3}
@@ -204,6 +256,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconAudience
     slot: 27
     sprite: {fileID: 6829702515308742213, guid: 813d5d9850ed6924d90b6641628a7562, type: 3}
@@ -211,6 +265,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconMenu
     slot: 28
     sprite: {fileID: 6580071152575755341, guid: 1a060ef3232d4b047908013b6bdd7cff, type: 3}
@@ -218,6 +274,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconAction
     slot: 29
     sprite: {fileID: 21300000, guid: 8b35a4e9b85145541ac2bd791cdc0676, type: 3}
@@ -225,6 +283,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconGoLive
     slot: 30
     sprite: {fileID: -6800405758771077582, guid: 5954b06d154cfd64b9adacb73c1b2ab8, type: 3}
@@ -232,6 +292,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconClose
     slot: 31
     sprite: {fileID: 21300000, guid: c5f9bb4c53486ac4faad870e12da7838, type: 3}
@@ -239,6 +301,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconNight
     slot: 32
     sprite: {fileID: -229869408767437022, guid: 1dbd0d328faf5ff4fbef7e73d6012f6f, type: 3}
@@ -246,6 +310,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: AvatarRing
     slot: 33
     sprite: {fileID: 21300000, guid: da293bc77bf06a141ab5cdd679becd7d, type: 3}
@@ -253,6 +319,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconCommunityBeats
     slot: 34
     sprite: {fileID: -6733155071223451318, guid: cbcf7be503470994aabc50453e813c54, type: 3}
@@ -260,6 +328,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconStreamChat
     slot: 35
     sprite: {fileID: 863866869824979863, guid: 95f49b277e165f24ab7d5eea3e80062a, type: 3}
@@ -267,6 +337,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconTimer
     slot: 36
     sprite: {fileID: 21300000, guid: f8263e07f675e924caf942350b8ed5a6, type: 3}
@@ -274,6 +346,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconMute
     slot: 37
     sprite: {fileID: 21300000, guid: 918622da6a235a148803591c7482cbee, type: 3}
@@ -281,6 +355,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconRemoveViewer
     slot: 38
     sprite: {fileID: 6829702515308742213, guid: 813d5d9850ed6924d90b6641628a7562, type: 3}
@@ -288,6 +364,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: FrameNight
     slot: 39
     sprite: {fileID: 21300000, guid: ca4ebe5aa006e624eb01053f6af7faba, type: 3}
@@ -295,6 +373,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1.75
     overrideColor: 1
     color: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: FrameCash
     slot: 40
     sprite: {fileID: 21300000, guid: ca4ebe5aa006e624eb01053f6af7faba, type: 3}
@@ -302,6 +382,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1.75
     overrideColor: 1
     color: {r: 0.38431373, g: 0.77254903, b: 0.27450982, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: FrameInfluence
     slot: 41
     sprite: {fileID: 21300000, guid: ca4ebe5aa006e624eb01053f6af7faba, type: 3}
@@ -309,6 +391,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1.75
     overrideColor: 1
     color: {r: 0.27450982, g: 0.6901961, b: 0.8862745, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: FrameStars
     slot: 42
     sprite: {fileID: 21300000, guid: ca4ebe5aa006e624eb01053f6af7faba, type: 3}
@@ -316,6 +400,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1.75
     overrideColor: 1
     color: {r: 0.95686275, g: 0.74509805, b: 0.16470589, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: FrameAudience
     slot: 43
     sprite: {fileID: 21300000, guid: dd6763b767afa49409b08032e299dc6e, type: 3}
@@ -323,6 +409,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1.75
     overrideColor: 1
     color: {r: 0.1254902, g: 0.12156863, b: 0.14117648, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: FrameMenu
     slot: 44
     sprite: {fileID: 21300000, guid: 2cc456fa3b67f864d84d257a1d411117, type: 3}
@@ -330,6 +418,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1.75
     overrideColor: 1
     color: {r: 0.1254902, g: 0.12156863, b: 0.14117648, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: AddViewerBase
     slot: 45
     sprite: {fileID: 21300000, guid: 2cc456fa3b67f864d84d257a1d411117, type: 3}
@@ -337,6 +427,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: EndStreamBase
     slot: 46
     sprite: {fileID: 21300000, guid: 2cc456fa3b67f864d84d257a1d411117, type: 3}
@@ -344,6 +436,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: ModeButton
     slot: 47
     sprite: {fileID: 0}
@@ -351,6 +445,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconModePuzzles
     slot: 48
     sprite: {fileID: -4766196716911180030, guid: 283513f2714e99d48b0ddc3723d58274, type: 3}
@@ -358,6 +454,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconModeEndless
     slot: 49
     sprite: {fileID: 325732347345254350, guid: 283513f2714e99d48b0ddc3723d58274, type: 3}
@@ -365,6 +463,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconModeVersusAi
     slot: 50
     sprite: {fileID: 6208393817914379501, guid: 283513f2714e99d48b0ddc3723d58274, type: 3}
@@ -372,6 +472,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconAddStream
     slot: 51
     sprite: {fileID: -229869408767437022, guid: 1dbd0d328faf5ff4fbef7e73d6012f6f, type: 3}
@@ -379,6 +481,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconAddShopViewer
     slot: 52
     sprite: {fileID: 21300000, guid: 928c56601d029eb4ea7260e9a41b092f, type: 3}
@@ -386,6 +490,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: TeamDivider
     slot: 53
     sprite: {fileID: 0}
@@ -393,6 +499,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconSwitchTeam
     slot: 54
     sprite: {fileID: 0}
@@ -400,6 +508,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadFocus
     slot: 55
     sprite: {fileID: 0}
@@ -407,6 +517,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadSouth
     slot: 56
     sprite: {fileID: 0}
@@ -414,6 +526,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadEast
     slot: 57
     sprite: {fileID: 0}
@@ -421,6 +535,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadWest
     slot: 58
     sprite: {fileID: 0}
@@ -428,6 +544,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadNorth
     slot: 59
     sprite: {fileID: 0}
@@ -435,6 +553,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadLeftShoulder
     slot: 60
     sprite: {fileID: 0}
@@ -442,6 +562,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadRightShoulder
     slot: 61
     sprite: {fileID: 0}
@@ -449,6 +571,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadLeftTrigger
     slot: 62
     sprite: {fileID: 0}
@@ -456,6 +580,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadRightTrigger
     slot: 63
     sprite: {fileID: 0}
@@ -463,6 +589,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadSelect
     slot: 64
     sprite: {fileID: 0}
@@ -470,6 +598,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadStart
     slot: 65
     sprite: {fileID: 0}
@@ -477,6 +607,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadLeftStick
     slot: 66
     sprite: {fileID: 0}
@@ -484,6 +616,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: PadRightStick
     slot: 67
     sprite: {fileID: 0}
@@ -491,6 +625,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconModeOnlineCompetitive
     slot: 68
     sprite: {fileID: 5520584384953745227, guid: e23314ce5b92e4849ab371d9e993442e, type: 3}
@@ -498,6 +634,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconModeOnlineCoop
     slot: 69
     sprite: {fileID: 1397571069668757145, guid: e23314ce5b92e4849ab371d9e993442e, type: 3}
@@ -505,6 +643,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconModeCouch
     slot: 70
     sprite: {fileID: 8411459583413261410, guid: e23314ce5b92e4849ab371d9e993442e, type: 3}
@@ -512,6 +652,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconFilter
     slot: 71
     sprite: {fileID: 21300000, guid: 0e5c4beaec076ce46ad0f3dcf1c5c2a1, type: 3}
@@ -519,6 +661,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconGoLiveReady
     slot: 72
     sprite: {fileID: 21300000, guid: 2eb217c9ea014ce4687a855c80057d9f, type: 3}
@@ -526,13 +670,17 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconDeplatformed
     slot: 73
-    sprite: {fileID: 0}
-    imageType: 1
+    sprite: {fileID: -2897792138474837596, guid: 2a47799fbece72342abe0f2f9eb8752c, type: 3}
+    imageType: 0
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconServerDown
     slot: 74
     sprite: {fileID: 0}
@@ -540,6 +688,8 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   - name: IconCopied
     slot: 75
     sprite: {fileID: 0}
@@ -547,6 +697,53 @@ MonoBehaviour:
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
     color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
+  - name: AddViewerButton
+    slot: 76
+    sprite: {fileID: -244016013363180798, guid: 85e68dad3cf4884449e5684594c8714e, type: 3}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 3
+    unavailableOpacity: 0
+  - name: AddViewerPressed
+    slot: 77
+    sprite: {fileID: 6590339191983977478, guid: ae7059fdac32ce34b83c10bb7b21de04, type: 3}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 1
+    unavailableOpacity: 0
+  - name: EndStreamButton
+    slot: 78
+    sprite: {fileID: 4748412104963035646, guid: e47da7a838902fc4984faa6ca9130e45, type: 3}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 3
+    unavailableOpacity: 0
+  - name: EndStreamPressed
+    slot: 79
+    sprite: {fileID: -7675611262897574008, guid: d14bd8c9a0ce07648af8ef8f36e58871, type: 3}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 1
+    unavailableOpacity: 0
+  - name: IconPlayersTitle
+    slot: 80
+    sprite: {fileID: 5953878427620984855, guid: 3b9f200fa5a2daf4494823faf379a1b8, type: 3}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   siteColours:
     page: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
     panelFill: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
@@ -631,12 +828,12 @@ MonoBehaviour:
       text: {r: 1, g: 1, b: 1, a: 1}
     - name: Players
       area: 10
-      overrideFill: 0
-      fill: {r: 1, g: 1, b: 1, a: 1}
-      overrideBorder: 0
-      border: {r: 0, g: 0, b: 0, a: 1}
+      overrideFill: 1
+      fill: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
+      overrideBorder: 1
+      border: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
       overrideText: 0
-      text: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+      text: {r: 1, g: 1, b: 1, a: 1}
     - name: Emotes
       area: 11
       overrideFill: 0
@@ -1955,21 +2152,28 @@ MonoBehaviour:
     buttons:
     - name: Power
       button: 0
-      icon: {fileID: 0}
+      icon: {fileID: 3256275363994641116, guid: f7f7a12c1a030b54bb504013eb5d7e3a, type: 3}
       iconColour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       iconSize: 0
-      shape: {fileID: 0}
+      iconOffset: 6
+      shape: {fileID: 2576048007972359623, guid: e30d0d820396c8d49a8ed3e210854117, type: 3}
       shapeScale: 1
       fill:
-        use: 1
-        colour: {r: 0.8392157, g: 0, b: 0.68235296, a: 1}
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 0}
       border:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       borderWidth: -1
       size: {x: 0, y: 0}
+      unavailableOpacity: 0
+      pressedShape: {fileID: -6226509154193149072, guid: 80bfe469753a777489e2321cbe27efd3, type: 3}
+      pressedShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedIconOffset: 1
       text: 0
       customText: 
       textColour:
@@ -1986,21 +2190,28 @@ MonoBehaviour:
       pressedOpacity: 1
     - name: RaiseSubCap
       button: 1
-      icon: {fileID: 6829702515308742213, guid: 813d5d9850ed6924d90b6641628a7562, type: 3}
+      icon: {fileID: -6106086786318128695, guid: d8c8887f7ad2d6f4aa19d01276aa8b4f, type: 3}
       iconColour:
         use: 1
         colour: {r: 1, g: 1, b: 1, a: 1}
       iconSize: 0
-      shape: {fileID: 0}
+      iconOffset: 6
+      shape: {fileID: 7642128145729077729, guid: b130174304a8deb4e9ed0c523915700b, type: 3}
       shapeScale: 1
       fill:
-        use: 1
+        use: 0
         colour: {r: 0.3019608, g: 0.3372549, b: 1, a: 1}
       border:
-        use: 1
+        use: 0
         colour: {r: 0.3019608, g: 0.3372549, b: 1, a: 1}
-      borderWidth: -1
+      borderWidth: 0
       size: {x: 0, y: 0}
+      unavailableOpacity: 0
+      pressedShape: {fileID: -2936566945971215810, guid: bac74c0af65f5604895e9de55bc21eb6, type: 3}
+      pressedShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedIconOffset: 1
       text: 0
       customText: 
       textColour:
@@ -2017,21 +2228,28 @@ MonoBehaviour:
       pressedOpacity: 1
     - name: RemoveViewer
       button: 2
-      icon: {fileID: -6106086786318128695, guid: a5591b91a4b7e754fb9d91c14b967801, type: 3}
+      icon: {fileID: 6829702515308742213, guid: 93b551dcc37cb0a489fa52771ae8901d, type: 3}
       iconColour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       iconSize: 0
-      shape: {fileID: 0}
+      iconOffset: 6
+      shape: {fileID: -4737502434348100397, guid: d3545680546722d49a7d0bc9a37f1faa, type: 3}
       shapeScale: 1
       fill:
-        use: 1
+        use: 0
         colour: {r: 0.91764706, g: 0, b: 0.09411765, a: 1}
       border:
-        use: 1
+        use: 0
         colour: {r: 0.91764706, g: 0, b: 0.09411765, a: 1}
-      borderWidth: -1
+      borderWidth: 0
       size: {x: 0, y: 0}
+      unavailableOpacity: 0
+      pressedShape: {fileID: -3472350251456515303, guid: 9819bc95590667749b26b80565796154, type: 3}
+      pressedShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedIconOffset: 1
       text: 0
       customText: 
       textColour:
@@ -2053,6 +2271,7 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       iconSize: 0
+      iconOffset: 0
       shape: {fileID: 0}
       shapeScale: 1
       fill:
@@ -2063,6 +2282,12 @@ MonoBehaviour:
         colour: {r: 0, g: 0, b: 0, a: 1}
       borderWidth: -1
       size: {x: 0, y: 0}
+      unavailableOpacity: 0
+      pressedShape: {fileID: 0}
+      pressedShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedIconOffset: 0
       text: 0
       customText: 
       textColour:
@@ -2079,28 +2304,35 @@ MonoBehaviour:
       pressedOpacity: 1
     - name: GoLive
       button: 4
-      icon: {fileID: 21300000, guid: 5954b06d154cfd64b9adacb73c1b2ab8, type: 3}
+      icon: {fileID: -6800405758771077582, guid: d018270a18f9b65498493a5b3fa74af6, type: 3}
       iconColour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       iconSize: 0
-      shape: {fileID: 0}
+      iconOffset: 6
+      shape: {fileID: 4396877932642449547, guid: 31b1cde74fe54ee4c9490c34365497d1, type: 3}
       shapeScale: 1
       fill:
-        use: 1
+        use: 0
         colour: {r: 0.09803922, g: 0.5568628, b: 0.07450981, a: 1}
       border:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       borderWidth: -1
       size: {x: 0, y: 0}
+      unavailableOpacity: 0
+      pressedShape: {fileID: 6459732615962003827, guid: 720837cc5155cac4183acff310aae5df, type: 3}
+      pressedShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedIconOffset: 1
       text: 0
       customText: 
       textColour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
-      pressedIcon: {fileID: 0}
+      pressedIcon: {fileID: 102205073636348463, guid: e470b0568a7de874f95c59432021b0d0, type: 3}
       pressedIconColour:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
@@ -2110,12 +2342,13 @@ MonoBehaviour:
       pressedOpacity: 1
     - name: AddStream
       button: 5
-      icon: {fileID: 0}
+      icon: {fileID: -755576021005899296, guid: 0d91789647c96c44e97b6024a824e14e, type: 3}
       iconColour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       iconSize: 0
-      shape: {fileID: 0}
+      iconOffset: 6
+      shape: {fileID: 3215109324105390841, guid: 7807db936b6776040b451a1fc5937da1, type: 3}
       shapeScale: 1
       fill:
         use: 0
@@ -2123,8 +2356,14 @@ MonoBehaviour:
       border:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
-      borderWidth: -1
+      borderWidth: 0
       size: {x: 0, y: 0}
+      unavailableOpacity: 0
+      pressedShape: {fileID: -5216348250294550262, guid: 664d4e699777ed54ba9a93de566fc6d2, type: 3}
+      pressedShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedIconOffset: 1
       text: 0
       customText: 
       textColour:
@@ -2141,12 +2380,13 @@ MonoBehaviour:
       pressedOpacity: 1
     - name: AddShopViewer
       button: 6
-      icon: {fileID: 0}
+      icon: {fileID: 7418312964424609347, guid: fe84e0adce167ee4f860ffe5cbc51d0f, type: 3}
       iconColour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       iconSize: 0
-      shape: {fileID: 0}
+      iconOffset: 6
+      shape: {fileID: -1395051100810220408, guid: 71edd13b390e80d47a23579d283d7b40, type: 3}
       shapeScale: 1
       fill:
         use: 0
@@ -2154,8 +2394,14 @@ MonoBehaviour:
       border:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
-      borderWidth: -1
+      borderWidth: 0
       size: {x: 0, y: 0}
+      unavailableOpacity: 0
+      pressedShape: {fileID: 1339453242361349672, guid: 8ef28ca235014a1479a454cbb13754bb, type: 3}
+      pressedShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      pressedIconOffset: 1
       text: 0
       customText: 
       textColour:
@@ -2170,7 +2416,7 @@ MonoBehaviour:
         use: 0
         colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
       pressedOpacity: 1
-    revision: 2
+    revision: 3
     costSize: 0
     costGap: -2
     costColour:
@@ -2232,6 +2478,14 @@ MonoBehaviour:
     promptOverhang: 12
     hideCursor: 1
   sidePanel:
+    titleIconSize: 34
+    titleIconGap: 10
+    titleDivider: 1
+    titleDividerColour:
+      use: 0
+      colour: {r: 1, g: 1, b: 1, a: 0.25}
+    titleDividerThickness: 2
+    titleDividerInset: 24
     rowColour: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
     ownRowTint: 0.15
     ownRowColour:
@@ -2447,10 +2701,14 @@ MonoBehaviour:
     markerFollowsLevel: 1
     markerSize: 96
     markerRing: {r: 1, g: 1, b: 1, a: 1}
-    markerHopSeconds: 0.42
+    markerHopSeconds: 0.36
+    markerMaxWalkSeconds: 1.1
     markerHopHeight: 34
     cardOnRight: 1
-    cardSize: 560
+    cardSize: 504
+    keyViewerSize: 92
+    keyViewerSeconds: 4
+    keyViewerFade: 0.5
     cardFill: {r: 0.1, g: 0.08, b: 0.18, a: 0.94}
     cardBorder: {r: 1, g: 1, b: 1, a: 0.18}
     cardArt: {fileID: 0}
@@ -2496,10 +2754,18 @@ MonoBehaviour:
         use: 0
         colour: {r: 0.76, g: 0.76, b: 0.832, a: 0.1}
       disabledOpacity: 0.45
+    showStreak: 1
+    streakIcon: {fileID: 0}
+    streakIconKeepsColours: 1
+    streakColour: {r: 1, g: 0.56, b: 0.22, a: 1}
+    streakColdColour: {r: 1, g: 1, b: 1, a: 0.32}
+    streakBox: {r: 1, g: 1, b: 1, a: 0.06}
+    streakStepSeconds: 0.18
     roadFillSecondsPerDot: 0.045
     starPopSeconds: 0.32
     bursts: 1
     burstColour: {r: 1, g: 0.87, b: 0.45, a: 0.75}
+    revision: 2
   tutorial:
     placement: 0
     panelWidth: 560

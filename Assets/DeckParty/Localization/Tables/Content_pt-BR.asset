@@ -386,9 +386,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784004
-    m_Localized: "Os {icon:Mods} Mods e os {icon:Gatekeepers} Porteiros mandam espectadores
-      de volta pra fila, e toda vez que Gera\xE7\xE3o Z empregado ou Coelho maratonista
-      entram de novo, crescem pra sempre."
+    m_Localized: "Os {icon:Gatekeepers} Porteiros mandam espectadores de volta pra
+      fila, e toda vez que Gera\xE7\xE3o Z empregado ou Coelho maratonista entram
+      de novo, crescem pra sempre."
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784005
@@ -445,6 +445,20 @@ MonoBehaviour:
     m_Localized: "Os espectadores {icon:CopyPasta} Copypasta viram outro do chat.
       Com dois diferentes no chat, a c\xF3pia \xE9 pra sempre, at\xE9 de um espectador
       {icon:plays} Trof\xE9u."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563345600512
+    m_Localized: Sinergia corporativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563391737856
+    m_Localized: "Essa reuni\xE3o podia ter sido um e-mail"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563391737857
+    m_Localized: "A {icon:Staff} Equipe recebe sal\xE1rio: quase todos custam {icon:influence}
+      toda vez que a live pontua. Mas contrate um departamento inteiro e o b\xF4nus
+      da Equipe logo compensa a folha."
     m_Metadata:
       m_Items: []
   references:

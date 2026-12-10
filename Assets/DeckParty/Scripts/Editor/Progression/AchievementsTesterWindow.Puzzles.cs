@@ -21,6 +21,7 @@ namespace DeckParty.EditorTools
         bool m_ShowPuzzleSwitches = true;
         bool m_ShowPuzzleLevels = true;
         bool m_ShowPuzzlePlay = true;
+        bool m_ShowPuzzleStreak = true;
         int m_SimulateStream = 12;
         bool m_SimulateClean = true;
         bool m_SimulateFeats = true;
@@ -59,6 +60,7 @@ namespace DeckParty.EditorTools
             Section(ref m_ShowPuzzleSwitches, "Unlocks", DrawPuzzleSwitches);
             Section(ref m_ShowPuzzleLevels, $"Levels ({PuzzleProgress.CompletedCount}/{PuzzleProgress.Count} done, " +
                                             $"{PuzzleProgress.TotalStars}/{PuzzleProgress.MaxTotalStars} stars)", DrawPuzzleLevels);
+            Section(ref m_ShowPuzzleStreak, $"Random Mix win streak ({ProgressStore.RandomStreak}, best {ProgressStore.BestRandomStreak})", DrawPuzzleStreak);
             Section(ref m_ShowPuzzlePlay, "Play Mode", DrawPuzzlePlay);
 
             EditorGUILayout.Space(10);
@@ -115,6 +117,38 @@ namespace DeckParty.EditorTools
                         PuzzleProgress.MarkStarsShown(i);
                         PuzzleProgress.MarkRevealed(i);
                     }
+            }
+        }
+
+        /// <summary>
+        /// The Random Mix win streak (2026-12-09) shown on the map's Random Mix card: wins and losses without playing, and
+        /// the roll the map plays for a change it hasn't shown yet.
+        /// </summary>
+        void DrawPuzzleStreak()
+        {
+            EditorGUILayout.LabelField("Random Mix seasons won in a row (Puzzles or Free Play), shown on the map's Random Mix card with " +
+                                       "your best. A loss ends it, and so does starting over a Random Mix season still in progress. A " +
+                                       "streak the map hasn't shown yet rolls (up one win at a time, or down to 0) the next time the card " +
+                                       "shows. Simulate win on the Random Mix level above also counts.", m_Wrap);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button(new GUIContent("Win (+1)", "One more Random Mix win in a row: the card rolls the count up.")))
+                    ProgressStore.SetRandomStreak(ProgressStore.RandomStreak + 1, false);
+                if (GUILayout.Button(new GUIContent("Win 3 in a row", "Three more wins: the card rolls up three steps.")))
+                    ProgressStore.SetRandomStreak(ProgressStore.RandomStreak + 3, false);
+                if (GUILayout.Button(new GUIContent("Lose", "A loss: the streak ends (the card shivers and drops to 0).")))
+                    ProgressStore.SetRandomStreak(0, false);
+            }
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button(new GUIContent("Replay the roll", "The card rolls from 0 up to the current streak again (the best shows its " +
+                                                                       "old value until the count passes it).")))
+                    ProgressStore.SetRandomStreakShown(0, ProgressStore.BestRandomStreak > ProgressStore.RandomStreak ? ProgressStore.BestRandomStreak : 0);
+                if (GUILayout.Button(new GUIContent("Reset best", "The best streak back to the current one.")))
+                    ProgressStore.ResetBestRandomStreak();
+                EditorGUI.BeginChangeCheck();
+                int set = EditorGUILayout.IntField(new GUIContent("Set streak", "Sets the streak at once (no roll)."), ProgressStore.RandomStreak);
+                if (EditorGUI.EndChangeCheck()) ProgressStore.SetRandomStreak(set, true);
             }
         }
 
@@ -213,7 +247,9 @@ namespace DeckParty.EditorTools
             state.WinNight = m_SimulateStream;
             state.Raids = m_SimulateClean ? 0 : 1;
             state.FireMarshals = m_SimulateClean ? 0 : 1;
-            // Without the feats, the starting Audience's risky Ineffective Trolls stay (Random Mix's "no risky viewer" fails).
+            // Without the feats, the starting Audience's risky Ineffective Trolls stay (Random Mix's "no risky viewer" fails),
+            // and the Influence ran short once (Corporate Synergy's "never miss payroll" fails).
+            if (!m_SimulateFeats) SeasonFeats.Add(state, SeasonFeat.InfluenceShortfalls);
             if (m_SimulateFeats)
             {
                 SimulateFeat(state, level.secondStar);
@@ -244,6 +280,13 @@ namespace DeckParty.EditorTools
                 case PuzzleGoalKind.NeverDeplatformed: state.Raids = 0; break;
                 case PuzzleGoalKind.NeverServerDown: state.FireMarshals = 0; break;
                 case PuzzleGoalKind.CleanRun: state.Raids = state.FireMarshals = 0; break;
+                case PuzzleGoalKind.CommunityMaxed:
+                {
+                    int points = goal.target > 0 ? goal.target : Mathf.Max(1, Communities.MaxPoints(goal.community));
+                    SeasonFeats.Raise(state, SeasonFeat.MostCommunityPoints, points, (int)goal.community);
+                    break;
+                }
+                case PuzzleGoalKind.NeverShortOfInfluence: state.Feats.Remove(SeasonFeats.Key(SeasonFeat.InfluenceShortfalls)); break;
             }
         }
 

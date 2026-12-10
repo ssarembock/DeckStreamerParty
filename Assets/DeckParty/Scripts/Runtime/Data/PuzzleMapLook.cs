@@ -95,8 +95,11 @@ namespace DeckParty
         [Range(50f, 200f)] public float markerSize = 96f;
         [Tooltip("The ring round the marker's portrait.")]
         public Color markerRing = Color.white;
-        [Tooltip("Seconds the marker takes from one node to the next.")]
-        [Range(0.1f, 1.5f)] public float markerHopSeconds = 0.42f;
+        [Tooltip("Seconds the marker takes from one node to the next. Longer walks go faster per node (see Longest walk).")]
+        [Range(0.1f, 1.5f)] public float markerHopSeconds = BuiltInHopSeconds;
+        [Tooltip("The longest a walk takes, however many levels it crosses. Each extra level speeds the whole walk up " +
+                 "(2 levels take about 1.4 hops' time, 4 levels 2 hops' time), and nothing takes longer than this.")]
+        [Range(0.3f, 3f)] public float markerMaxWalkSeconds = 1.1f;
         [Tooltip("How high the marker jumps while it walks.")]
         [Range(0f, 120f)] public float markerHopHeight = 34f;
 
@@ -104,7 +107,14 @@ namespace DeckParty
         [Tooltip("Where the card sits: right of the map (ticked) or under it.")]
         public bool cardOnRight = true;
         [Tooltip("The card's width (on the right) or height (underneath).")]
-        [Range(300f, 760f)] public float cardSize = 560f;
+        [Range(300f, 760f)] public float cardSize = BuiltInCardSize;
+        [Tooltip("The size of the key viewers' faces on the card (they shrink to fit the card's width).")]
+        [Range(56f, 130f)] public float keyViewerSize = 92f;
+        [Tooltip("A level with 6 or 9 key viewers shows them three at a time: seconds before the next three swap in " +
+                 "(the swap waits while the pointer is on a face).")]
+        [Range(1.5f, 12f)] public float keyViewerSeconds = 4f;
+        [Tooltip("How long one face's swap takes (it fades and drifts out, then the next one fades and rises in).")]
+        [Range(0.1f, 1.2f)] public float keyViewerFade = 0.5f;
         public Color cardFill = new Color(0.1f, 0.08f, 0.18f, 0.94f);
         public Color cardBorder = new Color(1f, 1f, 1f, 0.18f);
         [Tooltip("Optional 9-sliced picture for the card (tinted by the card colour).")]
@@ -120,6 +130,23 @@ namespace DeckParty
         [Tooltip("The small buttons: Skip Tutorial, Free Play, Back.")]
         public PopUpButtonLook smallButtons = new PopUpButtonLook(new Color(1f, 1f, 1f, 0.1f), Color.white);
 
+        [Header("Random Mix win streak")]
+        [Tooltip("The Random Mix level's card shows your win streak (2026-12-09): Random Mix seasons won in a row, in Puzzles " +
+                 "or Free Play, with your best. A loss ends it, and so does starting over a Random Mix season still in progress.")]
+        public bool showStreak = true;
+        [Tooltip("Optional picture beside the count (empty: a built-in flame).")]
+        public Sprite streakIcon;
+        [Tooltip("Ticked: the picture keeps its own colours (greyed out with no streak). Unticked: it takes the streak colours.")]
+        public bool streakIconKeepsColours = true;
+        [Tooltip("The flame and the count while a streak is going.")]
+        public Color streakColour = new Color(1f, 0.56f, 0.22f);
+        [Tooltip("The flame and the count with no streak (0).")]
+        public Color streakColdColour = new Color(1f, 1f, 1f, 0.32f);
+        [Tooltip("The box behind the streak.")]
+        public Color streakBox = new Color(1f, 1f, 1f, 0.06f);
+        [Tooltip("Seconds per step while the count rolls up to a new streak the first time the card shows it.")]
+        [Range(0.05f, 0.6f)] public float streakStepSeconds = 0.18f;
+
         [Header("Animation")]
         [Tooltip("Seconds per dot while the road to a newly unlocked level fills in.")]
         [Range(0.01f, 0.2f)] public float roadFillSecondsPerDot = 0.045f;
@@ -128,6 +155,65 @@ namespace DeckParty
         [Tooltip("Burst of rays behind a node when it unlocks or gets a star.")]
         public bool bursts = true;
         public Color burstColour = new Color(1f, 0.87f, 0.45f, 0.75f);
+
+        /// <summary>Which one-time changes to the defaults this skin has had (see <see cref="EnsureRevision"/>).</summary>
+        [SerializeField, HideInInspector] int revision;
+
+        /// <summary>
+        /// 1 (2026-12-09, second batch): the level card is about 10% thinner (560 -> 504) and gains the key viewers' face size.
+        /// 2 (third batch): a quicker hop (0.42 -> 0.36 s), the longest walk, and the key viewers' swap timing.
+        /// </summary>
+        public const int Revision = 2;
+
+        /// <summary>The card width since 2026-12-09 (it was 560).</summary>
+        public const float BuiltInCardSize = 504f;
+
+        /// <summary>The marker's single hop since 2026-12-09, third batch (it was 0.42).</summary>
+        public const float BuiltInHopSeconds = 0.36f;
+
+        public int SavedRevision => revision;
+
+        /// <summary>Makes the one-time default changes this skin hasn't had yet (called by <see cref="UISkin.EnsureAllSlots"/>).</summary>
+        public void EnsureRevision()
+        {
+            if (revision < 1)
+            {
+                // Only the old default moves; a width you set yourself stays.
+                if (Mathf.Approximately(cardSize, 560f)) cardSize = BuiltInCardSize;
+                if (keyViewerSize < 56f) keyViewerSize = 92f;
+            }
+            if (revision < 2)
+            {
+                // The same: only an unchanged hop speeds up.
+                if (Mathf.Approximately(markerHopSeconds, 0.42f)) markerHopSeconds = BuiltInHopSeconds;
+                if (markerMaxWalkSeconds < 0.3f) markerMaxWalkSeconds = 1.1f;
+                if (keyViewerSeconds < 1.5f) keyViewerSeconds = 4f;
+                if (keyViewerFade < 0.1f) keyViewerFade = 0.5f;
+            }
+            revision = Revision;
+        }
+
+        /// <summary>
+        /// Seconds the marker takes to walk <paramref name="levels"/> levels along the road (part of one when a walk is turned
+        /// round mid-hop). One hop takes Hop seconds; a longer walk takes Hop x the square root of its length, so every
+        /// extra level makes each hop quicker, and no walk is longer than <see cref="markerMaxWalkSeconds"/>.
+        /// </summary>
+        public float WalkSeconds(float levels)
+        {
+            float hop = Mathf.Max(0.05f, markerHopSeconds);
+            if (levels <= 1f) return hop * Mathf.Max(0f, levels);
+            float seconds = Mathf.Min(hop * Mathf.Sqrt(levels), Mathf.Max(hop, markerMaxWalkSeconds));
+            // Each hop stays long enough to read as a hop.
+            return Mathf.Max(seconds, 0.08f * levels);
+        }
+
+        /// <summary>The hop height for a walk of <paramref name="levels"/>: quicker hops are lower (down to about half).</summary>
+        public float HopHeight(float levels)
+        {
+            if (levels <= 1f) return markerHopHeight;
+            float perHop = WalkSeconds(levels) / levels;
+            return markerHopHeight * Mathf.Clamp(perHop / Mathf.Max(0.05f, markerHopSeconds), 0.45f, 1f);
+        }
 
         /// <summary>The UI Skin's look, or null without a Game Database.</summary>
         public static PuzzleMapLook Current

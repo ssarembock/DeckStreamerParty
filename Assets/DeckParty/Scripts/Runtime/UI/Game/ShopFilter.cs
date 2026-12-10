@@ -16,11 +16,17 @@ namespace DeckParty.UI
         Shield = 3,
         /// <summary>Trophy viewers.</summary>
         Trophies = 4,
+        /// <summary>
+        /// Viewers with an action to use in a stream (2026-12-09, "Has Active"): their own, or one their community gives them
+        /// (Boomers' Early Retirement, Copy Pasta's copy), the same as the Action tag on the card.
+        /// </summary>
+        Active = 5,
     }
 
     /// <summary>
-    /// One shop filter: All, a community, Risk, Shield or Trophies. It reads the same facts as the shop cards' badges
-    /// (<see cref="GuestInfo.Trouble"/>, <see cref="GuestInfo.CancelsTrouble"/>, <see cref="GuestInfo.IsDiamond"/>) and the
+    /// One shop filter: All, a community, Risk, Shield, Trophies or Has Active. It reads the same facts as the shop cards' badges
+    /// (<see cref="GuestInfo.Trouble"/>, <see cref="GuestInfo.CancelsTrouble"/>, <see cref="GuestInfo.IsDiamond"/>,
+    /// <see cref="GuestInfo.HasAbility"/>) and the
     /// communities from the Game Database, so what it keeps always matches what the cards show.
     /// </summary>
     public readonly struct ShopFilter : IEquatable<ShopFilter>
@@ -49,6 +55,7 @@ namespace DeckParty.UI
                 case ShopFilterKind.Risk: return GuestCatalog.Get(type).Trouble;
                 case ShopFilterKind.Shield: return GuestCatalog.Get(type).CancelsTrouble;
                 case ShopFilterKind.Trophies: return GuestCatalog.Get(type).IsDiamond;
+                case ShopFilterKind.Active: return GuestCatalog.Get(type).HasAbility;
                 default: return true;
             }
         }

@@ -10,8 +10,8 @@ namespace DeckParty.UI
 {
     /// <summary>
     /// The shop filter (2026-11-21), in the band above the viewer cards. A single button shows the filter in use; clicking it
-    /// slides a tray out to its right with one button per filter: All, every community in the game, then Risk, Shield and
-    /// Trophies. Each shows how many viewers in this shop match, and is greyed out when none do. Picking one filters the shop
+    /// slides a tray out to its right with one button per filter: All, every community in the game, then Risk, Shield,
+    /// Trophies and Has Active (2026-12-09: viewers with an action, shown with the UI Skin's action icon). Each shows how many viewers in this shop match, and is greyed out when none do. Picking one filters the shop
     /// and the tray slides back into the button. Clicking anywhere else (or the button again) closes it too.
     /// <para>
     /// Everything is built in code on this object's RectTransform, so it follows the UI Skin: the button's funnel is the Shop
@@ -396,6 +396,7 @@ namespace DeckParty.UI
             AddOption(new ShopFilter(ShopFilterKind.Risk));
             AddOption(new ShopFilter(ShopFilterKind.Shield));
             AddOption(new ShopFilter(ShopFilterKind.Trophies));
+            AddOption(new ShopFilter(ShopFilterKind.Active));
 
             PlaceButton();
             Paint();
@@ -555,6 +556,11 @@ namespace DeckParty.UI
                     image.color = GameIcons.SlotTint(SkinSlot.IconCancel, UIPalette.Teal);
                     break;
                 }
+                case ShopFilterKind.Active:
+                    // The active icon (UI Skin > Action button icon), the same one the Players panel's active badge uses.
+                    image.sprite = PlayerRowView.ActiveIcon();
+                    image.color = PlayerRowView.ActiveIconTint(UIPalette.Pink);
+                    break;
                 default:
                 {
                     var funnel = skin != null ? skin.GetSprite(SkinSlot.IconFilter) : null;
@@ -573,6 +579,7 @@ namespace DeckParty.UI
                 case ShopFilterKind.Risk: return Loc.Get("shop.filter_risk");
                 case ShopFilterKind.Shield: return Loc.Get("shop.filter_shield");
                 case ShopFilterKind.Trophies: return Loc.Get("shop.filter_trophies");
+                case ShopFilterKind.Active: return Loc.Get("shop.filter_active");
                 default: return Loc.Get("shop.filter_all");
             }
         }
@@ -585,6 +592,7 @@ namespace DeckParty.UI
                 case ShopFilterKind.Risk: return Loc.Get("shop.filter_risk_tip");
                 case ShopFilterKind.Shield: return Loc.Get("shop.filter_shield_tip");
                 case ShopFilterKind.Trophies: return Loc.Get("shop.filter_trophies_tip");
+                case ShopFilterKind.Active: return Loc.Get("shop.filter_active_tip");
                 default: return Loc.Get(allTipKey);
             }
         }

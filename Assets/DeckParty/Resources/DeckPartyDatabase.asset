@@ -63,7 +63,7 @@ MonoBehaviour:
     avatarZoom: 1.8
     avatarOffset: {x: 0, y: -0.32}
     tint: {r: 1, g: 1, b: 1, a: 0}
-    communities: 2
+    communities: 65538
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
     framingZoom: 1
@@ -1945,4 +1945,4 @@ MonoBehaviour:
     group: 7
     icon: {fileID: 0}
   communitiesSeeded: 1
-  communitiesRevision: 14
+  communitiesRevision: 15

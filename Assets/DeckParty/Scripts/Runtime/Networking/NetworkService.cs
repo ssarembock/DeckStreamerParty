@@ -141,8 +141,13 @@ namespace DeckParty.Networking
         /// deckparty-41: Fish / Loyal Fan swap, Whale +4 Cash, Billionaire Benefactor Core Fanbase, Burner Account +10 Influence,
         /// Copy Pasta keeps Trophy copies, the nine puzzle sets (old sets 1-4 removed) and the season feats (state format 22,
         /// 2026-12-09).
+        /// deckparty-42: the Producer is a Hype Man (its fetched viewer scores on arrival; price 10, Evangelist 38), Revolving
+        /// Door without Mods, the Corporate Synergy set (16) and the season feats MostCommunityPoints / InfluenceShortfalls
+        /// (2026-12-09, second batch; state format unchanged).
+        /// deckparty-43: NetPlayer.SubCap (each player's own Sub Cap, shown in the Players panel; 2026-12-09, fifth batch).
         /// </summary>
-        public const string ProtocolVersion = "deckparty-41";
+        /// deckparty-44: Power User costs 8 (a price set by hand, GuestPricing.TryGetSetPrice; 2026-12-10).
+        public const string ProtocolVersion = "deckparty-44";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

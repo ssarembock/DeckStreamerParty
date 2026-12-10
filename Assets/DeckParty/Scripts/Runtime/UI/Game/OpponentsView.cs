@@ -4,6 +4,7 @@ using DeckParty.Core;
 using DeckParty.Networking;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace DeckParty.UI
 {
@@ -34,16 +35,131 @@ namespace DeckParty.UI
             // Scenes built before 2026-11-18 tagged this card as the Side panel: it has its own Site Colours entry now
             // (Players, which takes anything it doesn't set from the Side panel).
             if (TryGetComponent<SiteAreaTag>(out var tag) && tag.Area == SiteArea.SidePanel) tag.Area = SiteArea.Players;
+            EnsureHeader();
         }
 
-        void OnEnable() => UISkin.SkinChanged += OnSkinChanged;
+        void OnEnable()
+        {
+            UISkin.SkinChanged += OnSkinChanged;
+            PaintHeader();
+        }
 
         void OnDisable() => UISkin.SkinChanged -= OnSkinChanged;
 
         void OnSkinChanged()
         {
+            PaintHeader();
             if (m_LastSession != null) Render(m_LastSession, m_LastViewed);
             else if (m_LastRows != null) RenderLocal(m_LastTitle, m_LastRows);
+        }
+
+        // ================================================================== the title (2026-12-09)
+
+        const string TitleRowName = "TitleRow";
+        const string TitleIconName = "TitleIcon";
+        const string TitleDividerName = "TitleDivider";
+
+        RectTransform m_TitleRow;
+        Image m_TitleIcon;
+        LayoutElement m_TitleIconLayout;
+        HorizontalLayoutGroup m_TitleRowLayout;
+        LayoutElement m_DividerLayout;
+        Image m_Divider;
+
+        /// <summary>
+        /// The panel's title row (2026-12-09): an optional icon (UI Skin entry "Streamers title icon") left of the title, the
+        /// two centred in the panel as one group, and a thin line under it that stops short of the panel's sides (UI Skin >
+        /// Players and emotes > Panel title). Built here for every scene: the header text moves into a row with the icon, the
+        /// line goes between it and the list.
+        /// </summary>
+        void EnsureHeader()
+        {
+            if (titleLabel == null || m_TitleRow != null) return;
+            var header = titleLabel.rectTransform;
+            var parent = header.parent as RectTransform;
+            if (parent == null) return;
+
+            // The row: [icon] [title], centred as one group, the height the title had.
+            var rowObject = new GameObject(TitleRowName, typeof(RectTransform));
+            m_TitleRow = (RectTransform)rowObject.transform;
+            m_TitleRow.SetParent(parent, false);
+            m_TitleRow.SetSiblingIndex(header.GetSiblingIndex());
+            m_TitleRowLayout = rowObject.AddComponent<HorizontalLayoutGroup>();
+            m_TitleRowLayout.childAlignment = TextAnchor.MiddleCenter;
+            m_TitleRowLayout.childControlWidth = true;
+            m_TitleRowLayout.childControlHeight = true;
+            m_TitleRowLayout.childForceExpandWidth = false;
+            m_TitleRowLayout.childForceExpandHeight = false;
+            var rowLayout = rowObject.AddComponent<LayoutElement>();
+            float height = header.TryGetComponent<LayoutElement>(out var headerLayout) && headerLayout.preferredHeight > 0f ? headerLayout.preferredHeight : 36f;
+            rowLayout.minHeight = height;
+            rowLayout.preferredHeight = height;
+
+            var iconObject = new GameObject(TitleIconName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            iconObject.transform.SetParent(m_TitleRow, false);
+            m_TitleIcon = iconObject.GetComponent<Image>();
+            m_TitleIcon.raycastTarget = false;
+            m_TitleIcon.preserveAspect = true;
+            m_TitleIconLayout = iconObject.AddComponent<LayoutElement>();
+
+            header.SetParent(m_TitleRow, false);
+            if (headerLayout == null) headerLayout = header.gameObject.AddComponent<LayoutElement>();
+            // The title takes only its text's width, so the row's centring centres icon + title together.
+            headerLayout.flexibleWidth = 0f;
+            headerLayout.preferredWidth = -1f;
+            titleLabel.alignment = TextAlignmentOptions.Midline;
+            headerLayout.minHeight = height;
+            headerLayout.preferredHeight = height;
+
+            // The line under the row, inset from the panel's sides.
+            var dividerObject = new GameObject(TitleDividerName, typeof(RectTransform));
+            var divider = (RectTransform)dividerObject.transform;
+            divider.SetParent(parent, false);
+            divider.SetSiblingIndex(m_TitleRow.GetSiblingIndex() + 1);
+            m_DividerLayout = dividerObject.AddComponent<LayoutElement>();
+            var lineObject = new GameObject("Line", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            lineObject.transform.SetParent(divider, false);
+            m_Divider = lineObject.GetComponent<Image>();
+            m_Divider.raycastTarget = false;
+            PaintHeader();
+        }
+
+        /// <summary>The title icon, the gap and the line from the UI Skin (live while playing).</summary>
+        void PaintHeader()
+        {
+            if (m_TitleRow == null) return;
+            var look = SidePanelLook.OrDefault;
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            var art = skin != null ? skin.GetSprite(SkinSlot.IconPlayersTitle) : null;
+            bool icon = art != null;
+            m_TitleIcon.gameObject.SetActive(icon);
+            if (icon)
+            {
+                m_TitleIcon.sprite = art;
+                m_TitleIcon.type = Image.Type.Simple;
+                m_TitleIcon.color = GameIcons.SlotTint(SkinSlot.IconPlayersTitle, Color.white);
+                float size = Mathf.Max(8f, look.titleIconSize);
+                m_TitleIconLayout.minWidth = m_TitleIconLayout.preferredWidth = size;
+                m_TitleIconLayout.minHeight = m_TitleIconLayout.preferredHeight = size;
+            }
+            m_TitleRowLayout.spacing = icon ? Mathf.Max(0f, look.titleIconGap) : 0f;
+
+            var divider = (RectTransform)m_DividerLayout.transform;
+            divider.gameObject.SetActive(look.titleDivider);
+            float thickness = Mathf.Max(1f, look.titleDividerThickness);
+            m_DividerLayout.minHeight = m_DividerLayout.preferredHeight = thickness;
+            // The panel's own padding already keeps the list off its sides: the line reaches past it or stops inside it so
+            // that each end sits the inset in from the panel's edges.
+            var padding = TryGetComponent<HorizontalOrVerticalLayoutGroup>(out var panelLayout) ? panelLayout.padding : null;
+            float left = look.titleDividerInset - (padding != null ? padding.left : 0);
+            float right = look.titleDividerInset - (padding != null ? padding.right : 0);
+            var line = m_Divider.rectTransform;
+            line.anchorMin = new Vector2(0f, 0.5f);
+            line.anchorMax = new Vector2(1f, 0.5f);
+            line.pivot = new Vector2(0.5f, 0.5f);
+            line.offsetMin = new Vector2(left, -thickness * 0.5f);
+            line.offsetMax = new Vector2(-right, thickness * 0.5f);
+            m_Divider.color = look.titleDividerColour.use ? look.titleDividerColour.colour : SiteColours.Get(SiteColourRole.Divider, line);
         }
 
         public void Render(DeckPartyNetSession session, ulong viewedId = DeckPartyNetSession.NoPlayer)
@@ -53,8 +169,8 @@ namespace DeckParty.UI
             m_LastViewed = viewedId;
             var players = session.PlayersSnapshot();
             var mode = session.Settings.Mode;
-            string modeColor = mode == MatchMode.Turns ? "#FF4F8B" : "#B9AED6";
-            titleLabel.text = Loc.Get("players.title") + $"  <size=70%><color={modeColor}>{MatchModes.ShortName(mode)}</color></size>";
+            // Just "Streamers" (2026-12-09): the mode tag (FFA, Turns...) that followed it is gone.
+            titleLabel.text = Loc.Get("players.title");
 
             for (int i = 0; i < players.Count; i++)
             {
@@ -236,14 +352,28 @@ namespace DeckParty.UI
         }
 
         /// <summary>
-        /// The in-game Players panel's line under a name: just the player's Cash and Influence and how many Trophy viewers they own
-        /// (the Trophy icon and a number). No stream number, status or record (watch a stream to see what they're doing).
+        /// The in-game Players panel's line under a name: just the player's Cash and Influence, how many Trophy viewers they own
+        /// (the Trophy icon and a number) and their Sub Cap (the shop's Raise Sub Cap icon and a number; 2026-12-09). No stream
+        /// number, status or record (watch a stream to see what they're doing).
         /// </summary>
         public static string PanelLine(NetPlayer p)
         {
             if (!p.Connected) return $"<color=#B9AED6>{Loc.Get("players.left")}</color>";
             return Loc.Get("players.panel_line", ("cash", GuestVisuals.CashBankedText(p.Cash)),
-                ("influence", $"<color=#6BE38B>{GameIcons.Amount(ResourceIcon.Influence, p.Influence)}</color>"), ("owned", p.DiamondsOwned));
+                ("influence", $"<color=#6BE38B>{GameIcons.Amount(ResourceIcon.Influence, p.Influence)}</color>"), ("owned", p.DiamondsOwned),
+                ("subcap", p.SubCap));
+        }
+
+        /// <summary>
+        /// The same line for a local season (couch play, Versus the AI): Cash, Influence, Trophy viewers owned and the Sub Cap,
+        /// then <paramref name="extra"/> on a line of its own (dimmed) when given.
+        /// </summary>
+        public static string PanelLine(PlayerState s, string extra)
+        {
+            string line = Loc.Get("players.panel_line", ("cash", GuestVisuals.CashBankedText(s.Cash)),
+                ("influence", $"<color=#6BE38B>{GameIcons.Amount(ResourceIcon.Influence, s.Influence)}</color>"), ("owned", s.DiamondsOwned()),
+                ("subcap", s.Capacity));
+            return string.IsNullOrEmpty(extra) ? line : line + "\n" + GuestVisuals.Colored(extra, UIPalette.TextDim);
         }
 
         /// <summary>The longer status (game over table): stream, what the player is doing, resources and their record.</summary>

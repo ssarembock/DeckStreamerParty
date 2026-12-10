@@ -4395,6 +4395,106 @@ MonoBehaviour:
     m_Key: tip.copy_pasta.body
     m_Metadata:
       m_Items: []
+  - m_Id: 13865566365499392
+    m_Key: puzzles.goal_community_max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413952
+    m_Key: puzzles.goal_no_shortfall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413953
+    m_Key: puzzles.key_viewers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413954
+    m_Key: puzzles.key_viewers_mystery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413955
+    m_Key: puzzles.key_mystery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413956
+    m_Key: puzzles.key_mystery_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413957
+    m_Key: puzzles.blurb.tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413958
+    m_Key: puzzles.blurb.going_live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413959
+    m_Key: puzzles.blurb.hype_train
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413960
+    m_Key: puzzles.blurb.birds_of_a_feather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413961
+    m_Key: puzzles.blurb.revolving_door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413962
+    m_Key: puzzles.blurb.generational_trauma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413963
+    m_Key: puzzles.blurb.ghost_town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413964
+    m_Key: puzzles.blurb.exchange_programme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413965
+    m_Key: puzzles.blurb.corporate_synergy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413966
+    m_Key: puzzles.blurb.copy_that
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413967
+    m_Key: puzzles.blurb.random_mix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875810747498496
+    m_Key: shop.filter_active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875810818801664
+    m_Key: shop.filter_active_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545344
+    m_Key: puzzles.streak_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545345
+    m_Key: puzzles.streak_best
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545346
+    m_Key: puzzles.streak_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545347
+    m_Key: puzzles.streak_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545348
+    m_Key: puzzles.streak_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545349
+    m_Key: puzzles.streak_restart
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

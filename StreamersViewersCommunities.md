@@ -37,7 +37,9 @@ and Fish swapped** (Fish +1 Cash, Loyal Fan +1 Influence; you start with 4 Fish 
 +10 Influence, a **Copy Pasta copy of a Trophy viewer is for good** too, and the **character sets are the nine Puzzles
 levels** (section 5): Going Live, Hype Train, Birds of a Feather, Revolving Door, Generational Trauma, Ghost Town,
 Exchange Programme, Copy That and Random Mix. Clickbait Roulette, Brand Deal Wishlist, Monetization Meeting and
-Algorithm Magic are gone.
+Algorithm Magic are gone. Later on **9 December**: the **Producer is a Hype Man** too (its fetched viewer scores on
+arrival; cost 10), **Revolving Door** has no Mods (Gen-Z and Gatekeepers only), and a tenth level, **Corporate
+Synergy** (16), is about the Staff: their salaries against the Staff community's bonus.
 
 **Changing it:**
 - Rewrite any rule, number, community list or name directly.
@@ -341,11 +343,12 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 ### 3.2 Regular viewers (by cost)
 
 #### Producer · `Producer`
-- **Cost** 5 (pricing model since 8 December; was 3) · **Scores** +2 Cash, −1 Influence
+- **Cost** 10 (9 December, second batch: a Hype Man now; was 5) · **Scores** +2 Cash, −1 Influence
 - **Action · Shoutout:** choose any viewer in the queue to join chat, if there's room. Trophy viewers included: this is
-  the same action as the Evangelist's.
-- **Communities:** Staff
-- **Sets:** none (Random Mix, Open Lobby and the custom set only)
+  the same action as the Evangelist's. As a Hype Man (since 9 December, second batch), the viewer it fetches **scores
+  once right away**, plus once more per Hype Men point (section 4).
+- **Communities:** Staff, Hype Men
+- **Sets:** Corporate Synergy
 
 #### Ban Speedrunner · `BanSpeedrunner` (NEW 5 December)
 - **Cost** 1 (pricing model since 8 December; was 4) · **Scores** +1 Influence · **Risk** 1
@@ -359,7 +362,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 6 (pricing model since 8 December; was 5) · **Scores** +4 Influence · **Risk** 1
 - **Effect:** lots of Influence, but trouble follows.
 - **Communities:** Troll Army
-- **Sets:** none (Random Mix, Open Lobby and the custom set only)
+- **Sets:** Corporate Synergy
 
 #### Boomer Troll · `BoomerTroll`
 - **Cost** 13 (9 until 19 November) · **Scores** +3 Cash, +2 Influence · **Risk** 1
@@ -377,12 +380,12 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   again later in the same stream (since 7 December; before, they were out for the rest of the stream). A kicked Mod
   that joins again can't use its action a second time that stream.
 - **Communities:** Staff, Mods (Mods points give extra uses)
-- **Sets:** Revolving Door, Ghost Town, Tutorial
+- **Sets:** Ghost Town, Corporate Synergy, Tutorial
 
 #### Normie · `Normie`
 - **Cost** 8 (pricing model since 8 December; was 4) · **Scores** +1 Cash · **Risk** cancels 1
 - **Communities:** Core Fanbase
-- **Sets:** Hype Train, Birds of a Feather, Generational Trauma, Ghost Town, Exchange Programme, Copy That, Tutorial
+- **Sets:** Hype Train, Birds of a Feather, Revolving Door, Generational Trauma, Ghost Town, Exchange Programme, Copy That, Tutorial
 
 #### Cybersecurity Engineer · `CybersecurityEngineer`
 - **Cost** 7 (pricing model since 8 December; was 4) · **Scores** +3 Cash, −1 Influence
@@ -424,7 +427,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Action · Situation Defusal:** send 1 random viewer in chat back to the queue (they can join again). Each copy
   sends one more every time it's used, for good: 1, then 2, then 3... Actions already used stay used.
 - **Communities:** Staff, Gen-Z
-- **Sets:** none (Random Mix, Open Lobby and the custom set only)
+- **Sets:** Revolving Door, Corporate Synergy
 
 #### Marketing Manager · `MarketingManager`
 - **Cost** 9 (pricing model since 8 December; was 5) · **Scores** +4 Cash, −1 Influence
@@ -432,7 +435,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   since 6 December, every Hype Man's guests do; once more per Hype Men point since 7 December) and again with the
   stream. This can push chat over the Sub Cap.
 - **Communities:** Staff, Hype Men (since 26 November: every viewer that brings others in is a Hype Man)
-- **Sets:** none (Random Mix, Open Lobby and the custom set only)
+- **Sets:** Corporate Synergy
 
 #### Promo Code User · `PromoCodeUser`
 - **Cost** 7 (pricing model since 8 December; was 5) · **Scores** +1 Cash, and +3 Influence only if chat is full when scored
@@ -443,7 +446,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 6 (pricing model since 8 December; was 5) · **Scores** +3 Cash, −1 Influence
 - **Action · Upsell:** a viewer in chat permanently earns +1 Influence more (up to 9 Influence printed).
 - **Communities:** Staff
-- **Sets:** none (Random Mix, Open Lobby and the custom set only)
+- **Sets:** Corporate Synergy
 
 #### Generous Donator · `GenerousDonator`
 - **Cost** 8 (pricing model since 8 December; was 5) · **Scores** +1 Cash, +1 Influence
@@ -478,7 +481,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** Birds of a Feather, Generational Trauma
 
 #### Power User · `PowerUser` (NEW 26 November)
-- **Cost** 15 (pricing model since 8 December; was 6) · **Scores** +3 Cash, +3 Influence, **plus 1 Cash and 1 Influence for every Power User bought before it** in
+- **Cost** 8 (set by hand on 10 December: buying one helps your rivals, who can still buy the next, stronger copy that shop;
+  the pricing model gives 15; was 6) · **Scores** +3 Cash, +3 Influence, **plus 1 Cash and 1 Influence for every Power User bought before it** in
   the match (by anyone). The first one scores +3/+3, the next +4/+4, then +5/+5... The bonus is stamped on the copy for
   good when it's bought (the shop card shows what the next one gets).
 - **Effect · Levels Up:** the shop holds **4 for every player in the match** (8 in a 2-player match, 16 in 2v2, 4 in
@@ -512,7 +516,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Action · Keep the Peace:** clear the Risk of every risky viewer in chat for the rest of the stream, even if they
   leave and come back.
 - **Communities:** Staff
-- **Sets:** none (Random Mix, Open Lobby and the custom set only)
+- **Sets:** Corporate Synergy
 
 #### Risky Orbiter · `RiskyOrbiter`
 - **Cost** 9 (pricing model since 8 December; was 7) · **Scores** +2 Cash, +3 Influence · **Risk** 1
@@ -552,14 +556,14 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   to 9 Influence printed). The game picks the viewer (it can be the Affiliate itself), and the +1 already counts in that
   stream.
 - **Communities:** Gen-Z (since 8 December)
-- **Sets:** none (Random Mix, Open Lobby and the custom set only)
+- **Sets:** Revolving Door
 
 #### Bot Detector · `BotDetector`
 - **Cost** 7 (pricing model since 8 December; was 8) · **Scores** +1 Cash
 - **Action · Bot Removal:** kick two viewers sitting next to each other in chat back to random spots in the queue (the
   Bot Detector can be one of them). They can join again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses)
-- **Sets:** Revolving Door, Ghost Town
+- **Sets:** Ghost Town
 
 #### Social Media Manager · `SocialMediaManager`
 - **Cost** 7 (pricing model since 8 December; was 8) · **Scores** +3 Cash, −1 Influence
@@ -599,7 +603,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Action · Admin Rights:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
   again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses)
-- **Sets:** Revolving Door, Ghost Town, Exchange Programme
+- **Sets:** Ghost Town, Exchange Programme
 
 #### Online Journalist · `OnlineJournalist`
 - **Cost** 19 (pricing model since 8 December; was 11) · **Scores** +2 Cash, +3 Influence
@@ -684,7 +688,7 @@ them.
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
   8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Staff, Boomers (Boomers since 19 November)
-- **Sets:** none (Random Mix, Open Lobby and the custom set only)
+- **Sets:** Corporate Synergy
 
 #### Bigger Star · `BiggerStar`
 - **Cost** 33 (pricing model since 8 December; was 35) · **Scores** nothing
@@ -710,7 +714,7 @@ them.
 - **Action · Free The Speech!:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
   again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses; no longer a Boomer since 18 November, it has its own action)
-- **Sets:** Revolving Door, Ghost Town
+- **Sets:** Ghost Town
 
 #### Mainstream Celebrity · `MainstreamCelebrity`
 - **Cost** 41 (pricing model since 8 December; was 54) · **Scores** +4 Cash, +1 Influence
@@ -722,15 +726,15 @@ them.
 - **Cost** 38 (pricing model since 8 December; was 50) · **Scores** +5 Cash, −1 Influence
 - **Effect · Product Placement:** no extra effect.
 - **Communities:** Staff, Millennials
-- **Sets:** Generational Trauma, Exchange Programme
+- **Sets:** Generational Trauma, Exchange Programme, Corporate Synergy
 
 #### Evangelist · `Evangelist`
-- **Cost** 35 (pricing model since 8 December; was 55) · **Scores** nothing
+- **Cost** 38 (9 December; was 35) · **Scores** nothing
 - **Action · 2-for-1!:** choose any viewer in the queue to join chat, even another Trophy viewer; they score right away
   (since 6 December, as a Hype Man's guest; once more per Hype Men point since 7 December) and again with the stream.
   It needs a free seat (until 7 December a Hype Men spare seat also counted).
 - **Communities:** Hype Men
-- **Sets:** Hype Train
+- **Sets:** Hype Train, Revolving Door
 
 ### 3.4 Risky variants (new on 18 November)
 
@@ -840,6 +844,9 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **Members (12):** Producer, Chat Admin, Cybersecurity Engineer, Junior PR Manager, Marketing Manager, Account
   Manager, PR Manager, Chat Arbitrator, Social Media Manager, Executive PR, Clippo The Clanker, Senior Marketing
   Manager. (The Data Broker left on 7 December.)
+- **The salary trade (the Corporate Synergy level):** nearly every Staff card scores −1 Influence. Four different Staff
+  in chat cost 4 Influence a stream and the maxed community pays back +3 Influence and +3 Cash, so the department
+  roughly pays for itself; the level's third star asks you never to run short of Influence.
 
 ### Boomers · `Boomer`
 - **Rule (18 November):** every Boomer has the action **Early Retirement** (unless it has an action of its own). When
@@ -911,7 +918,7 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   even if the stream then fails. The guest also scores normally when the stream is scored.
 - **What counts as "brought in by a Hype Man":** the viewers Marketing Manager (since 26 November), Online Journalist,
   Tabloid Reporter and Bigger Star bring along, the viewer Generous Donator brings in, and the viewer the Evangelist's
-  2-for-1! fetches. Every viewer that brings others in as it joins is a Hype Man (26 November;
+  2-for-1! or (since 9 December, second batch) the Producer's Shoutout fetches. Every viewer that brings others in as it joins is a Hype Man (26 November;
   `GuestCatalog.BringsOnJoin`, Game Database communities revision 11 adds it to your edits once).
 - **Details:** a guest who isn't still in chat once its own arrival is over (it crashed the server, for example)
   doesn't score. The number of arrival scorings is read when the guest arrives, so a Hype Man who joins and lifts the
@@ -919,8 +926,9 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   `Communities.HypeArrivalScorings`; it follows the Hype Men membership in the Game Database. The Community Beats
   chip shows "x2", "x3" or "x4".
 - **Cap:** 3 points (4 different Hype Men in chat), so up to 4 arrival scorings.
-- **Members (6):** Marketing Manager (since 26 November), Generous Donator, Online Journalist, Bigger Star, Evangelist,
-  Tabloid Reporter.
+- **Members (7):** Marketing Manager (since 26 November), Generous Donator, Online Journalist, Bigger Star, Evangelist,
+  Tabloid Reporter, Producer (since 9 December, second batch; Game Database communities revision 15 adds it to your
+  edits once).
 - **Old rules:** from 16 November to 7 December each point gave one **spare seat past the Sub Cap** (2 at most) that
   only a Hype Man's guest could take, shown as a grey dotted seat; the Evangelist could fetch into one. Removed on 7
   December (`GuestInstance.HypeSeat` stays in the save format but is never set). On 6 December the guests started
@@ -1067,7 +1075,7 @@ Mods are back in the game (section 4) with a new rule; their old rule is kept be
 
 ## 5. Character sets
 
-**The nine Puzzles sets (9 December, the puzzle rework).** The character sets are the Puzzles map's levels, in its
+**The Puzzles sets (9 December, the puzzle rework; Corporate Synergy added later that day).** The character sets are the Puzzles map's levels, in its
 order, each built around one idea; every one sells Loyal Fan and Fish (Exchange Programme leaves the Loyal Fan out)
 and has at least one Trophy viewer. **Clickbait Roulette (1), Brand Deal Wishlist (2), Monetization Meeting (3) and
 Algorithm Magic (4) are gone**: their ids aren't reused, so their old saves and cleared marks don't count for the new
@@ -1078,12 +1086,13 @@ levels. Each level's star goals are in `PuzzleLibrary.Defaults` (see PuzzleRewor
 | 1 | **Going Live** (0) | A starter: no actions, a little Risk, good resources | Mildly Risky Collaborator, Whale, Billionaire Benefactor, Die Hard Fan | Internet Starpower |
 | 2 | **Hype Train** (9) | Hype Men and Server Down | Generous Donator, Normie, Tabloid Reporter, Online Journalist | Bigger Star, Evangelist |
 | 3 | **Birds of a Feather** (10) | Group scoring, with peekers to line the group up | Data Broker, Crypto Bro, Cybersecurity Engineer, Social Media Manager, Dancing Jen, Normie | Internet Starpower, Mainstream Celebrity |
-| 4 | **Revolving Door** (11) | Gen-Z cards that grow on every entrance; Mods and Gatekeepers send them round again | Chat Admin, Distraught Cat, Gen Z with Job, Bot Detector, PR Manager, Tech Admin, Doomer, Binge Bunny | Precocious Youth, Platform Owner |
+| 4 | **Revolving Door** (11) | Gen-Z cards that grow on every entrance; the Gatekeepers send them round again (no Mods since 9 December, second batch) | Normie, Distraught Cat, Gen Z with Job, Junior PR Manager, PR Manager, Doomer, Binge Bunny, Affiliate | Precocious Youth, Evangelist |
 | 5 | **Generational Trauma** (12) | Boomers retire early, Millennials inherit | Crypto Bro, Highly Risky Collaborator, Normie, Billionaire Isolationist, Boomer Troll, Executive PR, Legacy Media Mogul | Big Boomer, Senior Marketing Manager |
 | 6 | **Ghost Town** (13) | Lurkers-only streams, Mods to empty the chat | Chat Admin, Hate-Watcher, Bot Detector, Whale, Normie, Tech Admin, Forever Alone, Terminally Online | Platform Owner, Internet Starpower |
 | 7 | **Exchange Programme** (14) | Influence is scarce (no Loyal Fan on sale); the Burner Account turns Cash into it | Degen Dog, Whale, Normie, Dancing Jen, Tech Admin, Burner Account (**no Loyal Fan**) | Precocious Youth, Internet Starpower, Senior Marketing Manager |
-| 8 | **Copy That** (15) | Copy Pasta, permanent Trophy copies | Normie, Whale, Clip Reuploader, Die Hard Fan, Parody Account | Precocious Youth, Bigger Star, Internet Starpower |
-| 9 (bonus) | **Random Mix** (5) | Unchanged | see below | 3 random |
+| 8 | **Corporate Synergy** (16, new 9 December, second batch) | Staff salaries (−1 Influence each) against the Staff community's bonus; two Staff Hype Men | Producer, Chat Admin, Junior PR Manager, Marketing Manager, Account Manager, Chat Arbitrator, Influential Troll | Clippo The Clanker, Senior Marketing Manager |
+| 9 | **Copy That** (15) | Copy Pasta, permanent Trophy copies | Normie, Whale, Clip Reuploader, Die Hard Fan, Parody Account | Precocious Youth, Bigger Star, Internet Starpower |
+| 10 (bonus) | **Random Mix** (5) | Unchanged | see below | 3 random |
 
 **Communities per new set** (the most each can reach with the set's viewers, the starting Audience included):
 
@@ -1092,16 +1101,16 @@ levels. Each level's star goals are in `PuzzleLibrary.Defaults` (see PuzzleRewor
 | Going Live | Core Fanbase (5 points), Troll Army (1) |
 | Hype Train | Hype Men (3: guests score 4 times on arrival), Core Fanbase (3) |
 | Birds of a Feather | Millennials (3), Voyeurs (2), Core Fanbase (3), Staff (1) |
-| Revolving Door | Mods (3), Gen-Z (3), Gatekeepers (1), Staff (1) |
+| Revolving Door | Gen-Z (3), Core Fanbase (4), Gatekeepers (1), Staff (1), Troll Army (1) |
 | Generational Trauma | Boomers (on), Millennials (2), Troll Army (2), Staff (1) |
 | Ghost Town | Mods (3), Core Fanbase (4), Millennials (2), Lurkers (1) |
 | Exchange Programme | Core Fanbase (3), Millennials (2), Troll Army (1) |
+| Corporate Synergy | Staff (3), Core Fanbase (2), Hype Men (1), Troll Army (1) |
 | Copy That | Core Fanbase (5), Copy Pasta (1) |
 
-Viewers in no set any more (Open Lobby, Random Mix and the custom set only): Producer, Ban Speedrunner, Influential
-Troll, Paid Sponsorship, Influential Isolationist, Junior PR Manager, Marketing Manager, Promo Code User, Account
-Manager, Power User, Chat Arbitrator, Risky Orbiter, Affiliate, Master of Currency, Clippo The Clanker and the risky
-variants other than Data Broker, Tabloid Reporter and Terminally Online.
+Viewers in no set any more (Open Lobby, Random Mix and the custom set only; since Corporate Synergy, 9 December second
+batch): Ban Speedrunner, Paid Sponsorship, Influential Isolationist, Promo Code User, Power User, Risky Orbiter, Master
+of Currency, Bunker Billionaire and Power-Tripping Mod.
 
 **How shops work:**
 - **Every shop** sells **Loyal Fan and Fish**, on top of what's listed (Random Mix included; Exchange Programme sells
@@ -1204,8 +1213,8 @@ These are how the game behaves today. They look unintended or unfinished:
     others only come up in Open Lobby, Random Mix and the custom set.
 13. **Ghost Town's Lurkers** are only Forever Alone and Terminally Online (1 point). A Lurkers-only stream needs the
     chat emptied of everyone else first (the Mods only send viewers back to the queue).
-14. **Fifteen viewers are in no set** since 9 December (section 5): Producer, Ban Speedrunner, Influential Troll, Paid
-    Sponsorship, Power User, Clippo The Clanker... They only come up in Open Lobby, Random Mix and the custom set.
+14. **Nine viewers are in no set** since Corporate Synergy (9 December, second batch; section 5): Ban Speedrunner, Paid
+    Sponsorship, Power User, Master of Currency... They only come up in Open Lobby, Random Mix and the custom set.
 15. **Trophy Boomers** (Big Boomer, Mainstream Celebrity) have Early Retirement too, so using it can cost a Trophy
     viewer for good. The rule only took Boomers with an action of their own out of the Boomers.
 16. **Exchange Programme** still gives Influence through the two starting Loyal Fans, the Troll Army (its Influence per

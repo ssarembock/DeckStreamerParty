@@ -1373,6 +1373,8 @@ namespace DeckParty.Networking
                 p.Cash = s.Cash;
                 p.Influence = s.Influence;
                 p.Capacity = (byte)Mathf.Clamp(s.TotalCapacity, 0, 255);
+                // 2026-12-09: the Players panel's Sub Cap icon (teams: this member's own side).
+                p.SubCap = (byte)Mathf.Clamp(s.CapacityOf(s.IsTeam ? p.Member : 0), 0, 255);
                 p.Guests = (byte)Mathf.Clamp(s.House.Count, 0, 255);
                 p.Trophies = s.Trophies;
                 p.DiamondsOwned = (byte)Mathf.Clamp(s.DiamondsOwned(), 0, 255);

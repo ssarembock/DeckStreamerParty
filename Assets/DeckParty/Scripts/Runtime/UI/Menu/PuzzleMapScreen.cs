@@ -69,28 +69,83 @@ namespace DeckParty.UI
         RectTransform m_Marker;
         Image m_MarkerRing, m_MarkerPortrait, m_MarkerPointer, m_MarkerShadow;
 
-        TMP_Text m_Title, m_Subtitle, m_Totals, m_Testing, m_Hint;
+        TMP_Text m_Title, m_Subtitle, m_Totals, m_Testing;
         Image m_TotalsStar;
         RectTransform m_TestingPill;
 
+        /// <summary>One community of the level's combo on its card: a pill with the community's icon and name.</summary>
+        sealed class ComboChip
+        {
+            public RectTransform Root;
+            public LayoutElement Layout;
+            public Image Fill, Border, IconBack, Icon;
+            public TMP_Text Label;
+            public TooltipTrigger Tip;
+            public Community Community;
+        }
+
+        /// <summary>One key viewer spot on the level card: a round face with the level's ring, its community badges and its name.</summary>
+        sealed class KeyTile
+        {
+            public RectTransform Root, Face;
+            public CanvasGroup Group;
+            public Image Glow, Mask, Art, Ring;
+            public TMP_Text Letter, Name;
+            public readonly List<Image> Badges = new List<Image>();
+            public readonly List<Image> BadgeIcons = new List<Image>();
+            public readonly List<Image> BadgeRings = new List<Image>();
+            public TooltipTrigger Tip;
+            public GuestType Type;
+            public bool Mystery;
+            /// <summary>The spot's place in the row (the swap drifts it up and down from here).</summary>
+            public float BaseX;
+            /// <summary>The pointer (or the pad's selector) is on the face: the swap waits.</summary>
+            public bool Hovered;
+        }
+
+        /// <summary>
+        /// The most combo communities the card shows, the most key viewers a level lists (3, 6 or 9: the card cycles through
+        /// them three at a time, 2026-12-09 third batch), the key viewer spots on the card, and badges per face.
+        /// </summary>
+        const int MaxCombo = 3, MaxKeyViewers = 9, KeySlots = 3, MaxBadges = 3;
+        /// <summary>The card's inner padding (left / right, top, bottom).</summary>
+        const int CardPadSide = 34, CardPadTop = 38, CardPadBottom = 30;
+
         RectTransform m_Card;
         Image m_CardFill, m_CardBorder, m_CardStripe;
-        TMP_Text m_CardLevel, m_CardTitle, m_CardTagline, m_CardDescription, m_CardBest, m_CardLock, m_CardSaved;
+        TMP_Text m_CardTitle, m_CardDescription, m_CardLock, m_CardSaved, m_KeyHeader;
         RectTransform m_Preview;
         Image m_PreviewPicture;
-        readonly List<Image> m_PreviewFaces = new List<Image>();
-        readonly List<Image> m_PreviewRings = new List<Image>();
+        RectTransform m_ComboRow, m_KeyRow;
+        LayoutElement m_KeyRowLayout;
+        readonly List<ComboChip> m_Chips = new List<ComboChip>();
+        readonly List<TMP_Text> m_ComboPlus = new List<TMP_Text>();
+        readonly List<KeyTile> m_KeyTiles = new List<KeyTile>();
         readonly List<Image> m_GoalStars = new List<Image>();
         readonly List<TMP_Text> m_GoalTexts = new List<TMP_Text>();
         readonly List<RectTransform> m_GoalRows = new List<RectTransform>();
-        TMP_Text m_GoalsHeader;
         PopUpButton m_Play, m_Restart, m_SkipTutorial, m_Back, m_FreePlay;
+
+        // The Random Mix level's win streak (2026-12-09): [flame] 3  WIN STREAK / Best 5, in a soft box under the key viewers.
+        RectTransform m_Streak, m_StreakFlame;
+        Image m_StreakBox, m_StreakGlow, m_StreakIcon;
+        TMP_Text m_StreakCount, m_StreakTitle, m_StreakBest;
+        TooltipTrigger m_StreakTip;
+        /// <summary>The count and best on show (-1 = not painted yet), so a change made elsewhere (the tester) repaints.</summary>
+        int m_StreakValue = -1, m_StreakBestShown = -1;
+        /// <summary>Seconds into the roll to a new streak (-1 = not rolling).</summary>
+        float m_StreakRoll = -1f;
+        int m_StreakFrom, m_StreakTo;
 
         // ================================================================== state
 
         int m_Selected;
         /// <summary>The node the marker stands on (it walks there from wherever it was).</summary>
         int m_MarkerAt = -1;
+        /// <summary>Where the marker is along the road while it walks (2.4 = 40% of the way from level 3 to level 4).</summary>
+        float m_MarkerPath;
+        /// <summary>The way the current walk goes (+1 / -1).</summary>
+        int m_WalkDirection;
         Coroutine m_Walk;
         Vector2 m_MarkerPos;
         float m_MarkerHop;
@@ -301,23 +356,33 @@ namespace DeckParty.UI
             m_CardStripe.pixelsPerUnitMultiplier = 6f;
             m_CardStripe.raycastTarget = false;
 
+            // 2026-12-09, second batch (user request): a simpler card. The title, a short blurb, the level's combo (its
+            // communities joined by +), a few key viewers, the stars, Play. No tagline, level label, long description or best
+            // run any more, and no intro pop-up in the level (this card is the pre-amble).
             var layout = m_Card.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(38, 38, 40, 34);
+            layout.padding = new RectOffset(CardPadSide, CardPadSide, CardPadTop, CardPadBottom);
             layout.spacing = 12f;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
 
-            m_CardLevel = CardText("Level", 22f, true);
             m_CardTitle = CardText("Title", 44f, true);
-            m_CardTagline = CardText("Tagline", 24f, false);
-            m_CardTagline.fontStyle = FontStyles.Italic;
+            m_CardTitle.enableAutoSizing = true;
+            m_CardTitle.fontSizeMin = 28f;
+            m_CardTitle.fontSizeMax = 44f;
+            m_CardTitle.textWrappingMode = TextWrappingModes.NoWrap;
+            m_CardTitle.overflowMode = TextOverflowModes.Ellipsis;
+            var titleLayout = m_CardTitle.gameObject.AddComponent<LayoutElement>();
+            titleLayout.preferredHeight = titleLayout.minHeight = 54f;
 
-            // The picture: the level's own, else the set's Trophy viewers (and a few others) as round faces.
+            m_CardDescription = CardText("Blurb", 23f, false);
+            m_CardDescription.lineSpacing = 6f;
+
+            // The level's own picture, when it has one (Puzzle Library > preview).
             m_Preview = UiFactory.Rect("Preview", m_Card);
             var previewLayout = m_Preview.gameObject.AddComponent<LayoutElement>();
-            previewLayout.preferredHeight = previewLayout.minHeight = 120f;
+            previewLayout.preferredHeight = previewLayout.minHeight = 100f;
             var previewBox = UiFactory.Image("Box", m_Preview, new Color(1f, 1f, 1f, 0.06f), RuntimeSprites.Rounded, true);
             UiFactory.Stretch(previewBox.rectTransform);
             previewBox.raycastTarget = false;
@@ -325,36 +390,18 @@ namespace DeckParty.UI
             UiFactory.Stretch(m_PreviewPicture.rectTransform, 6f);
             m_PreviewPicture.preserveAspect = true;
             m_PreviewPicture.raycastTarget = false;
-            for (int i = 0; i < 6; i++)
-            {
-                var face = UiFactory.Rect("Face" + i, m_Preview);
-                face.anchorMin = face.anchorMax = new Vector2(0.5f, 0.5f);
-                face.sizeDelta = new Vector2(92f, 92f);
-                var faceMask = UiFactory.Image("Mask", face, new Color(1f, 1f, 1f, 0.12f), RuntimeSprites.Circle);
-                UiFactory.Stretch(faceMask.rectTransform, 4f);
-                faceMask.raycastTarget = false;
-                faceMask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-                var portrait = UiFactory.Image("Portrait", faceMask.rectTransform, Color.white);
-                UiFactory.Stretch(portrait.rectTransform);
-                portrait.preserveAspect = true;
-                portrait.raycastTarget = false;
-                var ring = UiFactory.Image("Ring", face, Color.white, RuntimeSprites.Ring);
-                UiFactory.Stretch(ring.rectTransform);
-                ring.raycastTarget = false;
-                m_PreviewFaces.Add(portrait);
-                m_PreviewRings.Add(ring);
-            }
 
-            m_CardDescription = CardText("Description", 22f, false);
-            m_CardDescription.lineSpacing = 4f;
-            m_CardDescription.gameObject.AddComponent<LayoutElement>().flexibleHeight = 0f;
+            BuildCombo();
+            m_KeyHeader = CardText("KeyViewersHeader", 18f, true);
+            m_KeyHeader.characterSpacing = 4f;
+            BuildKeyViewers();
+            BuildStreak();
 
-            m_GoalsHeader = CardText("GoalsHeader", 20f, true);
             for (int i = 0; i < 3; i++)
             {
                 var row = UiFactory.Rect("Goal" + i, m_Card);
                 var rowLayout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
-                rowLayout.spacing = 12f;
+                rowLayout.spacing = 10f;
                 rowLayout.childAlignment = TextAnchor.MiddleLeft;
                 rowLayout.childControlWidth = true;
                 rowLayout.childControlHeight = true;
@@ -364,8 +411,8 @@ namespace DeckParty.UI
                 starImage.preserveAspect = true;
                 starImage.raycastTarget = false;
                 var starLayout = starImage.gameObject.AddComponent<LayoutElement>();
-                starLayout.preferredWidth = starLayout.minWidth = starLayout.preferredHeight = starLayout.minHeight = 34f;
-                var text = UiFactory.Text("Text", row, 22f, Color.white, TextAlignmentOptions.MidlineLeft);
+                starLayout.preferredWidth = starLayout.minWidth = starLayout.preferredHeight = starLayout.minHeight = 28f;
+                var text = UiFactory.Text("Text", row, 19f, Color.white, TextAlignmentOptions.MidlineLeft);
                 text.textWrappingMode = TextWrappingModes.Normal;
                 text.raycastTarget = false;
                 text.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
@@ -374,8 +421,7 @@ namespace DeckParty.UI
                 m_GoalTexts.Add(text);
             }
 
-            m_CardBest = CardText("Best", 20f, false);
-            m_CardLock = CardText("Locked", 22f, false);
+            m_CardLock = CardText("Locked", 21f, false);
             m_CardLock.fontStyle = FontStyles.Bold;
             // A level with a season in progress (2026-12-05: every level keeps its own save) says where it stands.
             m_CardSaved = CardText("Saved", 20f, false);
@@ -408,6 +454,155 @@ namespace DeckParty.UI
 
         static void Ignore(RectTransform rect) => rect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
 
+        const float ChipHeight = 46f, ChipIcon = 36f, ChipPadLeft = 5f, ChipPadRight = 16f, ChipGap = 9f, ChipBorder = 2.5f;
+        const float ChipLabelLeft = ChipPadLeft + ChipIcon + ChipGap, ChipFontMax = 21f, ChipFontMin = 15f;
+        const float PlusWidth = 22f, ComboSpacing = 8f;
+        const float KeyNameHeight = 40f, KeyNameGap = 6f;
+
+        /// <summary>The combo row: up to three community pills joined by "+".</summary>
+        void BuildCombo()
+        {
+            m_ComboRow = UiFactory.Rect("Combo", m_Card);
+            var row = m_ComboRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            row.spacing = ComboSpacing;
+            row.childAlignment = TextAnchor.MiddleLeft;
+            row.childControlWidth = true;
+            row.childControlHeight = true;
+            row.childForceExpandWidth = false;
+            row.childForceExpandHeight = false;
+            var rowLayout = m_ComboRow.gameObject.AddComponent<LayoutElement>();
+            rowLayout.preferredHeight = rowLayout.minHeight = ChipHeight;
+
+            for (int i = 0; i < MaxCombo; i++)
+            {
+                if (i > 0)
+                {
+                    var plus = UiFactory.Text("Plus" + i, m_ComboRow, 30f, Color.white, TextAlignmentOptions.Center, true);
+                    plus.text = "+";
+                    plus.raycastTarget = false;
+                    var plusLayout = plus.gameObject.AddComponent<LayoutElement>();
+                    plusLayout.preferredWidth = plusLayout.minWidth = PlusWidth;
+                    plusLayout.preferredHeight = plusLayout.minHeight = ChipHeight;
+                    m_ComboPlus.Add(plus);
+                }
+
+                var chip = new ComboChip { Root = UiFactory.Rect("Chip" + i, m_ComboRow) };
+                chip.Layout = chip.Root.gameObject.AddComponent<LayoutElement>();
+                chip.Layout.preferredHeight = chip.Layout.minHeight = ChipHeight;
+                // A pill: the community's colour as a thin border round a dark tint of it.
+                chip.Border = UiFactory.Image("Border", chip.Root, Color.white, RuntimeSprites.Rounded, true);
+                UiFactory.Stretch(chip.Border.rectTransform);
+                chip.Border.pixelsPerUnitMultiplier = 0.9f;
+                chip.Border.raycastTarget = true; // hover: the community's rules
+                chip.Fill = UiFactory.Image("Fill", chip.Root, Color.white, RuntimeSprites.Rounded, true);
+                UiFactory.Stretch(chip.Fill.rectTransform, ChipBorder);
+                chip.Fill.pixelsPerUnitMultiplier = 0.9f;
+                chip.Fill.raycastTarget = false;
+                // The community's icon on a small white disc, as on the chat avatars' badges (the icon art is drawn for it).
+                chip.IconBack = UiFactory.Image("IconBack", chip.Root, Color.white, RuntimeSprites.Circle);
+                chip.IconBack.raycastTarget = false;
+                var back = chip.IconBack.rectTransform;
+                back.anchorMin = back.anchorMax = new Vector2(0f, 0.5f);
+                back.pivot = new Vector2(0f, 0.5f);
+                back.sizeDelta = new Vector2(ChipIcon, ChipIcon);
+                back.anchoredPosition = new Vector2(ChipPadLeft, 0f);
+                chip.Icon = UiFactory.Image("Icon", back, Color.white);
+                UiFactory.Stretch(chip.Icon.rectTransform, 4f);
+                chip.Icon.preserveAspect = true;
+                chip.Icon.raycastTarget = false;
+                chip.Label = UiFactory.Text("Label", chip.Root, ChipFontMax, Color.white, TextAlignmentOptions.MidlineLeft);
+                chip.Label.fontStyle = FontStyles.Bold;
+                chip.Label.textWrappingMode = TextWrappingModes.NoWrap;
+                chip.Label.overflowMode = TextOverflowModes.Ellipsis;
+                chip.Label.raycastTarget = false;
+                var label = chip.Label.rectTransform;
+                label.anchorMin = new Vector2(0f, 0f);
+                label.anchorMax = new Vector2(1f, 1f);
+                label.offsetMin = new Vector2(ChipLabelLeft, 0f);
+                label.offsetMax = new Vector2(-ChipPadRight, 0f);
+                chip.Tip = chip.Border.gameObject.AddComponent<TooltipTrigger>();
+                var captured = chip;
+                chip.Tip.Provider = () => CommunityVisuals.Tooltip(captured.Community);
+                m_Chips.Add(chip);
+            }
+        }
+
+        /// <summary>The key viewers' row (laid out by hand in <see cref="PaintKeyViewers"/>).</summary>
+        void BuildKeyViewers()
+        {
+            m_KeyRow = UiFactory.Rect("KeyViewers", m_Card);
+            m_KeyRowLayout = m_KeyRow.gameObject.AddComponent<LayoutElement>();
+            m_KeyRowLayout.preferredHeight = m_KeyRowLayout.minHeight = 150f;
+            for (int i = 0; i < KeySlots; i++) m_KeyTiles.Add(BuildKeyTile(i));
+        }
+
+        KeyTile BuildKeyTile(int index)
+        {
+            var tile = new KeyTile { Root = UiFactory.Rect("Viewer" + index, m_KeyRow) };
+            tile.Root.anchorMin = tile.Root.anchorMax = new Vector2(0f, 1f);
+            tile.Root.pivot = new Vector2(0.5f, 1f);
+            // The swap fades the whole spot (face, badges and name).
+            tile.Group = tile.Root.gameObject.AddComponent<CanvasGroup>();
+
+            // Pivot in the middle, so the swap's slight shrink and grow is about the face's centre.
+            tile.Face = UiFactory.Rect("Face", tile.Root);
+            tile.Face.anchorMin = tile.Face.anchorMax = new Vector2(0.5f, 1f);
+            tile.Face.pivot = new Vector2(0.5f, 0.5f);
+            tile.Glow = UiFactory.Image("Glow", tile.Face, Color.white, RuntimeSprites.Glow);
+            Centre(tile.Glow.rectTransform, 1.55f);
+            tile.Glow.raycastTarget = false;
+            tile.Mask = UiFactory.Image("Mask", tile.Face, Color.white, RuntimeSprites.Circle);
+            UiFactory.Stretch(tile.Mask.rectTransform, 5f);
+            tile.Mask.raycastTarget = true; // hover: the viewer's card
+            tile.Mask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            tile.Art = UiFactory.Image("Art", tile.Mask.rectTransform, Color.white);
+            tile.Art.preserveAspect = true;
+            tile.Art.raycastTarget = false;
+            tile.Letter = UiFactory.Text("Letter", tile.Mask.rectTransform, 40f, Color.white, TextAlignmentOptions.Center, true);
+            UiFactory.Stretch(tile.Letter.rectTransform);
+            tile.Letter.raycastTarget = false;
+            tile.Ring = UiFactory.Image("Ring", tile.Face, Color.white, RuntimeSprites.Ring);
+            UiFactory.Stretch(tile.Ring.rectTransform);
+            tile.Ring.raycastTarget = false;
+
+            // Its communities: small badges fanned along the bottom of the ring, as on the chat avatars.
+            for (int b = 0; b < MaxBadges; b++)
+            {
+                var badge = UiFactory.Image("Badge" + b, tile.Face, Color.white, RuntimeSprites.Circle);
+                badge.raycastTarget = false;
+                badge.rectTransform.anchorMin = badge.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                var badgeIcon = UiFactory.Image("Icon", badge.rectTransform, Color.white);
+                UiFactory.Stretch(badgeIcon.rectTransform, 4f);
+                badgeIcon.preserveAspect = true;
+                badgeIcon.raycastTarget = false;
+                var badgeRing = UiFactory.Image("Ring", badge.rectTransform, Color.white, RuntimeSprites.Ring);
+                UiFactory.Stretch(badgeRing.rectTransform);
+                badgeRing.raycastTarget = false;
+                tile.Badges.Add(badge);
+                tile.BadgeIcons.Add(badgeIcon);
+                tile.BadgeRings.Add(badgeRing);
+            }
+
+            tile.Name = UiFactory.Text("Name", tile.Root, 17f, Color.white, TextAlignmentOptions.Top);
+            tile.Name.textWrappingMode = TextWrappingModes.Normal;
+            tile.Name.enableAutoSizing = true;
+            tile.Name.fontSizeMin = 11f;
+            tile.Name.fontSizeMax = 17f;
+            tile.Name.overflowMode = TextOverflowModes.Ellipsis;
+            tile.Name.raycastTarget = false;
+            var name = tile.Name.rectTransform;
+            name.anchorMin = name.anchorMax = new Vector2(0.5f, 1f);
+            name.pivot = new Vector2(0.5f, 1f);
+
+            tile.Tip = tile.Mask.gameObject.AddComponent<TooltipTrigger>();
+            tile.Tip.Provider = () => tile.Mystery ? Loc.Get("puzzles.key_mystery_tip") : GuestVisuals.Tooltip(tile.Type, catalogue: true);
+            // While a face is hovered (its card's pop-up is open), the faces don't swap.
+            var events = tile.Mask.gameObject.AddComponent<EventTrigger>();
+            AddTrigger(events, EventTriggerType.PointerEnter, () => tile.Hovered = true);
+            AddTrigger(events, EventTriggerType.PointerExit, () => tile.Hovered = false);
+            return tile;
+        }
+
         void BuildFooter()
         {
             m_Back = PopUpButton.Create(m_Root, "Back", Loc.Get("common.back"), 220f, 64f, GoBack, 24f, false);
@@ -420,14 +615,8 @@ namespace DeckParty.UI
             PadShortcut.Bind(m_FreePlay.Button, PadAction.Menu);
             var tip = m_FreePlay.gameObject.AddComponent<TooltipTrigger>();
             tip.textKey = "puzzles.free_play_tip";
-
-            m_Hint = UiFactory.Text("Hint", m_Root, 20f, Color.white, TextAlignmentOptions.Center);
-            var hint = m_Hint.rectTransform;
-            hint.anchorMin = hint.anchorMax = new Vector2(0.5f, 0f);
-            hint.pivot = new Vector2(0.5f, 0f);
-            hint.anchoredPosition = new Vector2(0f, 60f);
-            hint.sizeDelta = new Vector2(900f, 34f);
-            m_Hint.raycastTarget = false;
+            // No controls hint along the bottom any more ("Arrow keys to choose · Enter to play · Esc to go back"; removed
+            // 2026-12-09): the keys still work.
         }
 
         // ================================================================== showing
@@ -439,6 +628,8 @@ namespace DeckParty.UI
             PuzzleProgress.AcknowledgeExisting();
             m_SkipCelebration = false;
             m_LaidOutCount = -1;
+            // The card's key viewers start again at the level's first three.
+            m_KeyLevel = -1;
             SyncShownToSaved(true);
 
             // Where to stand: the level last played (or looked at), else the furthest one open.
@@ -463,6 +654,7 @@ namespace DeckParty.UI
             if (m_Walk != null) StopCoroutine(m_Walk);
             m_Walk = null;
             m_Walking = false;
+            if (m_StreakRoll >= 0f) EndStreakRoll(PuzzleMapLook.OrDefault, false);
         }
 
         int Count => Library.Count;
@@ -618,14 +810,13 @@ namespace DeckParty.UI
             m_SkipTutorial.Paint(small, fill, border, text);
             m_Restart.SetCaption(Loc.Get("puzzles.restart"));
             m_Restart.Paint(small, fill, border, text);
-            m_Hint.text = Loc.Get("puzzles.hint");
-            m_Hint.color = new Color(look.textColour.r, look.textColour.g, look.textColour.b, look.textColour.a * 0.7f);
         }
 
         /// <summary>The map on the left and the card on the right (or the card along the bottom).</summary>
         void LayoutAreas(PuzzleMapLook look)
         {
-            const float Top = 176f, Bottom = 130f, Side = 56f, Gap = 40f;
+            // 2026-12-09, second batch: a slightly smaller gap, so the map takes the width the thinner card gave back.
+            const float Top = 176f, Bottom = 130f, Side = 56f, Gap = 34f;
             float card = look.cardSize;
             if (look.cardOnRight)
             {
@@ -776,7 +967,8 @@ namespace DeckParty.UI
             m_LaidOutCount = Count;
 
             float node = look.nodeSize;
-            float padX = node * 0.8f, padTop = node * 0.9f, padBottom = node * 1.2f;
+            // 2026-12-09, second batch: less padding round the edges, so the eleven levels spread over more of the area.
+            float padX = node * 0.62f, padTop = node * 0.82f, padBottom = node * 1.05f;
             m_Points.Clear();
             for (int i = 0; i < Count; i++)
             {
@@ -1053,23 +1245,20 @@ namespace DeckParty.UI
             if (level == null) return;
 
             bool open = ShownUnlocked(i);
-            m_CardLevel.text = LevelLabel(i);
-            m_CardLevel.color = colour;
             m_CardTitle.text = LevelName(i);
             m_CardTitle.color = look.cardTitle;
-            m_CardTagline.text = ContentText.ScenarioTagline(level.scenarioId);
-            m_CardTagline.color = look.cardDimText;
-            m_CardDescription.text = level.tutorial ? Loc.Get("puzzles.tutorial_desc") : ContentText.ScenarioDescription(level.scenarioId);
+            // 2026-12-09, second batch: one short blurb (CSV puzzles.blurb.<level id>) instead of tagline + rules.
+            m_CardDescription.text = level.Blurb();
             m_CardDescription.color = look.cardText;
 
-            PaintPreview(level, look, colour);
+            PaintPreview(level);
+            PaintCombo(level, look);
+            PaintKeyViewers(i, level, look);
+            PaintStreak(level, look, open);
 
             // The star goals.
             int max = PuzzleProgress.MaxStars(i);
             var stars = ShownStars(i);
-            m_GoalsHeader.gameObject.SetActive(max > 0);
-            m_GoalsHeader.text = Loc.Get("puzzles.goals");
-            m_GoalsHeader.color = look.cardDimText;
             var starSprite = look.starArt != null ? look.starArt : RuntimeSprites.Star;
             for (int g = 0; g < m_GoalRows.Count; g++)
             {
@@ -1083,12 +1272,7 @@ namespace DeckParty.UI
                 m_GoalTexts[g].color = earned ? look.goalDone : look.cardText;
             }
 
-            // Best and plays, or how to open it.
-            int best = PuzzleProgress.BestWin(i);
-            int plays = PuzzleProgress.Plays(i);
-            m_CardBest.gameObject.SetActive(open && !level.tutorial && (best > 0 || plays > 0));
-            m_CardBest.text = best > 0 ? Loc.Get("puzzles.best_win", "stream", best) + "    " + Loc.Get("puzzles.plays", "count", plays) : Loc.Get("puzzles.plays", "count", plays);
-            m_CardBest.color = look.cardDimText;
+            // How to open it, or the tutorial's state.
             bool tutorialDone = level.tutorial && PuzzleProgress.IsComplete(i);
             m_CardLock.gameObject.SetActive(!open || (level.tutorial && tutorialDone));
             if (!open)
@@ -1132,42 +1316,356 @@ namespace DeckParty.UI
             return star != null ? star.Describe() : string.Empty;
         }
 
-        void PaintPreview(PuzzleLevel level, PuzzleMapLook look, Color colour)
+        /// <summary>The level's own picture, only when the Puzzle Library gives it one.</summary>
+        void PaintPreview(PuzzleLevel level)
         {
             bool picture = level.preview != null;
-            m_PreviewPicture.gameObject.SetActive(picture);
+            m_Preview.gameObject.SetActive(picture);
             m_PreviewPicture.sprite = level.preview;
-            var faces = new List<Sprite>();
-            if (!picture)
+        }
+
+        /// <summary>The card's width inside its padding (what the combo and the key viewers must fit in).</summary>
+        float CardInnerWidth(PuzzleMapLook look)
+        {
+            float width = look.cardOnRight ? look.cardSize : m_Card.rect.width;
+            if (!(width > 1f)) width = look.cardSize;
+            return Mathf.Max(120f, width - 2f * CardPadSide);
+        }
+
+        static float Luma(Color c) => 0.299f * c.r + 0.587f * c.g + 0.114f * c.b;
+
+        static Color Opaque(Color c) => new Color(c.r, c.g, c.b, 1f);
+
+        /// <summary>
+        /// The level's combo: its focus communities as pills joined by "+", each in its community's colour (hover: its rules).
+        /// The names shrink together until the row fits the card, then end in "..." if they still don't.
+        /// </summary>
+        void PaintCombo(PuzzleLevel level, PuzzleMapLook look)
+        {
+            var focus = new List<Community>();
+            if (level.focus != null)
+                foreach (var community in level.focus)
+                    if ((int)community < Communities.Count && !focus.Contains(community) && focus.Count < MaxCombo) focus.Add(community);
+            int count = focus.Count;
+            m_ComboRow.gameObject.SetActive(count > 0);
+            for (int p = 0; p < m_ComboPlus.Count; p++)
             {
-                var scenario = ScenarioCatalog.Get(level.scenarioId);
-                if (level.tutorial) faces.Add(look.tutorialIcon != null ? look.tutorialIcon : RuntimeSprites.Mortarboard);
-                else if (!scenario.IsRandom)
+                m_ComboPlus[p].gameObject.SetActive(p + 1 < count);
+                m_ComboPlus[p].color = look.cardDimText;
+            }
+            for (int k = 0; k < m_Chips.Count; k++) m_Chips[k].Root.gameObject.SetActive(k < count);
+            if (count == 0) return;
+
+            float inner = CardInnerWidth(look);
+            int children = count * 2 - 1;
+            float fixedWidth = (count - 1) * PlusWidth + (children - 1) * ComboSpacing + count * (ChipLabelLeft + ChipPadRight);
+            var widths = new float[count];
+            float size = ChipFontMax;
+            for (; size >= ChipFontMin; size -= 1f)
+            {
+                float total = fixedWidth;
+                for (int k = 0; k < count; k++)
                 {
-                    // The set's Trophy viewers first (the goal), then the others.
-                    var shop = ScenarioCatalog.BuildShop(level.scenarioId, 1);
-                    shop.Sort((a, b) => GuestCatalog.Get(b).IsDiamond.CompareTo(GuestCatalog.Get(a).IsDiamond));
-                    foreach (var type in shop)
-                    {
-                        var face = GuestVisuals.Portrait(type);
-                        if (face != null && !faces.Contains(face)) faces.Add(face);
-                        if (faces.Count >= m_PreviewFaces.Count) break;
-                    }
+                    var label = m_Chips[k].Label;
+                    label.fontSize = size;
+                    widths[k] = Mathf.Ceil(label.GetPreferredValues(CommunityVisuals.Name(focus[k]), 10000f, ChipHeight).x) + 2f;
+                    total += widths[k];
+                }
+                if (total <= inner) break;
+            }
+            size = Mathf.Max(size, ChipFontMin);
+            // Still too wide at the smallest size: the labels share what's left, in proportion.
+            float room = inner - fixedWidth, wanted = 0f;
+            foreach (float w in widths) wanted += w;
+            if (wanted > room && wanted > 0f)
+                for (int k = 0; k < count; k++) widths[k] = Mathf.Max(24f, Mathf.Floor(widths[k] * room / wanted));
+
+            bool darkCard = Luma(look.cardFill) < 0.5f;
+            for (int k = 0; k < count; k++)
+            {
+                var chip = m_Chips[k];
+                var community = focus[k];
+                var tint = CommunityVisuals.Color(community);
+                chip.Community = community;
+                chip.Border.color = Opaque(tint);
+                chip.Fill.color = Opaque(Color.Lerp(Opaque(look.cardFill), tint, darkCard ? 0.22f : 0.16f));
+                chip.IconBack.color = Color.white;
+                chip.Icon.sprite = GameIcons.Sprite(community);
+                chip.Icon.color = Color.white;
+                chip.Label.text = CommunityVisuals.Name(community);
+                chip.Label.fontSize = size;
+                chip.Label.color = Opaque(darkCard ? Color.Lerp(tint, Color.white, 0.55f) : Color.Lerp(tint, Color.black, 0.5f));
+                chip.Layout.preferredWidth = chip.Layout.minWidth = ChipLabelLeft + widths[k] + ChipPadRight;
+            }
+        }
+
+        /// <summary>
+        /// The viewers the card cycles through: the level's key viewers (3, 6 or 9; at most <see cref="MaxKeyViewers"/>),
+        /// else its set's Trophy viewers.
+        /// </summary>
+        static List<GuestType> KeyViewersOf(PuzzleLevel level)
+        {
+            var types = new List<GuestType>();
+            if (level.keyViewers != null)
+                foreach (var type in level.keyViewers)
+                    if (!types.Contains(type) && types.Count < MaxKeyViewers) types.Add(type);
+            if (types.Count > 0 || level.tutorial) return types;
+            var scenario = ScenarioCatalog.Get(level.scenarioId);
+            if (scenario.IsRandom) return types;
+            foreach (var type in ScenarioCatalog.BuildShop(level.scenarioId, 1))
+                if (GuestCatalog.Get(type).IsDiamond && !types.Contains(type) && types.Count < KeySlots) types.Add(type);
+            return types;
+        }
+
+        /// <summary>The key viewers on the card (the level's whole list; three are shown at a time).</summary>
+        readonly List<GuestType> m_KeyList = new List<GuestType>();
+        /// <summary>The level whose key viewers the card shows (-1: none yet; a new level starts at its first three).</summary>
+        int m_KeyLevel = -1;
+        bool m_KeyMystery;
+        /// <summary>Which three of the list are showing (0, 1, 2).</summary>
+        int m_KeyPage;
+        /// <summary>Seconds the current three have been showing.</summary>
+        float m_KeyTimer;
+        /// <summary>Seconds into a swap (-1: no swap running).</summary>
+        float m_KeySwap = -1f;
+        /// <summary>The swap's halfway point has passed: the next three are painted and fading in.</summary>
+        bool m_KeySwapped;
+
+        int KeyPages => m_KeyMystery ? 1 : Mathf.Max(1, (m_KeyList.Count + KeySlots - 1) / KeySlots);
+
+        /// <summary>
+        /// The key viewers (2026-12-09, third batch): a level lists 3, 6 or 9, and the card's three spots show them three at
+        /// a time, swapping every few seconds (<see cref="AnimateKeyViewers"/>). Another level starts at its first three; a
+        /// repaint of the same level (stars, celebrations) keeps the three on show. Random Mix shows three mystery faces.
+        /// </summary>
+        void PaintKeyViewers(int index, PuzzleLevel level, PuzzleMapLook look)
+        {
+            var types = KeyViewersOf(level);
+            bool mystery = types.Count == 0 && !level.tutorial && ScenarioCatalog.Get(level.scenarioId).IsRandom;
+            m_KeyList.Clear();
+            m_KeyList.AddRange(types);
+            m_KeyMystery = mystery;
+            if (index != m_KeyLevel)
+            {
+                m_KeyLevel = index;
+                m_KeyPage = 0;
+                m_KeyTimer = 0f;
+                EndKeySwap();
+                foreach (var tile in m_KeyTiles) tile.Hovered = false;
+            }
+            if (m_KeyPage >= KeyPages) m_KeyPage = 0;
+            PaintKeyPage(look);
+        }
+
+        /// <summary>
+        /// The three on show: round faces in the level's colour with their community badges and names, spread evenly across
+        /// the card and sized to fit it (never past its edges). The spots are always a third of the card wide, so every page
+        /// has the same layout; a short last page (a list that isn't a multiple of three) sits in the middle.
+        /// </summary>
+        void PaintKeyPage(PuzzleMapLook look)
+        {
+            var level = m_KeyLevel >= 0 && m_KeyLevel < Count ? Library.At(m_KeyLevel) : null;
+            int total = m_KeyMystery ? KeySlots : m_KeyList.Count;
+            bool any = level != null && total > 0;
+            m_KeyHeader.gameObject.SetActive(any);
+            m_KeyRow.gameObject.SetActive(any);
+            if (!any) return;
+            m_KeyHeader.text = Loc.Get(m_KeyMystery ? "puzzles.key_viewers_mystery" : "puzzles.key_viewers");
+            m_KeyHeader.color = look.cardDimText;
+
+            int first = m_KeyMystery ? 0 : m_KeyPage * KeySlots;
+            int count = Mathf.Min(KeySlots, total - first);
+            var colour = look.LevelColour(level);
+            float inner = CardInnerWidth(look);
+            float slot = inner / KeySlots;
+            float face = Mathf.Clamp(Mathf.Min(look.keyViewerSize, slot - 18f), 40f, 130f);
+            float badge = Mathf.Round(Mathf.Clamp(face * 0.32f, 20f, 36f));
+            float nameTop = face + badge * 0.4f + KeyNameGap;
+            // Random Mix (2026-12-09): with the win streak box on its card, the mystery faces drop their "Surprise!" names to
+            // make room (hover a face for its note). They have no community badges either, so the row is just the faces.
+            bool names = !(m_KeyMystery && look.showStreak);
+            float height = names ? nameTop + KeyNameHeight : face + 6f;
+            m_KeyRowLayout.preferredHeight = m_KeyRowLayout.minHeight = height;
+            float start = (inner - slot * count) * 0.5f;
+
+            bool darkCard = Luma(look.cardFill) < 0.5f;
+            var faceFill = Opaque(Color.Lerp(Opaque(look.cardFill), colour, 0.3f));
+            for (int t = 0; t < m_KeyTiles.Count; t++)
+            {
+                var tile = m_KeyTiles[t];
+                bool shown = t < count;
+                tile.Root.gameObject.SetActive(shown);
+                if (!shown)
+                {
+                    tile.Hovered = false;
+                    continue;
+                }
+                tile.Mystery = m_KeyMystery;
+                tile.Type = m_KeyMystery ? GuestType.Normie : m_KeyList[first + t];
+                tile.Root.sizeDelta = new Vector2(slot, height);
+                tile.BaseX = start + slot * (t + 0.5f);
+                if (m_KeySwap < 0f)
+                {
+                    tile.Root.anchoredPosition = new Vector2(tile.BaseX, 0f);
+                    tile.Group.alpha = 1f;
+                    tile.Face.localScale = Vector3.one;
+                }
+                tile.Face.sizeDelta = new Vector2(face, face);
+                tile.Face.anchoredPosition = new Vector2(0f, -face * 0.5f);
+                tile.Glow.color = new Color(colour.r, colour.g, colour.b, darkCard ? 0.4f : 0.25f);
+                tile.Ring.color = Opaque(colour);
+
+                if (m_KeyMystery)
+                {
+                    tile.Art.enabled = false;
+                    tile.Mask.color = faceFill;
+                    tile.Letter.gameObject.SetActive(true);
+                    tile.Letter.text = "?";
+                    tile.Letter.fontSize = face * 0.5f;
+                    tile.Letter.color = look.cardTitle;
+                }
+                else ShowKeyFace(tile, tile.Type, face - 10f, faceFill, look);
+
+                // Community badges fanned along the bottom of the ring (none on the mystery faces).
+                var communities = new List<Community>();
+                if (!m_KeyMystery)
+                {
+                    var mask = GuestCatalog.CommunitiesOf(tile.Type);
+                    foreach (var community in Communities.All)
+                        if (Communities.Has(mask, community) && communities.Count < MaxBadges) communities.Add(community);
+                }
+                for (int b = 0; b < tile.Badges.Count; b++)
+                {
+                    bool on = b < communities.Count;
+                    tile.Badges[b].gameObject.SetActive(on);
+                    if (!on) continue;
+                    float angle = (-90f + (b - (communities.Count - 1) * 0.5f) * 34f) * Mathf.Deg2Rad;
+                    var rect = tile.Badges[b].rectTransform;
+                    rect.sizeDelta = new Vector2(badge, badge);
+                    rect.anchoredPosition = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (face * 0.5f);
+                    tile.Badges[b].color = Color.white;
+                    tile.BadgeIcons[b].sprite = GameIcons.Sprite(communities[b]);
+                    tile.BadgeIcons[b].color = Color.white;
+                    tile.BadgeRings[b].color = Opaque(CommunityVisuals.Color(communities[b]));
+                }
+
+                tile.Name.gameObject.SetActive(names);
+                tile.Name.text = m_KeyMystery ? Loc.Get("puzzles.key_mystery") : GuestVisuals.DisplayName(tile.Type);
+                tile.Name.color = look.cardText;
+                var name = tile.Name.rectTransform;
+                name.sizeDelta = new Vector2(slot - 6f, KeyNameHeight);
+                name.anchoredPosition = new Vector2(0f, -nameTop);
+            }
+        }
+
+        /// <summary>Seconds between one spot's swap and the next one's (left to right).</summary>
+        const float KeySwapStagger = 0.08f;
+        /// <summary>How far a face drifts while it swaps, in pixels (out upwards, in from below).</summary>
+        const float KeySwapDrift = 10f;
+
+        /// <summary>
+        /// Every frame: a level with more than three key viewers swaps in the next three every few seconds (UI Skin > Puzzles
+        /// map > Key viewer seconds). The swap is subtle and runs left to right: each face fades, shrinks a touch and drifts
+        /// up, then the next viewer fades in rising from just below. It waits while a face is hovered (its card is open).
+        /// </summary>
+        void AnimateKeyViewers(PuzzleMapLook look)
+        {
+            if (KeyPages <= 1 || m_KeyRow == null || !m_KeyRow.gameObject.activeInHierarchy)
+            {
+                if (m_KeySwap >= 0f) EndKeySwap();
+                return;
+            }
+            float dt = Time.unscaledDeltaTime;
+            if (m_KeySwap < 0f)
+            {
+                bool hovered = false;
+                foreach (var tile in m_KeyTiles)
+                    if (tile.Hovered && tile.Root.gameObject.activeSelf) hovered = true;
+                if (hovered) return;
+                m_KeyTimer += dt;
+                if (m_KeyTimer < look.keyViewerSeconds) return;
+                m_KeySwap = 0f;
+                m_KeySwapped = false;
+            }
+
+            float half = UITween.Scaled(look.keyViewerFade) * 0.5f;
+            if (half <= 0.01f)
+            {
+                // Animations off: the next three just appear.
+                m_KeyPage = (m_KeyPage + 1) % KeyPages;
+                PaintKeyPage(look);
+                EndKeySwap();
+                return;
+            }
+            m_KeySwap += dt;
+            float spread = KeySwapStagger * (KeySlots - 1);
+            float outEnd = half + spread;
+            if (!m_KeySwapped && m_KeySwap >= outEnd)
+            {
+                m_KeyPage = (m_KeyPage + 1) % KeyPages;
+                m_KeySwapped = true;
+                PaintKeyPage(look);
+            }
+            for (int i = 0; i < m_KeyTiles.Count; i++)
+            {
+                var tile = m_KeyTiles[i];
+                if (!tile.Root.gameObject.activeSelf) continue;
+                if (!m_KeySwapped)
+                {
+                    float e = UITween.EaseInOut(Mathf.Clamp01((m_KeySwap - i * KeySwapStagger) / half));
+                    SetKeySwap(tile, 1f - e, KeySwapDrift * e, 1f - 0.1f * e);
+                }
+                else
+                {
+                    float e = UITween.EaseOutCubic(Mathf.Clamp01((m_KeySwap - outEnd - i * KeySwapStagger) / half));
+                    SetKeySwap(tile, e, -KeySwapDrift * (1f - e), 0.9f + 0.1f * e);
                 }
             }
-            int count = faces.Count;
-            float width = 100f;
-            for (int f = 0; f < m_PreviewFaces.Count; f++)
+            if (m_KeySwapped && m_KeySwap >= outEnd + half + spread)
             {
-                var holder = (RectTransform)m_PreviewRings[f].transform.parent;
-                bool shown = f < count;
-                holder.gameObject.SetActive(shown);
-                if (!shown) continue;
-                m_PreviewFaces[f].sprite = faces[f];
-                m_PreviewFaces[f].color = level.tutorial ? look.nodeText : Color.white;
-                m_PreviewRings[f].color = colour;
-                holder.anchoredPosition = new Vector2((f - (count - 1) * 0.5f) * width, 0f);
+                EndKeySwap();
+                m_KeyTimer = 0f;
             }
+        }
+
+        static void SetKeySwap(KeyTile tile, float alpha, float drift, float scale)
+        {
+            tile.Group.alpha = alpha;
+            tile.Root.anchoredPosition = new Vector2(tile.BaseX, drift);
+            tile.Face.localScale = new Vector3(scale, scale, 1f);
+        }
+
+        /// <summary>Stops a swap and puts every spot back in place, fully shown.</summary>
+        void EndKeySwap()
+        {
+            m_KeySwap = -1f;
+            m_KeySwapped = false;
+            foreach (var tile in m_KeyTiles) SetKeySwap(tile, 1f, 0f, 1f);
+        }
+
+        /// <summary>The viewer's head: their avatar picture, else the portrait zoomed on the head (Avatar Zoom / Offset), else initials.</summary>
+        static void ShowKeyFace(KeyTile tile, GuestType type, float circle, Color emptyFill, PuzzleMapLook look)
+        {
+            var art = GameDatabase.Instance != null ? GameDatabase.Instance.GetGuestArt(type) : null;
+            var head = art != null ? art.avatar : null;
+            var sprite = head != null ? head : art != null ? art.portrait : null;
+            float zoom = head != null ? 1f : art != null && art.avatarZoom > 0.01f ? art.avatarZoom : 1.8f;
+            var offset = head != null ? Vector2.zero : art != null ? art.avatarOffset : new Vector2(0f, -0.32f);
+
+            tile.Art.sprite = sprite;
+            tile.Art.enabled = sprite != null;
+            tile.Mask.color = sprite != null ? emptyFill : Opaque(GuestVisuals.Tint(type));
+            tile.Letter.gameObject.SetActive(sprite == null);
+            if (sprite == null)
+            {
+                tile.Letter.text = GuestVisuals.Initials(type);
+                tile.Letter.fontSize = circle * 0.36f;
+                tile.Letter.color = look.nodeText;
+            }
+            var rect = tile.Art.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(circle, circle) * zoom;
+            rect.anchoredPosition = new Vector2(offset.x * circle, offset.y * circle);
         }
 
         static int CountBits(int value)
@@ -1176,6 +1674,232 @@ namespace DeckParty.UI
             for (; value != 0; value &= value - 1) count++;
             return count;
         }
+
+        // ================================================================== the Random Mix win streak (2026-12-09)
+
+        const float StreakHeight = 64f, StreakIconSize = 42f, StreakPad = 18f, StreakGap = 12f;
+        /// <summary>A pause before the roll starts (the card has just appeared), and the longest a roll up takes.</summary>
+        const float StreakRollDelay = 0.35f, StreakRollLongest = 1.3f;
+
+        /// <summary>The Random Mix level (the map's last): its card tracks Random Mix wins in a row.</summary>
+        static bool IsRandomLevel(PuzzleLevel level) => level != null && !level.tutorial && ScenarioCatalog.Get(level.scenarioId).IsRandom;
+
+        /// <summary>
+        /// The streak box: [flame] 3  WIN STREAK over "Best: 5", in a soft box under the key viewers. Hover it for what counts.
+        /// Placed by hand inside the box (the card's layout only gives it its width and height).
+        /// </summary>
+        void BuildStreak()
+        {
+            m_Streak = UiFactory.Rect("WinStreak", m_Card);
+            var layout = m_Streak.gameObject.AddComponent<LayoutElement>();
+            layout.preferredHeight = layout.minHeight = StreakHeight;
+
+            m_StreakBox = UiFactory.Image("Box", m_Streak, Color.white, RuntimeSprites.Rounded, true);
+            UiFactory.Stretch(m_StreakBox.rectTransform);
+            // The box takes the pointer for the tooltip.
+            m_StreakBox.raycastTarget = true;
+            m_StreakTip = m_Streak.gameObject.AddComponent<TooltipTrigger>();
+
+            // The flame on the left, with a soft glow behind it while a streak is going.
+            m_StreakFlame = UiFactory.Rect("Flame", m_Streak);
+            m_StreakFlame.anchorMin = m_StreakFlame.anchorMax = new Vector2(0f, 0.5f);
+            m_StreakFlame.pivot = new Vector2(0.5f, 0.5f);
+            m_StreakFlame.sizeDelta = new Vector2(StreakIconSize, StreakIconSize);
+            m_StreakGlow = UiFactory.Image("Glow", m_StreakFlame, Color.white, RuntimeSprites.Glow);
+            var glow = m_StreakGlow.rectTransform;
+            glow.anchorMin = glow.anchorMax = glow.pivot = new Vector2(0.5f, 0.5f);
+            glow.sizeDelta = new Vector2(StreakIconSize, StreakIconSize) * 2.2f;
+            m_StreakGlow.raycastTarget = false;
+            m_StreakIcon = UiFactory.Image("Icon", m_StreakFlame, Color.white, RuntimeSprites.Flame);
+            UiFactory.Stretch(m_StreakIcon.rectTransform);
+            // The flame flickers from its base.
+            m_StreakIcon.rectTransform.pivot = new Vector2(0.5f, 0.08f);
+            m_StreakIcon.preserveAspect = true;
+            m_StreakIcon.raycastTarget = false;
+
+            m_StreakCount = UiFactory.Text("Count", m_Streak, 42f, Color.white, TextAlignmentOptions.Center, true);
+            m_StreakCount.fontStyle = FontStyles.Bold;
+            m_StreakCount.textWrappingMode = TextWrappingModes.NoWrap;
+            m_StreakCount.overflowMode = TextOverflowModes.Overflow;
+            m_StreakCount.raycastTarget = false;
+
+            // The words right of the count: WIN STREAK over the best.
+            m_StreakTitle = UiFactory.Text("Title", m_Streak, 18f, Color.white, TextAlignmentOptions.BottomLeft, true);
+            m_StreakTitle.characterSpacing = 3f;
+            m_StreakTitle.textWrappingMode = TextWrappingModes.NoWrap;
+            m_StreakTitle.overflowMode = TextOverflowModes.Ellipsis;
+            m_StreakTitle.raycastTarget = false;
+            m_StreakBest = UiFactory.Text("Best", m_Streak, 19f, Color.white, TextAlignmentOptions.TopLeft, false);
+            m_StreakBest.textWrappingMode = TextWrappingModes.NoWrap;
+            m_StreakBest.overflowMode = TextOverflowModes.Ellipsis;
+            m_StreakBest.raycastTarget = false;
+        }
+
+        /// <summary>
+        /// Shows the streak box on the Random Mix level's card (open, and UI Skin > Puzzles map > Show streak ticked). A streak
+        /// the map hasn't shown yet starts at the old count; <see cref="AnimateStreak"/> rolls it once the card is settled.
+        /// </summary>
+        void PaintStreak(PuzzleLevel level, PuzzleMapLook look, bool open)
+        {
+            bool show = look.showStreak && open && IsRandomLevel(level);
+            m_Streak.gameObject.SetActive(show);
+            if (!show)
+            {
+                // Leaving mid-roll: the rest of it is skipped (the box shows the saved streak next time).
+                if (m_StreakRoll >= 0f) EndStreakRoll(look, false);
+                return;
+            }
+            m_StreakBox.color = look.streakBox;
+            m_StreakTitle.text = Loc.Get("puzzles.streak_title");
+            m_StreakTitle.color = look.cardDimText;
+            if (m_StreakRoll >= 0f) SetStreak(look, m_StreakValue, m_StreakBestShown, false);
+            else if (ProgressStore.RandomStreakChanged)
+                SetStreak(look, ProgressStore.RandomStreakShown, Mathf.Max(ProgressStore.BestRandomStreakShown, ProgressStore.RandomStreakShown), false);
+            else SetStreak(look, ProgressStore.RandomStreak, ProgressStore.BestRandomStreak, false);
+        }
+
+        /// <summary>Paints a count and a best (both may be mid-roll), and the tooltip.</summary>
+        void SetStreak(PuzzleMapLook look, int value, int best, bool pop)
+        {
+            value = Mathf.Max(0, value);
+            best = Mathf.Max(best, value);
+            m_StreakValue = value;
+            m_StreakBestShown = best;
+            bool hot = value > 0;
+            var colour = hot ? look.streakColour : look.streakColdColour;
+
+            m_StreakCount.text = value.ToString();
+            m_StreakCount.color = colour;
+            bool ownArt = look.streakIcon != null;
+            m_StreakIcon.sprite = ownArt ? look.streakIcon : RuntimeSprites.Flame;
+            m_StreakIcon.color = ownArt && look.streakIconKeepsColours ? (hot ? Color.white : new Color(0.55f, 0.55f, 0.6f, 0.55f)) : colour;
+            m_StreakGlow.gameObject.SetActive(hot);
+            m_StreakGlow.color = WithAlpha(look.streakColour, 0.34f);
+
+            m_StreakBest.text = best > 0 ? Loc.Get("puzzles.streak_best", "count", best) : Loc.Get("puzzles.streak_none");
+            // Your best is the streak you're on: it lights up.
+            m_StreakBest.color = hot && value >= best ? look.streakColour : look.cardDimText;
+
+            var tip = TipText.Titled(Loc.Get("puzzles.streak_title"), Loc.Get("puzzles.streak_now", "count", value))
+                .Line(Loc.Get("puzzles.streak_tip"));
+            if (best > 0) tip.Detail(Loc.Get("puzzles.streak_best", "count", best));
+            m_StreakTip.Text = tip;
+
+            LayoutStreak(0f);
+            if (pop && isActiveAndEnabled)
+            {
+                UITween.Punch(this, m_StreakCount.rectTransform, 0.32f, 0.28f);
+                UITween.Punch(this, m_StreakFlame, 0.2f, 0.3f);
+            }
+        }
+
+        /// <summary>Places the flame, the count (as wide as its digits) and the words after it. <paramref name="shake"/> nudges the flame and count sideways.</summary>
+        void LayoutStreak(float shake)
+        {
+            m_StreakFlame.anchoredPosition = new Vector2(StreakPad + StreakIconSize * 0.5f + shake, 0f);
+            float left = StreakPad + StreakIconSize + StreakGap;
+            float width = Mathf.Max(26f, m_StreakCount.GetPreferredValues(m_StreakCount.text, 400f, 80f).x);
+            var count = m_StreakCount.rectTransform;
+            count.anchorMin = count.anchorMax = new Vector2(0f, 0.5f);
+            // Centred, so its pop grows from the middle of the digits.
+            count.pivot = new Vector2(0.5f, 0.5f);
+            count.sizeDelta = new Vector2(width + 4f, StreakHeight - 12f);
+            count.anchoredPosition = new Vector2(left + width * 0.5f + shake, 0f);
+            float words = left + width + StreakGap;
+            UiFactory.Place(m_StreakTitle.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(words, 1f), new Vector2(-StreakPad, 25f));
+            UiFactory.Place(m_StreakBest.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(words, -25f), new Vector2(-StreakPad, -1f));
+        }
+
+        /// <summary>
+        /// Every frame, while the Random Mix card shows: a streak the map hasn't shown yet rolls to its new count once
+        /// (after any celebration, and once the marker has arrived). Up: the count ticks up one win at a time, each tick
+        /// popping the count and the flame with a flare of the glow; passing your best lights the best line. Down (a loss, or
+        /// starting over): the count shivers, cools and drops to 0. In between, the flame flickers gently while a streak is going.
+        /// </summary>
+        void AnimateStreak(PuzzleMapLook look)
+        {
+            if (m_Streak == null || !m_Streak.gameObject.activeInHierarchy) return;
+            float dt = Time.unscaledDeltaTime;
+            if (m_StreakRoll < 0f)
+            {
+                if (ProgressStore.RandomStreakChanged)
+                {
+                    if (m_Celebration != null || ModalDialog.IsOpen || m_Walking) return;
+                    m_StreakFrom = ProgressStore.RandomStreakShown;
+                    m_StreakTo = ProgressStore.RandomStreak;
+                    // The count starts from what the map last showed; the best shows its old value until the roll passes it.
+                    SetStreak(look, m_StreakFrom, Mathf.Max(ProgressStore.BestRandomStreakShown, m_StreakFrom), false);
+                    ProgressStore.MarkRandomStreakShown();
+                    m_StreakRoll = 0f;
+                    return;
+                }
+                // A change made somewhere else (the Progression Tester) shows at once.
+                if (m_StreakValue != ProgressStore.RandomStreak || m_StreakBestShown != ProgressStore.BestRandomStreak)
+                    SetStreak(look, ProgressStore.RandomStreak, ProgressStore.BestRandomStreak, false);
+                Flicker(look, 0f);
+                return;
+            }
+
+            m_StreakRoll += dt;
+            float t = m_StreakRoll - StreakRollDelay;
+            if (t < 0f) return;
+            if (m_StreakTo > m_StreakFrom)
+            {
+                int steps = m_StreakTo - m_StreakFrom;
+                float step = Mathf.Min(UITween.Scaled(look.streakStepSeconds), StreakRollLongest / steps);
+                int value = step <= 0.001f ? m_StreakTo : Mathf.Min(m_StreakTo, m_StreakFrom + 1 + (int)(t / step));
+                if (value != m_StreakValue)
+                {
+                    SetStreak(look, value, Mathf.Max(m_StreakBestShown, value), true);
+                    AudioService.Play(value == m_StreakTo ? Sfx.StarArrive : Sfx.Coin);
+                }
+                // Each tick flares the glow, then it settles.
+                float since = step > 0.001f ? t - (value - m_StreakFrom - 1) * step : 1f;
+                Flicker(look, 1f - Mathf.Clamp01(since / 0.4f));
+                if (value >= m_StreakTo && since >= 0.45f) EndStreakRoll(look, true);
+            }
+            else
+            {
+                // The streak ended: the count shivers and cools, then drops.
+                float duration = UITween.Scaled(0.55f);
+                float k = duration > 0.001f ? Mathf.Clamp01(t / duration) : 1f;
+                if (k < 0.5f)
+                {
+                    var cooling = Color.Lerp(look.streakColour, look.streakColdColour, k * 2f);
+                    m_StreakCount.color = cooling;
+                    if (look.streakIcon == null || !look.streakIconKeepsColours) m_StreakIcon.color = cooling;
+                    m_StreakGlow.color = WithAlpha(look.streakColour, 0.34f * (1f - k * 2f));
+                }
+                else if (m_StreakValue != m_StreakTo) SetStreak(look, m_StreakTo, ProgressStore.BestRandomStreak, false);
+                LayoutStreak(Mathf.Sin(t * 68f) * 7f * (1f - k));
+                if (k >= 1f) EndStreakRoll(look, true);
+            }
+        }
+
+        /// <summary>Ends a roll: the box shows the saved streak and best, in place.</summary>
+        void EndStreakRoll(PuzzleMapLook look, bool paint)
+        {
+            m_StreakRoll = -1f;
+            if (paint) SetStreak(look, ProgressStore.RandomStreak, ProgressStore.BestRandomStreak, false);
+            else LayoutStreak(0f);
+            m_StreakIcon.rectTransform.localScale = Vector3.one;
+        }
+
+        /// <summary>The flame's gentle flicker while a streak is going, plus <paramref name="flare"/> (0-1) of extra glow.</summary>
+        void Flicker(PuzzleMapLook look, float flare)
+        {
+            if (m_StreakValue <= 0)
+            {
+                m_StreakIcon.rectTransform.localScale = Vector3.one;
+                return;
+            }
+            float time = Time.unscaledTime;
+            float wave = Mathf.Sin(time * 5.3f) * 0.6f + Mathf.Sin(time * 8.9f + 1.3f) * 0.4f;
+            m_StreakIcon.rectTransform.localScale = new Vector3(1f - 0.025f * wave, 1f + 0.05f * wave, 1f);
+            m_StreakGlow.color = WithAlpha(look.streakColour, Mathf.Clamp01(0.3f + 0.06f * wave + 0.45f * flare));
+        }
+
+        static Color WithAlpha(Color colour, float alpha) => new Color(colour.r, colour.g, colour.b, alpha);
 
         // ================================================================== every frame
 
@@ -1187,6 +1911,8 @@ namespace DeckParty.UI
             AnimateNodes(look);
             AnimateMarker(look);
             AnimateSparkles(look);
+            AnimateKeyViewers(look);
+            AnimateStreak(look);
             HandleInput();
         }
 
@@ -1267,6 +1993,7 @@ namespace DeckParty.UI
         void SnapMarker()
         {
             if (m_MarkerAt >= 0 && m_MarkerAt < m_Points.Count) m_MarkerPos = m_Points[m_MarkerAt];
+            m_MarkerPath = Mathf.Max(0, m_MarkerAt);
             m_MarkerHop = 0f;
             m_Walking = false;
         }
@@ -1357,40 +2084,60 @@ namespace DeckParty.UI
             m_Walk = StartCoroutine(Walk(index));
         }
 
+        /// <summary>
+        /// The walk along the road (2026-12-09, third batch): one run from wherever the marker is to the target, hopping at
+        /// every level it passes (the marker never cuts across). The longer the walk, the quicker each hop
+        /// (<see cref="PuzzleMapLook.WalkSeconds"/>): it eases in and out as a whole rather than stopping at every node, and
+        /// a new pick mid-walk carries on from where the marker is instead of snapping back to the last level.
+        /// </summary>
         IEnumerator Walk(int target)
         {
             var look = PuzzleMapLook.OrDefault;
-            if (m_MarkerAt < 0 || !look.showMarker)
+            float from = m_Walking ? m_MarkerPath : m_MarkerAt;
+            float distance = Mathf.Abs(target - from);
+            if (m_MarkerAt < 0 || !look.showMarker || m_Points.Count < 2 || distance < 0.001f)
             {
                 m_MarkerAt = target;
                 SnapMarker();
                 m_Walk = null;
                 yield break;
             }
+            int direction = target > from ? 1 : -1;
+            // Already running the same way: no ease-in, so it doesn't slow down and start again.
+            bool carryOn = m_Walking && direction == m_WalkDirection;
             m_Walking = true;
-            // Node by node along the road (the marker never cuts across).
-            while (m_MarkerAt != target)
+            m_WalkDirection = direction;
+
+            float duration = UITween.Scaled(look.WalkSeconds(distance));
+            float height = look.HopHeight(distance);
+            // The next level the marker lands on.
+            int next = direction > 0 ? Mathf.FloorToInt(from + 0.001f) + 1 : Mathf.CeilToInt(from - 0.001f) - 1;
+            float start = Time.unscaledTime;
+            while (true)
             {
-                int from = m_MarkerAt;
-                int to = from + (target > from ? 1 : -1);
-                int seg = Mathf.Min(from, to);
-                bool forward = to > from;
-                float hop = UITween.Scaled(look.markerHopSeconds);
-                float start = Time.unscaledTime;
-                while (true)
+                float t = duration <= 0f ? 1f : Mathf.Clamp01((Time.unscaledTime - start) / duration);
+                float e = carryOn ? 1f - (1f - t) * (1f - t) : UITween.EaseInOut(t);
+                float path = Mathf.Clamp(Mathf.Lerp(from, target, e), 0f, m_Points.Count - 1);
+                m_MarkerPath = path;
+                int seg = Mathf.Clamp(Mathf.FloorToInt(path), 0, m_Points.Count - 2);
+                m_MarkerPos = RoadPoint(seg, path - seg);
+                float within = path - Mathf.Floor(path);
+                m_MarkerHop = Mathf.Sin(within * Mathf.PI) * height;
+
+                // Every level passed is a landing: the marker stands there, the node bounces.
+                while (direction > 0 ? next <= target && path >= next - 0.0001f : next >= target && path <= next + 0.0001f)
                 {
-                    float t = hop <= 0f ? 1f : Mathf.Clamp01((Time.unscaledTime - start) / hop);
-                    float e = UITween.EaseInOut(t);
-                    m_MarkerPos = seg < m_Points.Count - 1 ? RoadPoint(seg, forward ? e : 1f - e) : m_Points[to];
-                    m_MarkerHop = Mathf.Sin(t * Mathf.PI) * look.markerHopHeight;
-                    if (t >= 1f) break;
-                    yield return null;
+                    m_MarkerAt = next;
+                    if (duration > 0f || next == target) AudioService.Play(Sfx.GuestArrive);
+                    if (next < m_Nodes.Count) m_Nodes[next].Punch = next == target ? 0.6f : 0.4f;
+                    next += direction;
                 }
-                m_MarkerAt = to;
-                m_MarkerHop = 0f;
-                AudioService.Play(Sfx.GuestArrive);
-                if (to < m_Nodes.Count) m_Nodes[to].Punch = 0.6f;
+                if (t >= 1f) break;
+                yield return null;
             }
+            m_MarkerAt = target;
+            m_MarkerPath = target;
+            m_MarkerHop = 0f;
             m_Walking = false;
             m_Walk = null;
         }
@@ -1458,7 +2205,9 @@ namespace DeckParty.UI
             var level = Library.At(m_Selected);
             if (level == null || level.tutorial) return;
             PuzzleProgress.LastSelected = m_Selected;
-            ModalDialog.Show(Loc.Get("puzzles.restart_title"), Loc.Get("puzzles.restart_body", "level", $"<b>{LevelName(m_Selected)}</b>"),
+            // Random Mix (2026-12-09): starting over ends a win streak, and the dialog says so.
+            ModalDialog.Show(Loc.Get("puzzles.restart_title"),
+                Loc.Get("puzzles.restart_body", "level", $"<b>{LevelName(m_Selected)}</b>") + ProgressStore.RestartStreakWarning(level.scenarioId),
                 () => StartLevel(level), Loc.Get("puzzles.restart"), Loc.Get("common.cancel"));
         }
 

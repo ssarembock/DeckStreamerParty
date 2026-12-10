@@ -157,16 +157,21 @@ namespace DeckParty
             return ProgressStore.IsCleared(level.scenarioId);
         }
 
-        /// <summary>The level can be played: the first one always; the others once the one before is done.</summary>
+        /// <summary>
+        /// The level can be played: the first one always; the others once the one before is done. A level you've already
+        /// beaten stays open even when a new level is put in before it (2026-12-09, second batch: Corporate Synergy went in
+        /// before Copy That).
+        /// </summary>
         public static bool IsUnlocked(int index)
         {
             if (index < 0 || index >= Count) return false;
             if (index == 0 || !Library.lockProgression || DebugUnlockAll) return true;
-            return IsComplete(index - 1);
+            return IsComplete(index - 1) || IsComplete(index);
         }
 
         /// <summary>Unlocked by the progression itself (not just by the testing switch).</summary>
-        public static bool IsEarned(int index) => index == 0 || !Library.lockProgression || (index > 0 && IsComplete(index - 1));
+        public static bool IsEarned(int index) =>
+            index == 0 || !Library.lockProgression || (index > 0 && index < Count && (IsComplete(index - 1) || IsComplete(index)));
 
         public static PuzzleStars Stars(int index)
         {

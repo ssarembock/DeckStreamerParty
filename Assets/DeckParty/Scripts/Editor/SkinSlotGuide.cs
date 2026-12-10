@@ -62,7 +62,7 @@ namespace DeckParty.EditorTools
         {
             { Area.Resources, ("Resources", "The resource icons: in the menu bar, on viewers and cards, and the small icons inside text.") },
             { Area.MenuBar, ("Menu bar", "The bar along the top of the stream and the shop: its icons and the rounded frames around them.") },
-            { Area.Stream, ("Stream", "The Stream Chat window (risk pips in its title band, the two main buttons and their bases along its bottom), the chat avatars and the waiting-viewer panel.") },
+            { Area.Stream, ("Stream", "The Stream Chat window (risk pips in its title band, the two main buttons along its bottom with their backgrounds and pressed looks), the chat avatars and the waiting-viewer panel.") },
             { Area.Shop, ("Shop", "The shop's toolbar buttons.") },
             { Area.Players, ("Players", "Player rows in the lobby and in the Players panel (multiplayer).") },
             { Area.Cards, ("Viewer cards and placeholders", "The big viewer cards (Audience overview, viewer pickers, the Deplatformed screen) and the placeholder shown while a viewer has no art.") },
@@ -91,9 +91,11 @@ namespace DeckParty.EditorTools
 
             // --- Menu bar ---
             new Info(SkinSlot.IconNight, Area.MenuBar, "Stream counter icon", Kind.Icon,
-                "Beside the stream count (for example 3 / 25), next to the platform logo at the left of the menu bar."),
+                "Beside the stream count (for example 3 / 25) at the left end of the menu bar (where the platform logo was until 2026-12-09)."),
             new Info(SkinSlot.IconDoor, Area.Shop, "Sub Cap icon", Kind.Icon,
-                "The Raise Sub Cap button in the shop toolbar. (The menu bar no longer shows the Sub Cap: the chat's seats show it.)"),
+                "The Raise Sub Cap button in the shop toolbar, and (since 2026-12-09) beside each player's Sub Cap in multiplayer's Players panel " +
+                "(UI Skin > Shop > Raise Sub Cap > Icon art wins there too when set). Without art the panel's icon takes the text colour. " +
+                "(The menu bar no longer shows the Sub Cap: the chat's seats show it.)"),
             new Info(SkinSlot.IconAudience, Area.MenuBar, "Audience button icon", Kind.Icon,
                 "The Audience button in the menu bar (it opens the Audience overview)."),
             new Info(SkinSlot.IconMenu, Area.MenuBar, "Menu button icon", Kind.Icon,
@@ -101,7 +103,7 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.IconTimer, Area.MenuBar, "Countdown timer icon", Kind.Icon,
                 "The hourglass beside the stream countdown (on the facecam, next to LIVE) and the shop countdown (just above Go Live / Ready). It only shows in matches that use timers."),
             new Info(SkinSlot.FrameNight, Area.MenuBar, "Stream counter frame", Kind.Frame,
-                "The rounded frame around the stream counter (its icon and number), next to the platform logo at the left of the menu bar. Built-in: a thin black outline. " + FrameNote),
+                "The rounded frame around the stream counter (its icon and number) at the left end of the menu bar. Built-in: a thin black outline. " + FrameNote),
             new Info(SkinSlot.FrameCash, Area.MenuBar, "Cash frame", Kind.Frame,
                 "The rounded frame around the Cash counter (its icon and number) in the middle of the menu bar. " + FrameNote),
             new Info(SkinSlot.FrameInfluence, Area.MenuBar, "Influence frame", Kind.Frame,
@@ -119,20 +121,32 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.IconCommunityBeats, Area.Stream, "Community Beats title", Kind.Icon,
                 "The 60 px icon at the top of the Community Beats panel beside the chat, on the left of the word \"Communities\" (CSV beats.communities_title; since 2026-11-26). Also the 40 px icon left of \"Communities\" in the Audience (A), above its community list (since 2026-11-29). Square art works best."),
             new Info(SkinSlot.IconAddViewer, Area.Stream, "Add Viewer button icon", Kind.Icon,
-                "The icon on the green Add Viewer button at the bottom of the Stream Chat window. The button is always green; only the icon comes from here."),
+                "The icon on the Add Viewer button at the bottom of the Stream Chat window. The button's background is the \"Add Viewer button\" entry (and its pressed look the \"Add Viewer button: pressed\" entry); the icon never changes when it's pressed."),
             new Info(SkinSlot.IconEndStream, Area.Stream, "End the Stream button icon", Kind.Icon,
-                "The icon on the red End the Stream button at the bottom of the Stream Chat window. The button is always red; only the icon comes from here."),
-            new Info(SkinSlot.AddViewerBase, Area.Stream, "Add Viewer button base", Kind.Frame,
-                "The rounded rectangle under the green Add Viewer button at the bottom of the Stream Chat window, as wide as the button (the button overlaps its top). " +
-                "Built-in: a darker green. It fades with the button while the button can't be pressed. Its art and colour can also be set in the Game Database's UI Icons list."),
-            new Info(SkinSlot.EndStreamBase, Area.Stream, "End the Stream button base", Kind.Frame,
-                "The rounded rectangle under the red End the Stream button at the bottom of the Stream Chat window, as wide as the button (the button overlaps its top). " +
-                "Built-in: a darker red. It fades with the button while the button can't be pressed. Its art and colour can also be set in the Game Database's UI Icons list."),
+                "The icon on the End the Stream button at the bottom of the Stream Chat window. The button's background is the \"End the Stream button\" entry (and its pressed look the \"End the Stream button: pressed\" entry); the icon never changes when it's pressed."),
+            new Info(SkinSlot.AddViewerButton, Area.Stream, "Add Viewer button", Kind.Frame,
+                "The background of the Add Viewer button at the bottom of the Stream Chat window: the shape behind its icon (since 2026-12-09). Empty: the built-in green rounded rectangle. " +
+                "Your art shows in its own colours (tick Override Colour to tint it). A 9-slice sprite keeps its corners; other art is stretched to the 480 x 88 button. It fades while the button can't be pressed."),
+            new Info(SkinSlot.AddViewerPressed, Area.Stream, "Add Viewer button: pressed", Kind.Frame,
+                "The Add Viewer button's background while it's held down (and for a moment after Space or a controller press). Only the background swaps: the icon stays. " +
+                "Empty: the button keeps its background and darkens a little, as before. Override Colour with no art: the normal background in that colour while pressed."),
+            new Info(SkinSlot.EndStreamButton, Area.Stream, "End the Stream button", Kind.Frame,
+                "The background of the End the Stream button at the bottom of the Stream Chat window: the shape behind its icon (since 2026-12-09). Empty: the built-in red rounded rectangle. " +
+                "Your art shows in its own colours (tick Override Colour to tint it). With a winning stream in chat it pulses (red, or a warm glow over your art)."),
+            new Info(SkinSlot.EndStreamPressed, Area.Stream, "End the Stream button: pressed", Kind.Frame,
+                "The End the Stream button's background while it's held down (and for a moment after E or a controller press). Only the background swaps: the icon stays. " +
+                "Empty: the button keeps its background and darkens a little, as before. Override Colour with no art: the normal background in that colour while pressed."),
+            new Info(SkinSlot.AddViewerBase, Area.NotShown, "Add Viewer button base (removed)", Kind.Frame,
+                "Removed on 2026-12-09: the rounded rectangle that sat under the Add Viewer button. Nothing shows it any more (older scenes hide it); " +
+                "the button's own background is the \"Add Viewer button\" entry."),
+            new Info(SkinSlot.EndStreamBase, Area.NotShown, "End the Stream button base (removed)", Kind.Frame,
+                "Removed on 2026-12-09: the rounded rectangle that sat under the End the Stream button. Nothing shows it any more (older scenes hide it); " +
+                "the button's own background is the \"End the Stream button\" entry."),
             new Info(SkinSlot.AvatarRing, Area.Stream, "Avatar ring", Kind.Shape,
                 "The round border of every chat avatar (with its highlight ring and the empty-seat ring), including the waiting viewer, and the round frames of the streamer portrait (on the shop's streamer active button) and in the stream recap. The game colours it by state.",
                 gameColoured: true),
             new Info(SkinSlot.IconAction, Area.Stream, "Action button icon", Kind.Icon,
-                "The small action button on chat avatars whose action is ready, and the icon beside the streamer's portrait on the streamer active button in the shop. Since 2026-12-08 also the active alert above a Players panel card and the active badge in the card's icon row (in the streamer's colour; a star while this is empty)."),
+                "The small action button on chat avatars whose action is ready, and the icon beside the streamer's portrait on the streamer active button in the shop. Since 2026-12-08 also the active alert above a Players panel card and the active badge in the card's icon row (in the streamer's colour; a star while this is empty). Since 2026-12-09 also the Has Active filter in the shop's filter tray and How to Play's viewer filter (pink star while this is empty)."),
             new Info(SkinSlot.IconCheck, Area.Stream, "Tick icon (Approve, Confirm, Ready)", Kind.Icon,
                 "Approve on the waiting-viewer panel, Confirm on the targeting bar, the ready tick in player rows, the tick on an armed streamer power, and the cleared tick on character sets. Also the confirm button of the Custom Set pop-up (unless UI Skin > Custom set pop-up > Tick picture is set; since 2026-11-30)."),
             new Info(SkinSlot.IconClose, Area.Stream, "Cross icon (Deny, Cancel, Sold out)", Kind.Icon,
@@ -160,6 +174,9 @@ namespace DeckParty.EditorTools
                 "Multiplayer's Players panel: the icon on the alert and on a player's row when their stream ended Deplatformed (the badge stays until their next stream). Colours and timing: UI Skin > Players panel alerts. Without art: the Risk icon."),
             new Info(SkinSlot.IconServerDown, Area.Players, "Server Down badge icon", Kind.Icon,
                 "Multiplayer's Players panel: the icon on the alert and on a player's row when their stream ended Server Down (the badge stays until their next stream). Colours and timing: UI Skin > Players panel alerts. Without art: a built-in plug."),
+            new Info(SkinSlot.IconPlayersTitle, Area.Players, "Streamers title icon", Kind.Icon,
+                "Multiplayer's Players panel (also couch play and Versus the AI): the icon left of its title \"Streamers\" (since 2026-12-09; built when the game starts, so Find shows nothing in the scene). " +
+                "Empty: no icon (the title starts at the left). Its size, and the line under the title, are in UI Skin > Players and emotes > Panel title. Your art keeps its colours unless Override Colour is ticked."),
 
             // --- Game modes ---
             new Info(SkinSlot.TeamDivider, Area.Stream, "Team divider (2v2 and co-op)", Kind.Frame,

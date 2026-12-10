@@ -131,7 +131,7 @@ namespace DeckParty.UI
                     Phase = s.Phase,
                 });
             }
-            opponents.RenderLocal(Loc.Get("players.title_couch"), rows);
+            opponents.RenderLocal(Loc.Get("players.title"), rows); // "Streamers", no mode name (2026-12-09)
         }
 
         /// <summary>Couch play's shop: Go Live ends your turn ("End Turn"), and says who plays next.</summary>

@@ -52,16 +52,52 @@ namespace DeckParty.UI
         bool m_Pressed;
         bool m_HasNormalColours;
         ColorBlock m_NormalColours;
+        /// <summary>Held down right now (2026-12-09): the background shows UI Skin > Shop > this button > Pressed state.</summary>
+        ButtonPressState m_Press;
 
         public ShopButton Button => button;
 
         void OnEnable()
         {
             UISkin.SkinChanged += Apply;
+            if (Application.isPlaying && GetComponent<Button>() != null)
+            {
+                m_Press = ButtonPressState.On(this);
+                m_Press.Changed += Apply;
+            }
             Apply();
         }
 
-        void OnDisable() => UISkin.SkinChanged -= Apply;
+        void OnDisable()
+        {
+            UISkin.SkinChanged -= Apply;
+            if (m_Press != null) m_Press.Changed -= Apply;
+        }
+
+        /// <summary>
+        /// True while the button is held down and has a pressed state of its own (UI Skin > Shop > Pressed state). Not while
+        /// it's locked in its Ready look.
+        /// </summary>
+        bool Held(ShopButtonLook look) => !m_Pressed && look != null && look.HasPressedState && m_Press != null && m_Press.IsPressed;
+
+        /// <summary>
+        /// Go Live locked in its Ready look with your own art and a pressed background (2026-12-10): it shows that pressed art,
+        /// in its own colours, instead of the background tinted green.
+        /// </summary>
+        bool ReadyShowsPressedArt(ShopButtonLook look) => m_Pressed && look != null && look.HasArt && look.pressedShape != null;
+
+        /// <summary>
+        /// How far the button's contents (icon, plus the text and streamer picture beside it) sit above (+) or below (-) the
+        /// middle, in pixels of the 1920x1080 layout (2026-12-09): UI Skin > Shop > Icon offset at rest, Pressed icon offset
+        /// while held down. The Ready (locked) look keeps the resting offset, unless it shows your pressed art (then the
+        /// pressed offset, as that art is drawn for it).
+        /// </summary>
+        float IconOffset(ShopButtonLook look)
+        {
+            if (look == null) return 0f;
+            bool held = (!m_Pressed && m_Press != null && m_Press.IsPressed) || ReadyShowsPressedArt(look);
+            return look.IconOffset(held);
+        }
 
         /// <summary>The game's own caption for this button (shown when UI Skin > Shop sets its Text to Built-in).</summary>
         public void SetCaption(string builtIn)
@@ -85,20 +121,40 @@ namespace DeckParty.UI
             if (m_Pressed == pressed && Application.isPlaying) return;
             m_Pressed = pressed;
             var button = GetComponent<Button>();
-            if (button != null)
-            {
-                if (!m_HasNormalColours)
-                {
-                    m_NormalColours = button.colors;
-                    m_HasNormalColours = true;
-                }
-                // Locked, but solid: the disabled tint would make it look broken rather than pressed.
-                var colours = m_NormalColours;
-                if (pressed) colours.disabledColor = Color.white;
-                button.colors = colours;
-                if (pressed) button.interactable = false;
-            }
+            if (button != null && pressed) button.interactable = false;
             Apply();
+        }
+
+        /// <summary>
+        /// The button's tints: locked in the Ready look it stays solid (the disabled tint would make it look broken rather than
+        /// pressed); with a pressed state of its own the press no longer darkens it (your pressed look is the press).
+        /// With background art of your own (2026-12-10) nothing tints it: hover, press and selection leave its colours alone,
+        /// and while the button can't be used it only gets see-through (UI Skin > Shop > Unavailable opacity).
+        /// Only while playing, so the scene keeps the button's own tints.
+        /// </summary>
+        void ApplyTints(ShopButtonLook look)
+        {
+            if (!Application.isPlaying) return;
+            var button = GetComponent<Button>();
+            if (button == null || button.transition != Selectable.Transition.ColorTint) return;
+            if (!m_HasNormalColours)
+            {
+                m_NormalColours = button.colors;
+                m_HasNormalColours = true;
+            }
+            var colours = m_NormalColours;
+            if (look != null && look.HasArt)
+            {
+                colours.normalColor = Color.white;
+                colours.highlightedColor = Color.white;
+                colours.pressedColor = Color.white;
+                colours.selectedColor = Color.white;
+                colours.disabledColor = new Color(1f, 1f, 1f, look.UnavailableOpacity);
+                colours.colorMultiplier = 1f;
+            }
+            if (m_Pressed) colours.disabledColor = Color.white;
+            if (look != null && look.HasPressedState) colours.pressedColor = colours.normalColor;
+            if (button.colors != colours) button.colors = colours;
         }
 
         /// <summary>The site's green: the built-in fill of a pressed (Ready) button.</summary>
@@ -138,7 +194,10 @@ namespace DeckParty.UI
             if (fill != null)
             {
                 if (fill.TryGetComponent<SiteAccent>(out var fillAccent)) fillAccent.enabled = false;
-                var colour = look != null && look.pressedFill.use ? look.pressedFill.colour : DefaultPressedFill;
+                // Your own art keeps its colours (2026-12-10; the pressed art is shown by ApplyShape); the built-in shape turns green.
+                var colour = look != null && look.pressedFill.use ? look.pressedFill.colour
+                    : look != null && look.HasArt ? Color.white
+                    : DefaultPressedFill;
                 float opacity = look != null && look.pressedOpacity > 0f ? look.pressedOpacity : 1f;
                 colour.a *= opacity;
                 fill.color = colour;
@@ -161,6 +220,7 @@ namespace DeckParty.UI
             ApplyPressed(look);
             ApplyText(look);
             ApplyCost();
+            ApplyTints(look);
         }
 
         /// <summary>
@@ -192,11 +252,21 @@ namespace DeckParty.UI
             }
         }
 
+        /// <summary>
+        /// The background. Your own art (2026-12-10) shows in its own colours: white fill, no site accent (Use, Go Live), and
+        /// no built-in border (that drew a second, black copy of the art under it). Only colours you tick yourself tint it.
+        /// </summary>
         void ApplyShape(ShopButtonLook look)
         {
-            var sprite = look != null && look.shape != null ? look.shape : defaultShape;
-            float scale = look != null && look.shape != null ? Mathf.Max(0.01f, look.shapeScale) : 1f;
-            float width = look != null && look.borderWidth >= 0f ? look.borderWidth : defaultBorderWidth;
+            // Held down (2026-12-09): the pressed background (and inside colour) instead; the icon and text stay as they are.
+            // Go Live locked in its Ready look shows the pressed art too (2026-12-10).
+            bool held = Held(look);
+            bool heldArt = (held && look.pressedShape != null) || ReadyShowsPressedArt(look);
+            bool restingArt = look != null && look.HasArt;
+            bool showsArt = heldArt || restingArt;
+            var sprite = heldArt ? look.pressedShape : restingArt ? look.shape : defaultShape;
+            float scale = showsArt ? Mathf.Max(0.01f, look.shapeScale) : 1f;
+            float width = look != null && look.borderWidth >= 0f ? look.borderWidth : showsArt ? 0f : defaultBorderWidth;
 
             if (border != null)
             {
@@ -215,16 +285,19 @@ namespace DeckParty.UI
                     rect.offsetMin = new Vector2(inset, inset);
                     rect.offsetMax = new Vector2(-inset, -inset);
                 }
-                bool own = look != null && look.fill.use;
-                // The accent buttons (Use, Go Live) take the site accent unless you give them your own colour.
+                bool heldColour = held && look.pressedShapeFill.use;
+                bool own = heldColour || (look != null && look.fill.use);
+                // Your art in its own colours: white multiplies by nothing.
+                var ownColour = heldColour ? look.pressedShapeFill.colour : own ? look.fill.colour : showsArt ? Color.white : defaultFill;
+                // The accent buttons (Use, Go Live) take the site accent unless you give them your own colour or your own art.
                 if (fill.TryGetComponent<SiteAccent>(out var accent))
                 {
-                    accent.enabled = !own;
-                    if (own) fill.color = look.fill.colour;
+                    accent.enabled = !own && !showsArt;
+                    if (own || showsArt) fill.color = ownColour;
                     else if (Application.isPlaying) accent.Apply();
                     else fill.color = defaultFill;
                 }
-                else fill.color = own ? look.fill.colour : defaultFill;
+                else fill.color = ownColour;
             }
         }
 
@@ -319,15 +392,19 @@ namespace DeckParty.UI
         /// <summary>
         /// Centres the button's contents together, as one group: the leading picture (if any), the icon, then the text. The
         /// text's own width decides where the rest goes. Text too long for the button shrinks to fit (never closer than
-        /// <see cref="iconInset"/> to the sides).
+        /// <see cref="iconInset"/> to the sides). The whole group sits <see cref="IconOffset"/> pixels above the middle. In
+        /// the Ready (locked) look the Ready icon takes the icon's place.
         /// </summary>
         void Arrange(ShopButtonLook look, bool hasText)
         {
             var size = Size(look);
+            float y = IconOffset(look);
             bool hasLead = lead != null && lead.gameObject.activeSelf;
-            bool hasIcon = icon != null && icon.gameObject.activeSelf;
+            var shownIcon = icon != null && icon.gameObject.activeSelf ? icon
+                : m_Pressed && pressedIcon != null && pressedIcon.gameObject.activeSelf ? pressedIcon : null;
+            bool hasIcon = shownIcon != null;
             float leadSize = hasLead ? lead.sizeDelta.x : 0f;
-            float iconSize = hasIcon ? icon.rectTransform.sizeDelta.x : 0f;
+            float iconSize = hasIcon ? shownIcon.rectTransform.sizeDelta.x : 0f;
             float leadGap = hasLead && (hasIcon || hasText) ? IconTextGap : 0f;
             float gap = hasIcon && hasText ? IconTextGap : 0f;
             float margin = Mathf.Max(0f, iconInset);
@@ -341,17 +418,17 @@ namespace DeckParty.UI
             }
             float start = Mathf.Max(0f, (size.x - (leadSize + leadGap + iconSize + gap + textWidth)) * 0.5f);
 
-            if (hasLead) Place(lead, new Vector2(0f, 0.5f), new Vector2(start, 0f), new Vector2(0f, 0.5f));
+            if (hasLead) Place(lead, new Vector2(0f, 0.5f), new Vector2(start, y), new Vector2(0f, 0.5f));
             start += leadSize + leadGap;
-            if (hasIcon) Place(icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(start, 0f), new Vector2(0f, 0.5f));
+            if (hasIcon) Place(shownIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(start, y), new Vector2(0f, 0.5f));
             if (!hasText) return;
             var rect = label.rectTransform;
             rect.anchorMin = new Vector2(0f, 0f);
             rect.anchorMax = new Vector2(0f, 1f);
             rect.pivot = new Vector2(0f, 0.5f);
             float x = start + iconSize + gap;
-            rect.offsetMin = new Vector2(x, 4f);
-            rect.offsetMax = new Vector2(x + textWidth, -4f);
+            rect.offsetMin = new Vector2(x, 4f + y);
+            rect.offsetMax = new Vector2(x + textWidth, -4f + y);
             label.horizontalAlignment = HorizontalAlignmentOptions.Center;
         }
 

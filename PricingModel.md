@@ -35,6 +35,7 @@
 | Mechanic | Price | Reasoning |
 |---|---|---|
 | Brings a viewer into chat on joining | +3 per viewer | The guest takes a seat and scores on arrival, so it's worth about an extra small viewer. Generous Donator counts as bringing one. |
+| A Hype Man's Fetch (since 9 December, second batch) | +3 | The viewer it picks from the queue scores on arrival, like a brought-in guest. Producer and Evangelist. |
 | "Per X" reward (per empty space, per Risk, per risky viewer, per community) | the reward × **2** | Two of anything is a typical stream. Fewer would make these cards look free; more would overprice them in a full chat. |
 | Bonus that needs a full chat (Promo Code User) | half its value | You won't fill the chat every stream. |
 | Bonus that needs a chat of only Lurkers (Forever Alone, Terminally Online) | a quarter of its value | Very hard to set up on purpose. Their per-space Cash is priced on its own (×2). |
@@ -67,7 +68,6 @@ Sorted by new price. "Old" is the price before this change.
 | Distraught Cat | 7 | **5** | -2 | +1 Cash or Influence per viewer who leaves +5 |
 | Hate-Watcher | 5 | **5** | 0 | 4 Cash +8, Risk every other entrance -3 |
 | Junior PR Manager | 5 | **5** | 0 | 2 Cash +4, -1 Influence -3, negative Influence -1, action Send Back +3, 2 communities +2 |
-| Producer | 3 | **5** | +2 | 2 Cash +4, -1 Influence -3, negative Influence -1, action Fetch +5 |
 | Account Manager | 5 | **6** | +1 | 3 Cash +6, -1 Influence -3, negative Influence -1, action Style +4 |
 | Degen Dog | 7 | **6** | -1 | 1 Cash +2, +1 Cash per community in chat +4 |
 | Gen Z with Job | 12 | **6** | -6 | +1 Cash for good every entrance +6 |
@@ -85,11 +85,13 @@ Sorted by new price. "Old" is the price before this change.
 | Generous Donator | 5 | **8** | +3 | 1 Cash +2, 1 Influence +3, brings 1 +3 |
 | Highly Risky Collaborator | 6 | **8** | +2 | 4 Influence +12, Risk -6, 2 communities +2 |
 | Normie | 4 | **8** | +4 | 1 Cash +2, Shield +6 |
+| Power User | 6 | **8** | +2 | 3 Cash +6, 3 Influence +9, set by hand -7 (10 December: buying one helps your rivals; it was 15) |
 | Tech Admin | 9 | **8** | -1 | 2 Cash +4, action Boot +4 |
 | Whale | 8 | **8** | 0 | 4 Cash +8 (9 December: Cash, it was Influence) |
 | Marketing Manager | 5 | **9** | +4 | 4 Cash +8, -1 Influence -3, negative Influence -1, brings 1 +3, 2 communities +2 |
 | Risky Orbiter | 7 | **9** | +2 | 2 Cash +4, 3 Influence +9, Risk -6, 2 communities +2 |
 | Burner Account | 10 | **10** | 0 | 1 Cash +2, Risk -6, action Burn It +5, its one-off +10 Influence +7, 2 communities +2 |
+| Producer | 3 | **10** | +7 | 2 Cash +4, -1 Influence -3, negative Influence -1, action Fetch +5, fetched viewer scores on arrival (Hype Men) +3, 2 communities +2 (Staff and Hype Men since 9 December, second batch; it was 5) |
 | Affiliate | 8 | **11** | +3 | 1 Cash +2, Checkout Code (+1 Influence for good) +9 |
 | Influential Isolationist | 7 | **11** | +4 | 1 Influence +3, +1 Influence per empty space +6, 2 communities +2 |
 | Doomer | 7 | **12** | +5 | 1 Cash +2, +2 Cash per Risk +8, 2 communities +2 |
@@ -104,7 +106,6 @@ Sorted by new price. "Old" is the price before this change.
 | Forever Alone | 8 | **13** | +5 | 1 Cash +2, +10 Cash with only Lurkers +5, +1 Cash per empty space +4, 2 communities +2 |
 | Tabloid Reporter | 8 | **13** | +5 | 2 Cash +4, 3 Influence +9, Risk -6, brings 2 +6 |
 | Master of Currency | 12 | **15** | +3 | 1 Influence +3, +2 Influence per risky viewer +12 |
-| Power User | 6 | **15** | +9 | 3 Cash +6, 3 Influence +9 |
 | Parody Account | 12 | **17** | +5 | 1 Cash +2, 2 Influence +6, Risk -6, Copy Paste +5, can copy a Trophy viewer for good +10 |
 | Online Journalist | 11 | **19** | +8 | 2 Cash +4, 3 Influence +9, brings 2 +6 |
 | Legacy Media Mogul | 16 | **22** | +6 | 4 Cash +8, 3 Influence +9, Early Retirement +3, Boomer +2 |
@@ -112,9 +113,9 @@ Sorted by new price. "Old" is the price before this change.
 | Precocious Youth | 35 | **30** | -5 | Trophy +30 |
 | Big Boomer | 29 | **32** | +3 | 1 Influence +3, Risk -6, Trophy +30, Early Retirement +3, Boomer +2 |
 | Bigger Star | 35 | **33** | -2 | Trophy +30, brings 1 +3 |
-| Evangelist | 55 | **35** | -20 | Trophy +30, action Fetch +5 |
 | Internet Starpower | 45 | **36** | -9 | Shield +6, Trophy +30 |
 | Senior Marketing Manager | 50 | **38** | -12 | 5 Cash +10, -1 Influence -3, negative Influence -1, Trophy +30, 2 communities +2 |
+| Evangelist | 55 | **38** | -17 | Trophy +30, action Fetch +5, fetched viewer scores on arrival (Hype Men) +3 (it was 35 until 9 December, second batch) |
 | Mainstream Celebrity | 54 | **41** | -13 | 4 Cash +8, 1 Influence +3, Trophy +30 |
 | Platform Owner | 45 | **43** | -2 | 3 Influence +9, Trophy +30, action Boot +4 |
 
@@ -128,11 +129,14 @@ The formula only follows the rules above. These results are what those rules giv
 - **Trophy viewers got cheaper**, from 5 to 20 Cash less: Evangelist 55 → 35, Mainstream Celebrity 54 → 41, Senior Marketing Manager 50 → 38. Before, each Trophy card had its own price. Now every Trophy costs a flat +30 plus whatever else it does. If wins come too fast, raise `Trophy`.
 - **Shields cost more.** Normie 4 → 8, Die Hard Fan 7 → 13. A Shield is worth as much as Risk costs (6), as you set it.
 - **Hype Men cost more.** Marketing Manager 5 → 9, Online Journalist 11 → 19. Each brought-in viewer adds +3. **Tutorial:** in its third shop the player now can't afford the Marketing Manager (7 Cash), so Student Discount makes the Marketing Manager free, with its own panel ("Too expensive? Not now!"). The Online Journalist is the free card only for a player who could afford the Marketing Manager anyway. Streams 1 and 2 of the tutorial didn't change: the Chat Admin still costs 4, so 1 Cash is left and shop 2 still has nothing to buy.
-- **Power User** is 15 (+3 Cash and +3 Influence). Its growth for every copy bought isn't priced: it makes each later copy stronger, not the first one.
+- **The Producer is a Hype Man** (9 December, second batch): its Shoutout's viewer scores on arrival, so it went from 5 to 10, and the Evangelist from 35 to 38. It's the cheapest way to fetch exactly the viewer you want, and with the Marketing Manager it makes Corporate Synergy's Hype Men point.
+- **Power User** costs **8**, set by hand (10 December). The formula gives 15 (+3 Cash and +3 Influence), but buying one helps your rivals: every copy anyone buys makes the next one stronger, and they can still buy that next copy this shop while you can't (one per player per shop). It's the only price set by hand: `GuestPricing.TryGetSetPrice` (the `s_SetPrices` table, with the reason). The breakdown still lists what the formula gives, then one line takes it to 8.
 
 ## 5. Changing it
 
 - To change a value, edit the constant in `GuestPricing.cs`. Every card updates, and no other change is needed.
 - To change one card, change what it prints in `GuestCatalog` or its communities in the Game Database. Don't type a price.
+  - The exception is a card whose value the formula can't see, like the Power User (it helps your rivals). Add it to
+    `s_SetPrices` in `GuestPricing.cs` with the price and the reason (10 December).
 - A new card is priced with no extra work. A new passive rule needs one `case` in `GuestPricing.AddPassive`, or it's priced on its printed stats only. That's how Distraught Cat came out at 1 before it got its own line.
-- Online play: the price is part of the rules, so a price change needs a new protocol version (the 9 December batch is `deckparty-41`).
+- Online play: the price is part of the rules, so a price change needs a new protocol version (the 9 December batch is `deckparty-41`; the Power User at 8 is `deckparty-44`).

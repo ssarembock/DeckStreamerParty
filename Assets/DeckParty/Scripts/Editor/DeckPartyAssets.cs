@@ -132,6 +132,14 @@ namespace DeckParty.EditorTools
                 library.ResetToDefaults();
                 EditorUtility.SetDirty(library);
             }
+            else if (library.revision >= 3 && library.revision < PuzzleLibrary.CurrentRevision)
+            {
+                // 2026-12-09, third batch: only the key viewers grow (3, 6 or 9 per level); your other edits stay.
+                int changed = library.UpgradeKeyViewers();
+                EditorUtility.SetDirty(library);
+                PuzzleLibrary.ClearCache();
+                Debug.Log($"[DeckParty] Puzzle Library updated: {changed} level(s) now list 6 or 9 key viewers (the map card shows them three at a time).");
+            }
             else if (library.revision < PuzzleLibrary.CurrentRevision)
             {
                 // 2026-12-09: the nine-level rework with themed stars replaces older level lists (the lock setting and any
@@ -310,7 +318,8 @@ namespace DeckParty.EditorTools
                         Set(entry, EditorUI.Frame, Image.Type.Sliced);
                         entry.pixelsPerUnitMultiplier = EditorUI.MenuFramePixelsPerUnit;
                         break;
-                    // The rounded rectangles under the two main stream buttons.
+                    // The rounded rectangles that sat under the two main stream buttons (removed 2026-12-09; nothing shows them).
+                    // The buttons' own backgrounds (AddViewerButton...) start empty: empty = the built-in green / red shape.
                     case SkinSlot.AddViewerBase:
                     case SkinSlot.EndStreamBase:
                         Set(entry, EditorUI.RoundedSmall, Image.Type.Sliced);

@@ -11,6 +11,21 @@ namespace DeckParty
     [Serializable]
     public sealed class SidePanelLook
     {
+        // ------------------------------------------------------------------ the Players panel's title (2026-12-09)
+
+        [Tooltip("The icon left of \"Streamers\", in pixels (its art is the UI Skin entry \"Streamers title icon\").")]
+        [Range(16f, 64f)] public float titleIconSize = 34f;
+        [Tooltip("Space between the icon and the title, in pixels.")]
+        [Range(0f, 40f)] public float titleIconGap = 10f;
+        [Tooltip("Show the line between the title and the players.")]
+        public bool titleDivider = true;
+        [Tooltip("Tick to give the line its own colour. Unticked: Site Colours > Players > divider (the panel's dividers).")]
+        public OptionalColour titleDividerColour = new OptionalColour(new Color(1f, 1f, 1f, 0.25f));
+        [Tooltip("The line's thickness in pixels.")]
+        [Range(1f, 8f)] public float titleDividerThickness = 2f;
+        [Tooltip("How far each end of the line stops short of the panel's left and right edges, in pixels.")]
+        [Range(0f, 80f)] public float titleDividerInset = 24f;
+
         // ------------------------------------------------------------------ player rows
 
         [Tooltip("The background of each player's row.")]

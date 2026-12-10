@@ -207,6 +207,7 @@ namespace DeckParty.UI
             // The tutorial isn't saved either. Everything else saves into its own slot: its Puzzles level, its Free Play set or
             // the Endless run (2026-12-05), so other seasons in progress stay where they are.
             string saveSlot = versus || couch || tutorial ? null : SaveSlots.ForLaunch(launch, state);
+            EndAbandonedRandomStreak(state, saveSlot, launch);
             m_Local = new LocalGameSession(state, venue, saveSlot);
             NotePuzzleLaunch(launch, state);
             m_Session = m_Local;
@@ -214,6 +215,20 @@ namespace DeckParty.UI
             if (emotes != null) SetEmotesVisible(false);
             SetupRival(versus ? launch : null, state);
             SetupCouch(couch ? launch : null, state);
+        }
+
+        /// <summary>
+        /// The Random Mix win streak (2026-12-09): a new Random Mix season starting over one still in progress in its slot
+        /// (Restart on the Puzzles map or the character set screen) gives that run up, which ends the streak like a loss. Checked
+        /// here, as the new season replaces the save, so backing out of the streamer select costs nothing.
+        /// </summary>
+        static void EndAbandonedRandomStreak(PlayerState state, string saveSlot, SinglePlayerLaunch launch)
+        {
+            if (state == null || saveSlot == null || (launch != null && launch.ContinueSave)) return;
+            if (state.IsEndless || !ScenarioCatalog.Get(state.ScenarioId).IsRandom) return;
+            if (!SaveSystem.TryLoad(saveSlot, out var previous, out _) || previous == null) return;
+            if (previous.IsEndless || !ScenarioCatalog.Get(previous.ScenarioId).IsRandom) return;
+            ProgressStore.AbandonRandomRun();
         }
 
         void StartNetwork(DeckPartyNetSession net)
@@ -1616,17 +1631,24 @@ namespace DeckParty.UI
                     }
                     else if (PartyEngine.GetDoorBlocker(s, m_Member) == null)
                     {
+                        // The button flashes its pressed look (UI Skin > Add Viewer pressed) as if clicked.
+                        ButtonPressState.Flash(partyControls.doorButton);
                         Submit(GameCommand.OpenDoor());
                     }
                 }
                 else if (s.Phase == GamePhase.Planning)
                 {
+                    if (planning.nextNightButton != null && planning.nextNightButton.IsInteractable()) ButtonPressState.Flash(planning.nextNightButton);
                     NextNight();
                 }
             }
             else if (InputHelper.Pressed(HotKey.E))
             {
-                if (s.Phase == GamePhase.Party && !Targeting && PartyEngine.GetEndPartyBlocker(s) == null) EndParty();
+                if (s.Phase == GamePhase.Party && !Targeting && PartyEngine.GetEndPartyBlocker(s) == null)
+                {
+                    ButtonPressState.Flash(partyControls.endButton);
+                    EndParty();
+                }
             }
         }
 

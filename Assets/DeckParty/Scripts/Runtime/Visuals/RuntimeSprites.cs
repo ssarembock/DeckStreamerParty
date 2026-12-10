@@ -254,6 +254,38 @@ namespace DeckParty
             return Mathf.Clamp01(0.5f - Mathf.Min(Mathf.Min(board, cap), Mathf.Min(tassel, knot)));
         }));
 
+        static Sprite s_Flame;
+        static Vector2[] s_FlameOutline;
+
+        /// <summary>
+        /// A flame with a hollow inner tongue (2026-12-09: the Random Mix win streak on the Puzzles map, while UI Skin > Puzzles
+        /// map > Streak icon is empty). A teardrop whose tip leans a little to the right.
+        /// </summary>
+        public static Sprite Flame => s_Flame != null ? s_Flame : (s_Flame = Build("dp_flame", 128, Vector4.zero, (x, y) =>
+        {
+            if (s_FlameOutline == null)
+            {
+                const int points = 56;
+                s_FlameOutline = new Vector2[points];
+                for (int i = 0; i < points; i++)
+                {
+                    float t = i * Mathf.PI * 2f / points;
+                    float up = Mathf.Cos(t);
+                    // A teardrop: round at the bottom, pointed at the top (t = 0), its tip bent to the right.
+                    float side = Mathf.Sin(t) * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 0.5f)), 1.5f);
+                    float lean = 12f * Mathf.Pow((up + 1f) * 0.5f, 3f);
+                    s_FlameOutline[i] = new Vector2(side * 52f + lean, up * 58f - 4f);
+                }
+            }
+            var p = new Vector2(x, y) * 64f;
+            float outer = SdPolygon(p, s_FlameOutline) - 1.5f;
+            // The inner tongue, a smaller flame low in the middle, cut out of the outer one.
+            const float scale = 0.42f;
+            var inner = (p - new Vector2(-2f, -26f)) / scale;
+            float hole = SdPolygon(inner, s_FlameOutline) * scale + 1f;
+            return Mathf.Clamp01(0.5f - Mathf.Max(outer, -hole));
+        }));
+
         /// <summary>Signed distance to a simple polygon (any winding, convex or not), in the polygon's units.</summary>
         static float SdPolygon(Vector2 p, Vector2[] v)
         {

@@ -472,7 +472,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514211
-    m_Localized: Players
+    m_Localized: Streamers
     m_Metadata:
       m_Items: []
   - m_Id: 1582514212
@@ -1862,7 +1862,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408000
-    m_Localized: '{cash}  {influence}  {icon:plays} {owned}'
+    m_Localized: '{cash}  {influence}  {icon:plays} {owned}  {icon:subcap} {subcap}'
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408001
@@ -4574,7 +4574,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772975972237339
     m_Localized: '{viewer} costs {icon:influence} every time the stream scores. What
-      they earn is worth it, but don''t let your {icon:influence} run dry.'
+      they earn is worth it, and different {icon:Staff} Staff in chat pay some back.
+      Just don''t let your {icon:influence} run dry.'
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237340
@@ -4642,6 +4643,123 @@ MonoBehaviour:
     m_Localized: '{viewer} can Copy Paste: it turns into another viewer in chat for
       this stream. With two different {icon:CopyPasta} Copy Pasta viewers in chat,
       the copy is for good, Trophy viewers included.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566365499392
+    m_Localized: Max out {community} in a scored stream ({count} different in chat)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413952
+    m_Localized: 'Never miss payroll: win without ever running short of {icon:influence}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413953
+    m_Localized: Key viewers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413954
+    m_Localized: Who's coming? Nobody knows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413955
+    m_Localized: Surprise!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413956
+    m_Localized: A different set of viewers every run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413957
+    m_Localized: Day one on the job. Fill the chat, dodge the {icon:risk} Risk and
+      learn the ropes before anyone notices you're new.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413958
+    m_Localized: Plain viewers, big numbers, zero homework. The only trick is knowing
+      when to stop before the {icon:risk} Risk stops you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413959
+    m_Localized: '{icon:HypeMen} Hype Men never arrive alone, and their friends score
+      on the way in. Great for the numbers. Less great for the server.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413960
+    m_Localized: 'Some viewers are only worth it in a flock: every extra copy makes
+      the others earn more. Handy that the {icon:Voyeurs} Voyeurs can see who''s
+      queuing.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413961
+    m_Localized: Some {icon:GenZ} Gen-Z viewers grow every time they walk in. The
+      {icon:Gatekeepers} Gatekeepers love showing people the door. You can see where
+      this is going.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413962
+    m_Localized: '{icon:Boomer} Boomers can cash out mid-stream and retire for good.
+      All that money has to go somewhere, and the {icon:Millennial} Millennials are
+      very available.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413963
+    m_Localized: '{icon:Lurkers} Lurkers get paid for empty seats, so the fewer people
+      here, the better. The {icon:Mods} Mods are happy to help with that.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413964
+    m_Localized: '{icon:cash} Cash is easy here. {icon:influence} Influence isn''t,
+      and the Loyal Fans are sold out. Luckily, some {icon:Trolls} troll accounts
+      are worth more burned.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413965
+    m_Localized: '{icon:Staff} Staff draw a salary: most cost {icon:influence} every
+      time the stream scores. Hire a full department and the Staff bonus soon makes
+      up for it. Synergy!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413966
+    m_Localized: '{icon:CopyPasta} Copy Pasta accounts have no ideas of their own,
+      so they borrow other viewers''. Get two of them together and the copy sticks.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413967
+    m_Localized: 'A new set every run, with at least three viewers carrying {icon:risk}
+      Risk. No hints this time: just you and the shop.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875810747498496
+    m_Localized: Has Active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875810818801664
+    m_Localized: Viewers with an action to use in a stream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545344
+    m_Localized: Win streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545345
+    m_Localized: 'Best: {count}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545346
+    m_Localized: Win a season to start one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545347
+    m_Localized: '{count} in a row'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545348
+    m_Localized: Random Mix seasons you've won in a row, in Puzzles or Free Play.
+      A loss ends the streak, and so does starting over a season in progress.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545349
+    m_Localized: Starting over ends your {count}-win streak.
     m_Metadata:
       m_Items: []
   references:

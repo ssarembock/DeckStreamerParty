@@ -387,9 +387,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784004
-    m_Localized: Los {icon:Mods} Mods y los {icon:Gatekeepers} Guardianes mandan
-      espectadores de vuelta a la fila, y cada vez que Centennial con trabajo o Conejo
-      maratonero vuelven a entrar, crecen para siempre.
+    m_Localized: Los {icon:Gatekeepers} Guardianes mandan espectadores de vuelta
+      a la fila, y cada vez que Centennial con trabajo o Conejo maratonero vuelven
+      a entrar, crecen para siempre.
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784005
@@ -446,6 +446,20 @@ MonoBehaviour:
     m_Localized: Los espectadores {icon:CopyPasta} Copypasta se convierten en otro
       del chat. Con dos distintos en el chat, la copia es para siempre, incluso de
       un espectador {icon:plays} Trofeo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563345600512
+    m_Localized: Sinergia corporativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563391737856
+    m_Localized: "Esta reuni\xF3n pudo ser un correo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563391737857
+    m_Localized: "El {icon:Staff} Staff cobra sueldo: casi todos cuestan {icon:influence}
+      cada vez que el stream punt\xFAa. Pero contrata un departamento entero y la
+      comunidad Staff pronto compensa la n\xF3mina."
     m_Metadata:
       m_Items: []
   references:

@@ -113,6 +113,12 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Puzzle Rework Guide (nine levels, star goals, tips)", priority = 77)]
         public static void OpenPuzzleReworkGuide() => OpenDoc("PuzzleRework_Guide.md");
 
+        [MenuItem("Deck Party/Open Puzzle Map and Staff Guide (map card, Corporate Synergy, Producer)", priority = 78)]
+        public static void OpenPuzzleMapAndStaffGuide() => OpenDoc("PuzzleMapAndStaff_Guide.md");
+
+        [MenuItem("Deck Party/Open Menu Bar, Pressed Buttons and Streamers Panel Guide", priority = 79)]
+        public static void OpenPressedButtonsGuide() => OpenDoc("MenuBarAndPressedButtons_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

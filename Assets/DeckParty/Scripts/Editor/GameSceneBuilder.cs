@@ -10,7 +10,7 @@ namespace DeckParty.EditorTools
 {
     /// <summary>
     /// Builds Assets/DeckParty/Scenes/Game.unity in the V5 "streaming website" look: a light page with a white rounded menu bar
-    /// floating at the top (the animated platform logo, then stream, Cash, Influence, Sub Cap, risk and Plays as icons and numbers in
+    /// floating at the top (the stream count, Cash, Influence, Sub Cap, risk and Plays as icons and numbers in
     /// sections, then the Audience and Menu icon buttons). During a stream the page shows the Stream Chat window (black border,
     /// a title, round viewer avatars and a footer picture), the Add Viewer and End the Stream buttons under it, and beside it a
     /// channel column (the facecam with the LIVE badge, and the Community Beats panel). The shop is two white cards: the
@@ -57,21 +57,21 @@ namespace DeckParty.EditorTools
         /// <summary>The near-deplatform warning's panel (StreamerAnxietyView caps its width to the chat window).</summary>
         static readonly Vector2 AnxietySize = new Vector2(1480f, 140f);
         /// <summary>
-        /// The band along the bottom of the Stream Chat window that holds the Add Viewer and End the Stream buttons and the
-        /// rounded bases under them. The window reaches the bottom of the stream, level with the facecam, and the buttons sit
-        /// inside its border (where the row under the window used to be).
+        /// The band along the bottom of the Stream Chat window that holds the Add Viewer and End the Stream buttons. The window
+        /// reaches the bottom of the stream, level with the facecam, and the buttons sit inside its border (where the row under
+        /// the window used to be).
         /// </summary>
         const float ButtonsBand = 128f;
         /// <summary>The two main buttons: 480 = the old 320 + 50%.</summary>
         const float MainButtonWidth = 480f;
-        const float MainButtonHeight = 88f;
+        internal const float MainButtonHeight = 88f;
+        /// <summary>The shop toolbar buttons' height (Go Live is 8 px taller). The UI Skin's offset hints quote it.</summary>
+        internal const float ShopButtonHeight = 96f;
         /// <summary>
-        /// The rounded rectangle under each main button (UI Skin: Add Viewer base, End the Stream base): as wide as the button,
-        /// <see cref="ButtonBaseOverlap"/> px of it under the button's bottom edge and the rest showing below.
+        /// How high the main buttons' bottom edge sits in the band. 36 = where they sat on the rounded bases that used to be under
+        /// them (10 + 40 - 14; the bases were removed on 2026-12-09 and the buttons stayed put).
         /// </summary>
-        const float ButtonBaseHeight = 40f;
-        const float ButtonBaseBottom = 10f;
-        const float ButtonBaseOverlap = 14f;
+        const float MainButtonBottom = 36f;
         /// <summary>
         /// The channel column right of the chat: Community Beats on top, the facecam square at the bottom (the usual streamer
         /// layout: the camera sits in the bottom-right corner). 370 = the old 336 px facecam + 10%.
@@ -226,8 +226,8 @@ namespace DeckParty.EditorTools
 
         /// <summary>
         /// The menu bar: a plain white rectangle along the top edge of the screen, the full width of the screen, with a black
-        /// border along its bottom edge (both from UI Skin > Site Colours > Menu bar). The platform logo and the stream count sit
-        /// on the left; Cash, Influence and Trophies (one icon and "in chat / needed to win") are centred on the screen; Audience
+        /// border along its bottom edge (both from UI Skin > Site Colours > Menu bar). The stream count sits on the left (the
+        /// platform logo that was beside it is gone); Cash, Influence and Trophies (one icon and "in chat / needed to win") are centred on the screen; Audience
         /// (with the number of viewers still in the queue) and Menu sit on the right. Every item sits in a rounded frame of the same
         /// height, centred on the bar. Sections are split by short grey lines. The Deplatform Risk pips are in the Stream Chat's
         /// title band (see <see cref="BuildStream"/>).
@@ -246,12 +246,9 @@ namespace DeckParty.EditorTools
             EditorUI.TagSite(fill, SiteColourRole.PanelFill);
             var bar = fill.rectTransform;
 
-            // Left: the animated platform logo (PlatformLogoView builds it from Game Database > Platforms) and the stream count.
+            // Left: the stream count (its icon and "stream / streams"). The animated platform logo that sat before it is gone
+            // (2026-12-09, user request): the count starts where the logo did, so nothing else on the bar moves.
             var left = BarGroup(bar, "Left", 0f, BarPadding);
-            var logo = EditorUI.Rect(left, "PlatformLogo");
-            EditorUI.Layout(logo, 196, -1, 0);
-            logo.gameObject.AddComponent<PlatformLogoView>();
-            Separator(left, "Sep1");
             var night = Stat(left, "Night", EditorUI.Night, SkinSlot.IconNight, SkinSlot.FrameNight, SitePalette.Text, 190, out var nightIcon, out var nightTip);
 
             // Centre of the screen: Cash, Influence and Trophies (the Sub Cap count is gone: the chat's seats show it).
@@ -563,15 +560,14 @@ namespace DeckParty.EditorTools
             const float buttonGap = 40f;
             const float buttonX = MainButtonWidth * 0.5f + buttonGap * 0.5f;
             var size = new Vector2(MainButtonWidth, MainButtonHeight);
-            // Each button sits on a rounded base as wide as it (UI Skin: Add Viewer base / End the Stream base), overlapping
-            // the base's top edge. The bases come first so the buttons draw over them.
-            const float buttonBottom = ButtonBaseBottom + ButtonBaseHeight - ButtonBaseOverlap;
-            var doorBase = ButtonBase(row, "DoorBase", SkinSlot.AddViewerBase, Shade(SitePalette.Go), -buttonX);
-            var endBase = ButtonBase(row, "EndPartyBase", SkinSlot.EndStreamBase, Shade(SitePalette.Stop), buttonX);
-            var door = EditorUI.IconButton(row, "Door", EditorUI.AddViewer, SkinSlot.IconAddViewer, EditorUI.SiteButton.Go, size, 52, out _);
-            ((RectTransform)door.transform).Place(new Vector2(0.5f, 0), new Vector2(-buttonX, buttonBottom), size, new Vector2(0.5f, 0));
-            var end = EditorUI.IconButton(row, "EndParty", EditorUI.EndStream, SkinSlot.IconEndStream, EditorUI.SiteButton.Stop, size, 44, out _);
-            ((RectTransform)end.transform).Place(new Vector2(0.5f, 0), new Vector2(buttonX, buttonBottom), size, new Vector2(0.5f, 0));
+            // No rounded bases under them any more (2026-12-09): the buttons stay where they sat on them. Their backgrounds and
+            // pressed looks come from UI Skin > Add Viewer button / pressed and End the Stream button / pressed (MainButtonSkin).
+            var door = EditorUI.IconButton(row, "Door", EditorUI.AddViewer, SkinSlot.IconAddViewer, EditorUI.SiteButton.Go, size, 52, out var doorIcon);
+            ((RectTransform)door.transform).Place(new Vector2(0.5f, 0), new Vector2(-buttonX, MainButtonBottom), size, new Vector2(0.5f, 0));
+            SkinMainButton(door, doorIcon, SkinSlot.AddViewerButton, SkinSlot.AddViewerPressed, SitePalette.Go);
+            var end = EditorUI.IconButton(row, "EndParty", EditorUI.EndStream, SkinSlot.IconEndStream, EditorUI.SiteButton.Stop, size, 44, out var endIcon);
+            ((RectTransform)end.transform).Place(new Vector2(0.5f, 0), new Vector2(buttonX, MainButtonBottom), size, new Vector2(0.5f, 0));
+            SkinMainButton(end, endIcon, SkinSlot.EndStreamButton, SkinSlot.EndStreamPressed, SitePalette.Stop);
 
             // Who's next, when an effect reveals it (X-Ray, Side Eye Chloe): their faces (names on hover), just above the buttons
             // at the left (the wide buttons leave no room beside them).
@@ -622,8 +618,8 @@ namespace DeckParty.EditorTools
             // The risky-queue count under the Audience button was removed (2026-11-10).
             view.riskLabel = null;
             view.riskBadge = null;
-            view.doorBase = doorBase;
-            view.endBase = endBase;
+            view.doorBase = null;
+            view.endBase = null;
             view.queueRoot = queue.gameObject;
             view.queueBacks = backs;
             view.queueFaces = arts;
@@ -637,23 +633,29 @@ namespace DeckParty.EditorTools
         }
 
         /// <summary>
-        /// The rounded rectangle under a main button, as wide as the button and centred under it at <paramref name="x"/>. Its art
-        /// and colour come from its UI Skin entry (built-in: the small rounded rectangle in a darker shade of the button). It fades
-        /// with its button while the button can't be pressed (PartyControlsView).
+        /// A main button's background follows its UI Skin entries (2026-12-09): <paramref name="normal"/> at rest,
+        /// <paramref name="pressed"/> while held down. The built-in look (the rounded rectangle in <paramref name="colour"/>) is
+        /// stored on it, so clearing the entries brings it back. The icon keeps its own entry; its height follows the entries'
+        /// Icon offset (measured from where it's built: the centre).
         /// </summary>
-        static CanvasGroup ButtonBase(Transform row, string name, SkinSlot slot, Color color, float x)
+        static void SkinMainButton(Button button, Image icon, SkinSlot normal, SkinSlot pressed, Color colour)
         {
-            var image = EditorUI.SkinShape(row, name, EditorUI.RoundedSmall, color, slot);
-            image.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(x, ButtonBaseBottom), new Vector2(MainButtonWidth, ButtonBaseHeight),
-                new Vector2(0.5f, 0));
-            var group = image.gameObject.AddComponent<CanvasGroup>();
-            group.interactable = false;
-            group.blocksRaycasts = false;
-            return group;
+            var image = button.GetComponent<Image>();
+            var skin = button.gameObject.AddComponent<MainButtonSkin>();
+            skin.normalSlot = normal;
+            skin.pressedSlot = pressed;
+            skin.defaultSprite = image.sprite;
+            skin.defaultColour = colour;
+            skin.defaultPixelsPerUnit = image.pixelsPerUnitMultiplier;
+            if (icon != null)
+            {
+                skin.icon = icon.rectTransform;
+                skin.iconRestPosition = icon.rectTransform.anchoredPosition;
+                skin.iconRestCaptured = true;
+            }
+            button.gameObject.AddComponent<ButtonPressState>();
+            skin.Apply();
         }
-
-        /// <summary>A darker shade of a button colour (the built-in colour of the bases under the main buttons).</summary>
-        static Color Shade(Color color) => Color.Lerp(color, Color.black, 0.35f);
 
         /// <summary>
         /// Community Beats: a white panel under the facecam with a chip per community (icon, live score, current bonus; hover
@@ -840,7 +842,7 @@ namespace DeckParty.EditorTools
         static PlanningView BuildPlanning(RectTransform mainArea, UIPrefabs prefabs)
         {
             const float toolbarTop = 84f;
-            const float buttonHeight = 96f;
+            const float buttonHeight = ShopButtonHeight;
             // The prices sit just above their buttons, in a band along the top of the toolbar.
             const float costBand = 52f;
             const float toolbarHeight = costBand + buttonHeight + 8f;
@@ -1312,7 +1314,8 @@ namespace DeckParty.EditorTools
             var panel = BorderedCard(side, "Players", SiteArea.Players);
             panel.transform.GetChild(0).gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             EditorUI.VLayout(panel, 8, new RectOffset(14, 14, 12, 14), TextAnchor.UpperCenter, true, true, true, false);
-            var title = EditorUI.Text(panel.transform, "Header", "-", 26, SitePalette.Text, TextAlignmentOptions.MidlineLeft, true, true, false);
+            // "Streamers", centred with its icon (OpponentsView.EnsureHeader builds the row at runtime).
+            var title = EditorUI.Text(panel.transform, "Header", "-", 26, SitePalette.Text, TextAlignmentOptions.Midline, true, true, false);
             EditorUI.Layout(title, -1, 36);
             var list = EditorUI.Rect(panel.transform, "List");
             EditorUI.VLayout(list, 8, EditorUI.Pad(0), TextAnchor.UpperCenter, true, true, true, false);

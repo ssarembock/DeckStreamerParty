@@ -23,6 +23,9 @@ namespace DeckParty.EditorTools
             (ShopButton.RaiseSubCap, "Raise Sub Cap", "Built-in text: +1 (the Sub Cap when it's maxed).", SkinSlot.IconDoor),
             (ShopButton.RemoveViewer, "Remove a Viewer", "Built-in text: -1.", SkinSlot.IconRemoveViewer),
             (ShopButton.GoLive, "Go Live", "At the right end of the toolbar. Built-in text: none (just the icon).", SkinSlot.IconGoLive),
+            // Listed since 2026-12-09 (they always followed UI Skin > Shop, but had no section here).
+            (ShopButton.AddStream, "Add a Stream (Endless)", "Endless runs only: buys one more stream with Trophies (its Trophy price is above it). Built-in text: +1.", SkinSlot.IconAddStream),
+            (ShopButton.AddShopViewer, "Add a Viewer to the Shop (Endless)", "Endless runs only: adds a viewer card to the shop for Trophies (its price is above it). Built-in text: +1.", SkinSlot.IconAddShopViewer),
         };
 
         bool m_ShowShop;
@@ -75,6 +78,10 @@ namespace DeckParty.EditorTools
             }
         }
 
+        /// <summary>The button's built height in the 1920x1080 layout, for the offset hint ("96 px").</summary>
+        static string ShopButtonHeightText(ShopButton button) =>
+            $"{GameSceneBuilder.ShopButtonHeight + (button == ShopButton.GoLive ? 8f : 0f):0} px";
+
         static SerializedProperty FindShopButton(SerializedProperty buttons, ShopButton button)
         {
             for (int i = 0; i < buttons.arraySize; i++)
@@ -108,6 +115,12 @@ namespace DeckParty.EditorTools
                 EditorGUILayout.PropertyField(look.FindPropertyRelative("iconColour"), new GUIContent("Colour",
                     "Unticked: the built-in colour (your own icon art shows in its own colours)."));
                 EditorGUILayout.PropertyField(look.FindPropertyRelative("iconSize"), new GUIContent("Size", "Pixels. 0: the built-in size."));
+                EditorGUILayout.PropertyField(look.FindPropertyRelative("iconOffset"), new GUIContent("Icon offset",
+                    "Moves the icon up (+) or down (-) from the button's middle, in pixels of the game's 1920x1080 layout. The text and " +
+                    "the streamer picture beside it move with it, so they stay in line. It scales with the screen like the button, " +
+                    "so it looks the same at every resolution."));
+                EditorGUILayout.LabelField($"Icon offset: pixels in the 1920x1080 layout, + up, - down (this button is {ShopButtonHeightText(button)} " +
+                                           "tall there unless you set a Size below). The text and picture beside the icon move with it.", s_Faint);
 
                 EditorGUILayout.LabelField("Text", EditorStyles.boldLabel);
                 var text = look.FindPropertyRelative("text");
@@ -124,32 +137,65 @@ namespace DeckParty.EditorTools
                 EditorGUILayout.PropertyField(look.FindPropertyRelative("shape"), new GUIContent("Background art",
                     "A 9-slice sprite (set its borders in the Sprite Editor so the corners don't stretch). Art with no 9-slice borders keeps its own " +
                     "proportions: the button takes its shape at the button's height (unless you set a Width below). Empty: the built-in rounded rectangle."));
-                if (look.FindPropertyRelative("shape").objectReferenceValue != null)
+                bool hasArt = look.FindPropertyRelative("shape").objectReferenceValue != null;
+                if (hasArt)
+                {
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("shapeScale"), new GUIContent("Corner scale",
                         "Makes the 9-slice corners thinner (higher) or thicker (lower)."));
+                    // Your art in its own colours (2026-12-10).
+                    EditorGUILayout.LabelField("Your art shows in its own colours: no site colour, border, hover, press or Ready tint. " +
+                                               "Only a colour you tick below changes it.", s_Faint);
+                }
                 EditorGUILayout.PropertyField(look.FindPropertyRelative("fill"), new GUIContent("Inside colour",
-                    "Unticked: the built-in colour. White shows your background art in its own colours."));
+                    hasArt ? "Ticked: multiplies your art by this colour. Unticked: your art's own colours."
+                           : "Unticked: the built-in colour."));
                 if (button != ShopButton.Power && button != ShopButton.GoLive)
                 {
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("border"), new GUIContent("Border colour", "Unticked: the built-in black."));
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("borderWidth"), new GUIContent("Border width",
-                        "Pixels. -1: the built-in border (2.5); 0: no border (use this with art that has its own outline)."));
+                        hasArt ? "Pixels. -1 or 0: no border (your art draws its own). Above 0: a border in Border colour around it."
+                               : "Pixels. -1: the built-in border (2.5); 0: no border (use this with art that has its own outline)."));
                 }
                 EditorGUILayout.PropertyField(look.FindPropertyRelative("size"), new GUIContent("Size", "Width and height in pixels. 0: the built-in size."));
+                if (hasArt)
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("unavailableOpacity"), new GUIContent("Unavailable opacity",
+                        "Your art while the button can't be used (not enough Influence, not your turn...): how solid it stays. Its colours " +
+                        "never change, it only gets see-through. 0: built-in (half see-through); 1: stays fully solid."));
 
-                // The pressed (Ready) state (2026-11-26): Free For All, 2v2 and co-op. Ready can't be taken back, so the
-                // button keeps this look, locked, until the next stream starts.
+                // The pressed state (2026-12-09): every button, while it's held down. Only the background changes.
+                EditorGUILayout.LabelField("Pressed state (while held down)", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("While the button is held down (or for a moment after a key or controller press) its background " +
+                                           "swaps to this. The icon and the text keep their art; Pressed icon offset sets where they sit. " +
+                                           "Leave the art and colour empty for the old look (the built-in button darkens a little; " +
+                                           "your Background art stays as it is).", s_Faint);
+                EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedShape"), new GUIContent("Pressed background art",
+                    "The background while held down: a 9-slice sprite works best (it uses the Corner scale above). Empty: the usual background."));
+                EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedShapeFill"), new GUIContent("Pressed inside colour",
+                    "Tick to colour the inside while held down. Unticked: the usual Inside colour (white shows your pressed art in its own colours)."));
+                EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedIconOffset"), new GUIContent("Pressed icon offset",
+                    "Where the icon sits while held down: pixels up (+) or down (-) from the button's middle, measured like Icon offset " +
+                    "(not added to it). Used whenever the button has pressed art or a pressed colour; with neither, 0 keeps the icon " +
+                    "where it is and any other value still moves it while held."));
+                EditorGUILayout.LabelField("Pressed icon offset is measured from the middle like Icon offset, not added to it (same place " +
+                                           "when held = the same number).", s_Faint);
+
+                // The Ready state (2026-11-26): Free For All, 2v2 and co-op. Ready can't be taken back, so the button keeps
+                // this look, locked, until the next stream starts.
                 if (button == ShopButton.GoLive)
                 {
-                    EditorGUILayout.LabelField("Pressed (Ready) look", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField("Ready (locked) look", EditorStyles.boldLabel);
                     EditorGUILayout.LabelField("Free For All, 2v2 and co-op: once a player presses Ready for the next stream the button switches to this " +
                                                "look and locks (Ready can't be undone) until the stream starts.", s_Faint);
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedIcon"), new GUIContent("Ready icon art",
                         $"Empty: the \"{SkinSlotGuide.Get(SkinSlot.IconGoLiveReady).Name}\" entry further down the UI Skin (with that empty too, the built-in tick)."));
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedIconColour"), new GUIContent("Ready icon colour",
                         "Unticked: white on the built-in tick, your art's own colours otherwise."));
+                    if (hasArt)
+                        EditorGUILayout.LabelField("With your Background art, Ready shows your Pressed background art (or the Background " +
+                                                   "art) in its own colours, with the icon at the Pressed icon offset.", s_Faint);
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedFill"), new GUIContent("Ready inside colour",
-                        "Unticked: the site's green."));
+                        hasArt ? "Ticked: multiplies your art by this colour while Ready. Unticked: your art's own colours."
+                               : "Unticked: the site's green."));
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedOpacity"), new GUIContent("Ready opacity",
                         "1: fully solid (the button is locked but doesn't fade)."));
                 }

@@ -30,6 +30,10 @@ namespace DeckParty.Core
         MostInheritances = 8,
         /// <summary>The most Influence banked at once.</summary>
         MostInfluenceHeld = 9,
+        /// <summary>Per community (sub = Community): the most points it had when a stream was scored (2026-12-09, second batch).</summary>
+        MostCommunityPoints = 10,
+        /// <summary>Times the Influence a stream cost was more than the bank held (the shortfall became a Cash penalty).</summary>
+        InfluenceShortfalls = 11,
 
         // Running counts behind the best-of feats (not goals themselves).
         /// <summary>Viewers the Mods kicked this stream.</summary>
@@ -92,7 +96,17 @@ namespace DeckParty.Core
             }
             foreach (var pair in counts) Raise(s, SeasonFeat.MostCopiesScored, pair.Value, (int)pair.Key);
             if (onlyLurkers) Add(s, SeasonFeat.LurkerStreams);
+            // Each community's points as the stream scored (capped at what still pays: the full bonus counts as the cap).
+            var points = PartyEngine.CommunityScores(s);
+            for (int c = 0; c < points.Length; c++)
+            {
+                int max = Communities.MaxPoints((Community)c);
+                Raise(s, SeasonFeat.MostCommunityPoints, max > 0 ? System.Math.Min(points[c], max) : points[c], c);
+            }
         }
+
+        /// <summary>The bank couldn't pay the Influence a scoring cost (salaries): the shortfall became a Cash penalty.</summary>
+        internal static void ShortOfInfluence(PlayerState s) => Add(s, SeasonFeat.InfluenceShortfalls);
 
         /// <summary>
         /// A stream ended (any way): every permanent card's printed Cash and Influence (its own plus what it grew), so growth

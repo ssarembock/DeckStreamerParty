@@ -403,6 +403,11 @@ namespace DeckParty.Networking
         /// and shows the active's alert above their card.
         /// </summary>
         public byte PowerUses;
+        /// <summary>
+        /// The player's own Sub Cap (2026-12-09, the Players panel's Sub Cap icon): their season's, or in team modes their own
+        /// side's (each member has one). <see cref="Capacity"/> stays the whole season's (both sides of a team).
+        /// </summary>
+        public byte SubCap;
 
         public static NetPlayer Create(ulong clientId, string name, byte colorIndex, byte streamer = 0, byte platformKind = 0, string platformUserId = null)
         {
@@ -415,6 +420,7 @@ namespace DeckParty.Networking
                 Streamer = streamer,
                 Connected = true,
                 Capacity = GameRules.StartingCapacity,
+                SubCap = GameRules.StartingCapacity,
                 PlatformUserId = NetStrings.Fs64(hasId ? platformUserId : string.Empty),
                 PlatformKind = hasId ? platformKind : (byte)0,
             };
@@ -464,6 +470,7 @@ namespace DeckParty.Networking
             serializer.SerializeValue(ref Trophies);
             serializer.SerializeValue(ref StreamerLocked);
             serializer.SerializeValue(ref PowerUses);
+            serializer.SerializeValue(ref SubCap);
         }
 
         public bool Equals(NetPlayer o)
@@ -473,7 +480,8 @@ namespace DeckParty.Networking
                    Cash == o.Cash && Influence == o.Influence && Capacity == o.Capacity && Guests == o.Guests && DiamondsOwned == o.DiamondsOwned &&
                    DiamondsInHouse == o.DiamondsInHouse && BestDiamonds == o.BestDiamonds && Trouble == o.Trouble && TotalCash == o.TotalCash &&
                    WinNight == o.WinNight && Rank == o.Rank && LastOutcome == o.LastOutcome && Watchers == o.Watchers &&
-                   PlatformUserId.Equals(o.PlatformUserId) && PlatformKind == o.PlatformKind && StreamerMask == o.StreamerMask && Team == o.Team && Member == o.Member && Trophies == o.Trophies && StreamerLocked == o.StreamerLocked && PowerUses == o.PowerUses;
+                   PlatformUserId.Equals(o.PlatformUserId) && PlatformKind == o.PlatformKind && StreamerMask == o.StreamerMask && Team == o.Team && Member == o.Member && Trophies == o.Trophies && StreamerLocked == o.StreamerLocked && PowerUses == o.PowerUses &&
+                   SubCap == o.SubCap;
         }
 
         public override bool Equals(object obj) => obj is NetPlayer other && Equals(other);

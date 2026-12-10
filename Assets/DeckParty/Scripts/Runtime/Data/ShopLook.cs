@@ -50,7 +50,6 @@ namespace DeckParty
         None = 3,
     }
 
-    /// <summary>One shop button's look (UI Skin > Shop). Empty or zero values keep the built-in look.</summary>
     /// <summary>How a shop card you can't buy looks (UI Skin > Shop; saved in the skin: only append).</summary>
     public enum CantBuyLook
     {
@@ -60,6 +59,7 @@ namespace DeckParty
         Veil = 1,
     }
 
+    /// <summary>One shop button's look (UI Skin > Shop). Empty or zero values keep the built-in look.</summary>
     [Serializable]
     public sealed class ShopButtonLook
     {
@@ -72,18 +72,60 @@ namespace DeckParty
         public OptionalColour iconColour = new OptionalColour(Color.black);
         [Tooltip("Icon width and height in pixels. 0: the built-in size.")]
         public float iconSize;
+        [Tooltip("Moves the icon up (+) or down (-), in pixels of the game's 1920x1080 layout (2026-12-09). The text and the " +
+                 "streamer picture beside it move with it, so they stay in line. 0: the built-in place (the middle).")]
+        public float iconOffset;
 
         [Header("Shape")]
-        [Tooltip("The button's background (a 9-slice sprite stretches without bending its corners). Empty: the built-in rounded rectangle.")]
+        [Tooltip("The button's background (a 9-slice sprite stretches without bending its corners). Empty: the built-in rounded " +
+                 "rectangle. Your art shows in its own colours (2026-12-10): no site colour, border, hover, press or Ready tint, " +
+                 "unless you tick a colour below yourself.")]
         public Sprite shape;
         [Tooltip("Makes the 9-slice corners thinner (higher) or thicker (lower).")]
         public float shapeScale = 1f;
+        [Tooltip("Ticked: multiplies the background by this colour. Unticked: the built-in colour, or your art's own colours.")]
         public OptionalColour fill = new OptionalColour(Color.white);
+        [Tooltip("The border's colour. With your own art the border only shows when Border width is above 0.")]
         public OptionalColour border = new OptionalColour(Color.black);
-        [Tooltip("Border thickness in pixels. -1: the built-in border; 0: no border.")]
+        [Tooltip("Border thickness in pixels. -1: the built-in border (none with your own art); 0: no border.")]
         public float borderWidth = -1f;
         [Tooltip("Width and height in pixels. 0: the built-in size.")]
         public Vector2 size;
+        [Tooltip("Your art while the button can't be used (not enough Influence, not your turn...): how solid it stays. Its colours " +
+                 "never change, it only gets see-through. 0: built-in (0.5); 1: stays fully solid.")]
+        [Range(0f, 1f)] public float unavailableOpacity;
+
+        /// <summary>The built-in <see cref="unavailableOpacity"/> (half see-through).</summary>
+        public const float BuiltInUnavailableOpacity = 0.5f;
+
+        /// <summary>How solid your background art stays while the button can't be used.</summary>
+        public float UnavailableOpacity => unavailableOpacity > 0f ? unavailableOpacity : BuiltInUnavailableOpacity;
+
+        /// <summary>Whether the button has background art of your own (shown in its own colours, 2026-12-10).</summary>
+        public bool HasArt => shape != null;
+
+        // The pressed state (2026-12-09): while the button is held down (or flashed by a key or pad press) its background swaps
+        // to this. The icon and text keep their art; only their height can change (pressedIconOffset).
+        [Header("Pressed state (while held down)")]
+        [Tooltip("The button's background while it's held down (9-slice like Background art), in its own colours. Go Live also " +
+                 "shows it while you're Ready. Empty: the background stays (the built-in one darkens a little, as before), unless " +
+                 "Pressed inside colour is ticked.")]
+        public Sprite pressedShape;
+        [Tooltip("The inside colour while held down. Unticked: the usual inside colour (white shows your pressed art in its own colours).")]
+        public OptionalColour pressedShapeFill = new OptionalColour(Color.white);
+        [Tooltip("Where the icon sits while held down: up (+) or down (-) from the middle, in pixels of the game's 1920x1080 layout, " +
+                 "measured like Icon offset (not added to it). Used whenever the button has a pressed background or colour; without " +
+                 "one, 0 keeps the icon where it is and any other value still moves it while held.")]
+        public float pressedIconOffset;
+
+        /// <summary>Whether this button has a pressed state of its own (art or a colour).</summary>
+        public bool HasPressedState => pressedShape != null || pressedShapeFill.use;
+
+        /// <summary>
+        /// The icon's offset (pixels of the 1920x1080 layout, + = up) while the button is at rest or held down (2026-12-09).
+        /// Held down it uses <see cref="pressedIconOffset"/> when the button has a pressed look, or when that offset is set.
+        /// </summary>
+        public float IconOffset(bool held) => held && (HasPressedState || pressedIconOffset != 0f) ? pressedIconOffset : iconOffset;
 
         [Header("Text")]
         public ShopButtonText text = ShopButtonText.BuiltIn;
@@ -95,13 +137,14 @@ namespace DeckParty
 
         // The pressed (Ready) state (2026-11-26). Only the Go Live button has one: in Free For All, 2v2 and co-op, once you
         // press Ready for the next stream the button switches to this look and stays locked (Ready can't be taken back).
-        [Header("Pressed (Ready) look: Go Live only")]
+        [Header("Ready (locked) look: Go Live only")]
         [Tooltip("The icon while you're ready. Empty: the UI Skin's 'Go Live button: Ready (pressed) icon' entry " +
                  "(IconGoLiveReady), and with that empty too, the built-in tick.")]
         public Sprite pressedIcon;
         [Tooltip("The icon's colour while you're ready. Unticked: white (or your art's own colours).")]
         public OptionalColour pressedIconColour = new OptionalColour(Color.white);
-        [Tooltip("The button's fill while you're ready. Unticked: the site's green (SitePalette.Go).")]
+        [Tooltip("The button's fill while you're ready. Unticked: the site's green (SitePalette.Go) on the built-in shape; your " +
+                 "own art keeps its colours (the Pressed background art if you set one, else the Background art).")]
         public OptionalColour pressedFill = new OptionalColour(new Color(0.118f, 0.62f, 0.31f));
         [Tooltip("The pressed button is locked: how see-through it gets (1 = fully solid, the default).")]
         [Range(0.2f, 1f)] public float pressedOpacity = 1f;
@@ -118,8 +161,11 @@ namespace DeckParty
         /// <summary>Which one-time changes to the defaults this skin has had (see <see cref="EnsureAll"/>).</summary>
         [SerializeField, HideInInspector] int revision;
 
-        /// <summary>1: the Use button no longer says "Use" by default (2026-11-15). 2: the owned-card tilt settings get their defaults (2026-11-27).</summary>
-        public const int Revision = 2;
+        /// <summary>
+        /// 1: the Use button no longer says "Use" by default (2026-11-15). 2: the owned-card tilt settings get their defaults
+        /// (2026-11-27). 3: the buttons' pressed-state colour starts at white (2026-12-09).
+        /// </summary>
+        public const int Revision = 3;
 
         public int SavedRevision => revision;
 
@@ -229,6 +275,14 @@ namespace DeckParty
                 if (ownedCardTilt <= 0f) ownedCardTilt = 12f;
                 if (ownedCardPerspective < 1f) ownedCardPerspective = 2.4f;
                 if (ownedCardLift < 1f) ownedCardLift = 1.05f;
+            }
+            if (revision < 3)
+            {
+                // Skins saved before the pressed state (2026-12-09) load its colour as see-through black: start it at white,
+                // so ticking it shows something.
+                foreach (var look in buttons)
+                    if (look != null && !look.pressedShapeFill.use && look.pressedShapeFill.colour.a <= 0f)
+                        look.pressedShapeFill = new OptionalColour(Color.white);
             }
             revision = Revision;
         }

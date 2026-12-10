@@ -109,9 +109,9 @@ TextureImporter:
         x: 23
         y: 16
         width: 29
-        height: 25
+        height: 42
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -120,28 +120,6 @@ TextureImporter:
       bones: []
       spriteID: 718c53a82ec60a250800000000000000
       internalID: 5953878427620984855
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Icon_Streamers_1
-      rect:
-        serializedVersion: 2
-        x: 29
-        y: 32
-        width: 17
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b4d59d7d78af41070800000000000000
-      internalID: 8076355493131017547
       vertices: []
       indices: 
       edges: []

@@ -27,6 +27,26 @@ namespace DeckParty.EditorTools
             EditorGUILayout.HelpBox(SidePanelHelp, MessageType.None);
 
             EditorGUI.BeginChangeCheck();
+            // The Players panel's title (2026-12-09): "Streamers", an icon left of it and a line under it.
+            EditorGUILayout.LabelField("Panel title (\"Streamers\")", EditorStyles.boldLabel);
+            var titleEntry = SkinEntryProperty(SkinSlot.IconPlayersTitle);
+            if (titleEntry != null)
+            {
+                EditorGUILayout.PropertyField(titleEntry.FindPropertyRelative("sprite"), new GUIContent("Title icon",
+                    "The icon left of \"Streamers\" (the UI Skin entry \"Streamers title icon\"). Empty: no icon, the title starts at the left."));
+                EditorGUILayout.PropertyField(titleEntry.FindPropertyRelative("overrideColor"), new GUIContent("Title icon: own colour",
+                    "Tick to tint the icon with the colour below. Unticked: your art's own colours."));
+                if (titleEntry.FindPropertyRelative("overrideColor").boolValue)
+                    EditorGUILayout.PropertyField(titleEntry.FindPropertyRelative("color"), new GUIContent("Title icon colour"));
+            }
+            Field(look, "titleIconSize", "Title icon size", "The icon's width and height in pixels.");
+            Field(look, "titleIconGap", "Gap after the icon", "Pixels between the icon and the title.");
+            Field(look, "titleDivider", "Line under the title", "Show the line between the title and the players.");
+            Field(look, "titleDividerColour", "Line: own colour", "Tick to give the line this colour. Unticked: Site Colours > Players > divider.");
+            Field(look, "titleDividerThickness", "Line thickness", "Pixels.");
+            Field(look, "titleDividerInset", "Line: space at each end", "How far each end of the line stops short of the panel's left and right edges, in pixels.");
+
+            EditorGUILayout.Space(4);
             EditorGUILayout.LabelField("Player rows", EditorStyles.boldLabel);
             Field(look, "rowColour", "Row", "The background of each player's row.");
             Field(look, "ownRowTint", "Your row: lean to your colour", "How far your own row leans towards your player colour (0 = like the others).");
@@ -49,6 +69,7 @@ namespace DeckParty.EditorTools
             if (EditorGUI.EndChangeCheck())
             {
                 serializedObject.ApplyModifiedProperties();
+                ((UISkin)target).NotifyChanged();
                 UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
             }
 
@@ -62,6 +83,19 @@ namespace DeckParty.EditorTools
                 serializedObject.Update();
                 skin.NotifyChanged();
             }
+        }
+
+        /// <summary>The UI Skin entry for <paramref name="slot"/> in the serialized entries list, or null.</summary>
+        SerializedProperty SkinEntryProperty(SkinSlot slot)
+        {
+            var entries = serializedObject.FindProperty("entries");
+            if (entries == null) return null;
+            for (int i = 0; i < entries.arraySize; i++)
+            {
+                var entry = entries.GetArrayElementAtIndex(i);
+                if (entry.FindPropertyRelative("slot").intValue == (int)slot) return entry;
+            }
+            return null;
         }
     }
 }

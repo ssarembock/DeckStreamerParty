@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Text;
 using DeckParty.Core;
 using UnityEngine;
 
@@ -7,14 +6,12 @@ namespace DeckParty.UI
 {
     /// <summary>
     /// Puzzle tips (2026-12-09, user request): short pop-ups in the Puzzles levels after the tutorial, with The Student as
-    /// the guide.
-    /// <list type="bullet">
-    /// <item><b>Intro</b>: when a level's first stream starts, what the level is about and its three stars.</item>
-    /// <item><b>Context tips</b>: the first time something comes up in a run: a Hype Man brings someone in, chat is one seat
-    /// from full with a Hype Man still to come, a viewer with a negative Influence joins (staff on a salary), a peek, two
-    /// copies of a group card in chat, a viewer kicked back to the queue, a Boomer who can retire, a Lurker who loves an
-    /// empty chat, a Burner Account, a Copy Pasta account.</item>
-    /// </list>
+    /// the guide, the first time something comes up in a run: a Hype Man brings someone in, chat is one seat from full with a
+    /// Hype Man still to come, a viewer with a negative Influence joins (staff on a salary), a peek, two copies of a group card
+    /// in chat, a viewer kicked back to the queue, a Boomer who can retire, a Lurker who loves an empty chat, a Burner
+    /// Account, a Copy Pasta account.
+    /// <para>The level intro pop-up is gone (2026-12-09, second batch): the Puzzles map's level card says what the level is
+    /// about (its blurb, combo, key viewers and stars).</para>
     /// <para>"Got it!" closes the tip: it comes back the next time the level is played. "Never Show This Again" hides it for good
     /// on that level (<see cref="PuzzleTipsStore"/>). Each tip shows at most once per run, one at a time (queued), and never over
     /// the scoring, a dialog, a summary or the stream pop-up. Only Puzzles levels (not the tutorial, Free Play, other modes).</para>
@@ -24,7 +21,6 @@ namespace DeckParty.UI
     {
         enum PuzzleTip
         {
-            Intro,
             HypeMen,
             SubCap,
             Salary,
@@ -72,7 +68,6 @@ namespace DeckParty.UI
         {
             switch (tip)
             {
-                case PuzzleTip.Intro: return "intro";
                 case PuzzleTip.HypeMen: return "hype_men";
                 case PuzzleTip.SubCap: return "sub_cap";
                 case PuzzleTip.Salary: return "salary";
@@ -98,8 +93,6 @@ namespace DeckParty.UI
             m_TipOverlay.name = "PuzzleTipCanvas";
             m_TipOverlay.NextClicked += OnTipGotIt;
             m_TipOverlay.ExtraClicked += OnTipNeverShow;
-            // A fresh level (its first stream): what it's about. A run carried on from a later stream doesn't repeat it.
-            if (State.Night <= 1 && State.Phase == GamePhase.Party) QueueTip(PuzzleTip.Intro, -1, 0f);
         }
 
         void TeardownPuzzleTips()
@@ -204,8 +197,8 @@ namespace DeckParty.UI
                 m_TipQueue.Clear();
                 return;
             }
-            // A stream tip whose stream is over is dropped (the intro waits for nothing).
-            m_TipQueue.RemoveAll(t => t.Tip != PuzzleTip.Intro && (t.Night != s.Night || s.Phase != GamePhase.Party));
+            // A tip whose stream is over is dropped.
+            m_TipQueue.RemoveAll(t => t.Night != s.Night || s.Phase != GamePhase.Party);
             if (m_TipQueue.Count == 0 || Time.unscaledTime < m_TipQueue[0].ShowAt) return;
             // A new tip waits for any other banner to finish ("Great stream!").
             if (banner != null && banner.IsBusy) return;
@@ -235,66 +228,55 @@ namespace DeckParty.UI
             string name = subject != null ? Bold(subject.Kind) : queued.Tip == PuzzleTip.Group ? Bold(queued.Kind) : string.Empty;
             var args = new (string, object)[] { ("viewer", name), ("cap", s.CapacityOf(m_Member)) };
 
-            if (queued.Tip == PuzzleTip.Intro)
+            string key = "tip." + TipId(queued.Tip);
+            step.Title = Loc.Get(key + ".title", args);
+            step.Body = Loc.Get(key + ".body", args);
+            switch (queued.Tip)
             {
-                int index = PuzzleLibrary.Current.IndexOf(m_PuzzleLevel);
-                step.Title = ContentText.ScenarioName(s.ScenarioId);
-                // CSV tip.intro.<level id>; a level the user added to the Puzzle Library falls back to its set's description.
-                string introKey = "tip.intro." + m_PuzzleLevel;
-                step.Body = (Loc.Has(introKey) ? Loc.Get(introKey) : ContentText.ScenarioDescription(s.ScenarioId)) + StarLines(index);
-            }
-            else
-            {
-                string key = "tip." + TipId(queued.Tip);
-                step.Title = Loc.Get(key + ".title", args);
-                step.Body = Loc.Get(key + ".body", args);
-                switch (queued.Tip)
+                case PuzzleTip.HypeMen:
+                    step.Target = ChatCard(subject);
+                    if (communityBeats != null)
+                    {
+                        var chip = communityBeats.ChipRect(Community.HypeMen);
+                        if (chip != null && chip.gameObject.activeInHierarchy)
+                        {
+                            if (step.Target == null) step.Target = chip;
+                            else step.Marks = new[] { chip };
+                            step.MarksOutsideTarget = true;
+                            step.MarkColour = UIPalette.Gold;
+                        }
+                    }
+                    break;
+                case PuzzleTip.SubCap:
+                    step.Targets = TutorialSeats();
+                    break;
+                case PuzzleTip.Salary:
                 {
-                    case PuzzleTip.HypeMen:
-                        step.Target = ChatCard(subject);
-                        if (communityBeats != null)
-                        {
-                            var chip = communityBeats.ChipRect(Community.HypeMen);
-                            if (chip != null && chip.gameObject.activeInHierarchy)
-                            {
-                                if (step.Target == null) step.Target = chip;
-                                else step.Marks = new[] { chip };
-                                step.MarksOutsideTarget = true;
-                                step.MarkColour = UIPalette.Gold;
-                            }
-                        }
-                        break;
-                    case PuzzleTip.SubCap:
-                        step.Targets = TutorialSeats();
-                        break;
-                    case PuzzleTip.Salary:
-                    {
-                        var card = subject != null && house != null ? house.FindCard(subject.Id) : null;
-                        step.Target = card != null && card.StatsRect != null ? card.StatsRect : ChatCard(subject);
-                        break;
-                    }
-                    case PuzzleTip.Peek:
-                        step.Target = partyControls != null && partyControls.peekPanel != null && partyControls.peekPanel.activeInHierarchy
-                            ? partyControls.peekPanel.transform as RectTransform : null;
-                        break;
-                    case PuzzleTip.Group:
-                    {
-                        var cards = new List<RectTransform>();
-                        foreach (var id in s.House)
-                        {
-                            var g = s.Find(id);
-                            if (g != null && g.Kind == queued.Kind) AddChatMark(cards, g);
-                        }
-                        step.Targets = cards.Count > 0 ? cards.ToArray() : null;
-                        break;
-                    }
-                    case PuzzleTip.EarlyRetirement:
-                    case PuzzleTip.Lurkers:
-                    case PuzzleTip.Burner:
-                    case PuzzleTip.CopyPasta:
-                        step.Target = ChatCard(subject);
-                        break;
+                    var card = subject != null && house != null ? house.FindCard(subject.Id) : null;
+                    step.Target = card != null && card.StatsRect != null ? card.StatsRect : ChatCard(subject);
+                    break;
                 }
+                case PuzzleTip.Peek:
+                    step.Target = partyControls != null && partyControls.peekPanel != null && partyControls.peekPanel.activeInHierarchy
+                        ? partyControls.peekPanel.transform as RectTransform : null;
+                    break;
+                case PuzzleTip.Group:
+                {
+                    var cards = new List<RectTransform>();
+                    foreach (var id in s.House)
+                    {
+                        var g = s.Find(id);
+                        if (g != null && g.Kind == queued.Kind) AddChatMark(cards, g);
+                    }
+                    step.Targets = cards.Count > 0 ? cards.ToArray() : null;
+                    break;
+                }
+                case PuzzleTip.EarlyRetirement:
+                case PuzzleTip.Lurkers:
+                case PuzzleTip.Burner:
+                case PuzzleTip.CopyPasta:
+                    step.Target = ChatCard(subject);
+                    break;
             }
 
             m_TipShown = queued;
@@ -309,24 +291,6 @@ namespace DeckParty.UI
             if (g == null || house == null || State == null || !State.House.Contains(g.Id)) return null;
             var card = house.FindCard(g.Id);
             return card != null && card.gameObject.activeInHierarchy ? card.transform as RectTransform : null;
-        }
-
-        /// <summary>The level's stars under its intro: the win, then each star goal.</summary>
-        static string StarLines(int index)
-        {
-            int max = PuzzleProgress.MaxStars(index);
-            var level = PuzzleProgress.At(index);
-            if (max <= 0 || level == null) return string.Empty;
-            var text = new StringBuilder();
-            text.Append("\n\n<b>").Append(Loc.Get("tip.stars_header")).Append("</b>");
-            for (int slot = 0; slot < max; slot++)
-            {
-                string line = slot == 0
-                    ? Loc.Get("puzzles.goal_clear", "trophies", GameRules.DiamondsToWin)
-                    : PuzzleProgress.GoalInSlot(index, slot)?.Describe();
-                if (!string.IsNullOrEmpty(line)) text.Append("\n• ").Append(line);
-            }
-            return text.ToString();
         }
 
         void OnTipGotIt() => CloseTip(false);

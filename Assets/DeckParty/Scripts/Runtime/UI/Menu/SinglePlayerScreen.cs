@@ -396,7 +396,9 @@ namespace DeckParty.UI
         void AskRestart()
         {
             if (ModalDialog.IsOpen) return;
-            ModalDialog.Show(Loc.Get("single.restart_title"), Loc.Get("single.restart_body", "set", $"<b>{ContentText.ScenarioName(m_Selected)}</b>"),
+            // Random Mix (2026-12-09): starting over ends a win streak, and the dialog says so.
+            ModalDialog.Show(Loc.Get("single.restart_title"),
+                Loc.Get("single.restart_body", "set", $"<b>{ContentText.ScenarioName(m_Selected)}</b>") + ProgressStore.RestartStreakWarning(m_Selected),
                 StartSeason, Loc.Get("single.restart"), Loc.Get("common.cancel"));
         }
 

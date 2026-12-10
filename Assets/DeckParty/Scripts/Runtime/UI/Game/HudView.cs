@@ -76,6 +76,7 @@ namespace DeckParty.UI
             if (troubleTooltip != null) troubleTooltip.Provider = TroubleTooltip;
             if (starsTooltip != null) starsTooltip.Provider = DiamondsTooltip;
             if (nightTooltip != null) nightTooltip.Provider = NightTooltip;
+            RetirePlatformLogo();
             ApplyCaptions();
             Loc.Changed += OnLanguageChanged;
             // The meters and numbers that effects punch and wobble always settle back to the pose they were built with.
@@ -88,6 +89,24 @@ namespace DeckParty.UI
         }
 
         void OnDestroy() => Loc.Changed -= OnLanguageChanged;
+
+        /// <summary>
+        /// The animated platform logo is gone from the menu bar (2026-12-09). Scenes built before still have it at the start
+        /// of the bar's left group, followed by a short divider: both are hidden, so the stream count (the next item in that
+        /// self-sizing row) slides into the logo's spot. Nothing else on the bar moves: the centre and right groups are pinned
+        /// on their own.
+        /// </summary>
+        void RetirePlatformLogo()
+        {
+            var logo = GetComponentInChildren<PlatformLogoView>(true);
+            if (logo == null) return;
+            var row = logo.transform.parent;
+            int index = logo.transform.GetSiblingIndex();
+            logo.gameObject.SetActive(false);
+            if (row == null || index + 1 >= row.childCount) return;
+            var next = row.GetChild(index + 1);
+            if (next.name.StartsWith("Sep", StringComparison.Ordinal)) next.gameObject.SetActive(false);
+        }
 
         void OnLanguageChanged()
         {

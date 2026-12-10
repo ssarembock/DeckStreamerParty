@@ -1662,6 +1662,7 @@ namespace DeckParty.Core
             int penalty = unpaid * GameRules.InfluenceShortfallCashPenalty;
             s.Influence = 0;
             s.Cash = Math.Max(0, s.Cash - penalty);
+            SeasonFeats.ShortOfInfluence(s);
             Emit(ev, GameEventType.InfluenceShortfall, null, unpaid, penalty);
         }
 
@@ -2121,7 +2122,8 @@ namespace DeckParty.Core
             switch (kind)
             {
                 case AbilityKind.Fetch:
-                    // A Hype Man's fetch (the Evangelist) scores the viewer right away too (2026-12-06).
+                    // A Hype Man's fetch (the Evangelist; the Producer since 2026-12-09, second batch) scores the viewer right
+                    // away too (2026-12-06), 1 + the Hype Men's points times.
                     if (Arrive(s, a, -1, actorId, false, ev) && IsHypeMan(actor)) ScoreBroughtIn(s, a, actorId, ev);
                     break;
 
@@ -2612,6 +2614,7 @@ namespace DeckParty.Core
             if (unpaid > 0)
             {
                 penalty = unpaid * GameRules.InfluenceShortfallCashPenalty;
+                SeasonFeats.ShortOfInfluence(s);
                 Emit(ev, GameEventType.InfluenceShortfall, null, unpaid, penalty);
             }
 

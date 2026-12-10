@@ -695,7 +695,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262466
     m_Localized: 'Action: choose any viewer in the queue to join chat, if there''s
-      room.'
+      room. They score once right away.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262467

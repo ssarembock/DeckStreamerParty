@@ -87,8 +87,10 @@ namespace DeckParty.EditorTools
             int before = skin.entries.Count;
             int areasBefore = skin.siteColours != null && skin.siteColours.areas != null ? skin.siteColours.areas.Count : -1;
             int shopRevision = skin.shop != null ? skin.shop.SavedRevision : -1;
+            int mapRevision = skin.puzzleMap != null ? skin.puzzleMap.SavedRevision : -1;
             skin.EnsureAllSlots();
-            if (skin.entries.Count != before || skin.siteColours.areas.Count != areasBefore || skin.shop.SavedRevision != shopRevision)
+            if (skin.entries.Count != before || skin.siteColours.areas.Count != areasBefore || skin.shop.SavedRevision != shopRevision ||
+                skin.puzzleMap.SavedRevision != mapRevision)
                 EditorUtility.SetDirty(skin);
             foreach (SkinSlotGuide.Area area in System.Enum.GetValues(typeof(SkinSlotGuide.Area)))
                 m_Open[area] = area != SkinSlotGuide.Area.NotShown;
@@ -231,7 +233,8 @@ namespace DeckParty.EditorTools
                 ColourRow(set, "page", "Page", "The page behind every panel.");
                 ColourRow(set, "panelFill", "Panel inside", "The inside of every panel and tile.");
                 ColourRow(set, "panelBorder", "Panel border", "The border around every panel, and the normal ring around chat avatars.");
-                ColourRow(set, "divider", "Dividers", "The thin lines between sections.");
+                ColourRow(set, "divider", "Dividers", "The thin lines between sections, in panels without their own inside colour " +
+                                                      "(the others work theirs out, or use their own: Own dividers below).");
                 ColourRow(set, "softFill", "Soft fill", "Empty chat seats, the circle behind portraits and scrollbar tracks.");
                 ColourRow(set, "text", "Text", "Main text, and the placeholder icons on panels (the titles and menu bar icons).");
                 ColourRow(set, "secondaryText", "Secondary text", "Hints, counts and subtitles.");
@@ -243,7 +246,8 @@ namespace DeckParty.EditorTools
             EditorGUILayout.LabelField("Panels", EditorStyles.boldLabel);
             EditorGUILayout.LabelField("Pick or type a colour to give one panel its own (its box ticks itself); untick to go back to the " +
                                        "shared colour. A panel with its own inside or text colour also gets its dividers, soft fills " +
-                                       "and secondary text worked out from those two.", s_Faint);
+                                       "and secondary text worked out from those two (\"auto\"); tick Own dividers to pick its " +
+                                       "lines yourself.", s_Faint);
             foreach (var (area, name, where) in s_Areas)
                 DrawArea(set, FindAreaElement(areas, area), FindAreaElement(areas, SiteColourSet.ParentOf(area)), area, name, where,
                     areaContrast.TryGetValue(area, out var c) ? c : (float?)null);
@@ -317,9 +321,19 @@ namespace DeckParty.EditorTools
                         FindArea(area, name);
                 }
                 GUILayout.Label(where, s_Wrap);
-                OverrideRow(element, "overrideFill", "fill", "Own inside", Fallback(set, parent, "overrideFill", "fill", "panelFill"), FromWord(parent, "overrideFill"));
-                OverrideRow(element, "overrideBorder", "border", "Own border", Fallback(set, parent, "overrideBorder", "border", "panelBorder"), FromWord(parent, "overrideBorder"));
-                OverrideRow(element, "overrideText", "text", "Own text", Fallback(set, parent, "overrideText", "text", "text"), FromWord(parent, "overrideText"));
+                OverrideRow(element, "overrideFill", "fill", "Own inside", Fallback(set, parent, "overrideFill", "fill", "panelFill").colorValue, FromWord(parent, "overrideFill"));
+                OverrideRow(element, "overrideBorder", "border", "Own border", Fallback(set, parent, "overrideBorder", "border", "panelBorder").colorValue, FromWord(parent, "overrideBorder"));
+                OverrideRow(element, "overrideText", "text", "Own text", Fallback(set, parent, "overrideText", "text", "text").colorValue, FromWord(parent, "overrideText"));
+                // Dividers (2026-12-10): unticked, a panel with its own inside colour works its lines out from its inside and
+                // text ("auto"), so the shared Dividers colour never reaches it.
+                bool parentDivider = parent != null && parent.FindPropertyRelative("overrideDivider").boolValue;
+                bool autoDivider = !parentDivider && Setting(element, parent, "overrideFill") != null;
+                var dividerShown = parentDivider ? parent.FindPropertyRelative("divider").colorValue : ((UISkin)target).siteColours.WorkedOutDivider(area);
+                OverrideRow(element, "overrideDivider", "divider", "Own dividers", dividerShown,
+                    parentDivider ? "side panel" : autoDivider ? "auto" : "shared",
+                    "Ticked: the thin lines in this panel use this colour. Unticked: " + (autoDivider
+                        ? "they're worked out from this panel's own inside and text colours (the shared Dividers colour isn't used here)."
+                        : "they use the shared colour."));
                 if (contrast.HasValue && contrast.Value < MinContrast) ContrastWarning(contrast.Value);
                 // Find results only appear after a button click, which Unity marks as used, so they can't break the layout.
                 if (m_AreaFound.TryGetValue(area, out var found)) EditorGUILayout.LabelField(found, s_Wrap);
@@ -331,8 +345,10 @@ namespace DeckParty.EditorTools
         /// colour gives the panel its own (ticks the box); unticking goes back to the shared colour. Saved straight away.
         /// </summary>
         /// <param name="sharedWord">What an unticked row says it uses ("shared", or "side panel" for the Players and Emotes cards).</param>
-        static void OverrideRow(SerializedProperty element, string toggleField, string colourField, string label, SerializedProperty shared,
-            string sharedWord = "shared")
+        /// <param name="shared">The colour an unticked row shows (the one in effect).</param>
+        /// <param name="tip">The tick's tooltip; null = the usual own / shared one.</param>
+        static void OverrideRow(SerializedProperty element, string toggleField, string colourField, string label, Color shared,
+            string sharedWord = "shared", string tip = null)
         {
             var on = element.FindPropertyRelative(toggleField);
             var colour = element.FindPropertyRelative(colourField);
@@ -340,16 +356,16 @@ namespace DeckParty.EditorTools
             {
                 EditorGUI.BeginChangeCheck();
                 bool value = EditorGUILayout.ToggleLeft(new GUIContent(label,
-                    "Ticked: this panel uses its own colour. Unticked: it uses the shared colour."), on.boolValue, GUILayout.Width(110));
+                    tip ?? "Ticked: this panel uses its own colour. Unticked: it uses the shared colour."), on.boolValue, GUILayout.Width(110));
                 if (EditorGUI.EndChangeCheck())
                 {
                     // Start from the colour on screen.
-                    if (value && !on.boolValue) colour.colorValue = shared.colorValue;
+                    if (value && !on.boolValue) colour.colorValue = shared;
                     on.boolValue = value;
                     on.serializedObject.ApplyModifiedProperties();
                 }
 
-                var shown = on.boolValue ? colour.colorValue : shared.colorValue;
+                var shown = on.boolValue ? colour.colorValue : shared;
                 EditorGUI.BeginChangeCheck();
                 var picked = EditorGUILayout.ColorField(new GUIContent(string.Empty, on.boolValue
                     ? "This panel's own colour."
@@ -566,6 +582,8 @@ namespace DeckParty.EditorTools
                     }
                 }
 
+                if (MainButtonSkin.MovesIcon(info.Slot)) DrawIconOffset(element, MainButtonSkin.IsPressedSlot(info.Slot));
+
                 EditorGUILayout.LabelField(info.Slot == SkinSlot.Logo
                     ? "Art: your logo as a PNG with a transparent background (it keeps its proportions)."
                     : SkinSlotGuide.ArtAdvice(info.Kind), s_Faint);
@@ -580,6 +598,40 @@ namespace DeckParty.EditorTools
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// The Add Viewer / End the Stream entries' Icon offset (2026-12-09): where the icon sits on that background, in
+        /// pixels of the game's 1920x1080 layout (the buttons are <see cref="GameSceneBuilder.MainButtonHeight"/> px tall there).
+        /// </summary>
+        internal static void DrawIconOffset(SerializedProperty entry, bool pressed)
+        {
+            var offset = entry.FindPropertyRelative("iconOffset");
+            if (offset == null) return;
+            EnsureStyles();
+            EditorGUILayout.PropertyField(offset, new GUIContent(pressed ? "Icon offset while pressed" : "Icon offset",
+                pressed
+                    ? "Where the icon sits while the button is held down: pixels up (+) or down (-) from the button's centre, measured " +
+                      "like the button entry's Icon offset (not added to it). Used whenever this entry has art or Override Colour; " +
+                      "with neither, 0 keeps the icon where it is and any other value still moves it while held."
+                    : "Moves the icon up (+) or down (-) from the button's centre, in pixels of the game's 1920x1080 layout. It " +
+                      "scales with the screen like the button, so it looks the same at every resolution."));
+            float height = GameSceneBuilder.MainButtonHeight;
+            EditorGUILayout.LabelField(pressed
+                ? $"While held down: pixels up (+) or down (-) from the button's centre in the 1920x1080 layout (the button is " +
+                  $"{height:0} px tall there). Not added to the other entry's offset."
+                : $"Pixels up (+) or down (-) from the button's centre in the 1920x1080 layout (the button is {height:0} px tall " +
+                  "there). It scales with the screen like the button.", s_Faint);
+
+            // Your art in its own colours (2026-12-10): while the button can't be used it only fades.
+            if (pressed) return;
+            var opacity = entry.FindPropertyRelative("unavailableOpacity");
+            if (opacity == null) return;
+            EditorGUILayout.PropertyField(opacity, new GUIContent("Unavailable opacity",
+                "Your art while the button can't be used (queue empty, chat full, not your turn...): how solid it stays. Its " +
+                "colours never change, it only gets see-through. 0: built-in (half see-through); 1: stays fully solid."));
+            EditorGUILayout.LabelField("Your art always shows in its own colours (no hover, press or WIN tint). While the button " +
+                                       "can't be used it only fades: 0 = built-in (0.5), 1 = never fades.", s_Faint);
         }
 
         SerializedProperty FindEntry(SkinSlot slot)

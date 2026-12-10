@@ -6,7 +6,8 @@ namespace DeckParty.Core
     /// <summary>
     /// The card pricing model (2026-12-08, user request; explained in PricingModel.md in the repo root). Every viewer card in
     /// the shop is priced from what it prints and does, so prices stay consistent when a card changes: no hand-typed
-    /// prices for roster cards any more (<see cref="GuestInfo.Cost"/> asks this class). Put-aside cards, the Bot token, the
+    /// prices for roster cards any more (<see cref="GuestInfo.Cost"/> asks this class), except the few the user set by hand
+    /// (<see cref="TryGetSetPrice"/>: Power User 8, 2026-12-10). Put-aside cards, the Bot token, the
     /// starting-only Ineffective Troll and the hidden auction's special cards keep the price typed in
     /// <see cref="GuestCatalog"/> (<see cref="GuestInfo.PrintedCost"/>).
     ///
@@ -70,6 +71,26 @@ namespace DeckParty.Core
         /// <summary>Keep the Peace clears every risky viewer's Risk: priced as an action plus a Shield.</summary>
         public const int ClearsEveryRisk = Shield;
         public const int MinimumPrice = 1;
+
+        // ------------------------------------------------------------------ prices set by hand
+
+        /// <summary>
+        /// Cards whose price the user set by hand, with why (2026-12-10). The model still lists what the card would be worth;
+        /// a last line takes it to the set price. Power User 8: buying one helps your rivals, because every copy anyone buys
+        /// makes the next one stronger and they can still buy that next copy this shop while you can't (one per shop).
+        /// </summary>
+        static readonly Dictionary<GuestType, (int Price, string Reason)> s_SetPrices = new Dictionary<GuestType, (int, string)>
+        {
+            { GuestType.PowerUser, (8, "set by hand: buying one helps your rivals (they can still buy the next, stronger copy this shop; you can't)") },
+        };
+
+        /// <summary>The price the user set by hand for this card, if any (<see cref="s_SetPrices"/>).</summary>
+        public static bool TryGetSetPrice(GuestType type, out int price)
+        {
+            bool set = s_SetPrices.TryGetValue(type, out var entry);
+            price = set ? entry.Price : 0;
+            return set;
+        }
 
         /// <summary>
         /// What an action is worth (the user's +3 to +5): looking ahead 3, kicks and buffs 4, the strongest (picking from the
@@ -174,15 +195,28 @@ namespace DeckParty.Core
             int brings = info.Brings > 0 ? info.Brings : rules == GuestType.GenerousDonator ? 1 : 0;
             if (brings > 0) lines.Add(new Line($"brings {brings}", brings * PerBroughtViewer));
 
+            // A Hype Man's fetch (the Evangelist; the Producer since 2026-12-09) scores the viewer on arrival too, with the
+            // Hype Men's extra scorings: priced like a viewer brought in.
+            var mask = GuestCatalog.CommunitiesOf(type);
+            if (ability == AbilityKind.Fetch && Communities.Has(mask, Community.HypeMen))
+                lines.Add(new Line("fetched viewer scores on arrival (Hype Men)", PerBroughtViewer));
+
             AddPassive(type, rules, lines);
 
             // Communities.
-            var mask = GuestCatalog.CommunitiesOf(type);
             int count = Communities.CountIn(mask);
             if (count == 2) lines.Add(new Line("2 communities", TwoCommunities));
             else if (count == 3) lines.Add(new Line("3 communities", ThreeCommunities));
             else if (count >= 4) lines.Add(new Line($"{count} communities", FourCommunities));
             if (Communities.Has(mask, Community.Boomer)) lines.Add(new Line("Boomer", Boomer));
+
+            // A price set by hand: one more line takes the total to it.
+            if (s_SetPrices.TryGetValue(type, out var set))
+            {
+                double total = 0;
+                foreach (var line in lines) total += line.Value;
+                lines.Add(new Line(set.Reason, set.Price - total));
+            }
             return lines;
         }
 

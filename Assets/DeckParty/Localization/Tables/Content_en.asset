@@ -378,9 +378,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784004
-    m_Localized: '{icon:Mods} Mods and {icon:Gatekeepers} Gatekeepers send viewers
-      back to the queue, and every time Gen Z with Job or Binge Bunny walks back
-      in, they grow for good.'
+    m_Localized: '{icon:Gatekeepers} Gatekeepers send viewers back to the queue,
+      and every time Gen Z with Job or Binge Bunny walks back in, they grow for good.'
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784005
@@ -437,6 +436,20 @@ MonoBehaviour:
     m_Localized: '{icon:CopyPasta} Copy Pasta viewers turn into someone else in chat.
       With two different ones in chat the copy is for good, even of a {icon:plays}
       Trophy viewer.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563345600512
+    m_Localized: Corporate Synergy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563391737856
+    m_Localized: This meeting could have been an email
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865563391737857
+    m_Localized: '{icon:Staff} Staff draw a salary: most cost {icon:influence} every
+      time the stream scores. Hire a whole department, though, and the Staff community
+      soon makes up for the payroll.'
     m_Metadata:
       m_Items: []
   references:

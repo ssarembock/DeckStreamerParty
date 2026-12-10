@@ -26,6 +26,9 @@ namespace DeckParty
             public int endlessRuns;
             public int versusWins;
             public int versusLosses;
+            // The Puzzles map's Random Mix streak (2026-12-09): the count the map last showed, so a change rolls once.
+            public int randomStreakShown;
+            public int bestRandomStreakShown;
         }
 
         static ProgressData s_Data;
@@ -62,8 +65,82 @@ namespace DeckParty
             }
         }
 
+        /// <summary>Random Mix seasons won in a row (Puzzles or Free Play). A loss ends it, and so does starting over a run.</summary>
         public static int RandomStreak => Data.randomStreak;
         public static int BestRandomStreak => Data.bestRandomStreak;
+
+        /// <summary>The streak the Puzzles map's Random Mix card last showed (2026-12-09): a different streak rolls to it once.</summary>
+        public static int RandomStreakShown => Data.randomStreakShown;
+        /// <summary>The best streak the map last showed (so a roll to a new best can show the old best until it's passed).</summary>
+        public static int BestRandomStreakShown => Data.bestRandomStreakShown;
+
+        /// <summary>A streak the map hasn't shown yet: the next time the Random Mix card shows, it rolls to it.</summary>
+        public static bool RandomStreakChanged => Data.randomStreakShown != Data.randomStreak;
+
+        /// <summary>The map has shown the streak (and the best) as they are now.</summary>
+        public static void MarkRandomStreakShown()
+        {
+            var data = Data;
+            if (data.randomStreakShown == data.randomStreak && data.bestRandomStreakShown == data.bestRandomStreak) return;
+            data.randomStreakShown = data.randomStreak;
+            data.bestRandomStreakShown = data.bestRandomStreak;
+            Persist();
+        }
+
+        /// <summary>
+        /// A Random Mix season still in progress was given up for a new one (Restart, 2026-12-09): the win streak ends as with a
+        /// loss, so starting over can't save it. Returns whether there was a streak to end.
+        /// </summary>
+        public static bool AbandonRandomRun()
+        {
+            var data = Data;
+            if (data.randomStreak == 0) return false;
+            data.randomStreak = 0;
+            Persist();
+            return true;
+        }
+
+        /// <summary>
+        /// The line a Restart dialog adds when starting <paramref name="scenarioId"/> over would end a Random Mix win streak
+        /// (empty for other sets, or with no streak going).
+        /// </summary>
+        public static string RestartStreakWarning(int scenarioId)
+        {
+            if (Data.randomStreak <= 0 || !ScenarioCatalog.Get(scenarioId).IsRandom) return string.Empty;
+            return "\n\n<b>" + Loc.Get("puzzles.streak_restart", "count", Data.randomStreak) + "</b>";
+        }
+
+        /// <summary>Testing (the Progression Tester): sets the streak (and the best, if it's higher).</summary>
+        public static void SetRandomStreak(int streak, bool markShown)
+        {
+            var data = Data;
+            data.randomStreak = Mathf.Max(0, streak);
+            data.bestRandomStreak = Mathf.Max(data.bestRandomStreak, data.randomStreak);
+            if (markShown)
+            {
+                data.randomStreakShown = data.randomStreak;
+                data.bestRandomStreakShown = data.bestRandomStreak;
+            }
+            Persist();
+        }
+
+        /// <summary>Testing: what the map thinks it last showed (lower than the streak = it rolls up again next time).</summary>
+        public static void SetRandomStreakShown(int shown, int bestShown)
+        {
+            var data = Data;
+            data.randomStreakShown = Mathf.Max(0, shown);
+            data.bestRandomStreakShown = Mathf.Max(0, bestShown);
+            Persist();
+        }
+
+        /// <summary>Testing: the best streak back to the current one.</summary>
+        public static void ResetBestRandomStreak()
+        {
+            var data = Data;
+            data.bestRandomStreak = data.randomStreak;
+            data.bestRandomStreakShown = Mathf.Min(data.bestRandomStreakShown, data.bestRandomStreak);
+            Persist();
+        }
         public static bool HasCherry => Data.cherry;
         public static int TotalWins => Data.totalWins;
 

@@ -14,7 +14,8 @@ namespace DeckParty.EditorTools
         const string PuzzleMapHelp =
             "Single Player > Puzzles: the level map. The levels sit on a dotted road, your streamer walks between them, and the " +
             "selected level's card shows its stars and Play. The levels themselves (order, map positions, pictures, star goals) are " +
-            "in Resources/PuzzleLibrary.asset (Deck Party > Progression Tester > Select Puzzle Library). Changes show on an open map.";
+            "in Resources/PuzzleLibrary.asset (Deck Party > Progression Tester > Select Puzzle Library). The Random Mix level's card " +
+            "also shows your win streak (Random Mix win streak below). Changes show on an open map.";
 
         const string TutorialHelp =
             "The Puzzles tutorial's guidance in the Game scene: the panel explaining each step, the spotlight dimming everything but " +
@@ -22,9 +23,10 @@ namespace DeckParty.EditorTools
             "community icon) round every Hype Man in the shop on the Hype Men step. The words are in the strings CSV (tutorial.*).";
 
         const string ViewerFilterHelp =
-            "Main menu > How to Play > Viewers: the shop's filter (All, each community, Risk, Shield, Trophies) above the list of " +
-            "every viewer. It is the same control as in the shop and takes the shop's colours (Site Colours > Shop) unless you pick " +
-            "another panel here. The funnel icon is the Shop Filter entry (Shop section). Changes show the next time the tab opens.";
+            "Main menu > How to Play > Viewers: the shop's filter (All, each community, Risk, Shield, Trophies, Has Active) above the " +
+            "list of every viewer. It is the same control as in the shop and takes the shop's colours (Site Colours > Shop) unless you " +
+            "pick another panel here. The funnel icon is the Shop Filter entry (Shop section); Has Active uses the Action button icon " +
+            "entry. Changes show the next time the tab opens.";
 
         const string StreamPopUpHelp =
             "The pop-up when a stream starts: the menu bar's stream icon and the count rolling over (\"9/20\" then the 9 slides up " +

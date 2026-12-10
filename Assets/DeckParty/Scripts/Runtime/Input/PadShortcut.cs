@@ -73,6 +73,8 @@ namespace DeckParty.UI
             if (!PadInput.Pressed(action) || InputHelper.IsTyping) return;
             if (!m_Selectable.IsInteractable() || !PadNavigator.Reachable(m_Selectable)) return;
             PadInput.Consume(action);
+            // A skinned button shows its pressed look for a moment (it has no "held" moment on a pad).
+            ButtonPressState.Flash(m_Selectable);
             if (m_Selectable is Button button) button.onClick.Invoke();
             else if (m_Selectable is Toggle toggle) toggle.isOn = !toggle.isOn;
             Fx.Play(FxCue.Purchase, transform, 0.6f);

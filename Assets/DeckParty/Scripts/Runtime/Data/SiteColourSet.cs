@@ -60,12 +60,19 @@ namespace DeckParty
         public Color border = SitePalette.Outline;
         public bool overrideText;
         public Color text = SitePalette.Text;
+        /// <summary>
+        /// The thin lines in this panel (2026-12-10). Unticked: worked out from the panel's own inside and text colours when it
+        /// has them, else the shared divider colour.
+        /// </summary>
+        public bool overrideDivider;
+        public Color divider = SitePalette.Divider;
     }
 
     /// <summary>
     /// The colours of the website look (the stream, the shop and the light pop-ups), kept in the UI Skin so they survive
     /// Rebuild. The defaults are the built-in look (<see cref="SitePalette"/>). A panel that overrides its inside or text
-    /// colour gets dividers, soft fills and secondary text worked out from those two, so one change keeps it readable.
+    /// colour gets dividers, soft fills and secondary text worked out from those two, so one change keeps it readable; its
+    /// own divider colour (<see cref="SiteAreaColours.overrideDivider"/>) wins over the worked-out one.
     /// </summary>
     [Serializable]
     public sealed class SiteColourSet
@@ -87,7 +94,7 @@ namespace DeckParty
         public static SiteArea ParentOf(SiteArea area) =>
             area == SiteArea.Players || area == SiteArea.Emotes ? SiteArea.SidePanel : SiteArea.None;
 
-        enum Part { Fill, Border, Text }
+        enum Part { Fill, Border, Text, Divider }
 
         /// <summary>The nearest entry (this panel, then its parent panel) that sets its own <paramref name="part"/>, or null.</summary>
         SiteAreaColours Setting(SiteArea area, Part part)
@@ -96,10 +103,25 @@ namespace DeckParty
             {
                 var entry = Find(current);
                 if (entry == null) continue;
-                bool sets = part == Part.Fill ? entry.overrideFill : part == Part.Border ? entry.overrideBorder : entry.overrideText;
+                bool sets = part == Part.Fill ? entry.overrideFill
+                    : part == Part.Border ? entry.overrideBorder
+                    : part == Part.Divider ? entry.overrideDivider
+                    : entry.overrideText;
                 if (sets) return entry;
             }
             return null;
+        }
+
+        /// <summary>
+        /// The divider colour a panel shows when it doesn't set its own: worked out from its own inside and text colours when
+        /// it has them, else the shared one. The UI Skin inspector shows it on an unticked "Own dividers" row.
+        /// </summary>
+        public Color WorkedOutDivider(SiteArea area)
+        {
+            var fillFrom = Setting(area, Part.Fill);
+            if (fillFrom == null) return divider;
+            var textFrom = Setting(area, Part.Text);
+            return Mix(fillFrom.fill, textFrom != null ? textFrom.text : text, 0.11f);
         }
 
         /// <summary>
@@ -120,7 +142,9 @@ namespace DeckParty
                 case SiteColourRole.Page: return page;
                 case SiteColourRole.PanelFill: return fill;
                 case SiteColourRole.PanelBorder: return borderFrom != null ? borderFrom.border : panelBorder;
-                case SiteColourRole.Divider: return ownFill ? Mix(fill, ink, 0.11f) : divider;
+                case SiteColourRole.Divider:
+                    var dividerFrom = Setting(area, Part.Divider);
+                    return dividerFrom != null ? dividerFrom.divider : ownFill ? Mix(fill, ink, 0.11f) : divider;
                 case SiteColourRole.SoftFill: return ownFill ? Mix(fill, ink, 0.065f) : softFill;
                 case SiteColourRole.SecondaryText: return ownText ? Mix(ink, fill, 0.3f) : secondaryText;
                 case SiteColourRole.FaintText: return ownText || ownFill ? Mix(ownText ? ink : secondaryText, fill, ownText ? 0.55f : 0.45f) : faintText;

@@ -71,9 +71,9 @@ namespace DeckParty
         FrameAudience = 43,
         /// <summary>The frame of the Menu button in the menu bar (its border).</summary>
         FrameMenu = 44,
-        /// <summary>The rounded rectangle under the Add Viewer button (the button overlaps its top).</summary>
+        /// <summary>Not used since 2026-12-09: the rounded rectangle that sat under the Add Viewer button (removed; see <see cref="AddViewerButton"/>).</summary>
         AddViewerBase = 45,
-        /// <summary>The rounded rectangle under the End the Stream button (the button overlaps its top).</summary>
+        /// <summary>Not used since 2026-12-09: the rounded rectangle that sat under the End the Stream button (removed).</summary>
         EndStreamBase = 46,
 
         // --- Game modes (2026-11-16, additionalgamemodes.md) ---
@@ -134,6 +134,21 @@ namespace DeckParty
         /// for good). Empty: the Copy Pasta community icon.
         /// </summary>
         IconCopied = 75,
+
+        // --- 2026-12-09: the stream's main buttons and the Players panel title ---
+        /// <summary>
+        /// The Add Viewer button's background (the shape behind its icon). Empty: the built-in green rounded rectangle. Your art
+        /// shows in its own colours unless Override Colour is ticked.
+        /// </summary>
+        AddViewerButton = 76,
+        /// <summary>The Add Viewer button's background while it's held down. Empty: the button keeps its background (darkened a little).</summary>
+        AddViewerPressed = 77,
+        /// <summary>The End the Stream button's background (the shape behind its icon). Empty: the built-in red rounded rectangle.</summary>
+        EndStreamButton = 78,
+        /// <summary>The End the Stream button's background while it's held down. Empty: the button keeps its background (darkened a little).</summary>
+        EndStreamPressed = 79,
+        /// <summary>The icon left of "Streamers", the Players panel's title in multiplayer. Empty: no icon.</summary>
+        IconPlayersTitle = 80,
     }
 
     [Serializable]
@@ -149,6 +164,25 @@ namespace DeckParty
         [Tooltip("When ticked the colour below replaces the scene colour (use white to show the sprite's own colours).")]
         public bool overrideColor;
         public Color color = Color.white;
+        /// <summary>
+        /// Only for the stream's main button backgrounds (2026-12-09; <see cref="DeckParty.UI.MainButtonSkin.MovesIcon"/>): how
+        /// far the icon on the button sits above (+) or below (-) the button's centre, in pixels of the game's 1920x1080
+        /// layout, while this entry's look is showing. The UI Skin inspector draws it only for those entries.
+        /// </summary>
+        [Tooltip("Main buttons only: moves the icon up (+) or down (-) from the button's centre, in pixels of the game's 1920x1080 layout.")]
+        public float iconOffset;
+        /// <summary>
+        /// Only for the Add Viewer / End the Stream button entries (2026-12-10): how solid your art stays while the button can't
+        /// be used. Its colours never change; it only gets see-through. 0 = built-in (<see cref="BuiltInUnavailableOpacity"/>).
+        /// </summary>
+        [Tooltip("Main buttons only: how solid your art stays while the button can't be used (0: built-in, half see-through; 1: fully solid).")]
+        [Range(0f, 1f)] public float unavailableOpacity;
+
+        /// <summary>The built-in <see cref="unavailableOpacity"/> (half see-through).</summary>
+        public const float BuiltInUnavailableOpacity = 0.5f;
+
+        /// <summary>How solid this entry's art stays while its button can't be used.</summary>
+        public float UnavailableOpacity => unavailableOpacity > 0f ? unavailableOpacity : BuiltInUnavailableOpacity;
     }
 
     /// <summary>
@@ -310,6 +344,7 @@ namespace DeckParty
             if (auction == null) auction = new AuctionLook();
             if (customSet == null) customSet = new CustomSetLook();
             if (puzzleMap == null) puzzleMap = new PuzzleMapLook();
+            puzzleMap.EnsureRevision();
             if (tutorial == null) tutorial = new TutorialLook();
             if (streamPopUp == null) streamPopUp = new StreamPopUpLook();
             if (streamAlerts == null) streamAlerts = new StreamAlertLook();

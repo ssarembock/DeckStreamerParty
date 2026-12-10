@@ -480,7 +480,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1582514211
-    m_Localized: Jugadores
+    m_Localized: Streamers
     m_Metadata:
       m_Items: []
   - m_Id: 1582514212
@@ -1888,7 +1888,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408000
-    m_Localized: '{cash}  {influence}  {icon:plays} {owned}'
+    m_Localized: '{cash}  {influence}  {icon:plays} {owned}  {icon:subcap} {subcap}'
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408001
@@ -4637,7 +4637,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772975972237339
     m_Localized: "{viewer} cuesta {icon:influence} cada vez que el stream punt\xFAa.
-      Lo que gana lo vale, pero no te quedes sin {icon:influence}."
+      Lo que gana lo vale, y varios miembros distintos del {icon:Staff} Staff en
+      el chat devuelven una parte. Solo no te quedes sin {icon:influence}."
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237340
@@ -4705,6 +4706,125 @@ MonoBehaviour:
     m_Localized: '{viewer} puede Copiar y pegar: se convierte en otro espectador
       del chat durante este stream. Con dos espectadores {icon:CopyPasta} Copypasta
       distintos en el chat, la copia es para siempre, incluso de un Trofeo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566365499392
+    m_Localized: "Lleva {community} al m\xE1ximo en un stream puntuado ({count} distintos
+      en el chat)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413952
+    m_Localized: "Nunca falles la n\xF3mina: gana sin quedarte nunca corto de {icon:influence}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413953
+    m_Localized: Espectadores clave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413954
+    m_Localized: "\xBFQui\xE9n viene? Nadie sabe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413955
+    m_Localized: "\xA1Sorpresa!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413956
+    m_Localized: Un grupo distinto de espectadores en cada partida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413957
+    m_Localized: "Primer d\xEDa en el trabajo. Llena el chat, esquiva el {icon:risk}
+      riesgo y aprende el oficio antes de que noten que eres nuevo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413958
+    m_Localized: "Espectadores sencillos, buenos n\xFAmeros, cero tarea. El \xFAnico
+      truco es saber parar antes de que el {icon:risk} riesgo te pare a ti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413959
+    m_Localized: "Los {icon:HypeMen} Animadores nunca llegan solos, y sus amigos
+      punt\xFAan al entrar. Genial para los n\xFAmeros. No tanto para el servidor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413960
+    m_Localized: "Algunos espectadores solo valen en bandada: cada copia extra hace
+      que las dem\xE1s ganen m\xE1s. Qu\xE9 bueno que los {icon:Voyeurs} Mirones
+      ven qui\xE9n hace fila."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413961
+    m_Localized: "Algunos espectadores {icon:GenZ} Gen Z crecen cada vez que entran.
+      Los {icon:Gatekeepers} Guardianes adoran mostrarle la puerta a la gente. Ya
+      ves por d\xF3nde va esto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413962
+    m_Localized: "Los {icon:Boomer} Boomers pueden cobrar a mitad del stream y jubilarse
+      para siempre. Todo ese dinero tiene que ir a alg\xFAn lado, y los {icon:Millennial}
+      Millennials est\xE1n muy disponibles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413963
+    m_Localized: "A los {icon:Lurkers} Fantasmas les pagan por los asientos vac\xEDos,
+      as\xED que cuanta menos gente, mejor. Los {icon:Mods} Mods ayudan encantados."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413964
+    m_Localized: "Aqu\xED la {icon:cash} plata sobra. La {icon:influence} influencia
+      no, y los Fans incondicionales est\xE1n agotados. Por suerte, algunas cuentas
+      {icon:Trolls} troll valen m\xE1s quemadas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413965
+    m_Localized: "El {icon:Staff} Staff cobra sueldo: casi todos cuestan {icon:influence}
+      cada vez que el stream punt\xFAa. Contrata un departamento entero y el bono
+      del Staff pronto lo compensa. \xA1Sinergia!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413966
+    m_Localized: "Las cuentas {icon:CopyPasta} Copypasta no tienen ideas propias,
+      as\xED que toman prestadas las de otros. Junta a dos y la copia se queda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13865566428413967
+    m_Localized: "Un grupo nuevo en cada partida, con al menos tres espectadores
+      con {icon:risk} riesgo. Esta vez sin pistas: solo t\xFA y la tienda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875810747498496
+    m_Localized: "Con acci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875810818801664
+    m_Localized: "Espectadores con una acci\xF3n para usar en el stream."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545344
+    m_Localized: Racha de victorias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545345
+    m_Localized: 'Mejor: {count}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545346
+    m_Localized: Gana una temporada para empezar una
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545347
+    m_Localized: '{count} seguidas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545348
+    m_Localized: "Temporadas de Mezcla al azar que ganaste seguidas, en Desaf\xEDos
+      o Juego libre. Una derrota termina la racha, y tambi\xE9n empezar de nuevo
+      una temporada en curso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13875811007545349
+    m_Localized: Empezar de nuevo termina tu racha de victorias ({count}).
     m_Metadata:
       m_Items: []
   references:

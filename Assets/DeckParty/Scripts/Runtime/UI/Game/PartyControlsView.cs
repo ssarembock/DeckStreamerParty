@@ -29,8 +29,8 @@ namespace DeckParty.UI
         [Tooltip("Optional pill behind the risky-queue count (hidden when there are none). Scenes built since 2026-11-10 have none.")]
         [SerializeField] internal GameObject riskBadge;
 
-        [Tooltip("The rounded rectangles under the two main buttons (UI Skin: Add Viewer base, End the Stream base). They fade " +
-                 "with their button while it can't be pressed. Optional.")]
+        [Tooltip("Scenes built before 2026-12-09 only: the rounded rectangles that sat under the two main buttons. They're " +
+                 "hidden now (the buttons' own backgrounds and pressed looks are UI Skin > Add Viewer button / End the Stream button).")]
         [SerializeField] internal CanvasGroup doorBase;
         [SerializeField] internal CanvasGroup endBase;
 
@@ -54,10 +54,7 @@ namespace DeckParty.UI
 
         static readonly List<int> s_Next = new List<int>();
 
-        /// <summary>How see-through a button's base gets while the button can't be pressed (like the button itself).</summary>
-        const float DisabledBaseAlpha = 0.45f;
-
-        Color m_EndBaseColor;
+        MainButtonSkin m_EndSkin;
         bool m_WinReady;
         TooltipTrigger m_EndTooltip;
         PlayerState m_State;
@@ -77,11 +74,14 @@ namespace DeckParty.UI
             PadShortcut.Bind(endButton, PadAction.EndStream);
             PadSelectorSkip.Add(doorButton);
             PadSelectorSkip.Add(endButton);
-            // Add Viewer is always green and End the Stream always red, on every platform (scenes built before this had
-            // platform colours on them: this fixes those too until they're rebuilt).
-            Paint(doorButton, SitePalette.Go);
-            Paint(endButton, SitePalette.Stop);
-            m_EndBaseColor = SitePalette.Stop;
+            // Add Viewer is green and End the Stream red, on every platform (scenes built before had platform colours on them:
+            // this fixes those too until they're rebuilt). Since 2026-12-09 their backgrounds and pressed looks can be your own
+            // art (UI Skin > Add Viewer button / pressed, End the Stream button / pressed); the icons keep their own entries.
+            Paint(doorButton, SkinSlot.AddViewerButton, SkinSlot.AddViewerPressed, SitePalette.Go);
+            m_EndSkin = Paint(endButton, SkinSlot.EndStreamButton, SkinSlot.EndStreamPressed, SitePalette.Stop);
+            // The rounded bases under the buttons are gone (2026-12-09); older scenes still have them.
+            HideBase(doorBase);
+            HideBase(endBase);
             endButton.TryGetComponent(out m_EndTooltip);
             SetTip(admitButton, Loc.Get("controls.approve"));
             SetTip(rejectButton, Loc.Get("controls.deny_tip"));
@@ -102,22 +102,47 @@ namespace DeckParty.UI
             if (target != null && target.TryGetComponent<TooltipTrigger>(out var trigger)) trigger.Text = text;
         }
 
-        /// <summary>Gives a main button its fixed colour (and stops the site accent from recolouring it).</summary>
-        static void Paint(Button button, Color color)
+        /// <summary>
+        /// Gives a main button its fixed colour (and stops the site accent from recolouring it), through its UI Skin background
+        /// (<see cref="MainButtonSkin"/>: your art and pressed art, or the built-in shape in that colour).
+        /// </summary>
+        static MainButtonSkin Paint(Button button, SkinSlot normal, SkinSlot pressed, Color color)
         {
-            if (button == null || !button.TryGetComponent<Image>(out var image)) return;
+            if (button == null || !button.TryGetComponent<Image>(out var image)) return null;
             if (image.TryGetComponent<SiteAccent>(out var accent)) accent.enabled = false;
             image.color = color;
+            return MainButtonSkin.Attach(button, normal, pressed, color);
+        }
+
+        static void HideBase(CanvasGroup group)
+        {
+            if (group != null && group.gameObject.activeSelf) group.gameObject.SetActive(false);
         }
 
         public bool WinReady => m_WinReady;
 
+        /// <summary>The End the Stream background's colour at rest (red, or white / the entry's colour with your own art).</summary>
+        Color EndRestColour => m_EndSkin != null ? m_EndSkin.RestColour : SitePalette.Stop;
+
+        /// <summary>How much the End button's icon grows at the top of the WIN pulse on your own art (0.12 = 12%).</summary>
+        const float WinIconPulse = 0.12f;
+
         void Update()
         {
-            // Four Trophies in chat: the End button pulses (it stays red).
-            if (m_WinReady && endButtonImage != null)
-                endButtonImage.color = Color.Lerp(SitePalette.Stop, Color.Lerp(SitePalette.Stop, Color.white, 0.4f),
-                    0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 6f));
+            // Four Trophies in chat: the End button pulses (the built-in red brightens). Not while it's held down.
+            if (m_WinReady && endButtonImage != null && !(m_EndSkin != null && m_EndSkin.ShowingPressed))
+            {
+                float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 6f);
+                // Your own art keeps its colours (2026-12-10): the icon on it grows and shrinks instead.
+                if (m_EndSkin != null && m_EndSkin.HasArt)
+                {
+                    m_EndSkin.SetIconPulse(WinIconPulse * wave);
+                    return;
+                }
+                var rest = EndRestColour;
+                var glow = rest.r > 0.95f && rest.g > 0.95f && rest.b > 0.95f ? new Color(1f, 0.86f, 0.55f, rest.a) : Color.Lerp(rest, Color.white, 0.4f);
+                endButtonImage.color = Color.Lerp(rest, glow, wave);
+            }
         }
 
         /// <param name="interactive">False while watching someone else's party (or waiting for your turn): everything is shown, nothing is clickable.</param>
@@ -168,9 +193,16 @@ namespace DeckParty.UI
                 if (s.IsTeam) tip.Detail(TeamStatus(s, member));
                 m_EndTooltip.Text = tip.Warn(endBlocker != null ? Loc.Error(endBlocker) : null);
             }
-            if (!m_WinReady && endButtonImage != null) endButtonImage.color = m_EndBaseColor;
-            if (doorBase != null) doorBase.alpha = doorButton.interactable ? 1f : DisabledBaseAlpha;
-            if (endBase != null) endBase.alpha = endButton.interactable ? 1f : DisabledBaseAlpha;
+            if (!m_WinReady && endButtonImage != null)
+            {
+                // Back from the WIN pulse: the background's own colour (or its pressed look while held), the icon its own size.
+                if (m_EndSkin != null)
+                {
+                    m_EndSkin.SetIconPulse(0f);
+                    m_EndSkin.Apply();
+                }
+                else endButtonImage.color = SitePalette.Stop;
+            }
 
             RenderRisk(s);
 

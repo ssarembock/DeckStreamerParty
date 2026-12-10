@@ -41,6 +41,8 @@ namespace DeckParty
         // UI Skin buttons used as inline icons (2026-11-18, the multiplayer shop summary): the Audience and a streamer's active.
         const string AudienceId = "audience";
         const string ActiveId = "active";
+        // 2026-12-09: the shop's Raise Sub Cap icon, beside each player's Sub Cap in the Players panel.
+        const string SubCapId = "subcap";
 
         static TMP_SpriteAsset s_Asset;
         static bool s_Hooked;
@@ -179,6 +181,34 @@ namespace DeckParty
         /// <summary>The streamer active's icon (UI Skin: Icon Action) as an inline tag.</summary>
         public static string ActiveTag => Tag(ActiveId, SlotTint(SkinSlot.IconAction, UIPalette.Pink));
 
+        /// <summary>
+        /// The Sub Cap as an inline tag (2026-12-09, the Players panel): the same picture as the shop's Raise Sub Cap button
+        /// (UI Skin > Shop > Raise Sub Cap > Icon art, else the "Sub Cap icon" entry). Your art shows in its own colours (or the
+        /// shop button's / the entry's colour when one is set); the built-in placeholder takes the colour of the text it's in.
+        /// </summary>
+        public static string SubCapTag
+        {
+            get
+            {
+                var look = ShopLook.Current?.Get(ShopButton.RaiseSubCap);
+                if (look != null && look.icon != null) return Tag(SubCapId, look.iconColour.use ? look.iconColour.colour : Color.white);
+                var skin = GameDatabase.Instance.skin;
+                var entry = skin != null ? skin.Get(SkinSlot.IconDoor) : null;
+                if (entry != null && entry.overrideColor) return Tag(SubCapId, entry.color);
+                if (entry != null && entry.sprite != null && !IsGeneratedShape(entry.sprite)) return Tag(SubCapId, Color.white);
+                Hook();
+                // tint=1: the white placeholder takes the text's own colour (UI Skin > Text Colours), so it reads on any card.
+                return $"<sprite=\"{AssetName}\" name=\"{SubCapId}\" tint=1>";
+            }
+        }
+
+        /// <summary>The picture behind <see cref="SubCapTag"/>.</summary>
+        static Sprite SubCapSprite()
+        {
+            var look = ShopLook.Current?.Get(ShopButton.RaiseSubCap);
+            return look != null && look.icon != null ? look.icon : SkinSprite(SkinSlot.IconDoor);
+        }
+
         /// <summary>A UI Skin slot's sprite for the inline icons (a circle until the skin has one).</summary>
         static Sprite SkinSprite(SkinSlot slot)
         {
@@ -200,6 +230,8 @@ namespace DeckParty
                 case InfluenceId: return Tag(ResourceIcon.Influence);
                 case AudienceId: return AudienceTag;
                 case ActiveId: return ActiveTag;
+                case SubCapId:
+                case "sub_cap": return SubCapTag;
                 case RiskId: return Tag(ResourceIcon.Risk);
                 case PlaysId:
                 case "play":
@@ -225,6 +257,7 @@ namespace DeckParty
                 case InfluenceId: return Loc.Get("hud.tip.influence");
                 case AudienceId: return Loc.Get("recap.tip.audience");
                 case ActiveId: return Loc.Get("recap.tip.active");
+                case SubCapId: return Loc.Get("hud.tip.sub_cap");
                 case RiskId: return Loc.Get("hud.tip.risk_term", "max", PartyEngine.RiskLimit(state));
                 case PlaysId: return state != null && state.IsEndless ? Loc.Get("hud.tip.plays_term_endless") : Loc.Get("hud.tip.plays_term", "goal", PartyEngine.TrophiesToWin(state));
             }
@@ -268,6 +301,7 @@ namespace DeckParty
                 (PlaysId, Sprite(ResourceIcon.Plays)),
                 (AudienceId, SkinSprite(SkinSlot.IconAudience)),
                 (ActiveId, SkinSprite(SkinSlot.IconAction)),
+                (SubCapId, SubCapSprite()),
             };
             foreach (var community in Communities.Every) entries.Add((Id(community), Sprite(community)));
 

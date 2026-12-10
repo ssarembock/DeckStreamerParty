@@ -1,4 +1,5 @@
 using DeckParty.Core;
+using DeckParty.UI;
 using UnityEditor;
 using UnityEngine;
 
@@ -76,6 +77,7 @@ namespace DeckParty.EditorTools
             SkinSlot.IconRemoveViewer,
             SkinSlot.IconCrown,
             SkinSlot.IconMute,
+            SkinSlot.IconPlayersTitle,
         };
 
         /// <summary>The UI Skin's frames and bases of the stream (art and colour), drawn under the icons.</summary>
@@ -87,8 +89,11 @@ namespace DeckParty.EditorTools
             SkinSlot.FrameStars,
             SkinSlot.FrameAudience,
             SkinSlot.FrameMenu,
-            SkinSlot.AddViewerBase,
-            SkinSlot.EndStreamBase,
+            // 2026-12-09: the main buttons' own backgrounds and pressed looks (the bases under them were removed).
+            SkinSlot.AddViewerButton,
+            SkinSlot.AddViewerPressed,
+            SkinSlot.EndStreamButton,
+            SkinSlot.EndStreamPressed,
         };
         bool m_ShowPlatforms = true;
         bool m_ShowViewers = true;
@@ -248,9 +253,10 @@ namespace DeckParty.EditorTools
                 }
             }
 
-            EditorGUILayout.LabelField("Frames and button bases", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("The rounded frames around the menu bar's icons and the rounded rectangles under Add Viewer and " +
-                                       "End the Stream. Tick Colour to give one its own colour (it tints the built-in shape too).",
+            EditorGUILayout.LabelField("Frames and button backgrounds", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("The rounded frames around the menu bar's icons, and the backgrounds of Add Viewer and End the " +
+                                       "Stream (at rest and held down) with where their icon sits. Tick Colour to give one its own " +
+                                       "colour (it tints the built-in shape too).",
                 EditorStyles.wordWrappedMiniLabel);
             using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
@@ -274,6 +280,9 @@ namespace DeckParty.EditorTools
                             overrideColour.boolValue = true;
                         }
                     }
+                    if (MainButtonSkin.MovesIcon(slot))
+                        using (new EditorGUI.IndentLevelScope())
+                            UISkinEditor.DrawIconOffset(entry, MainButtonSkin.IsPressedSlot(slot));
                 }
             }
             if (skin.ApplyModifiedProperties()) db.skin.NotifyChanged();
