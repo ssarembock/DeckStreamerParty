@@ -35,6 +35,16 @@ namespace DeckParty.Core
         /// <summary>Times the Influence a stream cost was more than the bank held (the shortfall became a Cash penalty).</summary>
         InfluenceShortfalls = 11,
 
+        // 2026-12-18 (achievements): more about the chat each scored stream had.
+        /// <summary>The most viewers in chat when a stream was scored.</summary>
+        BiggestChatScored = 12,
+        /// <summary>The most communities scoring (1 point or more) in one scored stream.</summary>
+        MostCommunitiesScored = 13,
+        /// <summary>The most communities at their full bonus in one scored stream.</summary>
+        MostCommunitiesMaxed = 14,
+        /// <summary>Streams scored one Risk away from being deplatformed.</summary>
+        EdgeStreams = 15,
+
         // Running counts behind the best-of feats (not goals themselves).
         /// <summary>Viewers the Mods kicked this stream.</summary>
         StreamKicks = 64,
@@ -98,11 +108,22 @@ namespace DeckParty.Core
             if (onlyLurkers) Add(s, SeasonFeat.LurkerStreams);
             // Each community's points as the stream scored (capped at what still pays: the full bonus counts as the cap).
             var points = PartyEngine.CommunityScores(s);
+            int scoring = 0, maxed = 0;
             for (int c = 0; c < points.Length; c++)
             {
                 int max = Communities.MaxPoints((Community)c);
                 Raise(s, SeasonFeat.MostCommunityPoints, max > 0 ? System.Math.Min(points[c], max) : points[c], c);
+                if (points[c] <= 0 || System.Array.IndexOf(Communities.All, (Community)c) < 0) continue;
+                scoring++;
+                if (max > 0 && points[c] >= max) maxed++;
             }
+            // 2026-12-18 (achievements): the chat's size, how many communities scored and how many were maxed, and whether it
+            // scored right at the edge of a Deplatform.
+            Raise(s, SeasonFeat.BiggestChatScored, s.House.Count);
+            Raise(s, SeasonFeat.MostCommunitiesScored, scoring);
+            Raise(s, SeasonFeat.MostCommunitiesMaxed, maxed);
+            int limit = PartyEngine.RiskLimit(s);
+            if (limit > 1 && PartyEngine.NetTrouble(s) == limit - 1) Add(s, SeasonFeat.EdgeStreams);
         }
 
         /// <summary>The bank couldn't pay the Influence a scoring cost (salaries): the shortfall became a Cash penalty.</summary>

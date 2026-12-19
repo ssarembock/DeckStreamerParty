@@ -147,6 +147,42 @@ namespace DeckParty
         [Tooltip("Seconds per step while the count rolls up to a new streak the first time the card shows it.")]
         [Range(0.05f, 0.6f)] public float streakStepSeconds = 0.18f;
 
+        /// <summary>
+        /// Each area's background and colours (The Basement, The Studio Apartment, The Big Leagues, The Afterparty). Drawn by
+        /// the UI Skin inspector as one block per area of the Puzzle Library ("Areas"), so it's hidden here. An area with no
+        /// entry uses its built-in colours (<see cref="DefaultArea"/>).
+        /// </summary>
+        [HideInInspector] public List<PuzzleAreaLook> areas = new List<PuzzleAreaLook>();
+        [Header("Areas (2026-12-18)")]
+        [Tooltip("Seconds the map takes to slide from one area to the next.")]
+        [Range(0.2f, 2f)] public float areaSlideSeconds = 0.7f;
+        [Tooltip("Seconds one area's background takes to fade into the next.")]
+        [Range(0f, 2f)] public float areaFadeSeconds = 0.6f;
+        [Tooltip("How far the background drifts sideways as the map slides (0 = it stays put).")]
+        [Range(0f, 400f)] public float areaParallax = 140f;
+        [Tooltip("Show the area's name across the map when you arrive in it (and NEW AREA when one opens).")]
+        public bool areaBanner = true;
+        [Tooltip("Seconds the area's name stays on the map.")]
+        [Range(0.5f, 4f)] public float areaBannerSeconds = 1.5f;
+        [Tooltip("The band behind the area's name.")]
+        public Color areaBannerBand = new Color(0f, 0f, 0f, 0.55f);
+        // 2026-12-19: the tabs along the bottom are gone. Each area's road ends at an icon on the map that leads on to the next
+        // area (right edge) and starts at one that leads back to the area before (left edge).
+        [Tooltip("The size of the map icons at each area's edges that lead to the next and the previous area, against a " +
+                 "level's node (1 = the same size).")]
+        [Range(0.5f, 1.2f)] public float gateScale = 0.84f;
+        [Tooltip("Optional picture for those icons' round badge (empty: the level nodes' picture).")]
+        public Sprite gateArt;
+        [Tooltip("Optional arrow on those icons, drawn pointing right (it's turned round on the way back). Empty: a built-in " +
+                 "arrow. An area with its own Icon (in its block below) shows that instead.")]
+        public Sprite gateArrow;
+        [Tooltip("The small arrow beside each of those icons, nudging towards the map's edge (unticked: none).")]
+        public bool gateNudge = true;
+        [Tooltip("The fade at the map's left and right edges as it slides (0 = a hard edge).")]
+        [Range(0, 160)] public int edgeFade = 70;
+        [Tooltip("Optional picture on the Custom Game's node (empty: a built-in pencil).")]
+        public Sprite customIcon;
+
         [Header("Animation")]
         [Tooltip("Seconds per dot while the road to a newly unlocked level fills in.")]
         [Range(0.01f, 0.2f)] public float roadFillSecondsPerDot = 0.045f;
@@ -254,6 +290,103 @@ namespace DeckParty
                 if (entry != null && entry.scenarioId == scenarioId && entry.icon != null) return entry;
             return null;
         }
+
+        /// <summary>An area's look: your entry in <see cref="areas"/>, or the area's built-in colours.</summary>
+        public PuzzleAreaLook Area(string areaId)
+        {
+            if (areas != null)
+                foreach (var entry in areas)
+                    if (entry != null && entry.areaId == areaId) return entry;
+            return DefaultArea(areaId);
+        }
+
+        /// <summary>The entry for an area in <see cref="areas"/> (null when the area uses its built-in look).</summary>
+        public PuzzleAreaLook AreaEntry(string areaId)
+        {
+            if (areas == null) return null;
+            foreach (var entry in areas)
+                if (entry != null && entry.areaId == areaId) return entry;
+            return null;
+        }
+
+        static readonly Dictionary<string, PuzzleAreaLook> s_DefaultAreas = new Dictionary<string, PuzzleAreaLook>();
+
+        /// <summary>
+        /// An area's built-in look (2026-12-18), so the four areas look different before any art is added: The Basement dim
+        /// and dusty, The Studio Apartment cool teal, The Big Leagues black and gold, The Afterparty neon. Other areas: the
+        /// map's own colours.
+        /// </summary>
+        public static PuzzleAreaLook DefaultArea(string areaId)
+        {
+            if (areaId == null) areaId = string.Empty;
+            if (s_DefaultAreas.TryGetValue(areaId, out var cached)) return cached;
+            var look = new PuzzleAreaLook { areaId = areaId };
+            switch (areaId)
+            {
+                case PuzzleLibrary.BasementId:
+                    look.Set(new Color(0.09f, 0.07f, 0.1f), new Color(0.2f, 0.13f, 0.11f), new Color(0.93f, 0.62f, 0.38f));
+                    break;
+                case PuzzleLibrary.StudioId:
+                    look.Set(new Color(0.05f, 0.1f, 0.18f), new Color(0.07f, 0.22f, 0.27f), new Color(0.35f, 0.86f, 0.9f));
+                    break;
+                case PuzzleLibrary.BigLeaguesId:
+                    look.Set(new Color(0.07f, 0.05f, 0.03f), new Color(0.27f, 0.18f, 0.05f), new Color(1f, 0.8f, 0.3f));
+                    break;
+                case PuzzleLibrary.AfterpartyId:
+                    look.Set(new Color(0.14f, 0.04f, 0.2f), new Color(0.04f, 0.09f, 0.27f), new Color(1f, 0.38f, 0.82f));
+                    break;
+            }
+            s_DefaultAreas[areaId] = look;
+            return look;
+        }
+    }
+
+    /// <summary>
+    /// UI Skin > Puzzles map > Areas: one area's background (2026-12-18). Unticked colours fall back to the map's own
+    /// Background colours; an empty picture to the map's Background Art / Map Art.
+    /// </summary>
+    [Serializable]
+    public sealed class PuzzleAreaLook
+    {
+        [Tooltip("The area (its id in the Puzzle Library) this look is for.")]
+        public string areaId;
+        [Tooltip("The picture over the whole screen while this area is on the map (stretched to cover it). Empty: the map's Background Art.")]
+        public Sprite background;
+        [Tooltip("Tints the background picture (white = its own colours).")]
+        public Color backgroundTint = Color.white;
+        [Tooltip("Tick for this area's colour at the top of the screen (behind the picture).")]
+        public OptionalColour top = new OptionalColour(new Color(0.09f, 0.07f, 0.2f));
+        [Tooltip("Tick for this area's colour at the bottom of the screen.")]
+        public OptionalColour bottom = new OptionalColour(new Color(0.2f, 0.08f, 0.26f));
+        [Tooltip("Optional picture of this area's part of the map, behind its road and levels (it slides with them). Empty: the map's Map Art.")]
+        public Sprite mapArt;
+        public Color mapArtTint = Color.white;
+        [Tooltip("Tick for the area's accent: its tab, its banner's name and the road's lit dots in it.")]
+        public OptionalColour accent = new OptionalColour(new Color(1f, 0.31f, 0.55f));
+        [Tooltip("Optional icon on the map icons that lead to this area from the areas beside it (empty: an arrow).")]
+        public Sprite icon;
+        [Tooltip("Tick for the drifting sparkles' colour in this area (unticked: the map's Sparkle Colour).")]
+        public OptionalColour sparkles = new OptionalColour(new Color(1f, 1f, 1f, 0.22f));
+
+        /// <summary>Sets the built-in colours (top, bottom, accent).</summary>
+        public void Set(Color topColour, Color bottomColour, Color accentColour)
+        {
+            top = new OptionalColour(topColour, true);
+            bottom = new OptionalColour(bottomColour, true);
+            accent = new OptionalColour(accentColour, true);
+        }
+
+        /// <summary>A copy (the inspector makes your entry from the built-in look the first time you change it).</summary>
+        public PuzzleAreaLook Copy() => (PuzzleAreaLook)MemberwiseClone();
+
+        public Color Top(PuzzleMapLook map) => top.Or(map.backgroundTop);
+        public Color Bottom(PuzzleMapLook map) => bottom.Or(map.backgroundBottom);
+        public Sprite Background(PuzzleMapLook map) => background != null ? background : map.backgroundArt;
+        public Color BackgroundTint(PuzzleMapLook map) => background != null ? backgroundTint : map.backgroundTint;
+        public Sprite MapArt(PuzzleMapLook map) => mapArt != null ? mapArt : map.mapArt;
+        public Color MapArtTint(PuzzleMapLook map) => mapArt != null ? mapArtTint : map.mapArtTint;
+        public Color Accent(PuzzleMapLook map) => accent.Or(map.accent);
+        public Color Sparkles(PuzzleMapLook map) => sparkles.Or(map.sparkleColour);
     }
 
     /// <summary>UI Skin > Puzzles map > Level icons: one character set's picture on its node (2026-12-05).</summary>

@@ -97,8 +97,13 @@ namespace DeckParty
 
         // ================================================================== streamers
 
-        /// <summary>Whether this player can pick the streamer (No Streamer and Random always).</summary>
-        public static bool IsStreamerUnlocked(StreamerType type)
+        /// <summary>
+        /// Whether this player can pick the streamer (No Streamer and Random always). <paramref name="singlePlayer"/>
+        /// (2026-12-18): a streamer who is a Puzzles level's fixed streamer is unlocked for single player (Puzzles replays, Free
+        /// Play, Endless, Versus the AI) only once that level is beaten; its Game Database unlock condition still decides
+        /// online and couch play. Streamers on no level follow their unlock condition everywhere.
+        /// </summary>
+        public static bool IsStreamerUnlocked(StreamerType type, bool singlePlayer = false)
         {
             if (type == StreamerType.None || !StreamerCatalog.IsValid(type)) return true;
             switch (StreamerOverride(type))
@@ -106,24 +111,56 @@ namespace DeckParty
                 case Override.ForceUnlocked: return true;
                 case Override.ForceLocked: return false;
             }
+            if (singlePlayer && TryPuzzleLevel(type, out int level)) return PuzzleOpens(level);
             return ConditionMet(StreamerCondition(type));
         }
 
         /// <summary>The streamers this player has unlocked, one bit each (sent to the host so Random only lands on those).</summary>
-        public static uint StreamerMask()
+        public static uint StreamerMask(bool singlePlayer = false)
         {
             uint mask = 0;
             foreach (var type in StreamerCatalog.Roster)
-                if (IsStreamerUnlocked(type)) mask |= StreamerCatalog.MaskOf(type);
+                if (IsStreamerUnlocked(type, singlePlayer)) mask |= StreamerCatalog.MaskOf(type);
             return mask;
         }
 
-        public static List<StreamerType> UnlockedRoster()
+        public static List<StreamerType> UnlockedRoster(bool singlePlayer = false)
         {
             var list = new List<StreamerType>();
             foreach (var type in StreamerCatalog.Roster)
-                if (IsStreamerUnlocked(type)) list.Add(type);
+                if (IsStreamerUnlocked(type, singlePlayer)) list.Add(type);
             return list;
+        }
+
+        /// <summary>The Puzzles level this streamer is the fixed streamer of (the one that unlocks them for single player).</summary>
+        public static bool TryPuzzleLevel(StreamerType type, out int level)
+        {
+            var library = PuzzleLibrary.Current;
+            level = library != null ? library.IndexOfStreamer(type) : -1;
+            return level >= 0;
+        }
+
+        /// <summary>A level's streamer is free once the level is beaten (or with the map's lock off / everything unlocked for testing).</summary>
+        static bool PuzzleOpens(int level)
+        {
+            var library = PuzzleLibrary.Current;
+            if (library == null || !library.lockProgression || PuzzleProgress.DebugUnlockAll) return true;
+            return PuzzleProgress.IsComplete(level);
+        }
+
+        /// <summary>
+        /// What unlocks a locked streamer, in words: for single player, beating their Puzzles level; otherwise their unlock
+        /// achievement (empty when there's nothing to say).
+        /// </summary>
+        public static string RequirementText(StreamerType type, bool singlePlayer)
+        {
+            if (singlePlayer && TryPuzzleLevel(type, out int level))
+            {
+                var puzzle = PuzzleLibrary.Current.At(level);
+                return Loc.Get("unlock.puzzle", "level", puzzle != null ? puzzle.Title() : string.Empty);
+            }
+            string condition = StreamerCondition(type);
+            return string.IsNullOrEmpty(condition) ? string.Empty : Achievements.RequirementText(condition);
         }
 
         // ================================================================== emotes
@@ -148,8 +185,11 @@ namespace DeckParty
         {
             foreach (var type in StreamerCatalog.Roster)
             {
+                // Earned by an unlock achievement, or (2026-12-18) by beating the Puzzles level they're the streamer of.
                 string condition = StreamerCondition(type);
-                if (string.IsNullOrEmpty(condition) || !Achievements.IsUnlocked(condition)) continue;
+                bool byAchievement = !string.IsNullOrEmpty(condition) && Achievements.IsUnlocked(condition);
+                bool byPuzzle = TryPuzzleLevel(type, out int level) && PuzzleProgress.IsComplete(level);
+                if (!byAchievement && !byPuzzle) continue;
                 string name = type.ToString();
                 if (Achievements.StreamerCounted(name)) continue;
                 Achievements.CountStreamer(name);
@@ -164,6 +204,15 @@ namespace DeckParty
                 Achievements.CountEmote(i);
                 Raise(EmoteUnlocked, i);
             }
+
+            // Full Roster (2026-12-18): every streamer playable in single player (tester overrides don't count).
+            int owned = 0;
+            foreach (var type in StreamerCatalog.Roster)
+            {
+                bool open = TryPuzzleLevel(type, out int level) ? PuzzleProgress.IsComplete(level) : ConditionMet(StreamerCondition(type));
+                if (open) owned++;
+            }
+            Achievements.ReportBest(AchievementStat.StreamersOwned, owned);
         }
 
         /// <summary>An achievement was locked again (tester): what it unlocked may count again later.</summary>

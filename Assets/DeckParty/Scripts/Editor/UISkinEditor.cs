@@ -145,6 +145,8 @@ namespace DeckParty.EditorTools
             EditorGUILayout.Space(6);
             DrawPuzzleSections();
             EditorGUILayout.Space(6);
+            DrawAchievements();
+            EditorGUILayout.Space(6);
             DrawPad();
             EditorGUILayout.Space(6);
             if (coloursChanged)

@@ -278,6 +278,10 @@ namespace DeckParty
                  "Stream Chat shows their faces, what they donated and the streamer saying thanks, then fades away.")]
         public DonationLook donation = new DonationLook();
 
+        [Tooltip("Achievements (2026-12-18): every achievement's icon, the pop-up when one unlocks and the Achievements screen " +
+                 "in the main menu. Unticked colours follow a Site Colours panel (Pop-ups by default).")]
+        public AchievementLook achievements = new AchievementLook();
+
         [NonSerialized] Dictionary<SkinSlot, SkinEntry> m_Lookup;
         [NonSerialized] Dictionary<string, TextColourEntry> m_TextLookup;
 
@@ -350,6 +354,7 @@ namespace DeckParty
             if (streamAlerts == null) streamAlerts = new StreamAlertLook();
             if (viewerFilter == null) viewerFilter = new ViewerFilterLook();
             if (donation == null) donation = new DonationLook();
+            if (achievements == null) achievements = new AchievementLook();
             m_Lookup = null;
             m_TextLookup = null;
         }

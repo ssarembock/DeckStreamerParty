@@ -52,6 +52,11 @@ namespace DeckParty
         /// Play instead of the Puzzles map.
         /// </summary>
         public bool FromHowToPlay;
+        /// <summary>
+        /// A Puzzles level not beaten yet (2026-12-18): <see cref="Streamer"/> is the level's own streamer and is played as is,
+        /// even though it isn't unlocked for single player yet.
+        /// </summary>
+        public bool FixedStreamer;
     }
 
     /// <summary>Local (non-networked) scene transitions plus hand-off data between scenes.</summary>

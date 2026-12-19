@@ -18,6 +18,8 @@ namespace DeckParty.UI
         [SerializeField] internal Button singlePlayerButton;
         [SerializeField] internal Button multiplayerButton;
         [SerializeField] internal Button howToPlayButton;
+        [Tooltip("Main menu > Achievements (2026-12-18). Scenes built before get a copy of How to Play under it.")]
+        [SerializeField] internal Button achievementsButton;
         [SerializeField] internal Button settingsButton;
         [SerializeField] internal Button quitButton;
         [Tooltip("Gone (2026-12-05): the sets cleared and the streak line. Scenes built before still have it, hidden.")]
@@ -44,6 +46,8 @@ namespace DeckParty.UI
             singlePlayerButton.onClick.AddListener(() => m_Menu.ShowSinglePlayer());
             multiplayerButton.onClick.AddListener(() => m_Menu.ShowMultiplayer());
             howToPlayButton.onClick.AddListener(() => m_Menu.ShowHowToPlay());
+            EnsureAchievementsButton();
+            if (achievementsButton != null) achievementsButton.onClick.AddListener(() => m_Menu.ShowAchievements());
             settingsButton.onClick.AddListener(() => m_Menu.ShowSettings());
             quitButton.onClick.AddListener(Quit);
             // Gamepad: the selector starts on Single Player.
@@ -67,6 +71,32 @@ namespace DeckParty.UI
             if (continueButton != null) continueButton.gameObject.SetActive(false);
             if (progressLabel != null) progressLabel.gameObject.SetActive(false);
             versionLabel.text = "v" + Application.version;
+        }
+
+        /// <summary>Scenes built before 2026-12-18: Achievements is a copy of How to Play, just under it.</summary>
+        void EnsureAchievementsButton()
+        {
+            if (achievementsButton != null || howToPlayButton == null) return;
+            var source = howToPlayButton.gameObject;
+            var copy = Instantiate(source, source.transform.parent, false);
+            copy.name = "Achievements";
+            copy.transform.SetSiblingIndex(source.transform.GetSiblingIndex() + 1);
+            foreach (var label in copy.GetComponentsInChildren<LocalizedLabel>(true)) DestroyImmediate(label);
+            foreach (var shortcut in copy.GetComponentsInChildren<PadShortcut>(true)) DestroyImmediate(shortcut);
+            foreach (var focus in copy.GetComponentsInChildren<PadDefaultFocus>(true)) DestroyImmediate(focus);
+            achievementsButton = copy.GetComponent<Button>();
+            achievementsButton.onClick = new Button.ButtonClickedEvent();
+            var text = copy.GetComponentInChildren<TMP_Text>(true);
+            if (text != null) text.gameObject.AddComponent<LocalizedLabel>().SetKey("menu.achievements");
+            // The column of buttons grows by one button and its spacing, so the others keep their size.
+            if (source.transform.parent is RectTransform column)
+            {
+                var layout = column.GetComponent<VerticalLayoutGroup>();
+                float height = ((RectTransform)source.transform).rect.height;
+                var element = source.GetComponent<LayoutElement>();
+                if (element != null && element.preferredHeight > 0f) height = element.preferredHeight;
+                column.sizeDelta += new Vector2(0f, height + (layout != null ? layout.spacing : 16f));
+            }
         }
 
         static void Quit()

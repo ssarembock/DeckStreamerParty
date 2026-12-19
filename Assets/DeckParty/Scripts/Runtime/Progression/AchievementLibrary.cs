@@ -6,14 +6,17 @@ namespace DeckParty
     /// <summary>
     /// Every achievement in the game (Resources/AchievementLibrary.asset; Deck Party > Achievements and Unlocks Tester has a
     /// button to select it). Add more with + in the Inspector: give each a stable id, the stat it counts and its target,
-    /// and its id on each store. The starters below are put back if they go missing (their settings are kept once they
-    /// exist).
+    /// and its id on each store. The built-in suite below is put back if any go missing (their settings are kept once they
+    /// exist); names and descriptions are in the strings CSV (achievement.&lt;id&gt;.name / .desc), icons in UI Skin >
+    /// Achievements.
+    /// <para>2026-12-18: the full suite for launch (56): getting started, Puzzles (areas, stars), big streams, ways of winning,
+    /// mishaps, viewers and actions, streamers, and every mode. The store ids are the ids in capitals.</para>
     /// </summary>
     public sealed class AchievementLibrary : ScriptableObject
     {
         public const string ResourceName = "AchievementLibrary";
 
-        // The starter achievements' ids (unlock conditions refer to these).
+        // The first achievements' ids (unlock conditions refer to these).
         public const string FirstSinglePlayer = "first_single_player";
         public const string FirstMultiplayer = "first_multiplayer";
         public const string FirstEndless = "first_endless";
@@ -22,23 +25,33 @@ namespace DeckParty
         // Puzzles (2026-12-05).
         public const string TutorialComplete = "tutorial_complete";
         public const string AllPuzzles = "all_puzzles";
-        // 2026-12-05 (second batch): unlocks Ludwig van Streamhoven.
+        // 2026-12-05 (second batch): unlocks Ludwig van Streamhoven online.
         public const string ThreePuzzles = "three_puzzles";
 
-        [Tooltip("The achievements, in the order the tester and any achievements list show them.")]
+        [Tooltip("The achievements, in the order the Achievements screen and the tester show them.")]
         public List<AchievementDefinition> achievements = new List<AchievementDefinition>();
+
+        /// <summary>1 = the built-in achievements have their Achievements screen section (2026-12-18).</summary>
+        [SerializeField, HideInInspector] int categoryRevision;
 
         static AchievementLibrary s_Current;
         static AchievementLibrary s_BuiltInOnly;
 
-        /// <summary>The library asset, or the built-in starters while it doesn't exist (Build Everything creates it).</summary>
+        /// <summary>
+        /// The library asset, or the built-in suite while it doesn't exist (Build Everything creates it). Achievements added to
+        /// the built-in suite after the asset was made join it in memory until Build Everything saves them.
+        /// </summary>
         public static AchievementLibrary Current
         {
             get
             {
                 if (s_Current != null) return s_Current;
                 s_Current = Resources.Load<AchievementLibrary>(ResourceName);
-                if (s_Current != null) return s_Current;
+                if (s_Current != null)
+                {
+                    s_Current.EnsureStarters();
+                    return s_Current;
+                }
                 if (s_BuiltInOnly == null)
                 {
                     s_BuiltInOnly = CreateInstance<AchievementLibrary>();
@@ -66,31 +79,105 @@ namespace DeckParty
             return null;
         }
 
-        /// <summary>The starter achievements (the ones in the first brief), with their store ids.</summary>
+        /// <summary>
+        /// The built-in suite (2026-12-18), in the order the Achievements screen lists it. The first eight are the ones from the
+        /// first brief (their ids are kept: unlock conditions name them).
+        /// </summary>
         public static List<AchievementDefinition> Starters() => new List<AchievementDefinition>
         {
-            Starter(FirstSinglePlayer, AchievementStat.SinglePlayerGamesPlayed, "Going Live", "Finish your first single-player game.", "FIRST_SINGLE_PLAYER"),
-            Starter(FirstMultiplayer, AchievementStat.MultiplayerGamesPlayed, "Collab Stream", "Finish your first multiplayer game.", "FIRST_MULTIPLAYER"),
-            Starter(FirstEndless, AchievementStat.EndlessGamesPlayed, "24/7 Stream", "Finish your first Endless run.", "FIRST_ENDLESS"),
-            Starter(FirstStreamerUnlock, AchievementStat.StreamersUnlocked, "New Talent", "Unlock your first streamer.", "FIRST_STREAMER_UNLOCK"),
-            Starter(FirstEmoteUnlock, AchievementStat.EmotesUnlocked, "Emote-Only Mode", "Unlock your first emote.", "FIRST_EMOTE_UNLOCK"),
-            // Puzzles (2026-12-05): the tutorial, and every puzzle level after it (2026-12-09: the nine sets and the bonus level, 10).
-            Starter(TutorialComplete, AchievementStat.TutorialsCompleted, "Stream School", "Finish the Puzzles tutorial.", "TUTORIAL_COMPLETE"),
-            Starter(ThreePuzzles, AchievementStat.PuzzleLevelsCleared, "Three-Peat", "Clear three Puzzles levels.", "THREE_PUZZLES", 3),
-            Starter(AllPuzzles, AchievementStat.PuzzleLevelsCleared, "Content Machine", "Clear every Puzzles level.", "ALL_PUZZLES", 10),
+            // ---------------- Getting started
+            Make(AchievementCategory.GettingStarted, FirstSinglePlayer, AchievementStat.SinglePlayerGamesPlayed, 1, "Going Live", "Finish your first single-player game."),
+            Make(AchievementCategory.GettingStarted, "first_win", AchievementStat.SinglePlayerWins, 1, "First Paycheck", "Win a single-player season."),
+            Make(AchievementCategory.GettingStarted, "wins_10", AchievementStat.SinglePlayerWins, 10, "Content Creator", "Win 10 single-player seasons."),
+            Make(AchievementCategory.GettingStarted, "streams_100", AchievementStat.StreamsScored, 100, "Hundred Stream Club", "End 100 streams with a score."),
+            Make(AchievementCategory.GettingStarted, "streams_500", AchievementStat.StreamsScored, 500, "No Days Off", "End 500 streams with a score."),
+
+            // ---------------- Puzzles
+            Make(AchievementCategory.Puzzles, TutorialComplete, AchievementStat.TutorialsCompleted, 1, "Stream School", "Finish the Puzzles tutorial."),
+            Make(AchievementCategory.Puzzles, ThreePuzzles, AchievementStat.PuzzleLevelsCleared, 3, "Hat Trick", "Clear three Puzzles levels."),
+            Make(AchievementCategory.Puzzles, "area_basement", AchievementStat.PuzzleAreaCleared, 1, "Moving Out", "Clear every level in The Basement.", PuzzleLibrary.BasementId),
+            Make(AchievementCategory.Puzzles, "area_studio_apartment", AchievementStat.PuzzleAreaCleared, 1, "Paid the Rent", "Clear every level in The Studio Apartment.", PuzzleLibrary.StudioId),
+            Make(AchievementCategory.Puzzles, "area_big_leagues", AchievementStat.PuzzleAreaCleared, 1, "Made It", "Clear every level in The Big Leagues.", PuzzleLibrary.BigLeaguesId),
+            Make(AchievementCategory.Puzzles, AllPuzzles, AchievementStat.PuzzleLevelsCleared, 10, "Content Machine", "Clear every Puzzles level."),
+            Make(AchievementCategory.Puzzles, "stars_15", AchievementStat.PuzzleStars, 15, "Rising Star", "Earn 15 stars in Puzzles."),
+            Make(AchievementCategory.Puzzles, "stars_all", AchievementStat.AllPuzzleStars, 1, "Platinum Plaque", "Earn every star in Puzzles."),
+            Make(AchievementCategory.Puzzles, "perfect_level", AchievementStat.PerfectPuzzleLevels, 1, "Flawless", "Earn all three stars on a Puzzles level."),
+
+            // ---------------- Big streams
+            Make(AchievementCategory.BigStreams, "stream_cash_40", AchievementStat.BestStreamCash, 40, "Big Payday", "Earn 40 Cash in one stream."),
+            Make(AchievementCategory.BigStreams, "stream_cash_100", AchievementStat.BestStreamCash, 100, "Money Printer", "Earn 100 Cash in one stream."),
+            Make(AchievementCategory.BigStreams, "stream_influence_15", AchievementStat.BestStreamInfluence, 15, "Influencer", "Earn 15 Influence in one stream."),
+            Make(AchievementCategory.BigStreams, "stream_trophies_5", AchievementStat.BestStreamTrophies, 5, "Trophy Cabinet", "End a stream with 5 Trophy viewers in chat."),
+            Make(AchievementCategory.BigStreams, "chat_25", AchievementStat.BestChatSize, 25, "Packed House", "End a stream with 25 viewers in chat."),
+            Make(AchievementCategory.BigStreams, "sub_cap_40", AchievementStat.BestSubCap, 40, "Stadium Tour", "Raise your Sub Cap to 40."),
+            Make(AchievementCategory.BigStreams, "influence_held_40", AchievementStat.BestInfluenceHeld, 40, "Power Broker", "Have 40 Influence banked at once."),
+            Make(AchievementCategory.BigStreams, "streak_8", AchievementStat.BestStreak, 8, "On a Roll", "End 8 streams in a row with a score, none of them failed."),
+            Make(AchievementCategory.BigStreams, "streak_15", AchievementStat.BestStreak, 15, "Unstoppable", "End 15 streams in a row with a score, none of them failed."),
+
+            // ---------------- Ways of winning
+            Make(AchievementCategory.Winning, "clean_win", AchievementStat.CleanWins, 1, "Terms of Service", "Win a single-player season without being Deplatformed or going Server Down."),
+            Make(AchievementCategory.Winning, "fast_win", AchievementStat.FastWins, 1, "Speedrunner", "Win a single-player season by stream 10."),
+            Make(AchievementCategory.Winning, "last_stream_win", AchievementStat.LastStreamWins, 1, "Down to the Wire", "Win a season on its last stream."),
+            Make(AchievementCategory.Winning, "custom_win", AchievementStat.CustomSetWins, 1, "House Rules", "Win a season with your own Custom Set."),
+            Make(AchievementCategory.Winning, "random_streak_3", AchievementStat.BestRandomStreak, 3, "Hot Streak", "Win 3 Random Mix seasons in a row."),
+            Make(AchievementCategory.Winning, "streamers_5", AchievementStat.StreamersWonWith, 5, "Versatile", "Win seasons with 5 different streamers."),
+
+            // ---------------- Mishaps
+            Make(AchievementCategory.Mishaps, "first_deplatform", AchievementStat.Deplatforms, 1, "Community Guidelines", "Get Deplatformed for the first time."),
+            Make(AchievementCategory.Mishaps, "deplatform_25", AchievementStat.Deplatforms, 25, "Repeat Offender", "Get Deplatformed 25 times."),
+            Make(AchievementCategory.Mishaps, "first_server_down", AchievementStat.ServerDowns, 1, "Server Meltdown", "Crash the server for the first time."),
+            Make(AchievementCategory.Mishaps, "edge_stream", AchievementStat.EdgeStreams, 1, "Living on the Edge", "End a stream with a score one Risk away from being Deplatformed."),
+            Make(AchievementCategory.Mishaps, "payroll_problems", AchievementStat.InfluenceShortfalls, 1, "Payroll Problems", "Run short of Influence to pay a stream's fees.", hidden: true),
+
+            // ---------------- Viewers and actions
+            Make(AchievementCategory.Viewers, "viewers_100", AchievementStat.ViewersBought, 100, "Big Spender", "Recruit 100 viewers from the shop."),
+            Make(AchievementCategory.Viewers, "trophies_25", AchievementStat.TrophyViewersBought, 25, "Trophy Hunter", "Recruit 25 Trophy viewers from the shop."),
+            Make(AchievementCategory.Viewers, "actions_200", AchievementStat.ViewerActionsUsed, 200, "Hands-On Host", "Use 200 viewer actions."),
+            Make(AchievementCategory.Viewers, "actives_50", AchievementStat.StreamerActivesUsed, 50, "Main Character Energy", "Use your streamer's active 50 times."),
+            Make(AchievementCategory.Viewers, "remove_viewer", AchievementStat.ViewersRemoved, 1, "Spring Cleaning", "Remove a viewer from your Audience."),
+            Make(AchievementCategory.Viewers, "retirements_10", AchievementStat.EarlyRetirements, 10, "Retirement Plan", "Use Early Retirement 10 times."),
+            Make(AchievementCategory.Viewers, "copy_forever", AchievementStat.PermanentCopies, 1, "Ctrl+C, Ctrl+V", "Copy a viewer for good with Copy Pasta."),
+            Make(AchievementCategory.Viewers, "kicks_50", AchievementStat.ViewersKicked, 50, "Bouncer", "Have the Mods kick 50 viewers out of chat."),
+            Make(AchievementCategory.Viewers, "hype_25", AchievementStat.HypeArrivalScorings, 25, "Hype Squad", "Have Hype Men's guests score on arrival 25 times."),
+            Make(AchievementCategory.Viewers, "community_max", AchievementStat.BestCommunitiesMaxed, 1, "Community Pillar", "End a stream with a community at its full bonus."),
+            Make(AchievementCategory.Viewers, "communities_6", AchievementStat.BestCommunitiesScored, 6, "Melting Pot", "End a stream with 6 communities scoring at once."),
+
+            // ---------------- Streamers and unlocks
+            Make(AchievementCategory.Unlocks, FirstStreamerUnlock, AchievementStat.StreamersUnlocked, 1, "New Talent", "Unlock your first streamer."),
+            Make(AchievementCategory.Unlocks, "all_streamers", AchievementStat.StreamersOwned, 16, "Full Roster", "Unlock every streamer."),
+            Make(AchievementCategory.Unlocks, FirstEmoteUnlock, AchievementStat.EmotesUnlocked, 1, "Emote-Only Mode", "Unlock your first emote."),
+
+            // ---------------- Modes
+            Make(AchievementCategory.Modes, FirstEndless, AchievementStat.EndlessGamesPlayed, 1, "24/7 Stream", "Finish your first Endless run."),
+            Make(AchievementCategory.Modes, "endless_30", AchievementStat.BestEndlessStreams, 30, "Marathon Stream", "Last 30 streams in one Endless run."),
+            Make(AchievementCategory.Modes, "endless_50", AchievementStat.BestEndlessStreams, 50, "Forever Live", "Last 50 streams in one Endless run."),
+            Make(AchievementCategory.Modes, "versus_win", AchievementStat.VersusWins, 1, "Beat the Algorithm", "Beat the AI in Versus the AI."),
+            Make(AchievementCategory.Modes, FirstMultiplayer, AchievementStat.MultiplayerGamesPlayed, 1, "Collab Stream", "Finish your first multiplayer game."),
+            Make(AchievementCategory.Modes, "mp_win", AchievementStat.CompetitiveWins, 1, "Top of the Charts", "Win a competitive multiplayer match."),
+            Make(AchievementCategory.Modes, "team_win", AchievementStat.TeamWins, 1, "Tag Team", "Win a 2v2 match."),
+            Make(AchievementCategory.Modes, "coop_25", AchievementStat.BestCoopStreams, 25, "Better Together", "Last 25 streams in a Co-op Endless run."),
+            Make(AchievementCategory.Modes, "auction_win", AchievementStat.AuctionsWon, 1, "Going Once, Going Twice", "Win a hidden auction.", hidden: true),
         };
 
-        static AchievementDefinition Starter(string id, AchievementStat stat, string name, string description, string storeId, int target = 1) => new AchievementDefinition
+        static AchievementDefinition Make(AchievementCategory category, string id, AchievementStat stat, int target, string name, string description, string key = "",
+            bool hidden = false)
         {
-            id = id,
-            stat = stat,
-            target = target,
-            fallbackName = name,
-            fallbackDescription = description,
-            platformIds = new PlatformAchievementIds { steam = storeId, epic = storeId },
-        };
+            string storeId = id.ToUpperInvariant();
+            return new AchievementDefinition
+            {
+                id = id,
+                category = category,
+                stat = stat,
+                target = target,
+                key = key ?? string.Empty,
+                fallbackName = name,
+                fallbackDescription = description,
+                hidden = hidden,
+                platformIds = new PlatformAchievementIds { steam = storeId, epic = storeId },
+            };
+        }
 
-        /// <summary>Adds any starter that's missing (by id). Returns true when something was added.</summary>
+        /// <summary>Adds any built-in achievement that's missing (by id), in the suite's order. Returns true when something was added.</summary>
         public bool EnsureStarters()
         {
             if (achievements == null) achievements = new List<AchievementDefinition>();
@@ -100,7 +187,22 @@ namespace DeckParty
             for (int i = 0; i < starters.Count; i++)
             {
                 if (Find(starters[i].id) != null) continue;
-                achievements.Insert(Mathf.Min(i, achievements.Count), starters[i]);
+                // After the built-in achievement before it, so the list keeps the suite's order.
+                int after = -1;
+                for (int b = i - 1; b >= 0 && after < 0; b--)
+                    after = achievements.IndexOf(Find(starters[b].id));
+                achievements.Insert(after >= 0 ? after + 1 : Mathf.Min(i, achievements.Count), starters[i]);
+                changed = true;
+            }
+            // Achievements from before 2026-12-18 get their section on the Achievements screen once.
+            if (categoryRevision < 1)
+            {
+                foreach (var starter in starters)
+                {
+                    var existing = Find(starter.id);
+                    if (existing != null && existing.category == AchievementCategory.GettingStarted) existing.category = starter.category;
+                }
+                categoryRevision = 1;
                 changed = true;
             }
             return changed;

@@ -54,15 +54,11 @@ namespace DeckParty.UI
         public SinglePlayerMode Mode { get; set; }
 
         /// <summary>
-        /// The puzzle map's Free Play (2026-12-05): Back goes back to the map, and so does the season when it ends.
+        /// Endless, Versus the AI and Couch Competitive only play the sets beaten on the Puzzles map (2026-12-08,
+        /// <see cref="SetUnlocks"/>). Every set is listed; the others show locked, with how to open them. (The puzzle map's
+        /// Free Play, which also came here, was removed on 2026-12-19.)
         /// </summary>
-        public bool FreePlay { get; set; }
-
-        /// <summary>
-        /// Free Play, Endless, Versus the AI and Couch Competitive only play the sets reached on the Puzzles map (2026-12-08,
-        /// <see cref="SetUnlocks"/>). Every set is listed; the others show locked, with how to open them.
-        /// </summary>
-        bool Gated => FreePlay || Mode != SinglePlayerMode.Puzzles;
+        bool Gated => Mode != SinglePlayerMode.Puzzles;
 
         bool Locked(int scenarioId) => Gated && !SetUnlocks.IsUnlocked(scenarioId);
 
@@ -377,15 +373,12 @@ namespace DeckParty.UI
             if (slot != null && SaveSystem.HasSave(slot))
             {
                 AppSettings.LastScenario = m_Selected;
-                var level = PuzzleLibrary.Current.At(PuzzleLibrary.Current.IndexOfScenario(m_Selected));
                 SceneFlow.StartSinglePlayer(new SinglePlayerLaunch
                 {
                     ContinueSave = true,
                     SaveSlot = slot,
                     ScenarioId = m_Selected,
                     Mode = GameMode.Classic,
-                    // Free Play ends back on the map, counting for its level if it is one.
-                    PuzzleLevel = !FreePlay ? null : level != null ? level.id : PuzzleLibrary.FreePlayId,
                 });
                 return;
             }
@@ -427,12 +420,6 @@ namespace DeckParty.UI
                 Couch = Mode == SinglePlayerMode.Couch,
                 CustomSet = custom ? CustomSets.Sanitise(m_Custom) : null,
             };
-            // Free Play: the season counts for its level on the map (if it is one), and ends back on the map.
-            if (FreePlay && Mode == SinglePlayerMode.Puzzles)
-            {
-                var level = PuzzleLibrary.Current.At(PuzzleLibrary.Current.IndexOfScenario(m_Selected));
-                launch.PuzzleLevel = level != null ? level.id : PuzzleLibrary.FreePlayId;
-            }
             AppSettings.LastScenario = m_Selected;
             // The custom set played is the one the pop-up opens on next time.
             if (custom) CustomSetStore.Save(launch.CustomSet);

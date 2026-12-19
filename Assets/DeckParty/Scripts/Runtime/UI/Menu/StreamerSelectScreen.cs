@@ -226,7 +226,7 @@ namespace DeckParty.UI
             foreach (var tile in m_Tiles)
             {
                 bool streamer = tile.Pick != StreamerCatalog.RandomPick && tile.Pick != (byte)StreamerType.None;
-                tile.SetLocked(streamer && !Unlocks.IsStreamerUnlocked((StreamerType)tile.Pick));
+                tile.SetLocked(streamer && !Unlocks.IsStreamerUnlocked((StreamerType)tile.Pick, SinglePlayerLocks));
             }
         }
 
@@ -235,8 +235,14 @@ namespace DeckParty.UI
 
         bool IsTakenPick(byte pick) => m_Taken != StreamerType.None && pick == (byte)m_Taken;
 
-        static bool IsLockedPick(byte pick) =>
-            pick != StreamerCatalog.RandomPick && pick != (byte)StreamerType.None && !Unlocks.IsStreamerUnlocked((StreamerType)pick);
+        bool IsLockedPick(byte pick) =>
+            pick != StreamerCatalog.RandomPick && pick != (byte)StreamerType.None && !Unlocks.IsStreamerUnlocked((StreamerType)pick, SinglePlayerLocks);
+
+        /// <summary>
+        /// Single player (Puzzles replays, Free Play, Endless, Versus the AI, including the AI's streamer): a Puzzles level's
+        /// streamer is locked until that level is beaten (2026-12-18). Online and couch play keep the unlock conditions.
+        /// </summary>
+        bool SinglePlayerLocks => !Couch && (m_Mode == StreamerSelectMode.SinglePlayer || m_Mode == StreamerSelectMode.VersusAi || m_Mode == StreamerSelectMode.Opponent);
 
         void ApplyStatic()
         {
@@ -374,7 +380,7 @@ namespace DeckParty.UI
             bool rivalWarning = !random && noRival && StreamerCatalog.Get(type).NeedsRival;
             string warning = rivalWarning ? Loc.Get("select.rival_warning") : string.Empty;
             // Locked: what unlocks them (the power above still shows, as a teaser).
-            if (IsLockedPick(pick)) warning = Loc.Get("select.locked_requirement", "requirement", Achievements.RequirementText(Unlocks.StreamerCondition(type)));
+            if (IsLockedPick(pick)) warning = Loc.Get("select.locked_requirement", "requirement", Unlocks.RequirementText(type, SinglePlayerLocks));
             else if (IsTakenPick(pick)) warning = Loc.Get("select.taken_by", "player", Net != null ? Net.TeammateName(Net.LocalClientId) ?? string.Empty : string.Empty);
             Set(p1Warning, warning);
             if (confirmButton != null) confirmButton.interactable = !Unavailable(pick);
@@ -518,7 +524,7 @@ namespace DeckParty.UI
             if (pick == StreamerCatalog.RandomPick)
             {
                 // Random only lands on streamers you've unlocked.
-                var pool = Unlocks.UnlockedRoster();
+                var pool = Unlocks.UnlockedRoster(SinglePlayerLocks);
                 // Team modes: never your teammate's streamer.
                 if (m_Taken != StreamerType.None) pool.Remove(m_Taken);
                 pick = pool.Count > 0 ? (byte)pool[UnityEngine.Random.Range(0, pool.Count)] : (byte)StreamerType.None;

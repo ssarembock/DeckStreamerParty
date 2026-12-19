@@ -16,6 +16,8 @@ MonoBehaviour:
   - id: first_single_player
     stat: 1
     target: 1
+    category: 0
+    key: 
     fallbackName: Going Live
     fallbackDescription: Finish your first single-player game.
     icon: {fileID: 0}
@@ -28,9 +30,79 @@ MonoBehaviour:
       nintendoSwitch: 
       appleGameCenter: 
       googlePlayGames: 
+  - id: first_win
+    stat: 8
+    target: 1
+    category: 0
+    key: 
+    fallbackName: First Paycheck
+    fallbackDescription: Win a single-player season.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: FIRST_WIN
+      epic: FIRST_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: wins_10
+    stat: 8
+    target: 10
+    category: 0
+    key: 
+    fallbackName: Content Creator
+    fallbackDescription: Win 10 single-player seasons.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: WINS_10
+      epic: WINS_10
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: streams_100
+    stat: 9
+    target: 100
+    category: 0
+    key: 
+    fallbackName: Hundred Stream Club
+    fallbackDescription: End 100 streams with a score.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAMS_100
+      epic: STREAMS_100
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: streams_500
+    stat: 9
+    target: 500
+    category: 0
+    key: 
+    fallbackName: No Days Off
+    fallbackDescription: End 500 streams with a score.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAMS_500
+      epic: STREAMS_500
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
   - id: first_multiplayer
     stat: 2
     target: 1
+    category: 7
+    key: 
     fallbackName: Collab Stream
     fallbackDescription: Finish your first multiplayer game.
     icon: {fileID: 0}
@@ -43,9 +115,79 @@ MonoBehaviour:
       nintendoSwitch: 
       appleGameCenter: 
       googlePlayGames: 
+  - id: mp_win
+    stat: 29
+    target: 1
+    category: 7
+    key: 
+    fallbackName: Top of the Charts
+    fallbackDescription: Win a competitive multiplayer match.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: MP_WIN
+      epic: MP_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: team_win
+    stat: 30
+    target: 1
+    category: 7
+    key: 
+    fallbackName: Tag Team
+    fallbackDescription: Win a 2v2 match.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: TEAM_WIN
+      epic: TEAM_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: coop_25
+    stat: 31
+    target: 25
+    category: 7
+    key: 
+    fallbackName: Better Together
+    fallbackDescription: Last 25 streams in a Co-op Endless run.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: COOP_25
+      epic: COOP_25
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: auction_win
+    stat: 46
+    target: 1
+    category: 7
+    key: 
+    fallbackName: Going Once, Going Twice
+    fallbackDescription: Win a hidden auction.
+    icon: {fileID: 0}
+    hidden: 1
+    platformIds:
+      steam: AUCTION_WIN
+      epic: AUCTION_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
   - id: first_endless
     stat: 3
     target: 1
+    category: 7
+    key: 
     fallbackName: 24/7 Stream
     fallbackDescription: Finish your first Endless run.
     icon: {fileID: 0}
@@ -58,9 +200,62 @@ MonoBehaviour:
       nintendoSwitch: 
       appleGameCenter: 
       googlePlayGames: 
+  - id: endless_30
+    stat: 27
+    target: 30
+    category: 7
+    key: 
+    fallbackName: Marathon Stream
+    fallbackDescription: Last 30 streams in one Endless run.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: ENDLESS_30
+      epic: ENDLESS_30
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: endless_50
+    stat: 27
+    target: 50
+    category: 7
+    key: 
+    fallbackName: Forever Live
+    fallbackDescription: Last 50 streams in one Endless run.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: ENDLESS_50
+      epic: ENDLESS_50
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: versus_win
+    stat: 28
+    target: 1
+    category: 7
+    key: 
+    fallbackName: Beat the Algorithm
+    fallbackDescription: Beat the AI in Versus the AI.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: VERSUS_WIN
+      epic: VERSUS_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
   - id: first_streamer_unlock
     stat: 4
     target: 1
+    category: 6
+    key: 
     fallbackName: New Talent
     fallbackDescription: Unlock your first streamer.
     icon: {fileID: 0}
@@ -73,9 +268,28 @@ MonoBehaviour:
       nintendoSwitch: 
       appleGameCenter: 
       googlePlayGames: 
+  - id: all_streamers
+    stat: 47
+    target: 16
+    category: 6
+    key: 
+    fallbackName: Full Roster
+    fallbackDescription: Unlock every streamer.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: ALL_STREAMERS
+      epic: ALL_STREAMERS
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
   - id: first_emote_unlock
     stat: 5
     target: 1
+    category: 6
+    key: 
     fallbackName: Emote-Only Mode
     fallbackDescription: Unlock your first emote.
     icon: {fileID: 0}
@@ -91,6 +305,8 @@ MonoBehaviour:
   - id: tutorial_complete
     stat: 7
     target: 1
+    category: 1
+    key: 
     fallbackName: Stream School
     fallbackDescription: Finish the Puzzles tutorial.
     icon: {fileID: 0}
@@ -106,6 +322,8 @@ MonoBehaviour:
   - id: three_puzzles
     stat: 6
     target: 3
+    category: 1
+    key: 
     fallbackName: Three-Peat
     fallbackDescription: Clear three Puzzles levels.
     icon: {fileID: 0}
@@ -118,9 +336,62 @@ MonoBehaviour:
       nintendoSwitch: 
       appleGameCenter: 
       googlePlayGames: 
+  - id: area_basement
+    stat: 39
+    target: 1
+    category: 1
+    key: basement
+    fallbackName: Moving Out
+    fallbackDescription: Clear every level in The Basement.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: AREA_BASEMENT
+      epic: AREA_BASEMENT
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: area_studio_apartment
+    stat: 39
+    target: 1
+    category: 1
+    key: studio_apartment
+    fallbackName: Paid the Rent
+    fallbackDescription: Clear every level in The Studio Apartment.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: AREA_STUDIO_APARTMENT
+      epic: AREA_STUDIO_APARTMENT
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: area_big_leagues
+    stat: 39
+    target: 1
+    category: 1
+    key: big_leagues
+    fallbackName: Made It
+    fallbackDescription: Clear every level in The Big Leagues.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: AREA_BIG_LEAGUES
+      epic: AREA_BIG_LEAGUES
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
   - id: all_puzzles
     stat: 6
     target: 10
+    category: 1
+    key: 
     fallbackName: Content Machine
     fallbackDescription: Clear every Puzzles level.
     icon: {fileID: 0}
@@ -133,3 +404,583 @@ MonoBehaviour:
       nintendoSwitch: 
       appleGameCenter: 
       googlePlayGames: 
+  - id: stars_15
+    stat: 37
+    target: 15
+    category: 1
+    key: 
+    fallbackName: Rising Star
+    fallbackDescription: Earn 15 stars in Puzzles.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STARS_15
+      epic: STARS_15
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: stars_all
+    stat: 48
+    target: 1
+    category: 1
+    key: 
+    fallbackName: Platinum Plaque
+    fallbackDescription: Earn every star in Puzzles.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STARS_ALL
+      epic: STARS_ALL
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: perfect_level
+    stat: 38
+    target: 1
+    category: 1
+    key: 
+    fallbackName: Flawless
+    fallbackDescription: Earn all three stars on a Puzzles level.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: PERFECT_LEVEL
+      epic: PERFECT_LEVEL
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: stream_cash_40
+    stat: 10
+    target: 40
+    category: 2
+    key: 
+    fallbackName: Big Payday
+    fallbackDescription: Earn 40 Cash in one stream.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAM_CASH_40
+      epic: STREAM_CASH_40
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: stream_cash_100
+    stat: 10
+    target: 100
+    category: 2
+    key: 
+    fallbackName: Money Printer
+    fallbackDescription: Earn 100 Cash in one stream.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAM_CASH_100
+      epic: STREAM_CASH_100
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: stream_influence_15
+    stat: 11
+    target: 15
+    category: 2
+    key: 
+    fallbackName: Influencer
+    fallbackDescription: Earn 15 Influence in one stream.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAM_INFLUENCE_15
+      epic: STREAM_INFLUENCE_15
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: stream_trophies_5
+    stat: 12
+    target: 5
+    category: 2
+    key: 
+    fallbackName: Trophy Cabinet
+    fallbackDescription: End a stream with 5 Trophy viewers in chat.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAM_TROPHIES_5
+      epic: STREAM_TROPHIES_5
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: chat_25
+    stat: 45
+    target: 25
+    category: 2
+    key: 
+    fallbackName: Packed House
+    fallbackDescription: End a stream with 25 viewers in chat.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: CHAT_25
+      epic: CHAT_25
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: sub_cap_40
+    stat: 24
+    target: 40
+    category: 2
+    key: 
+    fallbackName: Stadium Tour
+    fallbackDescription: Raise your Sub Cap to 40.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: SUB_CAP_40
+      epic: SUB_CAP_40
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: influence_held_40
+    stat: 25
+    target: 40
+    category: 2
+    key: 
+    fallbackName: Power Broker
+    fallbackDescription: Have 40 Influence banked at once.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: INFLUENCE_HELD_40
+      epic: INFLUENCE_HELD_40
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: streak_8
+    stat: 26
+    target: 8
+    category: 2
+    key: 
+    fallbackName: On a Roll
+    fallbackDescription: End 8 streams in a row with a score, none of them failed.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAK_8
+      epic: STREAK_8
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: streak_15
+    stat: 26
+    target: 15
+    category: 2
+    key: 
+    fallbackName: Unstoppable
+    fallbackDescription: End 15 streams in a row with a score, none of them failed.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAK_15
+      epic: STREAK_15
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: clean_win
+    stat: 34
+    target: 1
+    category: 3
+    key: 
+    fallbackName: Terms of Service
+    fallbackDescription: Win a single-player season without being Deplatformed or
+      going Server Down.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: CLEAN_WIN
+      epic: CLEAN_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: fast_win
+    stat: 35
+    target: 1
+    category: 3
+    key: 
+    fallbackName: Speedrunner
+    fallbackDescription: Win a single-player season by stream 10.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: FAST_WIN
+      epic: FAST_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: last_stream_win
+    stat: 36
+    target: 1
+    category: 3
+    key: 
+    fallbackName: Down to the Wire
+    fallbackDescription: Win a season on its last stream.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: LAST_STREAM_WIN
+      epic: LAST_STREAM_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: custom_win
+    stat: 32
+    target: 1
+    category: 3
+    key: 
+    fallbackName: House Rules
+    fallbackDescription: Win a season with your own Custom Set.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: CUSTOM_WIN
+      epic: CUSTOM_WIN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: random_streak_3
+    stat: 33
+    target: 3
+    category: 3
+    key: 
+    fallbackName: Hot Streak
+    fallbackDescription: Win 3 Random Mix seasons in a row.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: RANDOM_STREAK_3
+      epic: RANDOM_STREAK_3
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: streamers_5
+    stat: 40
+    target: 5
+    category: 3
+    key: 
+    fallbackName: Versatile
+    fallbackDescription: Win seasons with 5 different streamers.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: STREAMERS_5
+      epic: STREAMERS_5
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: first_deplatform
+    stat: 13
+    target: 1
+    category: 4
+    key: 
+    fallbackName: Community Guidelines
+    fallbackDescription: Get Deplatformed for the first time.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: FIRST_DEPLATFORM
+      epic: FIRST_DEPLATFORM
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: deplatform_25
+    stat: 13
+    target: 25
+    category: 4
+    key: 
+    fallbackName: Repeat Offender
+    fallbackDescription: Get Deplatformed 25 times.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: DEPLATFORM_25
+      epic: DEPLATFORM_25
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: first_server_down
+    stat: 14
+    target: 1
+    category: 4
+    key: 
+    fallbackName: Server Meltdown
+    fallbackDescription: Crash the server for the first time.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: FIRST_SERVER_DOWN
+      epic: FIRST_SERVER_DOWN
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: edge_stream
+    stat: 41
+    target: 1
+    category: 4
+    key: 
+    fallbackName: Living on the Edge
+    fallbackDescription: End a stream with a score one Risk away from being Deplatformed.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: EDGE_STREAM
+      epic: EDGE_STREAM
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: payroll_problems
+    stat: 42
+    target: 1
+    category: 4
+    key: 
+    fallbackName: Payroll Problems
+    fallbackDescription: Run short of Influence to pay a stream's fees.
+    icon: {fileID: 0}
+    hidden: 1
+    platformIds:
+      steam: PAYROLL_PROBLEMS
+      epic: PAYROLL_PROBLEMS
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: viewers_100
+    stat: 15
+    target: 100
+    category: 5
+    key: 
+    fallbackName: Big Spender
+    fallbackDescription: Recruit 100 viewers from the shop.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: VIEWERS_100
+      epic: VIEWERS_100
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: trophies_25
+    stat: 16
+    target: 25
+    category: 5
+    key: 
+    fallbackName: Trophy Hunter
+    fallbackDescription: Recruit 25 Trophy viewers from the shop.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: TROPHIES_25
+      epic: TROPHIES_25
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: actions_200
+    stat: 17
+    target: 200
+    category: 5
+    key: 
+    fallbackName: Hands-On Host
+    fallbackDescription: Use 200 viewer actions.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: ACTIONS_200
+      epic: ACTIONS_200
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: actives_50
+    stat: 18
+    target: 50
+    category: 5
+    key: 
+    fallbackName: Main Character Energy
+    fallbackDescription: Use your streamer's active 50 times.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: ACTIVES_50
+      epic: ACTIVES_50
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: remove_viewer
+    stat: 19
+    target: 1
+    category: 5
+    key: 
+    fallbackName: Spring Cleaning
+    fallbackDescription: Remove a viewer from your Audience.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: REMOVE_VIEWER
+      epic: REMOVE_VIEWER
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: retirements_10
+    stat: 20
+    target: 10
+    category: 5
+    key: 
+    fallbackName: Retirement Plan
+    fallbackDescription: Use Early Retirement 10 times.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: RETIREMENTS_10
+      epic: RETIREMENTS_10
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: copy_forever
+    stat: 21
+    target: 1
+    category: 5
+    key: 
+    fallbackName: Ctrl+C, Ctrl+V
+    fallbackDescription: Copy a viewer for good with Copy Pasta.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: COPY_FOREVER
+      epic: COPY_FOREVER
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: kicks_50
+    stat: 22
+    target: 50
+    category: 5
+    key: 
+    fallbackName: Bouncer
+    fallbackDescription: Have the Mods kick 50 viewers out of chat.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: KICKS_50
+      epic: KICKS_50
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: hype_25
+    stat: 23
+    target: 25
+    category: 5
+    key: 
+    fallbackName: Hype Squad
+    fallbackDescription: Have Hype Men's guests score on arrival 25 times.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: HYPE_25
+      epic: HYPE_25
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: community_max
+    stat: 43
+    target: 1
+    category: 5
+    key: 
+    fallbackName: Community Pillar
+    fallbackDescription: End a stream with a community at its full bonus.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: COMMUNITY_MAX
+      epic: COMMUNITY_MAX
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  - id: communities_6
+    stat: 44
+    target: 6
+    category: 5
+    key: 
+    fallbackName: Melting Pot
+    fallbackDescription: End a stream with 6 communities scoring at once.
+    icon: {fileID: 0}
+    hidden: 0
+    platformIds:
+      steam: COMMUNITIES_6
+      epic: COMMUNITIES_6
+      xbox: 
+      playStation: 
+      nintendoSwitch: 
+      appleGameCenter: 
+      googlePlayGames: 
+  categoryRevision: 1

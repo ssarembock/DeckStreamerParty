@@ -25,6 +25,8 @@ namespace DeckParty.UI
         [SerializeField] internal ShopItemView builtInCard;
         [Tooltip("Single Player > Puzzles: the level map (2026-12-05). Optional: made at runtime when the scene has none.")]
         [SerializeField] internal PuzzleMapScreen puzzleMapScreen;
+        [Tooltip("Main menu > Achievements (2026-12-18). Optional: made at runtime when the scene has none.")]
+        [SerializeField] internal AchievementsScreen achievementsScreen;
 
         UIScreen m_Current;
 
@@ -48,8 +50,10 @@ namespace DeckParty.UI
             // The Puzzles map is built at runtime (no Rebuild), beside the other screens.
             if (puzzleMapScreen == null && mainScreen != null) puzzleMapScreen = PuzzleMapScreen.Create(mainScreen.transform.parent);
             if (puzzleMapScreen != null) puzzleMapScreen.Init(this);
+            if (achievementsScreen == null && mainScreen != null) achievementsScreen = AchievementsScreen.Create(mainScreen.transform.parent);
+            if (achievementsScreen != null) achievementsScreen.Init(this);
 
-            foreach (var screen in new UIScreen[] { mainScreen, singlePlayerScreen, multiplayerScreen, lobbyScreen, settingsScreen, howToPlayScreen, streamerSelectScreen, singlePlayerModeScreen, multiplayerModeScreen, controllerScreen, puzzleMapScreen })
+            foreach (var screen in new UIScreen[] { mainScreen, singlePlayerScreen, multiplayerScreen, lobbyScreen, settingsScreen, howToPlayScreen, streamerSelectScreen, singlePlayerModeScreen, multiplayerModeScreen, controllerScreen, puzzleMapScreen, achievementsScreen })
                 if (screen != null) screen.gameObject.SetActive(false);
 
             AudioService.PlayMusic(AudioService.MenuMusic());
@@ -94,7 +98,7 @@ namespace DeckParty.UI
             {
                 // The Custom Set pop-up closes first (without using the set).
                 if (CustomSetView.Cancel()) return;
-                if (m_Current == settingsScreen || m_Current == howToPlayScreen) ShowMain();
+                if (m_Current == settingsScreen || m_Current == howToPlayScreen || (achievementsScreen != null && m_Current == achievementsScreen)) ShowMain();
                 else if (m_Current == controllerScreen) ShowSettings();
                 else if (m_Current == singlePlayerScreen) BackFromCharacterSets();
                 // The mode screens handle their own Esc (back to the main menu).
@@ -163,7 +167,7 @@ namespace DeckParty.UI
 
         /// <summary>
         /// A mode was picked on the single-player mode screen (or Couch on the multiplayer one): on to the character sets.
-        /// Puzzles opens the level map instead (2026-12-05); its Free Play leads to the character sets.
+        /// Puzzles opens the level map instead (2026-12-05; no Free Play since 2026-12-19).
         /// </summary>
         public void StartSinglePlayerMode(SinglePlayerMode mode)
         {
@@ -173,7 +177,6 @@ namespace DeckParty.UI
                 return;
             }
             singlePlayerScreen.Mode = mode;
-            singlePlayerScreen.FreePlay = false;
             Switch(singlePlayerScreen);
         }
 
@@ -191,19 +194,13 @@ namespace DeckParty.UI
             Switch(puzzleMapScreen);
         }
 
-        /// <summary>The map's Free Play: the character set screen with the sets opened on the map, Open Lobby and the Custom Set.</summary>
-        public void ShowFreePlay()
-        {
-            singlePlayerScreen.Mode = SinglePlayerMode.Puzzles;
-            singlePlayerScreen.FreePlay = true;
-            Switch(singlePlayerScreen);
-        }
+        // The map's Free Play (the character set screen reached from the Puzzles map) was removed on 2026-12-19: a beaten
+        // level is replayed from the map with any streamer, and its set opens in Endless and Versus the AI.
 
-        /// <summary>Back from the character sets: to the screen it came from (the map, or the mode screen; couch play: the multiplayer one).</summary>
+        /// <summary>Back from the character sets: to the screen it came from (the mode screen; couch play: the multiplayer one).</summary>
         void BackFromCharacterSets()
         {
-            if (singlePlayerScreen.FreePlay && puzzleMapScreen != null) ShowPuzzleMap();
-            else if (singlePlayerScreen.Mode == SinglePlayerMode.Couch && multiplayerModeScreen != null) Switch(multiplayerModeScreen);
+            if (singlePlayerScreen.Mode == SinglePlayerMode.Couch && multiplayerModeScreen != null) Switch(multiplayerModeScreen);
             else if (singlePlayerModeScreen != null) Switch(singlePlayerModeScreen);
             else ShowMain();
         }
@@ -367,6 +364,7 @@ namespace DeckParty.UI
         public void ShowLobby() => Switch(lobbyScreen);
         public void ShowSettings() => Switch(settingsScreen);
         public void ShowHowToPlay() => Switch(howToPlayScreen);
+        public void ShowAchievements() => Switch(achievementsScreen);
 
         /// <summary>Settings > Controller (the gamepad mapping).</summary>
         public void ShowControllerSettings()

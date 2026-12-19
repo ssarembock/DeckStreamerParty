@@ -144,6 +144,20 @@ namespace DeckParty
             return Mathf.Clamp01(0.5f - (Mathf.Min(a, b) - 4.5f));
         }));
 
+        static Sprite s_BoldArrow;
+
+        static readonly Vector2[] s_BoldArrowOutline =
+        {
+            new Vector2(-42, 12), new Vector2(4, 12), new Vector2(4, 34), new Vector2(44, 0), new Vector2(4, -34), new Vector2(4, -12), new Vector2(-42, -12),
+        };
+
+        /// <summary>
+        /// A bold right-pointing arrow (2026-12-19: the Puzzles map's icons that lead to the next and previous area; turned
+        /// round for the way back).
+        /// </summary>
+        public static Sprite BoldArrow => s_BoldArrow != null ? s_BoldArrow : (s_BoldArrow = Build("dp_bold_arrow", 128, Vector4.zero, (x, y) =>
+            Mathf.Clamp01(0.5f - (SdPolygon(new Vector2(x, y) * 64f, s_BoldArrowOutline) - 4f))));
+
         static Sprite s_SortBars;
 
         /// <summary>
@@ -284,6 +298,63 @@ namespace DeckParty
             var inner = (p - new Vector2(-2f, -26f)) / scale;
             float hole = SdPolygon(inner, s_FlameOutline) * scale + 1f;
             return Mathf.Clamp01(0.5f - Mathf.Max(outer, -hole));
+        }));
+
+        static Sprite s_Pencil;
+
+        /// <summary>A pencil lying at 45 degrees, in a -64..64 space before the tilt.</summary>
+        static readonly Vector2[] s_PencilOutline =
+        {
+            new Vector2(-50, -11), new Vector2(26, -11), new Vector2(52, 0), new Vector2(26, 11), new Vector2(-50, 11),
+        };
+
+        /// <summary>A pencil (the Puzzles map's Custom Game node while the UI Skin has no picture for it; 2026-12-18).</summary>
+        public static Sprite Pencil => s_Pencil != null ? s_Pencil : (s_Pencil = Build("dp_pencil", 128, Vector4.zero, (x, y) =>
+        {
+            // Turned back 45 degrees, so the pencil points to the top right.
+            var p = new Vector2(x, y) * 64f;
+            const float c = 0.70710678f;
+            var turned = new Vector2(p.x * c + p.y * c, -p.x * c + p.y * c);
+            // A band across the body near the back end (the ferrule) is left empty.
+            float body = SdPolygon(turned, s_PencilOutline) - 2f;
+            float ferrule = Mathf.Abs(turned.x + 30f) - 2.5f;
+            return Mathf.Clamp01(0.5f - Mathf.Max(body, -ferrule));
+        }));
+
+        static Sprite s_Trophy;
+        static readonly Vector2[] s_CupOutline =
+        {
+            new Vector2(-34, 48), new Vector2(34, 48), new Vector2(28, 10), new Vector2(14, -6), new Vector2(-14, -6), new Vector2(-28, 10),
+        };
+
+        /// <summary>A trophy cup with handles, stem and base (achievements with no icon in the UI Skin; 2026-12-18).</summary>
+        public static Sprite Trophy => s_Trophy != null ? s_Trophy : (s_Trophy = Build("dp_trophy", 128, Vector4.zero, (x, y) =>
+        {
+            var p = new Vector2(x, y) * 64f;
+            float cup = SdPolygon(p, s_CupOutline) - 3f;
+            // Handles: the outer halves of two rings beside the cup.
+            var h = new Vector2(Mathf.Abs(p.x) - 32f, p.y - 28f);
+            float handle = h.x > 0f ? Mathf.Abs(h.magnitude - 14f) - 4.5f : 99f;
+            float stem = Mathf.Max(Mathf.Abs(p.x) - 6f, Mathf.Abs(p.y + 20f) - 14f);
+            var q = new Vector2(Mathf.Abs(p.x) - 22f, Mathf.Abs(p.y + 42f) - 5f);
+            float foot = new Vector2(Mathf.Max(q.x, 0f), Mathf.Max(q.y, 0f)).magnitude + Mathf.Min(Mathf.Max(q.x, q.y), 0f) - 4f;
+            return Mathf.Clamp01(0.5f - Mathf.Min(Mathf.Min(cup, handle), Mathf.Min(stem, foot)));
+        }));
+
+        static Sprite s_Question;
+
+        /// <summary>A question mark (secret achievements; 2026-12-18).</summary>
+        public static Sprite Question => s_Question != null ? s_Question : (s_Question = Build("dp_question", 128, Vector4.zero, (x, y) =>
+        {
+            var p = new Vector2(x, y) * 64f;
+            // The hook: an arc from the upper left, over the top and down the right to the bottom of its circle.
+            var c = p - new Vector2(0f, 22f);
+            float angle = Mathf.Atan2(c.y, c.x) * Mathf.Rad2Deg;
+            float arc = angle >= -90f && angle <= 160f ? Mathf.Abs(c.magnitude - 20f) - 7f : 99f;
+            float capA = (p - (new Vector2(Mathf.Cos(160f * Mathf.Deg2Rad), Mathf.Sin(160f * Mathf.Deg2Rad)) * 20f + new Vector2(0f, 22f))).magnitude - 7f;
+            float stem = Segment(p, new Vector2(0f, 2f), new Vector2(0f, -14f)) - 7f;
+            float dot = (p - new Vector2(0f, -38f)).magnitude - 8.5f;
+            return Mathf.Clamp01(0.5f - Mathf.Min(Mathf.Min(arc, capA), Mathf.Min(stem, dot)));
         }));
 
         /// <summary>Signed distance to a simple polygon (any winding, convex or not), in the polygon's units.</summary>

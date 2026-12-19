@@ -13,16 +13,32 @@ MonoBehaviour:
   m_Name: PuzzleLibrary
   m_EditorClassIdentifier: 
   lockProgression: 1
+  sections:
+  - id: basement
+    fallbackName: The Basement
+    fallbackTagline: A webcam, a dream and your parents' wifi.
+  - id: studio_apartment
+    fallbackName: The Studio Apartment
+    fallbackTagline: You moved out. The rent is mostly paid.
+  - id: big_leagues
+    fallbackName: The Big Leagues
+    fallbackTagline: Sponsors, staff and a lot to lose.
+  - id: afterparty
+    fallbackName: The Afterparty
+    fallbackTagline: Random sets and your own rules.
   levels:
   - id: tutorial
     scenarioId: 8
+    section: basement
+    streamer: 14
     tutorial: 1
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.24, g: 0.86, b: 0.85, a: 1}
-    mapPosition: {x: 0.03, y: 0.08}
+    mapPosition: {x: 0.1, y: 0.3}
     secondStar:
       kind: 0
       target: 0
@@ -37,13 +53,16 @@ MonoBehaviour:
     keyViewers: 040535
   - id: going_live
     scenarioId: 0
+    section: basement
+    streamer: 3
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.42, g: 0.89, b: 0.55, a: 1}
-    mapPosition: {x: 0.26, y: 0.16}
+    mapPosition: {x: 0.36, y: 0.64}
     secondStar:
       kind: 1
       target: 20
@@ -58,13 +77,16 @@ MonoBehaviour:
     keyViewers: 540836
   - id: hype_train
     scenarioId: 9
+    section: basement
+    streamer: 2
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 1, g: 0.31, b: 0.55, a: 1}
-    mapPosition: {x: 0.5, y: 0.08}
+    mapPosition: {x: 0.62, y: 0.3}
     secondStar:
       kind: 1
       target: 18
@@ -79,13 +101,16 @@ MonoBehaviour:
     keyViewers: 414a3a5b3405
   - id: birds_of_a_feather
     scenarioId: 10
+    section: basement
+    streamer: 11
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.98, g: 0.62, b: 0.86, a: 1}
-    mapPosition: {x: 0.74, y: 0.16}
+    mapPosition: {x: 0.88, y: 0.62}
     secondStar:
       kind: 5
       target: 5
@@ -100,13 +125,16 @@ MonoBehaviour:
     keyViewers: 53403c475a38
   - id: revolving_door
     scenarioId: 11
+    section: studio_apartment
+    streamer: 15
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.36, g: 0.6, b: 1, a: 1}
-    mapPosition: {x: 0.97, y: 0.44}
+    mapPosition: {x: 0.14, y: 0.36}
     secondStar:
       kind: 6
       target: 9
@@ -121,13 +149,16 @@ MonoBehaviour:
     keyViewers: 514c42300735
   - id: generational_trauma
     scenarioId: 12
+    section: studio_apartment
+    streamer: 9
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 1, g: 0.6, b: 0.2, a: 1}
-    mapPosition: {x: 0.73, y: 0.52}
+    mapPosition: {x: 0.5, y: 0.68}
     secondStar:
       kind: 8
       target: 3
@@ -142,13 +173,16 @@ MonoBehaviour:
     keyViewers: 325c39555640
   - id: ghost_town
     scenarioId: 13
+    section: studio_apartment
+    streamer: 16
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.55, g: 0.95, b: 0.78, a: 1}
-    mapPosition: {x: 0.49, y: 0.44}
+    mapPosition: {x: 0.86, y: 0.36}
     secondStar:
       kind: 10
       target: 2
@@ -163,13 +197,16 @@ MonoBehaviour:
     keyViewers: 175804454937
   - id: exchange_programme
     scenarioId: 14
+    section: big_leagues
+    streamer: 13
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.73, g: 0.55, b: 1, a: 1}
-    mapPosition: {x: 0.25, y: 0.52}
+    mapPosition: {x: 0.14, y: 0.64}
     secondStar:
       kind: 1
       target: 18
@@ -184,13 +221,16 @@ MonoBehaviour:
     keyViewers: 610a54
   - id: corporate_synergy
     scenarioId: 16
+    section: big_leagues
+    streamer: 5
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.72, g: 0.88, b: 0.3, a: 1}
-    mapPosition: {x: 0.03, y: 0.76}
+    mapPosition: {x: 0.5, y: 0.32}
     secondStar:
       kind: 15
       target: 0
@@ -205,13 +245,16 @@ MonoBehaviour:
     keyViewers: 033f4433090407393b
   - id: copy_that
     scenarioId: 15
+    section: big_leagues
+    streamer: 17
     tutorial: 0
     bonus: 0
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 0.98, g: 0.86, b: 0.36, a: 1}
-    mapPosition: {x: 0.33, y: 0.88}
+    mapPosition: {x: 0.86, y: 0.64}
     secondStar:
       kind: 13
       target: 3
@@ -226,13 +269,16 @@ MonoBehaviour:
     keyViewers: 626334353654
   - id: random_mix
     scenarioId: 5
+    section: afterparty
+    streamer: 10
     tutorial: 0
     bonus: 1
+    custom: 0
     preview: {fileID: 0}
     colour:
       use: 1
       colour: {r: 1, g: 0.79, b: 0.29, a: 1}
-    mapPosition: {x: 0.64, y: 0.82}
+    mapPosition: {x: 0.3, y: 0.42}
     secondStar:
       kind: 1
       target: 16
@@ -245,4 +291,28 @@ MonoBehaviour:
       community: 1
     focus: 
     keyViewers: 
-  revision: 4
+  - id: custom_game
+    scenarioId: 7
+    section: afterparty
+    streamer: 0
+    tutorial: 0
+    bonus: 0
+    custom: 1
+    preview: {fileID: 0}
+    colour:
+      use: 1
+      colour: {r: 0.55, g: 0.82, b: 1, a: 1}
+    mapPosition: {x: 0.7, y: 0.58}
+    secondStar:
+      kind: 0
+      target: 0
+      viewer: 0
+      community: 1
+    thirdStar:
+      kind: 0
+      target: 0
+      viewer: 0
+      community: 1
+    focus: 
+    keyViewers: 
+  revision: 5

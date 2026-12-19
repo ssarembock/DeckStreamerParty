@@ -205,14 +205,14 @@ namespace DeckParty.EditorTools
                         EditorGUILayout.LabelField($"{Achievements.Name(definition)}  ({definition.id})", EditorStyles.boldLabel);
                         using (new EditorGUI.DisabledScope(unlocked))
                             if (GUILayout.Button("Unlock", GUILayout.Width(70))) Achievements.Unlock(definition.id);
-                        using (new EditorGUI.DisabledScope(!unlocked && Achievements.GetStat(definition.stat) < definition.target))
+                        using (new EditorGUI.DisabledScope(!unlocked && Achievements.GetStat(definition.stat, definition.key) < definition.target))
                             if (GUILayout.Button(new GUIContent("Lock", "Locks it again and drops its counter below the target, so it can be earned again."), GUILayout.Width(60)))
                                 Achievements.Lock(definition.id);
                     }
                     EditorGUILayout.LabelField(Achievements.Description(definition, true), EditorStyles.wordWrappedMiniLabel);
                     string counter = definition.stat == AchievementStat.None
                         ? "Counter: none (only Unlock / code unlocks it)"
-                        : $"Counter: {definition.stat} {Achievements.GetStat(definition.stat)}/{definition.target}";
+                        : $"Counter: {definition.stat}{(string.IsNullOrEmpty(definition.key) ? string.Empty : " (" + definition.key + ")")} {Achievements.GetStat(definition.stat, definition.key)}/{definition.target}   Section: {definition.category}";
                     var time = Achievements.UnlockTime(definition.id);
                     if (time.HasValue) counter += $"   Unlocked {time.Value:yyyy-MM-dd HH:mm}";
                     EditorGUILayout.LabelField(counter, EditorStyles.miniLabel);
@@ -244,6 +244,15 @@ namespace DeckParty.EditorTools
             foreach (AchievementStat stat in Enum.GetValues(typeof(AchievementStat)))
             {
                 if (stat == AchievementStat.None) continue;
+                // Kept per Puzzles area (2026-12-18): one row per area.
+                if (stat == AchievementStat.PuzzleAreaCleared)
+                {
+                    var library = PuzzleLibrary.Current;
+                    if (library.sections != null)
+                        foreach (var section in library.sections)
+                            if (section != null) DrawKeyedCounter(stat, section.id);
+                    continue;
+                }
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     int value = Achievements.GetStat(stat);
@@ -255,6 +264,19 @@ namespace DeckParty.EditorTools
                 }
             }
             EditorGUILayout.LabelField("Setting a counter to or past an achievement's target unlocks it; lowering it doesn't lock anything (use Lock).", EditorStyles.wordWrappedMiniLabel);
+        }
+
+        static void DrawKeyedCounter(AchievementStat stat, string key)
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                int value = Achievements.GetStat(stat, key);
+                EditorGUI.BeginChangeCheck();
+                int changed = EditorGUILayout.DelayedIntField($"{ObjectNames.NicifyVariableName(stat.ToString())}: {key}", value);
+                if (EditorGUI.EndChangeCheck()) Achievements.SetStat(stat, changed, key);
+                if (GUILayout.Button("1", GUILayout.Width(40))) Achievements.SetStat(stat, 1, key);
+                if (GUILayout.Button("0", GUILayout.Width(30))) Achievements.SetStat(stat, 0, key);
+            }
         }
 
         // ================================================================== streamers and emotes
@@ -269,7 +291,11 @@ namespace DeckParty.EditorTools
                 {
                     bool unlocked = Unlocks.IsStreamerUnlocked(type);
                     StateLabel(unlocked);
-                    EditorGUILayout.LabelField(type.ToString(), ConditionText(condition));
+                    // 2026-12-18: a streamer tied to a Puzzles level unlocks in single player when that level is beaten.
+                    string single = Unlocks.TryPuzzleLevel(type, out int levelIndex)
+                        ? $"   Single player: {(Unlocks.IsStreamerUnlocked(type, true) ? "unlocked" : "locked")} (beat {PuzzleLibrary.Current.At(levelIndex)?.Title()})"
+                        : string.Empty;
+                    EditorGUILayout.LabelField(type.ToString(), ConditionText(condition) + single);
                     var current = Unlocks.StreamerOverride(type);
                     EditorGUI.BeginChangeCheck();
                     var picked = (Unlocks.Override)EditorGUILayout.EnumPopup(current, GUILayout.Width(130));

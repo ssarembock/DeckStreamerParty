@@ -762,6 +762,8 @@ MonoBehaviour:
       border: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
       overrideText: 1
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 1
+      divider: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
     - name: StreamChat
       area: 2
       overrideFill: 1
@@ -770,6 +772,8 @@ MonoBehaviour:
       border: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
       overrideText: 1
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 1
+      divider: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
     - name: WaitingViewer
       area: 3
       overrideFill: 1
@@ -778,6 +782,8 @@ MonoBehaviour:
       border: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
       overrideText: 1
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 0
+      divider: {r: 0.8901961, g: 0.8901961, b: 0.9098039, a: 1}
     - name: CommunityBeats
       area: 4
       overrideFill: 1
@@ -786,6 +792,8 @@ MonoBehaviour:
       border: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
       overrideText: 1
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 1
+      divider: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
     - name: Shop
       area: 5
       overrideFill: 1
@@ -794,6 +802,8 @@ MonoBehaviour:
       border: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
       overrideText: 1
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 0
+      divider: {r: 0.8901961, g: 0.8901961, b: 0.9098039, a: 1}
     - name: ShopTiles
       area: 6
       overrideFill: 0
@@ -802,6 +812,8 @@ MonoBehaviour:
       border: {r: 0, g: 0, b: 0, a: 1}
       overrideText: 0
       text: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+      overrideDivider: 0
+      divider: {r: 0.8901961, g: 0.8901961, b: 0.9098039, a: 1}
     - name: SidePanel
       area: 7
       overrideFill: 1
@@ -810,6 +822,8 @@ MonoBehaviour:
       border: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
       overrideText: 1
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 1
+      divider: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
     - name: PopUps
       area: 8
       overrideFill: 1
@@ -818,6 +832,8 @@ MonoBehaviour:
       border: {r: 0, g: 0, b: 0, a: 1}
       overrideText: 1
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 0
+      divider: {r: 0.8901961, g: 0.8901961, b: 0.9098039, a: 1}
     - name: Tooltips
       area: 9
       overrideFill: 1
@@ -826,6 +842,8 @@ MonoBehaviour:
       border: {r: 0, g: 0, b: 0, a: 1}
       overrideText: 1
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 0
+      divider: {r: 0.8901961, g: 0.8901961, b: 0.9098039, a: 1}
     - name: Players
       area: 10
       overrideFill: 1
@@ -834,6 +852,8 @@ MonoBehaviour:
       border: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
       overrideText: 0
       text: {r: 1, g: 1, b: 1, a: 1}
+      overrideDivider: 0
+      divider: {r: 0.8901961, g: 0.8901961, b: 0.9098039, a: 1}
     - name: Emotes
       area: 11
       overrideFill: 0
@@ -842,6 +862,8 @@ MonoBehaviour:
       border: {r: 0, g: 0, b: 0, a: 1}
       overrideText: 0
       text: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+      overrideDivider: 0
+      divider: {r: 0.8901961, g: 0.8901961, b: 0.9098039, a: 1}
   textColours:
   - id: GuestCard/Visual/Anim/Content/PortraitBg/Placeholder/Initials
     label: Portrait Bg > Placeholder > Initials
@@ -2486,19 +2508,19 @@ MonoBehaviour:
       colour: {r: 1, g: 1, b: 1, a: 0.25}
     titleDividerThickness: 2
     titleDividerInset: 24
-    rowColour: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
+    rowColour: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
     ownRowTint: 0.15
     ownRowColour:
       use: 1
-      colour: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
+      colour: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
     watchedRowTint: 0.3
     watchedRowColour:
       use: 1
-      colour: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
+      colour: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
     watchedOutline: 1
     watchedOutlineColour:
       use: 1
-      colour: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
+      colour: {r: 0.101960786, g: 0.101960786, b: 0.11764706, a: 1}
     rowHoverTint: {r: 0.7337255, g: 0.9505882, b: 0.94784313, a: 1}
     rowPressedTint: {r: 0.5435294, g: 0.9152941, b: 0.91058826, a: 1}
     emoteColour: {r: 0.07058824, g: 0.07058824, b: 0.078431375, a: 1}
@@ -2761,6 +2783,19 @@ MonoBehaviour:
     streakColdColour: {r: 1, g: 1, b: 1, a: 0.32}
     streakBox: {r: 1, g: 1, b: 1, a: 0.06}
     streakStepSeconds: 0.18
+    areas: []
+    areaSlideSeconds: 0.7
+    areaFadeSeconds: 0.6
+    areaParallax: 140
+    areaBanner: 1
+    areaBannerSeconds: 1.5
+    areaBannerBand: {r: 0, g: 0, b: 0, a: 0.55}
+    gateScale: 0.84
+    gateArt: {fileID: 0}
+    gateArrow: {fileID: 0}
+    gateNudge: 1
+    edgeFade: 70
+    customIcon: {fileID: 0}
     roadFillSecondsPerDot: 0.045
     starPopSeconds: 0.32
     bursts: 1
@@ -2902,3 +2937,62 @@ MonoBehaviour:
     holdSeconds: 2.2
     fadeSeconds: 0.45
     streamerCelebrates: 1
+  achievements:
+    icons: []
+    defaultIcon: {fileID: 0}
+    hiddenIcon: {fileID: 0}
+    lockedTint: {r: 0.42, g: 0.42, b: 0.47, a: 0.75}
+    iconPlate: 1
+    unlockedPlate: {r: 1, g: 0.78, b: 0.25, a: 0.22}
+    lockedPlate: {r: 1, g: 1, b: 1, a: 0.06}
+    coloursFrom: 8
+    accent: {r: 1, g: 0.78, b: 0.25, a: 1}
+    fill:
+      use: 0
+      colour: {r: 1, g: 1, b: 1, a: 1}
+    border:
+      use: 0
+      colour: {r: 0, g: 0, b: 0, a: 1}
+    titleColour:
+      use: 0
+      colour: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+    textColour:
+      use: 0
+      colour: {r: 0.3254902, g: 0.3254902, b: 0.37254903, a: 1}
+    popUp: 1
+    popUpCorner: 0
+    popUpOffset: {x: 28, y: 150}
+    popUpWidth: 580
+    popUpIconSize: 104
+    popUpSeconds: 4
+    popUpArt: {fileID: 0}
+    popUpShine: 1
+    screenBackdrop: {r: 0, g: 0, b: 0, a: 0.45}
+    cardWidth: 440
+    cardHeight: 128
+    cardIconSize: 88
+    lockedFill:
+      use: 0
+      colour: {r: 0.1, g: 0.1, b: 0.12, a: 1}
+    progressTrack: {r: 1, g: 1, b: 1, a: 0.12}
+    showProgress: 1
+    showDate: 1
+    buttons:
+      fill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 0.08}
+      border:
+        use: 0
+        colour: {r: 0, g: 0, b: 0, a: 1}
+      showBorder: 1
+      text:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      art: {fileID: 0}
+      hover:
+        use: 0
+        colour: {r: 0.9, g: 0.9, b: 0.93, a: 0.08}
+      pressed:
+        use: 0
+        colour: {r: 0.76, g: 0.76, b: 0.832, a: 0.08}
+      disabledOpacity: 0.45

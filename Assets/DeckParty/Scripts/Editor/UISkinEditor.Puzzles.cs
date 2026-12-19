@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DeckParty.Core;
 using UnityEditor;
 using UnityEngine;
@@ -15,7 +16,11 @@ namespace DeckParty.EditorTools
             "Single Player > Puzzles: the level map. The levels sit on a dotted road, your streamer walks between them, and the " +
             "selected level's card shows its stars and Play. The levels themselves (order, map positions, pictures, star goals) are " +
             "in Resources/PuzzleLibrary.asset (Deck Party > Progression Tester > Select Puzzle Library). The Random Mix level's card " +
-            "also shows your win streak (Random Mix win streak below). Changes show on an open map.";
+            "also shows your win streak (Random Mix win streak below). Since 2026-12-18 the map is split into areas (The Basement, " +
+            "The Studio Apartment, The Big Leagues, The Afterparty): one shows at a time and the map slides to the next with a " +
+            "banner. Each area's road ends at a map icon leading to the next area and starts at one leading back (2026-12-19: no " +
+            "tabs). Each area's background (picture, colours, accent, gate icon) is in " +
+            "Areas below; the areas themselves (names, which levels) are in the Puzzle Library. Changes show on an open map.";
 
         const string TutorialHelp =
             "The Puzzles tutorial's guidance in the Game scene: the panel explaining each step, the spotlight dimming everything but " +
@@ -65,9 +70,16 @@ namespace DeckParty.EditorTools
             DrawLook(ref m_ShowPuzzleMap, "puzzleMap", "Puzzles map", PuzzleMapHelp, skin =>
             {
                 var icons = skin.puzzleMap != null ? skin.puzzleMap.setIcons : null;
+                var areas = skin.puzzleMap != null ? skin.puzzleMap.areas : null;
                 skin.puzzleMap = new PuzzleMapLook();
                 if (icons != null) skin.puzzleMap.setIcons = icons;
-            }, DrawLevelIcons);
+                // The areas' backgrounds too (2026-12-18).
+                if (areas != null) skin.puzzleMap.areas = areas;
+            }, () =>
+            {
+                DrawAreas();
+                DrawLevelIcons();
+            });
             EditorGUILayout.Space(6);
             DrawLook(ref m_ShowTutorial, "tutorial", "Tutorial", TutorialHelp, skin => skin.tutorial = new TutorialLook());
             EditorGUILayout.Space(6);
@@ -101,7 +113,8 @@ namespace DeckParty.EditorTools
             for (int i = 0; library != null && i < library.Count; i++)
             {
                 var level = library.At(i);
-                if (level == null || level.tutorial) continue;
+                // The Custom Game's node uses Custom Icon above.
+                if (level == null || level.tutorial || level.custom) continue;
                 number++;
                 var scenario = ScenarioCatalog.Get(level.scenarioId);
                 var entry = FindSetIcon(look, level.scenarioId);
@@ -132,6 +145,94 @@ namespace DeckParty.EditorTools
                 }
             }
             if (number == 0) EditorGUILayout.LabelField("No levels in the Puzzle Library.", EditorStyles.miniLabel);
+        }
+
+        /// <summary>
+        /// Puzzles map > Areas (2026-12-18): one block per area in the Puzzle Library. An area without an entry uses its built-in
+        /// colours; dropping a background picture (or pressing Customise) makes its entry from those colours, after which every
+        /// setting shows.
+        /// </summary>
+        void DrawAreas()
+        {
+            var skin = (UISkin)target;
+            var look = skin.puzzleMap;
+            var library = PuzzleLibrary.Current;
+            if (look == null || library == null) return;
+            EditorGUILayout.Space(4);
+            EditorGUILayout.LabelField("Areas", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Each area of the map has its own background: a picture over the whole screen (stretched to cover " +
+                                    "it, drifting a little as the map slides), the colours behind it, optional art behind its part of " +
+                                    "the road, its accent (banner, lit road, the map icons leading to it) and the icon on those map icons. Without a picture an area shows its " +
+                                    "built-in colours.", MessageType.None);
+            if (library.sections == null || library.sections.Count == 0)
+            {
+                EditorGUILayout.LabelField("The Puzzle Library has no areas (run Build Everything to add them).", EditorStyles.miniLabel);
+                return;
+            }
+            for (int s = 0; s < library.sections.Count; s++)
+            {
+                var section = library.sections[s];
+                if (section == null || string.IsNullOrEmpty(section.id)) continue;
+                library.SectionRange(s, out int first, out int count);
+                var names = new List<string>();
+                for (int i = first; i < first + count; i++)
+                {
+                    var level = library.At(i);
+                    if (level != null) names.Add(level.Title());
+                }
+                using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+                {
+                    EditorGUILayout.LabelField(new GUIContent($"{s + 1}. {section.Name()}", $"Area id \"{section.id}\"."), EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField(names.Count > 0 ? string.Join(", ", names) : "(no levels)", EditorStyles.wordWrappedMiniLabel);
+                    int index = look.areas != null ? look.areas.FindIndex(a => a != null && a.areaId == section.id) : -1;
+                    if (index < 0)
+                    {
+                        EditorGUI.BeginChangeCheck();
+                        var picture = (Sprite)EditorGUILayout.ObjectField(new GUIContent("Background", "The picture over the whole screen while this area shows."),
+                            null, typeof(Sprite), false);
+                        bool customise = GUILayout.Button("Customise colours and art");
+                        if (EditorGUI.EndChangeCheck() || customise)
+                        {
+                            Undo.RecordObject(skin, "Puzzle map area");
+                            if (look.areas == null) look.areas = new List<PuzzleAreaLook>();
+                            var entry = PuzzleMapLook.DefaultArea(section.id).Copy();
+                            entry.areaId = section.id;
+                            entry.background = picture;
+                            look.areas.Add(entry);
+                            EditorUtility.SetDirty(skin);
+                            serializedObject.Update();
+                            skin.NotifyChanged();
+                        }
+                        continue;
+                    }
+
+                    var property = serializedObject.FindProperty("puzzleMap").FindPropertyRelative("areas").GetArrayElementAtIndex(index);
+                    EditorGUI.BeginChangeCheck();
+                    var child = property.Copy();
+                    var end = property.GetEndProperty();
+                    bool enter = true;
+                    while (child.NextVisible(enter) && !SerializedProperty.EqualContents(child, end))
+                    {
+                        enter = false;
+                        if (child.name == "areaId") continue;
+                        EditorGUILayout.PropertyField(child, true);
+                    }
+                    if (EditorGUI.EndChangeCheck())
+                    {
+                        serializedObject.ApplyModifiedProperties();
+                        skin.NotifyChanged();
+                    }
+                    if (GUILayout.Button("Back to the built-in look"))
+                    {
+                        Undo.RecordObject(skin, "Puzzle map area");
+                        look.areas.RemoveAt(index);
+                        EditorUtility.SetDirty(skin);
+                        serializedObject.Update();
+                        skin.NotifyChanged();
+                        GUIUtility.ExitGUI();
+                    }
+                }
+            }
         }
 
         static PuzzleSetIcon FindSetIcon(PuzzleMapLook look, int scenarioId)

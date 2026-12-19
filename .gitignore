@@ -70,3 +70,10 @@ Desktop.ini
 
 # Steam: written from Project Settings > Deck Party > Online Platform (App ID); each PC regenerates it
 /steam_appid.txt
+
+# Third-party asset packs stay out of git: only the files the UI Skin / Game Database use are committed,
+# force-added by `sh .claude/tools/pack-assets.sh --add` (run it before committing). Reimport a pack from the
+# Asset Store / Package Manager on a PC that needs all of it.
+/Assets/90 Animated emojis 2D/
+/Assets/Layer Lab/
+/Assets/Layer Lab.meta

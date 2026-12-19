@@ -134,11 +134,12 @@ namespace DeckParty.EditorTools
             }
             else if (library.revision >= 3 && library.revision < PuzzleLibrary.CurrentRevision)
             {
-                // 2026-12-09, third batch: only the key viewers grow (3, 6 or 9 per level); your other edits stay.
-                int changed = library.UpgradeKeyViewers();
+                // 2026-12-09 third batch (key viewers) and 2026-12-18 (the four areas, fixed streamers, the Custom Game): your
+                // other edits stay.
+                string note = library.Upgrade();
                 EditorUtility.SetDirty(library);
                 PuzzleLibrary.ClearCache();
-                Debug.Log($"[DeckParty] Puzzle Library updated: {changed} level(s) now list 6 or 9 key viewers (the map card shows them three at a time).");
+                Debug.Log($"[DeckParty] Puzzle Library updated: {note}.");
             }
             else if (library.revision < PuzzleLibrary.CurrentRevision)
             {

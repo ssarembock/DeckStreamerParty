@@ -4802,13 +4802,587 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13875811007545348
-    m_Localized: "Temporadas de Mistura aleat\xF3ria que voc\xEA venceu seguidas,
-      em Desafios ou Jogo livre. Uma derrota encerra a sequ\xEAncia, e recome\xE7ar
-      uma temporada em andamento tamb\xE9m."
+    m_Localized: "Temporadas de Mistura aleat\xF3ria que voc\xEA venceu seguidas.
+      Uma derrota encerra a sequ\xEAncia, e recome\xE7ar uma temporada em andamento
+      tamb\xE9m."
     m_Metadata:
       m_Items: []
   - m_Id: 13875811007545349
     m_Localized: "Recome\xE7ar encerra sua sequ\xEAncia de vit\xF3rias ({count})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172130652160
+    m_Localized: Conquistas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172210343936
+    m_Localized: Conquistas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315456
+    m_Localized: '{count} de {total} desbloqueadas ({percent}%)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315457
+    m_Localized: Todas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315458
+    m_Localized: Conquista desbloqueada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315459
+    m_Localized: '{count} / {target}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315460
+    m_Localized: Conquista secreta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315461
+    m_Localized: Desbloqueada em {date}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315462
+    m_Localized: Primeiros passos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315463
+    m_Localized: Desafios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315464
+    m_Localized: Grandes lives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315465
+    m_Localized: Formas de vencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315466
+    m_Localized: Imprevistos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315467
+    m_Localized: "Espectadores e a\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315468
+    m_Localized: Streamers e desbloqueios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315469
+    m_Localized: Modos de jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315470
+    m_Localized: "Primeiro sal\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315471
+    m_Localized: "Ven\xE7a uma temporada de um jogador."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315472
+    m_Localized: "Criador de conte\xFAdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315473
+    m_Localized: "Ven\xE7a 10 temporadas de um jogador."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315474
+    m_Localized: Clube das 100 lives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315475
+    m_Localized: "Encerre 100 lives com pontua\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315476
+    m_Localized: Sem folga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315477
+    m_Localized: "Encerre 500 lives com pontua\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315478
+    m_Localized: Saindo de casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315479
+    m_Localized: "Ven\xE7a todas as fases do Por\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315480
+    m_Localized: Aluguel pago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315481
+    m_Localized: "Ven\xE7a todas as fases da Quitinete."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315482
+    m_Localized: "Chegou l\xE1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315483
+    m_Localized: "Ven\xE7a todas as fases da Primeira Divis\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315484
+    m_Localized: "Estrela em ascens\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315485
+    m_Localized: Ganhe 15 estrelas em Desafios.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315486
+    m_Localized: Placa de platina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315487
+    m_Localized: Ganhe todas as estrelas em Desafios.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315488
+    m_Localized: "Impec\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315489
+    m_Localized: "Ganhe as tr\xEAs estrelas em uma fase de Desafios."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315490
+    m_Localized: Dia de pagamento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315491
+    m_Localized: "Ganhe 40 {icon:cash} em uma \xFAnica live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315492
+    m_Localized: "M\xE1quina de dinheiro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315493
+    m_Localized: "Ganhe 100 {icon:cash} em uma \xFAnica live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315494
+    m_Localized: Influenciador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315495
+    m_Localized: "Ganhe 15 {icon:influence} em uma \xFAnica live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315496
+    m_Localized: "Estante de trof\xE9us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315497
+    m_Localized: "Encerre uma live com 5 espectadores {icon:plays} Trof\xE9u no chat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315498
+    m_Localized: Casa cheia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315499
+    m_Localized: Encerre uma live com 25 espectadores no chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315500
+    m_Localized: "Turn\xEA de est\xE1dios"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315501
+    m_Localized: Aumente seu limite do chat para 40.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315502
+    m_Localized: Mexe os pauzinhos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315503
+    m_Localized: Tenha 40 {icon:influence} guardados de uma vez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315504
+    m_Localized: Embalado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315505
+    m_Localized: "Encerre 8 lives seguidas com pontua\xE7\xE3o, sem nenhuma fracassada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315506
+    m_Localized: "Impar\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315507
+    m_Localized: "Encerre 15 lives seguidas com pontua\xE7\xE3o, sem nenhuma fracassada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315508
+    m_Localized: "Termos de servi\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315509
+    m_Localized: "Ven\xE7a uma temporada de um jogador sem ser desplataformizado
+      nem derrubar o servidor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315510
+    m_Localized: Speedrunner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315511
+    m_Localized: "Ven\xE7a uma temporada de um jogador at\xE9 a live 10."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315512
+    m_Localized: "No \xFAltimo segundo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315513
+    m_Localized: "Ven\xE7a uma temporada na \xFAltima live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315514
+    m_Localized: Regras da casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315515
+    m_Localized: "Ven\xE7a uma temporada com seu Elenco personalizado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315516
+    m_Localized: "Mar\xE9 de sorte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315517
+    m_Localized: "Ven\xE7a 3 temporadas de Mistura aleat\xF3ria seguidas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315518
+    m_Localized: "Vers\xE1til"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315519
+    m_Localized: "Ven\xE7a temporadas com 5 streamers diferentes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315520
+    m_Localized: Diretrizes da comunidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315521
+    m_Localized: Seja desplataformizado pela primeira vez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315522
+    m_Localized: Reincidente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315523
+    m_Localized: Seja desplataformizado 25 vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315524
+    m_Localized: Servidor derretido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315525
+    m_Localized: Derrube o servidor pela primeira vez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315526
+    m_Localized: No limite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315527
+    m_Localized: "Encerre uma live com pontua\xE7\xE3o a 1 de {icon:risk} Risco de
+      ser desplataformizado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315528
+    m_Localized: Folha atrasada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315529
+    m_Localized: Fique sem {icon:influence} suficiente para pagar as taxas de uma
+      live.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315530
+    m_Localized: "M\xE3o aberta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315531
+    m_Localized: Recrute 100 espectadores na loja.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315532
+    m_Localized: "Ca\xE7ador de trof\xE9us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315533
+    m_Localized: "Recrute 25 espectadores {icon:plays} Trof\xE9u na loja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315534
+    m_Localized: "M\xE3o na massa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315535
+    m_Localized: "Use 200 a\xE7\xF5es de espectadores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315536
+    m_Localized: Energia de protagonista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315537
+    m_Localized: Use a habilidade ativa do seu streamer 50 vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315538
+    m_Localized: Faxina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315539
+    m_Localized: "Remova um espectador da sua Audi\xEAncia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315540
+    m_Localized: Plano de aposentadoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315541
+    m_Localized: Use Aposentadoria antecipada 10 vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315542
+    m_Localized: Ctrl+C, Ctrl+V
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315543
+    m_Localized: Copie um espectador para sempre com {icon:CopyPasta} Copypasta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315544
+    m_Localized: "Le\xE3o de ch\xE1cara"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315545
+    m_Localized: "Fa\xE7a os {icon:Mods} Mods expulsarem 50 espectadores do chat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315546
+    m_Localized: "Esquadr\xE3o do hype"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315547
+    m_Localized: "Fa\xE7a os convidados dos {icon:HypeMen} Animadores pontuarem ao
+      chegar 25 vezes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315548
+    m_Localized: Pilar da comunidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315549
+    m_Localized: "Encerre uma live com uma comunidade no b\xF4nus m\xE1ximo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315550
+    m_Localized: "Caldeir\xE3o cultural"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315551
+    m_Localized: Encerre uma live com 6 comunidades pontuando ao mesmo tempo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315552
+    m_Localized: Elenco completo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315553
+    m_Localized: Desbloqueie todos os streamers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315554
+    m_Localized: Live maratona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315555
+    m_Localized: Aguente 30 lives em uma partida do Infinito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315556
+    m_Localized: Ao vivo para sempre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315557
+    m_Localized: Aguente 50 lives em uma partida do Infinito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315558
+    m_Localized: "Ven\xE7a o algoritmo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315559
+    m_Localized: Derrote a IA em Contra a IA.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315560
+    m_Localized: Topo das paradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315561
+    m_Localized: "Ven\xE7a uma partida multijogador competitiva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315562
+    m_Localized: "Dupla din\xE2mica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315563
+    m_Localized: "Ven\xE7a uma partida 2 contra 2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315564
+    m_Localized: Melhor juntos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315565
+    m_Localized: Aguente 25 lives em uma partida de Infinito cooperativo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315566
+    m_Localized: Dou-lhe uma, dou-lhe duas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315567
+    m_Localized: "Ven\xE7a um leil\xE3o oculto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315568
+    m_Localized: "O Por\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315569
+    m_Localized: Uma webcam, um sonho e o wi-fi dos seus pais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315570
+    m_Localized: A Quitinete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315571
+    m_Localized: "Voc\xEA saiu de casa. O aluguel est\xE1 quase em dia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315572
+    m_Localized: "A Primeira Divis\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315573
+    m_Localized: Patrocinadores, equipe e muito a perder.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315574
+    m_Localized: O After
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315575
+    m_Localized: "Elencos aleat\xF3rios e suas pr\xF3prias regras."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315576
+    m_Localized: "\xC1rea {area} de {count}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315577
+    m_Localized: "\xC1rea {area} de {count}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315578
+    m_Localized: "Nova \xE1rea desbloqueada!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315579
+    m_Localized: "Ven\xE7a {level} para abrir esta \xE1rea."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315580
+    m_Localized: Partida personalizada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315581
+    m_Localized: Suas regras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315582
+    m_Localized: Escolha os espectadores e depois qualquer streamer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315583
+    m_Localized: Seu elenco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315584
+    m_Localized: "Monte seu pr\xF3prio elenco com quaisquer espectadores e jogue
+      do seu jeito. As vit\xF3rias contam, mas aqui n\xE3o h\xE1 estrelas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315585
+    m_Localized: 'Streamer: {streamer}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315586
+    m_Localized: "Streamer: voc\xEA escolhe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315587
+    m_Localized: "Ven\xE7a para desbloquear {streamer} e este elenco em outros modos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315588
+    m_Localized: "Ven\xE7a para desbloquear este elenco em outros modos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315589
+    m_Localized: Elenco desbloqueado em outros modos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315590
+    m_Localized: '{streamer} e este elenco desbloqueados'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315591
+    m_Localized: "Ven\xE7a {set} em Desafios para desbloquear."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315592
+    m_Localized: "Ven\xE7a {level} em Desafios para jogar com este streamer no modo
+      um jogador."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252195573760
+    m_Localized: "Pr\xF3xima \xE1rea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252254294016
+    m_Localized: "\xC1rea anterior"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252254294017
+    m_Localized: 'Estrelas: {stars} / {max}'
     m_Metadata:
       m_Items: []
   references:

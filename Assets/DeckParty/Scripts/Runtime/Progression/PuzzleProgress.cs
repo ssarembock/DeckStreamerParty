@@ -184,11 +184,11 @@ namespace DeckParty
 
         public static int StarCount(int index) => CountBits((int)Stars(index));
 
-        /// <summary>Stars this level can give (the tutorial has none; one for the win, one per star goal it has).</summary>
+        /// <summary>Stars this level can give (the tutorial and the Custom Game have none; one for the win, one per star goal it has).</summary>
         public static int MaxStars(int index)
         {
             var level = At(index);
-            if (level == null || level.tutorial) return 0;
+            if (level == null || level.tutorial || level.custom) return 0;
             return 1 + (level.secondStar != null && level.secondStar.IsSet ? 1 : 0) + (level.thirdStar != null && level.thirdStar.IsSet ? 1 : 0);
         }
 
@@ -252,6 +252,29 @@ namespace DeckParty
                 for (int i = 0; i < Count; i++) total += MaxStars(i);
                 return total;
             }
+        }
+
+        /// <summary>
+        /// A level that counts toward "levels done" (the header's count, the Content Machine achievement): every level but the
+        /// tutorial and the Custom Game (2026-12-18).
+        /// </summary>
+        public static bool CountsAsLevel(int index)
+        {
+            var level = At(index);
+            return level != null && !level.tutorial && !level.custom;
+        }
+
+        /// <summary>Every level of an area is done (2026-12-18; the Custom Game doesn't count). False for an area with no levels.</summary>
+        public static bool IsSectionComplete(int sectionIndex)
+        {
+            int levels = 0;
+            for (int i = 0; i < Count; i++)
+            {
+                if (Library.SectionOfLevel(i) != sectionIndex || (At(i) != null && At(i).custom)) continue;
+                levels++;
+                if (!IsComplete(i)) return false;
+            }
+            return levels > 0;
         }
 
         /// <summary>Levels done (the tutorial included).</summary>
@@ -369,6 +392,13 @@ namespace DeckParty
                 record.wins++;
                 // Growth since the last stream ended counts too (the feats are read straight from the season).
                 SeasonFeats.NoteGrowth(s);
+                // The Custom Game gives no stars (2026-12-18): a win still counts (its set is cleared in ProgressStore).
+                if (level.custom)
+                {
+                    if (s.WinNight > 0 && (record.bestWin == 0 || s.WinNight < record.bestWin)) record.bestWin = s.WinNight;
+                    Persist(true);
+                    return;
+                }
                 int stars = (int)PuzzleStars.Cleared;
                 if (level.secondStar != null && level.secondStar.IsSet && level.secondStar.MetBy(s)) stars |= (int)PuzzleStars.Second;
                 if (level.thirdStar != null && level.thirdStar.IsSet && level.thirdStar.MetBy(s)) stars |= (int)PuzzleStars.Third;
@@ -513,14 +543,33 @@ namespace DeckParty
             Changed?.Invoke();
         }
 
-        /// <summary>Achievements: the number of puzzle levels done (the tutorial not counted).</summary>
+        /// <summary>
+        /// Achievements: the number of puzzle levels done (the tutorial and the Custom Game not counted), and since 2026-12-18
+        /// the stars earned, the levels with every star, and each area cleared (their counters only ever go up).
+        /// </summary>
         static void UpdateAchievementCounter()
         {
-            int cleared = 0;
+            int cleared = 0, perfect = 0;
             for (int i = 0; i < Count; i++)
-                if (At(i) != null && !At(i).tutorial && IsComplete(i)) cleared++;
-            if (cleared > Achievements.GetStat(AchievementStat.PuzzleLevelsCleared)) Achievements.SetStat(AchievementStat.PuzzleLevelsCleared, cleared);
+            {
+                if (!CountsAsLevel(i)) continue;
+                if (IsComplete(i)) cleared++;
+                int max = MaxStars(i);
+                if (max > 0 && StarCount(i) >= max) perfect++;
+            }
+            Achievements.ReportBest(AchievementStat.PuzzleLevelsCleared, cleared);
+            Achievements.ReportBest(AchievementStat.PuzzleStars, TotalStars);
+            Achievements.ReportBest(AchievementStat.PerfectPuzzleLevels, perfect);
+            // Every star on the map (however many the Puzzle Library's levels give).
+            int allStars = MaxTotalStars;
+            if (allStars > 0 && TotalStars >= allStars) Achievements.ReportBest(AchievementStat.AllPuzzleStars, 1);
+            for (int section = 0; section < Library.SectionCount; section++)
+                if (IsSectionComplete(section)) Achievements.ReportBest(AchievementStat.PuzzleAreaCleared, 1, Library.Section(section).id);
+            Achievements.Evaluate();
         }
+
+        /// <summary>Counts what's already done once (achievements added after the progress was made; the runner calls it at start-up).</summary>
+        public static void SyncAchievements() => UpdateAchievementCounter();
 
         static int CountBits(int value)
         {

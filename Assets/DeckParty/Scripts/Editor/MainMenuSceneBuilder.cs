@@ -280,7 +280,7 @@ namespace DeckParty.EditorTools
 
             var column = EditorUI.Panel(screen, "Buttons", UIPalette.Panel.WithAlpha(0.75f));
             // No Continue button (2026-12-05): each game choice carries on with its own save.
-            column.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0, -120), new Vector2(640, 516));
+            column.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0, -120), new Vector2(640, 604));
             EditorUI.VLayout(column, 16, EditorUI.Pad(36, 32), TextAnchor.UpperCenter, true, true, true, false);
 
             var singleButton = EditorUI.Button(column.transform, "SinglePlayer", "menu.single_player", ButtonStyle.Primary, 34);
@@ -289,6 +289,9 @@ namespace DeckParty.EditorTools
             EditorUI.Layout(multiButton, -1, 86);
             var howButton = EditorUI.Button(column.transform, "HowToPlay", "menu.how_to_play", ButtonStyle.Normal, 30);
             EditorUI.Layout(howButton, -1, 72);
+            // Achievements (2026-12-18), under How to Play.
+            var achievementsButton = EditorUI.Button(column.transform, "Achievements", "menu.achievements", ButtonStyle.Normal, 30);
+            EditorUI.Layout(achievementsButton, -1, 72);
             var settingsButton = EditorUI.Button(column.transform, "Settings", "menu.settings", ButtonStyle.Normal, 30);
             EditorUI.Layout(settingsButton, -1, 72);
             var quitButton = EditorUI.Button(column.transform, "Quit", "menu.quit", ButtonStyle.Ghost, 28);
@@ -306,6 +309,7 @@ namespace DeckParty.EditorTools
             view.singlePlayerButton = singleButton;
             view.multiplayerButton = multiButton;
             view.howToPlayButton = howButton;
+            view.achievementsButton = achievementsButton;
             view.settingsButton = settingsButton;
             view.quitButton = quitButton;
             view.versionLabel = version;

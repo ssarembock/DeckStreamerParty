@@ -181,8 +181,13 @@ namespace DeckParty.UI
                 uint seed = tutorial ? ScenarioCatalog.TutorialSeed : launch != null && launch.Seed != 0 ? launch.Seed : NewSeed();
                 if (launch != null && !string.IsNullOrEmpty(launch.VenueChoice)) venue = launch.VenueChoice;
                 byte pick = launch != null ? launch.Streamer : AppSettings.LastStreamer;
-                // The tutorial is always played by The Student (2026-12-05), a streamer no one can pick.
-                var streamer = tutorial ? StreamerType.TheStudent : StreamerCatalog.Resolve(pick, new System.Random((int)seed), Unlocks.StreamerMask());
+                // The tutorial is always played by The Student (2026-12-05), a streamer no one can pick. A Puzzles level not beaten
+                // yet is played by its own streamer (2026-12-18), locked or not. Otherwise Random lands on a streamer this player
+                // has unlocked (for single player; couch play is multiplayer).
+                bool couchLaunch = launch != null && launch.Couch;
+                var streamer = tutorial ? StreamerType.TheStudent
+                    : launch != null && launch.FixedStreamer && StreamerCatalog.IsValid((StreamerType)pick) ? (StreamerType)pick
+                    : StreamerCatalog.Resolve(pick, new System.Random((int)seed), Unlocks.StreamerMask(!couchLaunch));
                 var mode = launch != null ? launch.Mode : GameMode.Classic;
                 // Couch play is competitive multiplayer: 20 streams and 3 Trophies to win, like an online match (2026-11-18).
                 bool couchMatch = launch != null && launch.Couch;
@@ -450,6 +455,8 @@ namespace DeckParty.UI
 
             if (own)
             {
+                // Achievements (2026-12-18): what happened in your own season (your teammate's recruits and actions aren't yours).
+                AchievementTracker.OwnState(s, events, m_Member, partner);
                 // The Puzzles tutorial follows what happens in your stream.
                 TutorialOnState(s, events);
                 // The Puzzles levels' tips (2026-12-09).
@@ -877,8 +884,28 @@ namespace DeckParty.UI
         {
             if (m_GameReported || s == null) return;
             m_GameReported = true;
-            bool multiplayer = m_Net != null || IsCouch;
-            Achievements.ReportGameFinished(multiplayer, s.IsEndless);
+            // 2026-12-18: what kind of game it was decides which achievements it counts toward.
+            SeasonKind kind = m_Net != null ? (m_Net.Settings.Mode == MatchMode.CoopEndless ? SeasonKind.Coop : SeasonKind.Online)
+                : IsCouch ? SeasonKind.Couch
+                : m_LaunchVersus ? SeasonKind.Versus
+                : s.IsEndless ? SeasonKind.Endless
+                : ScenarioCatalog.IsTutorial(s.ScenarioId) ? SeasonKind.Tutorial
+                : SeasonKind.Solo;
+            AchievementTracker.SeasonFinished(s, kind);
+            // Couch play: a win (rather than a draw) is a competitive win.
+            if (kind == SeasonKind.Couch && m_Local != null && m_Local.CouchOver && m_Local.CouchWinner >= 0)
+                AchievementTracker.MatchWon(m_Local.Seat(m_Local.CouchWinner), false);
+        }
+
+        bool m_MatchResultReported;
+
+        /// <summary>Achievements: an online competitive match you (or your team) won, once the results are in.</summary>
+        void ReportMatchResult()
+        {
+            if (m_MatchResultReported || m_Net == null || m_Net.Phase != MatchPhase.Results) return;
+            m_MatchResultReported = true;
+            if (m_Net.Settings.Mode == MatchMode.CoopEndless || !m_Net.TryGetLocalPlayer(out var me) || me.Rank != 1) return;
+            AchievementTracker.MatchWon(State, m_Net.IsTeamMode);
         }
 
         IEnumerator ShowGameOverAfter(float delay)
@@ -902,6 +929,7 @@ namespace DeckParty.UI
         {
             if (m_Net == null || !m_Net.IsSpawned) return;
             bool matchOver = m_Net.Phase == MatchPhase.Results;
+            if (matchOver) ReportMatchResult();
             // Your season can end before everyone else's; you may close the scoreboard and keep watching.
             if (!matchOver && m_ResultsDismissed) return;
 

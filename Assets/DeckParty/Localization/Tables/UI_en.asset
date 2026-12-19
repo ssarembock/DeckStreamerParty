@@ -4754,12 +4754,582 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13875811007545348
-    m_Localized: Random Mix seasons you've won in a row, in Puzzles or Free Play.
-      A loss ends the streak, and so does starting over a season in progress.
+    m_Localized: Random Mix seasons you've won in a row. A loss ends the streak,
+      and so does starting over a season in progress.
     m_Metadata:
       m_Items: []
   - m_Id: 13875811007545349
     m_Localized: Starting over ends your {count}-win streak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172130652160
+    m_Localized: Achievements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172210343936
+    m_Localized: Achievements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315456
+    m_Localized: '{count} of {total} unlocked ({percent}%)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315457
+    m_Localized: All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315458
+    m_Localized: Achievement unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315459
+    m_Localized: '{count} / {target}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315460
+    m_Localized: Secret Achievement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315461
+    m_Localized: Unlocked {date}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315462
+    m_Localized: Getting Started
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315463
+    m_Localized: Puzzles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315464
+    m_Localized: Big Streams
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315465
+    m_Localized: Ways to Win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315466
+    m_Localized: Mishaps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315467
+    m_Localized: Viewers and Actions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315468
+    m_Localized: Streamers and Unlocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315469
+    m_Localized: Game Modes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315470
+    m_Localized: First Paycheck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315471
+    m_Localized: Win a single-player season.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315472
+    m_Localized: Content Creator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315473
+    m_Localized: Win 10 single-player seasons.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315474
+    m_Localized: Hundred Stream Club
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315475
+    m_Localized: End 100 streams with a score.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315476
+    m_Localized: No Days Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315477
+    m_Localized: End 500 streams with a score.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315478
+    m_Localized: Moving Out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315479
+    m_Localized: Clear every level in The Basement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315480
+    m_Localized: Paid the Rent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315481
+    m_Localized: Clear every level in The Studio Apartment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315482
+    m_Localized: Made It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315483
+    m_Localized: Clear every level in The Big Leagues.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315484
+    m_Localized: Rising Star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315485
+    m_Localized: Earn 15 stars in Puzzles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315486
+    m_Localized: Platinum Plaque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315487
+    m_Localized: Earn every star in Puzzles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315488
+    m_Localized: Flawless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315489
+    m_Localized: Earn all three stars on a Puzzles level.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315490
+    m_Localized: Big Payday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315491
+    m_Localized: Earn 40 {icon:cash} in one stream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315492
+    m_Localized: Money Printer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315493
+    m_Localized: Earn 100 {icon:cash} in one stream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315494
+    m_Localized: Influencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315495
+    m_Localized: Earn 15 {icon:influence} in one stream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315496
+    m_Localized: Trophy Cabinet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315497
+    m_Localized: End a stream with 5 {icon:plays} Trophy viewers in chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315498
+    m_Localized: Packed House
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315499
+    m_Localized: End a stream with 25 viewers in chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315500
+    m_Localized: Stadium Tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315501
+    m_Localized: Raise your Sub Cap to 40.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315502
+    m_Localized: Power Broker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315503
+    m_Localized: Have 40 {icon:influence} banked at once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315504
+    m_Localized: On a Roll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315505
+    m_Localized: End 8 streams in a row with a score, none of them failed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315506
+    m_Localized: Unstoppable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315507
+    m_Localized: End 15 streams in a row with a score, none of them failed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315508
+    m_Localized: Terms of Service
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315509
+    m_Localized: Win a single-player season without being Deplatformed or going Server
+      Down.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315510
+    m_Localized: Speedrunner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315511
+    m_Localized: Win a single-player season by stream 10.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315512
+    m_Localized: Down to the Wire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315513
+    m_Localized: Win a season on its last stream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315514
+    m_Localized: House Rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315515
+    m_Localized: Win a season with your own Custom Set.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315516
+    m_Localized: Hot Streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315517
+    m_Localized: Win 3 Random Mix seasons in a row.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315518
+    m_Localized: Versatile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315519
+    m_Localized: Win seasons with 5 different streamers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315520
+    m_Localized: Community Guidelines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315521
+    m_Localized: Get Deplatformed for the first time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315522
+    m_Localized: Repeat Offender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315523
+    m_Localized: Get Deplatformed 25 times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315524
+    m_Localized: Server Meltdown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315525
+    m_Localized: Crash the server for the first time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315526
+    m_Localized: Living on the Edge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315527
+    m_Localized: End a stream with a score one {icon:risk} Risk away from being Deplatformed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315528
+    m_Localized: Payroll Problems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315529
+    m_Localized: Run short of {icon:influence} to pay a stream's fees.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315530
+    m_Localized: Big Spender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315531
+    m_Localized: Recruit 100 viewers from the shop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315532
+    m_Localized: Trophy Hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315533
+    m_Localized: Recruit 25 {icon:plays} Trophy viewers from the shop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315534
+    m_Localized: Hands-On Host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315535
+    m_Localized: Use 200 viewer actions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315536
+    m_Localized: Main Character Energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315537
+    m_Localized: Use your streamer's active 50 times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315538
+    m_Localized: Spring Cleaning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315539
+    m_Localized: Remove a viewer from your Audience.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315540
+    m_Localized: Retirement Plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315541
+    m_Localized: Use Early Retirement 10 times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315542
+    m_Localized: Ctrl+C, Ctrl+V
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315543
+    m_Localized: Copy a viewer for good with {icon:CopyPasta} Copy Pasta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315544
+    m_Localized: Bouncer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315545
+    m_Localized: Have the {icon:Mods} Mods kick 50 viewers out of chat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315546
+    m_Localized: Hype Squad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315547
+    m_Localized: Have {icon:HypeMen} Hype Men's guests score on arrival 25 times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315548
+    m_Localized: Community Pillar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315549
+    m_Localized: End a stream with a community at its full bonus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315550
+    m_Localized: Melting Pot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315551
+    m_Localized: End a stream with 6 communities scoring at once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315552
+    m_Localized: Full Roster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315553
+    m_Localized: Unlock every streamer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315554
+    m_Localized: Marathon Stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315555
+    m_Localized: Last 30 streams in one Endless run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315556
+    m_Localized: Forever Live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315557
+    m_Localized: Last 50 streams in one Endless run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315558
+    m_Localized: Beat the Algorithm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315559
+    m_Localized: Beat the AI in Versus the AI.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315560
+    m_Localized: Top of the Charts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315561
+    m_Localized: Win a competitive multiplayer match.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315562
+    m_Localized: Tag Team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315563
+    m_Localized: Win a 2v2 match.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315564
+    m_Localized: Better Together
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315565
+    m_Localized: Last 25 streams in a Co-op Endless run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315566
+    m_Localized: Going Once, Going Twice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315567
+    m_Localized: Win a hidden auction.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315568
+    m_Localized: The Basement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315569
+    m_Localized: A webcam, a dream and your parents' wifi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315570
+    m_Localized: The Studio Apartment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315571
+    m_Localized: You moved out. The rent is mostly paid.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315572
+    m_Localized: The Big Leagues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315573
+    m_Localized: Sponsors, staff and a lot to lose.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315574
+    m_Localized: The Afterparty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315575
+    m_Localized: Random sets and your own rules.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315576
+    m_Localized: Area {area} of {count}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315577
+    m_Localized: Area {area} of {count}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315578
+    m_Localized: New area unlocked!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315579
+    m_Localized: Beat {level} to open this area.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315580
+    m_Localized: Custom Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315581
+    m_Localized: Your Rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315582
+    m_Localized: Pick the viewers, then any streamer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315583
+    m_Localized: Your set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315584
+    m_Localized: Build your own set from any viewers, then play it your way. Wins
+      count, but there are no stars here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315585
+    m_Localized: 'Streamer: {streamer}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315586
+    m_Localized: 'Streamer: your pick'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315587
+    m_Localized: Win to unlock {streamer} and this set in other modes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315588
+    m_Localized: Win to unlock this set in other modes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315589
+    m_Localized: Set unlocked in other modes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315590
+    m_Localized: '{streamer} and this set unlocked'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315591
+    m_Localized: Beat {set} in Puzzles to unlock it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315592
+    m_Localized: Beat {level} in Puzzles to play them in single player.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252195573760
+    m_Localized: Next area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252254294016
+    m_Localized: Previous area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252254294017
+    m_Localized: 'Stars: {stars} / {max}'
     m_Metadata:
       m_Items: []
   references:

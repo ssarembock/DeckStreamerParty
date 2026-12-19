@@ -14,11 +14,13 @@ namespace DeckParty.UI
     /// level (picture, description, its three star goals, best win) with Play. Each level opens when the one before it is
     /// done (<see cref="PuzzleProgress"/>), and coming back from a season plays what it earned: the stars pop in, the road to
     /// the next level fills, its padlock breaks and your streamer hops over.
-    /// <para>The first level is the interactive tutorial (Skip Tutorial opens the next one). Free Play opens the character
-    /// set screen with the sets you've unlocked plus Open Lobby and the Custom Set.</para>
+    /// <para>The first level is the interactive tutorial (Skip Tutorial opens the next one).</para>
+    /// <para>Areas (2026-12-18): the map shows one area at a time. 2026-12-19: each area's road ends at a map icon (a "gate")
+    /// leading on to the next area and starts at one leading back; clicking one slides the map there. There are no tabs and
+    /// no Free Play button any more.</para>
     /// <para>Built at runtime (no Rebuild): <see cref="MainMenuController"/> makes it under the menu's screens. Look: UI Skin >
-    /// Puzzles map (<see cref="PuzzleMapLook"/>). Keyboard / pad: left and right choose, Enter / Confirm plays, Esc / Back
-    /// goes back.</para>
+    /// Puzzles map (<see cref="PuzzleMapLook"/>). Keyboard / pad: left / right (or up / down) walk to the level before or
+    /// after, across areas too; Enter / Confirm plays, Esc / Back goes back.</para>
     /// </summary>
     public sealed class PuzzleMapScreen : UIScreen
     {
@@ -49,14 +51,11 @@ namespace DeckParty.UI
         MainMenuController m_Menu;
         bool m_Built;
         RectTransform m_Root;
-        Image m_Gradient, m_BackgroundArt, m_Vignette;
-        Texture2D m_GradientTexture;
-        Color m_GradientTop, m_GradientBottom;
+        Image m_Vignette;
         RectTransform m_SparkleLayer;
         readonly List<Sparkle> m_Sparkles = new List<Sparkle>();
 
         RectTransform m_MapArea;
-        Image m_MapArt;
         RectTransform m_RoadLayer, m_NodeLayer, m_FxLayer;
         readonly List<Image> m_Dots = new List<Image>();
         readonly List<int> m_SegmentStart = new List<int>();
@@ -68,6 +67,80 @@ namespace DeckParty.UI
 
         RectTransform m_Marker;
         Image m_MarkerRing, m_MarkerPortrait, m_MarkerPointer, m_MarkerShadow;
+
+        // ---- The areas (2026-12-18): the map is a strip of pages, one per area, sliding inside a soft-edged window. ----
+        /// <summary>One area's background: its colours and picture, faded in over the last one.</summary>
+        sealed class BackLayer
+        {
+            public RectTransform Root;
+            public CanvasGroup Group;
+            public Image Gradient, Art;
+            public Texture2D Texture;
+            public Color Top, Bottom;
+            public int Section = -1;
+        }
+
+        /// <summary>
+        /// A map icon at an area's edge (2026-12-19), on the road where it leaves the page: the "exit" at the right edge leads
+        /// on to the next area (locked until that area's first level opens), the "entry" at the left edge leads back to the
+        /// area before. They come in pairs, one pair per stretch of road that crosses from one area into the next.
+        /// </summary>
+        sealed class Gate
+        {
+            /// <summary>The road segment it sits on: from the last level of one area (this index) to the first of the next.</summary>
+            public int Seg;
+            /// <summary>The area it's in, and the area it leads to.</summary>
+            public int Section, Target;
+            /// <summary>True: the exit at the right edge (to the next area). False: the entry at the left edge (back).</summary>
+            public bool Forward;
+            /// <summary>Where it sits along its segment (0-1), and where on the strip.</summary>
+            public float T;
+            public Vector2 Position;
+            public RectTransform Root, Body, LabelRect, Nudge;
+            public Button Button;
+            public Image Shadow, Rays, Fill, Ring, Icon, Lock, NewTag, NudgeArrow;
+            public TMP_Text Label, NewLabel;
+            public bool Hovered;
+            public float Shake, Punch;
+        }
+
+        RectTransform m_Viewport, m_Strip, m_PageLayer;
+        RectMask2D m_ViewportMask;
+        readonly List<Image> m_PageArts = new List<Image>();
+        readonly BackLayer[] m_Backs = new BackLayer[2];
+        /// <summary>The background layer on top (the other one is fading out, or hidden).</summary>
+        int m_BackFront;
+        Coroutine m_BackFade;
+        /// <summary>Where the strip is, in pages (1.5 = halfway between the second and third area).</summary>
+        float m_Scroll;
+        float m_ScrollVelocity;
+        /// <summary>The area the map is sliding to (the selected level's).</summary>
+        int m_Section;
+        /// <summary>The area icons (exit, entry, exit, entry...: pairs per segment that crosses areas, see <see cref="Gate"/>).</summary>
+        readonly List<Gate> m_Gates = new List<Gate>();
+        /// <summary>How many of <see cref="m_Gates"/> the library uses (always pairs).</summary>
+        int m_GateCount;
+        /// <summary>Where the exit and entry icons sit across a page (from its middle), worked out by <see cref="LayoutMap"/>.</summary>
+        float m_ExitX, m_EntryX;
+        /// <summary>Exit icons the celebration has opened ahead of their area's first level (its padlock breaks first).</summary>
+        readonly HashSet<int> m_OpenedGates = new HashSet<int>();
+        /// <summary>Per road segment: how many of its dots come before its exit icon (all of them on a segment within an area).</summary>
+        readonly List<int> m_SegmentSplit = new List<int>();
+        /// <summary>How far the map's window reaches past the page on the left and right (set by <see cref="LayoutAreas"/>).</summary>
+        float m_WindowLeft, m_WindowRight;
+        RectTransform m_Banner;
+        CanvasGroup m_BannerGroup;
+        Image m_BannerBand;
+        TMP_Text m_BannerKicker, m_BannerName, m_BannerTagline;
+        Coroutine m_BannerRoutine;
+        /// <summary>The last level picked in each area (going back to an area lands there).</summary>
+        readonly Dictionary<int, int> m_LastInSection = new Dictionary<int, int>();
+        TMP_Text m_Kicker;
+
+        // The card's streamer row (2026-12-18): who plays the level, and what beating it unlocks.
+        RectTransform m_StreamerRow;
+        Image m_StreamerFace, m_StreamerRing;
+        TMP_Text m_StreamerText;
 
         TMP_Text m_Title, m_Subtitle, m_Totals, m_Testing;
         Image m_TotalsStar;
@@ -110,6 +183,8 @@ namespace DeckParty.UI
         const int MaxCombo = 3, MaxKeyViewers = 9, KeySlots = 3, MaxBadges = 3;
         /// <summary>The card's inner padding (left / right, top, bottom).</summary>
         const int CardPadSide = 34, CardPadTop = 38, CardPadBottom = 30;
+        /// <summary>The streamer's face on the card (2026-12-18).</summary>
+        const float StreamerFaceSize = 60f;
 
         RectTransform m_Card;
         Image m_CardFill, m_CardBorder, m_CardStripe;
@@ -124,7 +199,7 @@ namespace DeckParty.UI
         readonly List<Image> m_GoalStars = new List<Image>();
         readonly List<TMP_Text> m_GoalTexts = new List<TMP_Text>();
         readonly List<RectTransform> m_GoalRows = new List<RectTransform>();
-        PopUpButton m_Play, m_Restart, m_SkipTutorial, m_Back, m_FreePlay;
+        PopUpButton m_Play, m_Restart, m_SkipTutorial, m_Back;
 
         // The Random Mix level's win streak (2026-12-09): [flame] 3  WIN STREAK / Best 5, in a soft box under the key viewers.
         RectTransform m_Streak, m_StreakFlame;
@@ -190,7 +265,8 @@ namespace DeckParty.UI
             Loc.Changed -= OnLanguageChanged;
             UISkin.SkinChanged -= OnSkinChanged;
             PuzzleProgress.Changed -= OnProgressChanged;
-            if (m_GradientTexture != null) Destroy(m_GradientTexture);
+            foreach (var layer in m_Backs)
+                if (layer != null && layer.Texture != null) Destroy(layer.Texture);
             base.OnDestroy();
         }
 
@@ -227,6 +303,7 @@ namespace DeckParty.UI
             BuildHeader();
             BuildCard();
             BuildFooter();
+            BuildBanner();
         }
 
         void BuildBackground()
@@ -237,13 +314,29 @@ namespace DeckParty.UI
             back.offsetMin = new Vector2(-1600f, -900f);
             back.offsetMax = new Vector2(1600f, 900f);
             back.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            m_Gradient = UiFactory.Image("Gradient", back, Color.white);
-            UiFactory.Stretch(m_Gradient.rectTransform);
-            m_Gradient.raycastTarget = true; // stops clicks reaching the menu behind
-            m_BackgroundArt = UiFactory.Image("Art", back, Color.white);
-            UiFactory.Stretch(m_BackgroundArt.rectTransform);
-            m_BackgroundArt.raycastTarget = false;
-            m_BackgroundArt.preserveAspect = false;
+            // Stops clicks reaching the menu behind (the layers above don't catch any).
+            var blocker = UiFactory.Image("Blocker", back, new Color(0f, 0f, 0f, 1f));
+            UiFactory.Stretch(blocker.rectTransform);
+            blocker.raycastTarget = true;
+            // 2026-12-18: two layers, one per area, so the next area's background fades in over the last one.
+            for (int i = 0; i < m_Backs.Length; i++)
+            {
+                var layer = new BackLayer { Root = UiFactory.Rect("Area" + i, back) };
+                UiFactory.Stretch(layer.Root);
+                layer.Group = layer.Root.gameObject.AddComponent<CanvasGroup>();
+                layer.Group.blocksRaycasts = false;
+                layer.Gradient = UiFactory.Image("Gradient", layer.Root, Color.white);
+                UiFactory.Stretch(layer.Gradient.rectTransform);
+                layer.Gradient.raycastTarget = false;
+                layer.Art = UiFactory.Image("Art", layer.Root, Color.white);
+                // A little wider than the screen, so the sideways drift never shows an edge.
+                UiFactory.Stretch(layer.Art.rectTransform);
+                layer.Art.rectTransform.offsetMin = new Vector2(-420f, 0f);
+                layer.Art.rectTransform.offsetMax = new Vector2(420f, 0f);
+                layer.Art.raycastTarget = false;
+                layer.Art.preserveAspect = false;
+                m_Backs[i] = layer;
+            }
 
             m_SparkleLayer = UiFactory.Rect("Sparkles", m_Root);
             UiFactory.Stretch(m_SparkleLayer);
@@ -256,15 +349,20 @@ namespace DeckParty.UI
         void BuildMap()
         {
             m_MapArea = UiFactory.Rect("Map", m_Root);
-            m_MapArt = UiFactory.Image("MapArt", m_MapArea, Color.white);
-            UiFactory.Stretch(m_MapArt.rectTransform);
-            m_MapArt.preserveAspect = true;
-            m_MapArt.raycastTarget = false;
-            m_RoadLayer = Layer("Road", m_MapArea);
-            m_NodeLayer = Layer("Nodes", m_MapArea);
-            m_FxLayer = Layer("Fx", m_MapArea);
+            // 2026-12-18: the map is a strip of pages (one per area) sliding inside a window a little bigger than the map area
+            // (room for the marker's hop and the names), clipped with soft left and right edges. The strip itself is exactly the
+            // map area at page 0, so positions are worked out as before plus a page's width per area.
+            m_Viewport = UiFactory.Rect("Window", m_MapArea);
+            UiFactory.Stretch(m_Viewport);
+            m_ViewportMask = m_Viewport.gameObject.AddComponent<RectMask2D>();
+            m_Strip = UiFactory.Rect("Strip", m_Viewport);
+            UiFactory.Stretch(m_Strip);
+            m_PageLayer = Layer("Pages", m_Strip);
+            m_RoadLayer = Layer("Road", m_Strip);
+            m_NodeLayer = Layer("Nodes", m_Strip);
+            m_FxLayer = Layer("Fx", m_Strip);
 
-            m_Marker = UiFactory.Rect("Marker", m_MapArea);
+            m_Marker = UiFactory.Rect("Marker", m_Strip);
             m_Marker.anchorMin = m_Marker.anchorMax = new Vector2(0.5f, 0.5f);
             m_MarkerShadow = UiFactory.Image("Shadow", m_Marker, new Color(0f, 0f, 0f, 0.35f), RuntimeSprites.Glow);
             m_MarkerShadow.raycastTarget = false;
@@ -292,11 +390,16 @@ namespace DeckParty.UI
 
         void BuildHeader()
         {
-            m_Title = UiFactory.Text("Title", m_Root, 64f, Color.white, TextAlignmentOptions.TopLeft, true);
-            TopLeft(m_Title.rectTransform, 70f, 44f, 1100f, 80f);
+            // 2026-12-18: "PUZZLES - AREA 2 OF 4" over the area's name, its tagline under it.
+            m_Kicker = UiFactory.Text("Kicker", m_Root, 20f, Color.white, TextAlignmentOptions.TopLeft, true);
+            TopLeft(m_Kicker.rectTransform, 74f, 26f, 1100f, 30f);
+            m_Kicker.characterSpacing = 6f;
+            m_Kicker.raycastTarget = false;
+            m_Title = UiFactory.Text("Title", m_Root, 60f, Color.white, TextAlignmentOptions.TopLeft, true);
+            TopLeft(m_Title.rectTransform, 70f, 54f, 1100f, 76f);
             m_Title.raycastTarget = false;
-            m_Subtitle = UiFactory.Text("Subtitle", m_Root, 26f, Color.white, TextAlignmentOptions.TopLeft);
-            TopLeft(m_Subtitle.rectTransform, 74f, 120f, 1100f, 40f);
+            m_Subtitle = UiFactory.Text("Subtitle", m_Root, 25f, Color.white, TextAlignmentOptions.TopLeft);
+            TopLeft(m_Subtitle.rectTransform, 74f, 128f, 1100f, 40f);
             m_Subtitle.raycastTarget = false;
 
             // Totals, top right: a star and "7 / 18", the levels done under it.
@@ -378,6 +481,35 @@ namespace DeckParty.UI
 
             m_CardDescription = CardText("Blurb", 23f, false);
             m_CardDescription.lineSpacing = 6f;
+
+            // 2026-12-18: who plays the level (its own streamer until it's beaten) and what beating it unlocks.
+            m_StreamerRow = UiFactory.Rect("Streamer", m_Card);
+            var streamerRow = m_StreamerRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            streamerRow.spacing = 14f;
+            streamerRow.childAlignment = TextAnchor.MiddleLeft;
+            streamerRow.childControlWidth = true;
+            streamerRow.childControlHeight = true;
+            streamerRow.childForceExpandWidth = false;
+            streamerRow.childForceExpandHeight = false;
+            var faceHolder = UiFactory.Rect("Face", m_StreamerRow);
+            var faceLayout = faceHolder.gameObject.AddComponent<LayoutElement>();
+            faceLayout.preferredWidth = faceLayout.minWidth = faceLayout.preferredHeight = faceLayout.minHeight = StreamerFaceSize;
+            var faceMask = UiFactory.Image("Mask", faceHolder, new Color(1f, 1f, 1f, 0.08f), RuntimeSprites.Circle);
+            UiFactory.Stretch(faceMask.rectTransform, 3f);
+            faceMask.raycastTarget = false;
+            faceMask.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            m_StreamerFace = UiFactory.Image("Portrait", faceMask.rectTransform, Color.white);
+            UiFactory.Stretch(m_StreamerFace.rectTransform);
+            m_StreamerFace.preserveAspect = true;
+            m_StreamerFace.raycastTarget = false;
+            m_StreamerRing = UiFactory.Image("Ring", faceHolder, Color.white, RuntimeSprites.Ring);
+            UiFactory.Stretch(m_StreamerRing.rectTransform);
+            m_StreamerRing.raycastTarget = false;
+            m_StreamerText = UiFactory.Text("Text", m_StreamerRow, 19f, Color.white, TextAlignmentOptions.MidlineLeft);
+            m_StreamerText.textWrappingMode = TextWrappingModes.Normal;
+            m_StreamerText.lineSpacing = 4f;
+            m_StreamerText.raycastTarget = false;
+            m_StreamerText.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             // The level's own picture, when it has one (Puzzle Library > preview).
             m_Preview = UiFactory.Rect("Preview", m_Card);
@@ -610,13 +742,577 @@ namespace DeckParty.UI
             back.anchorMin = back.anchorMax = new Vector2(0f, 0f);
             back.pivot = new Vector2(0f, 0f);
             back.anchoredPosition = new Vector2(60f, 44f);
-
-            m_FreePlay = PopUpButton.Create(m_Root, "FreePlay", Loc.Get("puzzles.free_play"), 260f, 64f, OpenFreePlay, 24f, false);
-            PadShortcut.Bind(m_FreePlay.Button, PadAction.Menu);
-            var tip = m_FreePlay.gameObject.AddComponent<TooltipTrigger>();
-            tip.textKey = "puzzles.free_play_tip";
             // No controls hint along the bottom any more ("Arrow keys to choose · Enter to play · Esc to go back"; removed
-            // 2026-12-09): the keys still work.
+            // 2026-12-09): the keys still work. No Free Play button either (removed 2026-12-19): a beaten level can be
+            // replayed with any streamer, and its set opens in Endless and Versus the AI.
+        }
+
+        // ================================================================== the areas (2026-12-18)
+
+        /// <summary>
+        /// The area icons (2026-12-19): one pair, an exit and an entry, per stretch of road that crosses from one area into the
+        /// next (made as the library needs them; the rest are hidden).
+        /// </summary>
+        void EnsureGates()
+        {
+            int pairs = 0;
+            for (int seg = 0; seg + 1 < Count; seg++)
+            {
+                if (SectionOf(seg) == SectionOf(seg + 1)) continue;
+                for (int side = 0; side < 2; side++)
+                {
+                    int index = pairs * 2 + side;
+                    if (index >= m_Gates.Count) m_Gates.Add(BuildGate(index));
+                    var gate = m_Gates[index];
+                    gate.Seg = seg;
+                    gate.Forward = side == 0;
+                    gate.Section = gate.Forward ? SectionOf(seg) : SectionOf(seg + 1);
+                    gate.Target = gate.Forward ? SectionOf(seg + 1) : SectionOf(seg);
+                    gate.Root.gameObject.SetActive(true);
+                }
+                pairs++;
+            }
+            m_GateCount = pairs * 2;
+            for (int i = m_GateCount; i < m_Gates.Count; i++) m_Gates[i].Root.gameObject.SetActive(false);
+        }
+
+        Gate BuildGate(int index)
+        {
+            var gate = new Gate();
+            gate.Root = UiFactory.Rect("AreaGate" + index, m_NodeLayer);
+            gate.Root.anchorMin = gate.Root.anchorMax = new Vector2(0.5f, 0.5f);
+            gate.Body = UiFactory.Rect("Body", gate.Root);
+            UiFactory.Stretch(gate.Body);
+
+            gate.Rays = UiFactory.Image("Rays", gate.Body, new Color(1f, 1f, 1f, 0f), RuntimeSprites.Rays);
+            Centre(gate.Rays.rectTransform, 2.2f);
+            gate.Rays.raycastTarget = false;
+            gate.Shadow = UiFactory.Image("Shadow", gate.Body, new Color(0f, 0f, 0f, 0.45f), RuntimeSprites.Glow);
+            Centre(gate.Shadow.rectTransform, 1.5f);
+            gate.Shadow.rectTransform.anchoredPosition = new Vector2(0f, -8f);
+            gate.Shadow.raycastTarget = false;
+            gate.Fill = UiFactory.Image("Fill", gate.Body, Color.white, RuntimeSprites.Circle);
+            Centre(gate.Fill.rectTransform, 0.9f);
+            gate.Fill.raycastTarget = true;
+            gate.Ring = UiFactory.Image("Ring", gate.Body, Color.white, RuntimeSprites.Ring);
+            Centre(gate.Ring.rectTransform, 1f);
+            gate.Ring.raycastTarget = false;
+            gate.Icon = UiFactory.Image("Icon", gate.Body, Color.white, RuntimeSprites.BoldArrow);
+            Centre(gate.Icon.rectTransform, 0.56f);
+            gate.Icon.preserveAspect = true;
+            gate.Icon.raycastTarget = false;
+            gate.Lock = UiFactory.Image("Lock", gate.Body, Color.white, RuntimeSprites.Padlock);
+            Centre(gate.Lock.rectTransform, 0.5f);
+            gate.Lock.preserveAspect = true;
+            gate.Lock.raycastTarget = false;
+
+            // The small arrow beside it, nudging towards the edge it leads over.
+            gate.Nudge = UiFactory.Rect("Nudge", gate.Root);
+            gate.NudgeArrow = UiFactory.Image("Arrow", gate.Nudge, Color.white, RuntimeSprites.Chevron);
+            UiFactory.Stretch(gate.NudgeArrow.rectTransform);
+            gate.NudgeArrow.preserveAspect = true;
+            gate.NudgeArrow.raycastTarget = false;
+
+            gate.NewTag = UiFactory.Image("New", gate.Body, Color.white, RuntimeSprites.Rounded, true);
+            var tag = gate.NewTag.rectTransform;
+            tag.anchorMin = tag.anchorMax = new Vector2(0.5f, 1f);
+            tag.pivot = new Vector2(0.5f, 0f);
+            tag.sizeDelta = new Vector2(84f, 32f);
+            tag.anchoredPosition = new Vector2(0f, 6f);
+            gate.NewTag.pixelsPerUnitMultiplier = 3f;
+            gate.NewTag.raycastTarget = false;
+            gate.NewLabel = UiFactory.Text("Label", tag, 17f, Color.white, TextAlignmentOptions.Center, true);
+            UiFactory.Stretch(gate.NewLabel.rectTransform, 2f);
+            gate.NewLabel.raycastTarget = false;
+
+            gate.Label = UiFactory.Text("Name", gate.Root, 19f, Color.white, TextAlignmentOptions.Top);
+            gate.LabelRect = gate.Label.rectTransform;
+            gate.LabelRect.anchorMin = gate.LabelRect.anchorMax = new Vector2(0.5f, 0f);
+            gate.LabelRect.pivot = new Vector2(0.5f, 1f);
+            gate.Label.textWrappingMode = TextWrappingModes.Normal;
+            gate.Label.raycastTarget = false;
+
+            gate.Button = gate.Fill.gameObject.AddComponent<Button>();
+            gate.Button.transition = Selectable.Transition.None;
+            var nav = gate.Button.navigation;
+            nav.mode = Navigation.Mode.None;
+            gate.Button.navigation = nav;
+            gate.Button.onClick.AddListener(() => OnGateClicked(gate));
+            var events = gate.Fill.gameObject.AddComponent<EventTrigger>();
+            AddTrigger(events, EventTriggerType.PointerEnter, () => OnGateHover(gate, true));
+            AddTrigger(events, EventTriggerType.PointerExit, () => OnGateHover(gate, false));
+            var tip = gate.Fill.gameObject.AddComponent<TooltipTrigger>();
+            tip.Provider = () => AreaTooltip(gate.Target);
+            return gate;
+        }
+
+        /// <summary>The area's name across the map when you arrive in it: a band with "AREA 2", the name and its tagline.</summary>
+        void BuildBanner()
+        {
+            m_Banner = UiFactory.Rect("AreaBanner", m_MapArea);
+            m_Banner.anchorMin = new Vector2(0f, 0.5f);
+            m_Banner.anchorMax = new Vector2(1f, 0.5f);
+            m_Banner.pivot = new Vector2(0.5f, 0.5f);
+            m_Banner.sizeDelta = new Vector2(0f, 190f);
+            m_BannerGroup = m_Banner.gameObject.AddComponent<CanvasGroup>();
+            m_BannerGroup.blocksRaycasts = false;
+            m_BannerGroup.interactable = false;
+            m_BannerBand = UiFactory.Image("Band", m_Banner, new Color(0f, 0f, 0f, 0.55f), RuntimeSprites.Rounded, true);
+            UiFactory.Stretch(m_BannerBand.rectTransform);
+            m_BannerBand.raycastTarget = false;
+            m_BannerKicker = UiFactory.Text("Kicker", m_Banner, 22f, Color.white, TextAlignmentOptions.Center, true);
+            UiFactory.Place(m_BannerKicker.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(20f, -50f), new Vector2(-20f, -16f));
+            m_BannerKicker.characterSpacing = 8f;
+            m_BannerKicker.raycastTarget = false;
+            m_BannerName = UiFactory.Text("Name", m_Banner, 66f, Color.white, TextAlignmentOptions.Center, true);
+            UiFactory.Place(m_BannerName.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(20f, -42f), new Vector2(-20f, 40f));
+            m_BannerName.raycastTarget = false;
+            m_BannerTagline = UiFactory.Text("Tagline", m_Banner, 24f, Color.white, TextAlignmentOptions.Center);
+            UiFactory.Place(m_BannerTagline.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(20f, 14f), new Vector2(-20f, 50f));
+            m_BannerTagline.raycastTarget = false;
+            m_Banner.gameObject.SetActive(false);
+        }
+
+        int SectionCount => Library.SectionCount;
+
+        /// <summary>The area a level is in (0 for a library without areas).</summary>
+        int SectionOf(int levelIndex) => Library.SectionOfLevel(levelIndex);
+
+        PuzzleAreaLook AreaLook(int section, PuzzleMapLook look) => look.Area(Library.Section(section).id);
+
+        /// <summary>The area can be reached: its first level is open on the map.</summary>
+        bool SectionOpen(int section)
+        {
+            Library.SectionRange(section, out int first, out int count);
+            return count > 0 && ShownUnlocked(first);
+        }
+
+        /// <summary>Stars earned / stars there are in an area (as the map shows them).</summary>
+        void SectionStars(int section, out int stars, out int max)
+        {
+            stars = max = 0;
+            for (int i = 0; i < Count; i++)
+            {
+                if (SectionOf(i) != section) continue;
+                stars += CountBits((int)ShownStars(i));
+                max += PuzzleProgress.MaxStars(i);
+            }
+        }
+
+        /// <summary>An area's pop-up (on the map icons leading to it): its name, tagline, stars, and what opens it while it's locked.</summary>
+        string AreaTooltip(int section)
+        {
+            var area = Library.Section(section);
+            var tip = TipText.Titled(area.Name());
+            tip.Line(area.Tagline());
+            if (!SectionOpen(section))
+            {
+                Library.SectionRange(section, out int first, out _);
+                tip.Warn(first > 0 ? Loc.Get("puzzles.area_locked", "level", "<b>" + LevelName(first - 1) + "</b>") : Loc.Get("puzzles.locked"));
+            }
+            else
+            {
+                SectionStars(section, out int stars, out int max);
+                if (max > 0) tip.Detail(Loc.Get("puzzles.area_stars", "stars", stars, "max", max));
+            }
+            return tip;
+        }
+
+        /// <summary>The way back is always open; the way on opens with the next area's first level (or when the celebration opens it).</summary>
+        bool GateOpen(Gate gate) => !gate.Forward || ShownUnlocked(gate.Seg + 1) || m_OpenedGates.Contains(gate.Seg);
+
+        /// <summary>The exit icon on road segment <paramref name="seg"/> (from the last level of an area into the next), or null.</summary>
+        Gate ExitGate(int seg)
+        {
+            for (int i = 0; i < m_GateCount; i += 2)
+                if (m_Gates[i].Seg == seg) return m_Gates[i];
+            return null;
+        }
+
+        /// <summary>The entry icon on road segment <paramref name="seg"/>, or null.</summary>
+        Gate EntryGate(int seg)
+        {
+            for (int i = 1; i < m_GateCount; i += 2)
+                if (m_Gates[i].Seg == seg) return m_Gates[i];
+            return null;
+        }
+
+        /// <summary>The icon in area <paramref name="section"/> that leads to area <paramref name="target"/>, or null.</summary>
+        Gate GateTo(int section, int target)
+        {
+            for (int i = 0; i < m_GateCount; i++)
+                if (m_Gates[i].Section == section && m_Gates[i].Target == target) return m_Gates[i];
+            return null;
+        }
+
+        /// <summary>The area's page has a way back on its left edge / a way on at its right edge.</summary>
+        bool HasEntry(int section)
+        {
+            for (int i = 1; i < m_GateCount; i += 2)
+                if (m_Gates[i].Section == section) return true;
+            return false;
+        }
+
+        bool HasExit(int section)
+        {
+            for (int i = 0; i < m_GateCount; i += 2)
+                if (m_Gates[i].Section == section) return true;
+            return false;
+        }
+
+        static float GateSize(PuzzleMapLook look) => look.nodeSize * Mathf.Clamp(look.gateScale, 0.3f, 2f);
+
+        static float GateLabelWidth(PuzzleMapLook look) => Mathf.Max(150f, GateSize(look) * 1.7f);
+
+        void PaintGates(PuzzleMapLook look)
+        {
+            for (int i = 0; i < m_GateCount; i++) PaintGate(m_Gates[i], look);
+        }
+
+        /// <summary>
+        /// An area icon: a round badge in the colours of the area it leads to, with that area's icon (or an arrow pointing the
+        /// way), "NEXT AREA" / "BACK" over the area's name under it, a small arrow nudging towards the edge, and NEW while the
+        /// next area has a level you haven't played. Locked: a padlock, greyed out.
+        /// </summary>
+        void PaintGate(Gate gate, PuzzleMapLook look)
+        {
+            var area = AreaLook(gate.Target, look);
+            var accent = area.Accent(look);
+            bool open = GateOpen(gate);
+            gate.Fill.sprite = look.gateArt != null ? look.gateArt : look.nodeArt != null ? look.nodeArt : RuntimeSprites.Circle;
+            gate.Fill.color = open ? look.nodeFill : look.nodeLockedFill;
+            gate.Ring.sprite = look.nodeRingArt != null ? look.nodeRingArt : RuntimeSprites.Ring;
+            gate.Ring.color = open ? accent : look.nodeLockedRing;
+            gate.Rays.color = new Color(accent.r, accent.g, accent.b, gate.Rays.color.a);
+
+            // Inside: the area's own icon in its own colours, else an arrow (turned round on the way back).
+            bool own = area.icon != null;
+            gate.Icon.gameObject.SetActive(open);
+            gate.Icon.sprite = own ? area.icon : look.gateArrow != null ? look.gateArrow : RuntimeSprites.BoldArrow;
+            gate.Icon.color = own ? Color.white : look.nodeText;
+            gate.Icon.rectTransform.localScale = new Vector3(!own && !gate.Forward ? -1f : 1f, 1f, 1f);
+            gate.Lock.sprite = look.lockArt != null ? look.lockArt : RuntimeSprites.Padlock;
+            gate.Lock.color = new Color(1f, 1f, 1f, 0.75f);
+            gate.Lock.rectTransform.localScale = Vector3.one;
+            gate.Lock.gameObject.SetActive(!open);
+
+            gate.Nudge.gameObject.SetActive(open && look.gateNudge);
+            gate.NudgeArrow.color = new Color(accent.r, accent.g, accent.b, 0.9f);
+            gate.Nudge.localScale = new Vector3(gate.Forward ? 1f : -1f, 1f, 1f);
+
+            var ink = open ? look.textColour : new Color(look.textColour.r, look.textColour.g, look.textColour.b, 0.45f);
+            var kicker = ColorUtility.ToHtmlStringRGBA(open ? accent : ink);
+            string way = Loc.Get(gate.Forward ? "puzzles.gate_next" : "puzzles.gate_back");
+            gate.Label.text = $"<size=72%><allcaps><color=#{kicker}>{way}</color></allcaps></size>\n<b>{Library.Section(gate.Target).Name()}</b>";
+            gate.Label.color = ink;
+
+            bool isNew = gate.Forward && open && IsNew(gate.Seg + 1);
+            gate.NewTag.gameObject.SetActive(isNew);
+            gate.NewTag.color = look.newTag;
+            gate.NewLabel.text = Loc.Get("puzzles.new");
+            gate.NewLabel.color = Color.white;
+        }
+
+        /// <summary>Where the area icons sit: on the road, at each page's edge (inside the soft fade), sized to the nodes.</summary>
+        void LayoutGates(PuzzleMapLook look, Vector2 size)
+        {
+            float gate = GateSize(look);
+            float label = GateLabelWidth(look);
+            for (int i = 0; i < m_GateCount; i++)
+            {
+                var g = m_Gates[i];
+                float x = g.Section * size.x + (g.Forward ? m_ExitX : m_EntryX);
+                g.T = RoadTAtX(g.Seg, x);
+                g.Position = RoadPoint(g.Seg, g.T);
+                g.Root.anchoredPosition = g.Position;
+                g.Root.sizeDelta = new Vector2(gate, gate);
+                g.Nudge.anchorMin = g.Nudge.anchorMax = new Vector2(0.5f, 0.5f);
+                g.Nudge.sizeDelta = new Vector2(gate * 0.26f, gate * 0.34f);
+                g.Nudge.anchoredPosition = new Vector2((g.Forward ? 1f : -1f) * gate * 0.66f, 0f);
+                g.LabelRect.sizeDelta = new Vector2(label, 84f);
+                g.LabelRect.anchoredPosition = new Vector2(0f, -8f);
+                g.Label.fontSize = Mathf.Clamp(look.nodeSize * 0.16f, 15f, 22f);
+            }
+        }
+
+        /// <summary>The point along road segment <paramref name="seg"/> (0-1) where the road reaches <paramref name="x"/>.</summary>
+        float RoadTAtX(int seg, float x)
+        {
+            float lo = 0f, hi = 1f;
+            bool rising = RoadPoint(seg, 1f).x >= RoadPoint(seg, 0f).x;
+            for (int k = 0; k < 24; k++)
+            {
+                float mid = (lo + hi) * 0.5f;
+                if ((RoadPoint(seg, mid).x < x) == rising) lo = mid;
+                else hi = mid;
+            }
+            return (lo + hi) * 0.5f;
+        }
+
+        void OnGateHover(Gate gate, bool hovered)
+        {
+            gate.Hovered = hovered;
+            if (hovered && m_Celebration == null && GateOpen(gate)) AudioService.Play(Sfx.Hover);
+        }
+
+        /// <summary>An area icon: on to the next area (once it's open) or back to the one before; the map slides there.</summary>
+        void OnGateClicked(Gate gate)
+        {
+            if (m_Celebration != null)
+            {
+                m_SkipCelebration = true;
+                return;
+            }
+            if (!GateOpen(gate))
+            {
+                // Not reached yet: it shakes (its pop-up says which level opens it).
+                gate.Shake = 1f;
+                AudioService.Play(Sfx.Error);
+                return;
+            }
+            gate.Punch = 0.6f;
+            GoToSection(gate.Target);
+        }
+
+        /// <summary>Every frame: hover growth, NEW pulse, shakes and punches, the hover rays, and the nudging arrow.</summary>
+        void AnimateGates(PuzzleMapLook look)
+        {
+            float now = Time.unscaledTime, dt = Time.unscaledDeltaTime;
+            float size = GateSize(look);
+            for (int i = 0; i < m_GateCount; i++)
+            {
+                var g = m_Gates[i];
+                bool open = GateOpen(g);
+                float scale = g.Hovered && open ? 1.1f : 1f;
+                if (g.NewTag.gameObject.activeSelf && look.newPulse > 0f) scale *= 1f + (Mathf.Sin(now * 4f + i) * 0.5f + 0.5f) * look.newPulse;
+                g.Punch = Mathf.MoveTowards(g.Punch, 0f, dt * 2.6f);
+                scale *= 1f + Mathf.Sin(g.Punch * Mathf.PI) * 0.35f * g.Punch;
+                g.Body.localScale = Vector3.one * Mathf.Lerp(g.Body.localScale.x, scale, 1f - Mathf.Exp(-dt * 14f));
+                g.Shake = Mathf.MoveTowards(g.Shake, 0f, dt * 2.2f);
+                g.Body.localRotation = Quaternion.Euler(0f, 0f, g.Shake > 0f ? Mathf.Sin(now * 60f) * 14f * g.Shake : 0f);
+
+                var rays = g.Rays.color;
+                float raysAlpha = g.Hovered && open ? 0.3f : 0f;
+                g.Rays.color = new Color(rays.r, rays.g, rays.b, Mathf.Lerp(rays.a, raysAlpha, 1f - Mathf.Exp(-dt * 8f)));
+                g.Rays.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -now * 18f);
+
+                if (g.Nudge.gameObject.activeSelf)
+                {
+                    float bob = (Mathf.Sin(now * 4.2f + i) * 0.5f + 0.5f) * size * 0.08f;
+                    g.Nudge.anchoredPosition = new Vector2((g.Forward ? 1f : -1f) * (size * 0.66f + bob), 0f);
+                }
+                if (g.NewTag.gameObject.activeSelf)
+                    g.NewTag.rectTransform.anchoredPosition = new Vector2(0f, 6f + Mathf.Abs(Mathf.Sin(now * 3.2f + i)) * 6f);
+            }
+        }
+
+        /// <summary>
+        /// The map slides to another area (an area icon, or the selected level is in another area): its background fades in and
+        /// (with <paramref name="announce"/>) its name crosses the map.
+        /// </summary>
+        void SetSection(int section, bool announce, bool newlyOpened = false)
+        {
+            section = Mathf.Clamp(section, 0, Mathf.Max(0, SectionCount - 1));
+            var look = PuzzleMapLook.OrDefault;
+            if (section == m_Section && !newlyOpened) return;
+            bool changed = section != m_Section;
+            m_Section = section;
+            if (changed) FadeBackgroundTo(section, look);
+            PaintHeader(look);
+            if (announce && look.areaBanner && SectionCount > 1) ShowBanner(section, newlyOpened, look);
+        }
+
+        /// <summary>An area icon: to that area's last-picked level, else its furthest open one (your streamer walks there).</summary>
+        void GoToSection(int section)
+        {
+            if (m_Celebration != null)
+            {
+                m_SkipCelebration = true;
+                return;
+            }
+            if (section < 0 || section >= SectionCount || section == m_Section) return;
+            if (!SectionOpen(section))
+            {
+                // Not reached yet: the icon leading there shakes.
+                var gate = GateTo(m_Section, section);
+                if (gate != null) gate.Shake = 1f;
+                AudioService.Play(Sfx.Error);
+                return;
+            }
+            Library.SectionRange(section, out int first, out int count);
+            int target = -1;
+            if (m_LastInSection.TryGetValue(section, out int last) && SectionOf(last) == section && ShownUnlocked(last)) target = last;
+            // No level remembered there: the area's furthest open one.
+            if (target < 0)
+                for (int i = first; i < first + count; i++)
+                    if (ShownUnlocked(i)) target = i;
+            if (target >= 0) Select(target, true);
+        }
+
+        void ShowBanner(int section, bool newlyOpened, PuzzleMapLook look)
+        {
+            if (m_BannerRoutine != null) StopCoroutine(m_BannerRoutine);
+            var area = AreaLook(section, look);
+            m_BannerBand.color = look.areaBannerBand;
+            m_BannerKicker.text = newlyOpened ? Loc.Get("puzzles.area_new") : Loc.Get("puzzles.area_kicker", "area", section + 1, "count", SectionCount);
+            m_BannerKicker.color = newlyOpened ? look.starColour : look.textColour;
+            m_BannerName.text = Library.Section(section).Name();
+            m_BannerName.color = area.Accent(look);
+            m_BannerTagline.text = Library.Section(section).Tagline();
+            m_BannerTagline.color = look.textColour;
+            m_BannerRoutine = StartCoroutine(BannerRoutine(look));
+        }
+
+        IEnumerator BannerRoutine(PuzzleMapLook look)
+        {
+            m_Banner.gameObject.SetActive(true);
+            m_Banner.SetAsLastSibling();
+            float slide = 0.32f, hold = Mathf.Max(0.3f, look.areaBannerSeconds), fade = 0.4f;
+            float start = Time.unscaledTime;
+            while (true)
+            {
+                float t = Time.unscaledTime - start;
+                float alpha, x;
+                if (t < slide)
+                {
+                    float e = UITween.EaseOutCubic(t / slide);
+                    alpha = e;
+                    x = Mathf.Lerp(160f, 0f, e);
+                }
+                else if (t < slide + hold)
+                {
+                    alpha = 1f;
+                    x = 0f;
+                }
+                else if (t < slide + hold + fade)
+                {
+                    float e = (t - slide - hold) / fade;
+                    alpha = 1f - e;
+                    x = Mathf.Lerp(0f, -120f, e * e);
+                }
+                else break;
+                m_BannerGroup.alpha = alpha;
+                m_Banner.anchoredPosition = new Vector2(x, 0f);
+                yield return null;
+            }
+            m_Banner.gameObject.SetActive(false);
+            m_BannerRoutine = null;
+        }
+
+        /// <summary>Sets a background layer to an area's colours and picture.</summary>
+        void PaintBack(BackLayer layer, int section, PuzzleMapLook look)
+        {
+            var area = AreaLook(section, look);
+            var top = area.Top(look);
+            var bottom = area.Bottom(look);
+            if (layer.Texture == null || layer.Top != top || layer.Bottom != bottom)
+            {
+                if (layer.Texture == null)
+                    layer.Texture = new Texture2D(2, 64, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.DontSave };
+                for (int y = 0; y < 64; y++)
+                {
+                    var c = Color.Lerp(bottom, top, y / 63f);
+                    layer.Texture.SetPixel(0, y, c);
+                    layer.Texture.SetPixel(1, y, c);
+                }
+                layer.Texture.Apply();
+                layer.Gradient.sprite = Sprite.Create(layer.Texture, new Rect(0, 0, 2, 64), new Vector2(0.5f, 0.5f), 100f);
+                layer.Top = top;
+                layer.Bottom = bottom;
+            }
+            layer.Gradient.color = Color.white;
+            var art = area.Background(look);
+            layer.Art.gameObject.SetActive(art != null);
+            layer.Art.sprite = art;
+            layer.Art.color = area.BackgroundTint(look);
+            layer.Section = section;
+        }
+
+        /// <summary>The background straight to an area (opening the map, a skin change).</summary>
+        void SnapBackground(int section, PuzzleMapLook look)
+        {
+            if (m_BackFade != null) StopCoroutine(m_BackFade);
+            m_BackFade = null;
+            PaintBack(m_Backs[m_BackFront], section, look);
+            m_Backs[m_BackFront].Group.alpha = 1f;
+            m_Backs[m_BackFront].Root.SetAsLastSibling();
+            var back = m_Backs[1 - m_BackFront];
+            back.Group.alpha = 0f;
+            back.Section = -1;
+        }
+
+        /// <summary>The next area's background fades in over the current one.</summary>
+        void FadeBackgroundTo(int section, PuzzleMapLook look)
+        {
+            if (m_Backs[m_BackFront].Section == section && m_BackFade == null) return;
+            if (m_BackFade != null) StopCoroutine(m_BackFade);
+            var from = m_Backs[m_BackFront];
+            m_BackFront = 1 - m_BackFront;
+            var to = m_Backs[m_BackFront];
+            PaintBack(to, section, look);
+            to.Root.SetAsLastSibling();
+            float startAlpha = to.Group.alpha;
+            float seconds = UITween.Scaled(look.areaFadeSeconds);
+            m_BackFade = StartCoroutine(UITween.Run(seconds, t =>
+            {
+                to.Group.alpha = Mathf.Lerp(startAlpha, 1f, UITween.EaseInOut(t));
+                if (t >= 1f)
+                {
+                    from.Group.alpha = 0f;
+                    m_BackFade = null;
+                }
+            }));
+            if (seconds <= 0f)
+            {
+                to.Group.alpha = 1f;
+                from.Group.alpha = 0f;
+                m_BackFade = null;
+            }
+        }
+
+        /// <summary>Each area's own map picture, on its page of the strip (it slides with the road and the levels).</summary>
+        void LayoutPages(PuzzleMapLook look, Vector2 size)
+        {
+            int count = SectionCount;
+            while (m_PageArts.Count < count)
+            {
+                var art = UiFactory.Image("Page" + (m_PageArts.Count + 1), m_PageLayer, Color.white);
+                art.preserveAspect = true;
+                art.raycastTarget = false;
+                art.rectTransform.anchorMin = art.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                m_PageArts.Add(art);
+            }
+            for (int i = 0; i < m_PageArts.Count; i++)
+            {
+                var art = m_PageArts[i];
+                var area = i < count ? AreaLook(i, look) : null;
+                var sprite = area != null ? area.MapArt(look) : null;
+                art.gameObject.SetActive(sprite != null);
+                if (sprite == null) continue;
+                art.sprite = sprite;
+                art.color = area.MapArtTint(look);
+                art.rectTransform.anchoredPosition = new Vector2(i * size.x, 0f);
+                art.rectTransform.sizeDelta = size;
+            }
+        }
+
+        /// <summary>
+        /// Every frame: the strip slides toward the current area (eased), the backgrounds drift a little with it, and the
+        /// sparkles take the area's colour.
+        /// </summary>
+        void AnimateSections(PuzzleMapLook look)
+        {
+            float width = m_MapArea.rect.width;
+            if (!(width > 1f)) return;
+            float smooth = Mathf.Max(0.05f, look.areaSlideSeconds * 0.32f);
+            m_Scroll = Mathf.SmoothDamp(m_Scroll, m_Section, ref m_ScrollVelocity, smooth, Mathf.Infinity, Time.unscaledDeltaTime);
+            if (Mathf.Abs(m_Scroll - m_Section) < 0.0005f && Mathf.Abs(m_ScrollVelocity) < 0.001f) m_Scroll = m_Section;
+            m_Strip.anchoredPosition = new Vector2(-m_Scroll * width, 0f);
+            foreach (var layer in m_Backs)
+            {
+                if (layer == null || layer.Section < 0) continue;
+                layer.Art.rectTransform.anchoredPosition = new Vector2(-(m_Scroll - layer.Section) * look.areaParallax, 0f);
+            }
         }
 
         // ================================================================== showing
@@ -637,6 +1333,13 @@ namespace DeckParty.UI
             if (start < 0 || start >= m_ShownUnlocked.Length || !m_ShownUnlocked[start]) start = FurthestShown();
             m_Selected = Mathf.Clamp(start, 0, Mathf.Max(0, Count - 1));
             m_MarkerAt = m_Selected;
+            // The map opens on that level's area, already there (no slide, no banner).
+            m_Section = SectionOf(m_Selected);
+            m_Scroll = m_Section;
+            m_ScrollVelocity = 0f;
+            m_LastInSection.Clear();
+            m_LastInSection[m_Section] = m_Selected;
+            SnapBackground(m_Section, PuzzleMapLook.OrDefault);
             RefreshAll();
             SnapMarker();
 
@@ -655,6 +1358,11 @@ namespace DeckParty.UI
             m_Walk = null;
             m_Walking = false;
             if (m_StreakRoll >= 0f) EndStreakRoll(PuzzleMapLook.OrDefault, false);
+            if (m_BannerRoutine != null) StopCoroutine(m_BannerRoutine);
+            m_BannerRoutine = null;
+            if (m_Banner != null) m_Banner.gameObject.SetActive(false);
+            if (m_BackFade != null) StopCoroutine(m_BackFade);
+            m_BackFade = null;
         }
 
         int Count => Library.Count;
@@ -688,6 +1396,7 @@ namespace DeckParty.UI
                     PuzzleProgress.MarkRevealed(i);
                 }
             m_DotLit.Clear();
+            m_OpenedGates.Clear();
         }
 
         int FurthestShown()
@@ -721,34 +1430,16 @@ namespace DeckParty.UI
             PaintMarker(look);
             PaintCard(look);
             PaintFooter(look);
+            PaintGates(look);
         }
 
         void PaintBackground(PuzzleMapLook look)
         {
-            if (m_GradientTexture == null || m_GradientTop != look.backgroundTop || m_GradientBottom != look.backgroundBottom)
-            {
-                if (m_GradientTexture == null)
-                {
-                    m_GradientTexture = new Texture2D(2, 64, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.DontSave };
-                }
-                for (int y = 0; y < 64; y++)
-                {
-                    var c = Color.Lerp(look.backgroundBottom, look.backgroundTop, y / 63f);
-                    m_GradientTexture.SetPixel(0, y, c);
-                    m_GradientTexture.SetPixel(1, y, c);
-                }
-                m_GradientTexture.Apply();
-                m_Gradient.sprite = Sprite.Create(m_GradientTexture, new Rect(0, 0, 2, 64), new Vector2(0.5f, 0.5f), 100f);
-                m_GradientTop = look.backgroundTop;
-                m_GradientBottom = look.backgroundBottom;
-            }
-            m_Gradient.color = Color.white;
-            m_BackgroundArt.gameObject.SetActive(look.backgroundArt != null);
-            m_BackgroundArt.sprite = look.backgroundArt;
-            m_BackgroundArt.color = look.backgroundTint;
-            m_MapArt.gameObject.SetActive(look.mapArt != null);
-            m_MapArt.sprite = look.mapArt;
-            m_MapArt.color = look.mapArtTint;
+            // 2026-12-18: each area has its own background (UI Skin > Puzzles map > Areas). A repaint (a skin change) updates
+            // the layers in place; the area's own fade runs from SetSection.
+            foreach (var layer in m_Backs)
+                if (layer != null && layer.Section >= 0) PaintBack(layer, layer.Section, look);
+            if (m_Backs[m_BackFront].Section != m_Section && m_BackFade == null) SnapBackground(m_Section, look);
 
             while (m_Sparkles.Count < look.sparkles)
             {
@@ -773,19 +1464,28 @@ namespace DeckParty.UI
 
         void PaintHeader(PuzzleMapLook look)
         {
-            m_Title.text = Loc.Get("puzzles.title");
+            // 2026-12-18: the area's name and tagline ("PUZZLES - AREA 2 OF 4" over them). A library without areas keeps the old title.
+            bool areas = SectionCount > 1;
+            var area = Library.Section(m_Section);
+            m_Kicker.gameObject.SetActive(areas);
+            m_Kicker.text = Loc.Get("puzzles.header_kicker", "area", m_Section + 1, "count", SectionCount);
+            m_Kicker.color = AreaLook(m_Section, look).Accent(look);
+            m_Title.text = areas ? area.Name() : Loc.Get("puzzles.title");
             m_Title.color = look.titleColour;
-            m_Subtitle.text = Loc.Get(Library.lockProgression ? "puzzles.subtitle" : "puzzles.subtitle_open");
+            m_Subtitle.text = areas ? area.Tagline() : Loc.Get(Library.lockProgression ? "puzzles.subtitle" : "puzzles.subtitle_open");
             m_Subtitle.color = look.textColour;
 
-            int stars = 0, max = 0, done = 0;
+            // The stars over every level, and the levels done (not counting the tutorial or the Custom Game).
+            int stars = 0, max = 0, done = 0, levels = 0;
             for (int i = 0; i < Count; i++)
             {
                 stars += CountBits((int)ShownStars(i));
                 max += PuzzleProgress.MaxStars(i);
+                if (!PuzzleProgress.CountsAsLevel(i)) continue;
+                levels++;
                 if (ShownComplete(i)) done++;
             }
-            m_Totals.text = $"{stars} / {max}\n<size=60%><color=#{ColorUtility.ToHtmlStringRGBA(look.textColour)}>{Loc.Get("puzzles.levels_done", "done", done, "count", Count)}</color></size>";
+            m_Totals.text = $"{stars} / {max}\n<size=60%><color=#{ColorUtility.ToHtmlStringRGBA(look.textColour)}>{Loc.Get("puzzles.levels_done", "done", done, "count", levels)}</color></size>";
             m_Totals.color = look.titleColour;
             m_TotalsStar.sprite = look.starArt != null ? look.starArt : RuntimeSprites.Star;
             m_TotalsStar.color = look.starColour;
@@ -804,8 +1504,6 @@ namespace DeckParty.UI
             Color fill = small.fill.Or(new Color(1f, 1f, 1f, 0.1f)), border = small.border.Or(new Color(1f, 1f, 1f, 0.3f)), text = small.text.Or(look.textColour);
             m_Back.SetCaption(Loc.Get("common.back"));
             m_Back.Paint(small, fill, border, text);
-            m_FreePlay.SetCaption(Loc.Get("puzzles.free_play"));
-            m_FreePlay.Paint(small, fill, border, text);
             m_SkipTutorial.SetCaption(Loc.Get("puzzles.skip_tutorial"));
             m_SkipTutorial.Paint(small, fill, border, text);
             m_Restart.SetCaption(Loc.Get("puzzles.restart"));
@@ -843,11 +1541,19 @@ namespace DeckParty.UI
                 m_Card.offsetMin = new Vector2(Side + 260f, Bottom - 30f);
                 m_Card.offsetMax = new Vector2(-(Side + 300f), Bottom - 30f + height);
             }
-            // Free Play sits at the map's bottom right.
-            var free = m_FreePlay.Rect;
-            free.anchorMin = free.anchorMax = new Vector2(1f, 0f);
-            free.pivot = new Vector2(1f, 0f);
-            free.anchoredPosition = new Vector2(look.cardOnRight ? -(Side + card + Gap) : -Side, 44f);
+            // 2026-12-18: the map's window reaches out to the screen's side padding (left) and half the gap to the card (right),
+            // and up over the header for the marker's hop; its left and right edges fade. The strip inside is exactly the map
+            // area at page 0.
+            float left = Side - 12f, right = look.cardOnRight ? Gap * 0.5f : Side - 12f;
+            const float Up = 150f, Down = 24f;
+            m_Viewport.offsetMin = new Vector2(-left, -Down);
+            m_Viewport.offsetMax = new Vector2(right, Up);
+            m_Strip.offsetMin = new Vector2(left, Down);
+            m_Strip.offsetMax = new Vector2(-right, -Up);
+            m_ViewportMask.softness = new Vector2Int(Mathf.Max(0, look.edgeFade), 0);
+            // The area icons stay clear of the soft edges (2026-12-19; the tabs along the bottom are gone).
+            m_WindowLeft = left;
+            m_WindowRight = right;
         }
 
         void EnsureNodes()
@@ -969,15 +1675,35 @@ namespace DeckParty.UI
             float node = look.nodeSize;
             // 2026-12-09, second batch: less padding round the edges, so the eleven levels spread over more of the area.
             float padX = node * 0.62f, padTop = node * 0.82f, padBottom = node * 1.05f;
+
+            // 2026-12-19: the area icons sit just inside each page's soft edges (with room for the nudging arrow and the
+            // label), and the levels of a page with an icon keep clear of it, leaving a stretch of road between them.
+            EnsureGates();
+            float gate = GateSize(look);
+            float half = Mathf.Max(gate * 0.5f + gate * 0.3f, GateLabelWidth(look) * 0.5f);
+            float fade = Mathf.Max(0, look.edgeFade);
+            m_ExitX = size.x * 0.5f - (Mathf.Max(0f, fade - m_WindowRight) + 10f) - half;
+            m_EntryX = -size.x * 0.5f + (Mathf.Max(0f, fade - m_WindowLeft) + 10f) + half;
+            float roadRoom = gate * 0.5f + node * 0.5f + node * 0.6f;
+
             m_Points.Clear();
             for (int i = 0; i < Count; i++)
             {
                 var level = Library.At(i);
                 var at = level != null ? level.mapPosition : new Vector2((i + 0.5f) / Mathf.Max(1, Count), 0.5f);
-                float x = Mathf.Lerp(-size.x * 0.5f + padX, size.x * 0.5f - padX, Mathf.Clamp01(at.x));
+                // 2026-12-18: each area is one page of the strip, a map's width to the right of the one before.
+                int section = SectionOf(i);
+                float page = section * size.x;
+                float left = -size.x * 0.5f + padX, right = size.x * 0.5f - padX;
+                if (HasEntry(section)) left = Mathf.Max(left, m_EntryX + roadRoom);
+                if (HasExit(section)) right = Mathf.Min(right, m_ExitX - roadRoom);
+                if (right < left) left = right = (left + right) * 0.5f;
+                float x = page + Mathf.Lerp(left, right, Mathf.Clamp01(at.x));
                 float y = Mathf.Lerp(-size.y * 0.5f + padBottom, size.y * 0.5f - padTop, Mathf.Clamp01(at.y));
                 m_Points.Add(new Vector2(x, y));
             }
+            LayoutPages(look, size);
+            LayoutGates(look, size);
             for (int i = 0; i < Count && i < m_Nodes.Count; i++)
             {
                 var n = m_Nodes[i];
@@ -996,18 +1722,30 @@ namespace DeckParty.UI
                 n.Name.fontSize = Mathf.Clamp(node * 0.17f, 15f, 24f);
             }
             BuildRoad(look);
+            // A layout that waited for the map's size (the first frame) or followed a resize: the new dots and area icons
+            // take their colours now (a full repaint paints them again anyway).
+            PaintRoad(look);
+            PaintGates(look);
         }
 
         void BuildRoad(PuzzleMapLook look)
         {
             m_SegmentStart.Clear();
             m_SegmentCount.Clear();
+            m_SegmentSplit.Clear();
             int used = 0;
             float spacing = Mathf.Max(6f, look.roadDotSpacing);
             float clear = look.nodeSize * 0.62f;
+            float gateClear = GateSize(look) * 0.62f;
             for (int seg = 0; seg + 1 < m_Points.Count; seg++)
             {
                 m_SegmentStart.Add(used);
+                // 2026-12-19: a stretch of road into the next area runs to the exit icon on this page and on from the entry icon
+                // on the next one; the bit between them (over the pages' edges) has no dots.
+                var exit = ExitGate(seg);
+                var entry = exit != null ? EntryGate(seg) : null;
+                bool crosses = exit != null && entry != null;
+                int split = -1;
                 // Walk the curve in small steps and drop a dot every "spacing" along it.
                 const int Steps = 80;
                 float carried = spacing * 0.5f;
@@ -1015,11 +1753,18 @@ namespace DeckParty.UI
                 int made = 0;
                 for (int k = 1; k <= Steps; k++)
                 {
-                    var point = RoadPoint(seg, k / (float)Steps);
+                    float t = k / (float)Steps;
+                    var point = RoadPoint(seg, t);
                     carried += Vector2.Distance(previous, point);
                     previous = point;
                     if (carried < spacing) continue;
                     carried = 0f;
+                    if (crosses)
+                    {
+                        if (t > exit.T && t < entry.T) continue;
+                        if (Vector2.Distance(point, exit.Position) < gateClear || Vector2.Distance(point, entry.Position) < gateClear) continue;
+                        if (t >= entry.T && split < 0) split = made;
+                    }
                     if (Vector2.Distance(point, m_Points[seg]) < clear || Vector2.Distance(point, m_Points[seg + 1]) < clear) continue;
                     var dot = Dot(used++);
                     dot.rectTransform.anchoredPosition = point;
@@ -1027,6 +1772,7 @@ namespace DeckParty.UI
                     made++;
                 }
                 m_SegmentCount.Add(made);
+                m_SegmentSplit.Add(split < 0 ? made : split);
             }
             for (int i = used; i < m_Dots.Count; i++) m_Dots[i].gameObject.SetActive(false);
             while (m_DotLit.Count < used) m_DotLit.Add(-1f);
@@ -1111,11 +1857,13 @@ namespace DeckParty.UI
             bool keepColours = true;
             var setIcon = level.tutorial ? null : look.SetIcon(level.scenarioId, out keepColours);
             Sprite icon = level.tutorial ? (look.tutorialIcon != null ? look.tutorialIcon : RuntimeSprites.Mortarboard)
+                : level.custom ? (look.customIcon != null ? look.customIcon : RuntimeSprites.Pencil)
                 : setIcon != null ? setIcon
                 : level.bonus ? (look.starArt != null ? look.starArt : RuntimeSprites.Star) : null;
             n.Icon.gameObject.SetActive(open && icon != null);
             n.Icon.sprite = icon;
-            n.Icon.color = setIcon != null ? (keepColours ? Color.white : look.nodeText) : level.bonus ? look.starColour : look.nodeText;
+            n.Icon.color = setIcon != null ? (keepColours ? Color.white : look.nodeText) : level.custom && look.customIcon != null ? Color.white
+                : level.bonus ? look.starColour : look.nodeText;
             n.Number.gameObject.SetActive(open && icon == null);
             n.Number.text = LevelNumber(i).ToString();
             n.Number.color = look.nodeText;
@@ -1159,14 +1907,14 @@ namespace DeckParty.UI
         {
             int number = 0;
             for (int i = 0; i <= index && i < Count; i++)
-                if (Library.At(i) != null && !Library.At(i).tutorial) number++;
+                if (Library.At(i) != null && !Library.At(i).tutorial && !Library.At(i).custom) number++;
             return number;
         }
 
         string LevelName(int index)
         {
             var level = Library.At(index);
-            return level == null ? string.Empty : ContentText.ScenarioName(level.scenarioId);
+            return level == null ? string.Empty : level.Title();
         }
 
         string LevelLabel(int index)
@@ -1174,6 +1922,7 @@ namespace DeckParty.UI
             var level = Library.At(index);
             if (level == null) return string.Empty;
             if (level.tutorial) return Loc.Get("puzzles.tutorial_label");
+            if (level.custom) return Loc.Get("puzzles.custom_label");
             if (level.bonus) return Loc.Get("puzzles.bonus_label");
             return Loc.Get("puzzles.level", "number", LevelNumber(index));
         }
@@ -1227,6 +1976,8 @@ namespace DeckParty.UI
             {
                 var level = index >= 0 && index < Count ? Library.At(index) : null;
                 if (level != null && level.tutorial) return StreamerType.TheStudent;
+                // A level not beaten yet is played by its own streamer (2026-12-18).
+                if (level != null && level.HasFixedStreamer && !PuzzleProgress.IsComplete(index)) return level.streamer;
                 if (index >= 0 && PuzzleProgress.TryLastStreamer(index, out var played) && !StreamerCatalog.IsTutorialOnly(played)) return played;
             }
             byte last = AppSettings.LastStreamer;
@@ -1250,6 +2001,7 @@ namespace DeckParty.UI
             // 2026-12-09, second batch: one short blurb (CSV puzzles.blurb.<level id>) instead of tagline + rules.
             m_CardDescription.text = level.Blurb();
             m_CardDescription.color = look.cardText;
+            PaintStreamerRow(i, level, look);
 
             PaintPreview(level);
             PaintCombo(level, look);
@@ -1314,6 +2066,55 @@ namespace DeckParty.UI
             // 2026-12-09: each level's own star goals.
             var star = PuzzleProgress.GoalInSlot(index, goal);
             return star != null ? star.Describe() : string.Empty;
+        }
+
+        /// <summary>
+        /// The card's streamer row (2026-12-18): the level's own streamer (face and name) until it's beaten, with what beating
+        /// it unlocks (that streamer for single player, and the set for Free Play, Endless and Versus the AI); once beaten, any
+        /// streamer, with a tick by what it unlocked. The tutorial is The Student's; the Custom Game is anyone's.
+        /// </summary>
+        void PaintStreamerRow(int index, PuzzleLevel level, PuzzleMapLook look)
+        {
+            bool done = PuzzleProgress.IsComplete(index);
+            bool fixedNow = level.HasFixedStreamer && !done;
+            var face = level.tutorial ? StreamerType.TheStudent : level.HasFixedStreamer ? level.streamer : StreamerType.None;
+            var portrait = face != StreamerType.None ? StreamerVisuals.Portrait(face) : null;
+            m_StreamerFace.sprite = portrait != null ? portrait : RuntimeSprites.Star;
+            m_StreamerFace.color = portrait != null ? (fixedNow || level.tutorial ? Color.white : new Color(1f, 1f, 1f, 0.55f)) : look.starColour;
+            m_StreamerRing.color = fixedNow || level.tutorial ? look.LevelColour(level) : new Color(1f, 1f, 1f, 0.3f);
+
+            string dim = "#" + ColorUtility.ToHtmlStringRGBA(look.cardDimText);
+            string good = "#" + ColorUtility.ToHtmlStringRGBA(look.goalDone);
+            string name = face != StreamerType.None ? "<b>" + StreamerVisuals.Name(face) + "</b>" : string.Empty;
+            string line1, line2;
+            if (level.tutorial)
+            {
+                line1 = Loc.Get("puzzles.streamer_fixed", "streamer", name);
+                line2 = null;
+            }
+            else if (level.custom)
+            {
+                line1 = Loc.Get("puzzles.streamer_any");
+                line2 = Loc.Get("puzzles.custom_rule");
+            }
+            else if (fixedNow)
+            {
+                line1 = Loc.Get("puzzles.streamer_fixed", "streamer", name);
+                line2 = Loc.Get("puzzles.unlock_both", "streamer", name);
+            }
+            else if (!level.HasFixedStreamer)
+            {
+                line1 = Loc.Get("puzzles.streamer_any");
+                line2 = done ? Loc.Get("puzzles.unlocked_set") : Loc.Get("puzzles.unlock_set");
+            }
+            else
+            {
+                line1 = Loc.Get("puzzles.streamer_any");
+                line2 = Loc.Get("puzzles.unlocked_both", "streamer", name);
+            }
+            bool unlocked = done && !level.tutorial && !level.custom;
+            m_StreamerText.text = line2 == null ? line1 : $"{line1}\n<size=86%><color={(unlocked ? good : dim)}>{line2}</color></size>";
+            m_StreamerText.color = look.cardText;
         }
 
         /// <summary>The level's own picture, only when the Puzzle Library gives it one.</summary>
@@ -1406,6 +2207,16 @@ namespace DeckParty.UI
         static List<GuestType> KeyViewersOf(PuzzleLevel level)
         {
             var types = new List<GuestType>();
+            if (level.custom)
+            {
+                // The Custom Game (2026-12-18): your saved Custom Set, Trophy viewers first (not Loyal Fan and Fish, always in).
+                var set = CustomSetStore.Load();
+                for (int pass = 0; pass < 2; pass++)
+                    foreach (var type in set)
+                        if (!CustomSets.IsLocked(type) && CustomSets.IsTrophy(type) == (pass == 0) && !types.Contains(type) && types.Count < MaxKeyViewers)
+                            types.Add(type);
+                return types;
+            }
             if (level.keyViewers != null)
                 foreach (var type in level.keyViewers)
                     if (!types.Contains(type) && types.Count < MaxKeyViewers) types.Add(type);
@@ -1470,7 +2281,7 @@ namespace DeckParty.UI
             m_KeyHeader.gameObject.SetActive(any);
             m_KeyRow.gameObject.SetActive(any);
             if (!any) return;
-            m_KeyHeader.text = Loc.Get(m_KeyMystery ? "puzzles.key_viewers_mystery" : "puzzles.key_viewers");
+            m_KeyHeader.text = Loc.Get(m_KeyMystery ? "puzzles.key_viewers_mystery" : level != null && level.custom ? "puzzles.key_viewers_custom" : "puzzles.key_viewers");
             m_KeyHeader.color = look.cardDimText;
 
             int first = m_KeyMystery ? 0 : m_KeyPage * KeySlots;
@@ -1908,7 +2719,9 @@ namespace DeckParty.UI
             if (!IsVisible) return;
             var look = PuzzleMapLook.OrDefault;
             LayoutMap(look, false);
+            AnimateSections(look);
             AnimateNodes(look);
+            AnimateGates(look);
             AnimateMarker(look);
             AnimateSparkles(look);
             AnimateKeyViewers(look);
@@ -1928,8 +2741,12 @@ namespace DeckParty.UI
                 return;
             }
             if (InputHelper.MenuPressed(HotKey.Escape)) GoBack();
-            else if (InputHelper.MenuPressed(HotKey.Left) || InputHelper.MenuPressed(HotKey.Up)) Step(-1);
-            else if (InputHelper.MenuPressed(HotKey.Right) || InputHelper.MenuPressed(HotKey.Down)) Step(1);
+            else if (InputHelper.MenuPressed(HotKey.Left)) Step(-1);
+            else if (InputHelper.MenuPressed(HotKey.Right)) Step(1);
+            // Up / down: the level before / after, as left / right (2026-12-19: they no longer jump between areas; the road
+            // and its area icons are the way from one area to the next).
+            else if (InputHelper.MenuPressed(HotKey.Up)) Step(-1);
+            else if (InputHelper.MenuPressed(HotKey.Down)) Step(1);
             else if (InputHelper.MenuPressed(HotKey.Enter) || InputHelper.MenuPressed(HotKey.Space)) OnPlay();
         }
 
@@ -2000,6 +2817,8 @@ namespace DeckParty.UI
 
         void AnimateSparkles(PuzzleMapLook look)
         {
+            // Each area can have its own sparkle colour (2026-12-18).
+            var sparkleColour = AreaLook(m_Section, look).Sparkles(look);
             float dt = Time.unscaledDeltaTime;
             float now = Time.unscaledTime;
             var rect = m_SparkleLayer.rect;
@@ -2011,7 +2830,7 @@ namespace DeckParty.UI
                 if (p.y > halfH) p = new Vector2(Random.Range(-halfW, halfW), -halfH);
                 s.Rect.anchoredPosition = p;
                 float twinkle = Mathf.Sin(now * s.Speed * 2f + s.Phase) * 0.5f + 0.5f;
-                var c = look.sparkleColour;
+                var c = sparkleColour;
                 s.Image.color = new Color(c.r, c.g, c.b, c.a * (0.35f + twinkle * 0.65f));
                 s.Rect.sizeDelta = Vector2.one * s.Size * (0.7f + twinkle * 0.5f);
             }
@@ -2041,15 +2860,18 @@ namespace DeckParty.UI
             Select(index, true);
         }
 
-        /// <summary>Left / right: the next open level that way.</summary>
+        /// <summary>Left / right: the next open level that way (in the next area too: the map slides along with your streamer).</summary>
         void Step(int direction)
         {
             int next = m_Selected + direction;
             if (next < 0 || next >= Count) return;
             if (!ShownUnlocked(next))
             {
-                // The road ends at a locked level: it shakes.
-                m_Nodes[next].Shake = 1f;
+                // The road ends at a locked level: it shakes. In an area not reached yet (off the map), the icon leading
+                // there shakes instead.
+                var gate = SectionOf(next) != SectionOf(m_Selected) ? GateTo(SectionOf(m_Selected), SectionOf(next)) : null;
+                if (gate != null) gate.Shake = 1f;
+                else m_Nodes[next].Shake = 1f;
                 AudioService.Play(Sfx.Error);
                 return;
             }
@@ -2070,11 +2892,14 @@ namespace DeckParty.UI
             }
             m_Selected = index;
             PuzzleProgress.LastSelected = index;
+            m_LastInSection[SectionOf(index)] = index;
             AudioService.Play(Sfx.Click);
             PaintCard(PuzzleMapLook.OrDefault);
             UITween.Punch(this, m_Card, 0.035f, 0.22f);
-            // The marker turns into the streamer for this level (The Student on the tutorial).
+            // The marker turns into the streamer for this level (its own streamer until it's beaten).
             PaintMarkerPortrait(PuzzleMapLook.OrDefault, true);
+            // Another area: the map slides there and its name crosses the map (2026-12-18).
+            SetSection(SectionOf(index), true);
             if (walk) WalkTo(index);
         }
 
@@ -2108,7 +2933,10 @@ namespace DeckParty.UI
             m_Walking = true;
             m_WalkDirection = direction;
 
-            float duration = UITween.Scaled(look.WalkSeconds(distance));
+            float duration = look.WalkSeconds(distance);
+            // Into another area (2026-12-18): at least as long as the map's slide, so your streamer walks in as it arrives.
+            if (SectionOf(Mathf.RoundToInt(from)) != SectionOf(target)) duration = Mathf.Max(duration, look.areaSlideSeconds);
+            duration = UITween.Scaled(duration);
             float height = look.HopHeight(distance);
             // The next level the marker lands on.
             int next = direction > 0 ? Mathf.FloorToInt(from + 0.001f) + 1 : Mathf.CeilToInt(from - 0.001f) - 1;
@@ -2182,8 +3010,22 @@ namespace DeckParty.UI
             StartLevel(level);
         }
 
-        /// <summary>A new season of a level (into its save slot). Your streamer is picked next (its Back comes back here).</summary>
+        /// <summary>
+        /// A new season of a level (into its save slot). A level not beaten yet starts at once with its own streamer
+        /// (2026-12-18); a beaten one goes to the streamer select first (its Back comes back here). The Custom Game opens the
+        /// Custom Set pop-up first, on your saved set.
+        /// </summary>
         void StartLevel(PuzzleLevel level)
+        {
+            if (level.custom)
+            {
+                CustomSetView.Edit(CustomSetStore.Load(), set => LaunchLevel(level, set));
+                return;
+            }
+            LaunchLevel(level, null);
+        }
+
+        void LaunchLevel(PuzzleLevel level, List<GuestType> customSet)
         {
             var launch = new SinglePlayerLaunch
             {
@@ -2193,8 +3035,17 @@ namespace DeckParty.UI
                 Mode = GameMode.Classic,
                 PuzzleLevel = level.id,
                 SaveSlot = SaveSlots.Puzzle(level.id),
+                CustomSet = customSet,
             };
             AppSettings.LastScenario = level.scenarioId;
+            int index = Library.IndexOf(level.id);
+            if (level.HasFixedStreamer && (index < 0 || !PuzzleProgress.IsComplete(index)))
+            {
+                launch.Streamer = (byte)level.streamer;
+                launch.FixedStreamer = true;
+                SceneFlow.StartSinglePlayer(launch);
+                return;
+            }
             m_Menu.PickStreamersAndStart(launch, true);
         }
 
@@ -2234,12 +3085,6 @@ namespace DeckParty.UI
                 // The next level's unlock plays now.
                 m_Celebration = StartCoroutine(Celebrate());
             }, Loc.Get("tutorial.skip_confirm"), Loc.Get("tutorial.skip_cancel"));
-        }
-
-        void OpenFreePlay()
-        {
-            if (m_Celebration != null) return;
-            m_Menu.ShowFreePlay();
         }
 
         void GoBack()
@@ -2296,6 +3141,8 @@ namespace DeckParty.UI
             {
                 m_Selected = lastRevealed;
                 PuzzleProgress.LastSelected = lastRevealed;
+                m_LastInSection[SectionOf(lastRevealed)] = lastRevealed;
+                SetSection(SectionOf(lastRevealed), false);
                 PaintCard(look);
                 PaintMarkerPortrait(look, true);
                 WalkTo(lastRevealed);
@@ -2350,22 +3197,30 @@ namespace DeckParty.UI
             if (from < m_SegmentStart.Count)
             {
                 int start = m_SegmentStart[from], dots = m_SegmentCount[from];
-                for (int k = 0; k < dots; k++)
+                int split = from < m_SegmentSplit.Count ? Mathf.Clamp(m_SegmentSplit[from], 0, dots) : dots;
+                // 2026-12-19: into a new area, the road lights up to the exit icon at this area's edge, its padlock breaks,
+                // the map slides over (NEW AREA across it) and the road lights up on from the entry icon to the level.
+                yield return FillRoad(start, 0, split, look);
+                var exit = ExitGate(from);
+                if (exit != null && !GateOpen(exit))
                 {
-                    int index = start + k;
-                    if (index < m_DotLit.Count) m_DotLit[index] = 1f;
-                    if (index < m_Dots.Count)
-                    {
-                        m_Dots[index].color = look.roadColour;
-                        var dot = m_Dots[index].rectTransform;
-                        if (!m_SkipCelebration) StartCoroutine(UITween.Run(UITween.Scaled(0.2f), t => dot.localScale = Vector3.one * Mathf.LerpUnclamped(1.9f, 1f, UITween.EaseOutBack(t))));
-                    }
-                    if (k % 3 == 0) AudioService.Play(Sfx.Coin);
-                    if (!m_SkipCelebration) yield return Wait(look.roadFillSecondsPerDot);
+                    yield return OpenGate(exit, look);
+                    SetSection(SectionOf(to), !m_SkipCelebration, true);
+                    if (!m_SkipCelebration) yield return Wait(look.areaSlideSeconds + 0.2f);
+                    var entry = EntryGate(from);
+                    if (entry != null) entry.Punch = 0.6f;
                 }
+                yield return FillRoad(start, split, dots, look);
             }
 
             var node = m_Nodes[to];
+            // The next level opens in a new area (2026-12-18): the map slides there first, with NEW AREA across it, so the
+            // padlock breaks on screen.
+            if (SectionOf(to) != m_Section)
+            {
+                SetSection(SectionOf(to), !m_SkipCelebration, true);
+                if (!m_SkipCelebration) yield return Wait(look.areaSlideSeconds + 0.2f);
+            }
             // The padlock shakes, then breaks open.
             node.Shake = 1f;
             AudioService.Play(Sfx.DoorKnock);
@@ -2381,6 +3236,7 @@ namespace DeckParty.UI
             m_ShownUnlocked[to] = true;
             PaintNode(to, look);
             PaintRoad(look);
+            PaintGates(look);
             node.Punch = 1f;
             Burst(node.Root.position, look.LevelColour(Library.At(to)), 1.4f);
             AudioService.Play(Sfx.Expand);
@@ -2388,14 +3244,55 @@ namespace DeckParty.UI
             PaintHeader(look);
             if (!m_SkipCelebration) yield return Wait(0.35f);
 
-            // Your streamer hops over to it.
+            // Your streamer hops over to it (into a new area: the map slides there with NEW AREA across it).
             m_Selected = to;
             PuzzleProgress.LastSelected = to;
+            m_LastInSection[SectionOf(to)] = to;
             PaintCard(look);
             PaintMarkerPortrait(look, true);
+            if (SectionOf(to) != m_Section) SetSection(SectionOf(to), !m_SkipCelebration, true);
             WalkTo(to);
             while (m_Walk != null && !m_SkipCelebration) yield return null;
             if (!m_SkipCelebration) yield return Wait(0.25f);
+        }
+
+        /// <summary>Lights up road dots <paramref name="from"/> to <paramref name="to"/> of a segment (starting at dot <paramref name="start"/>), one by one.</summary>
+        IEnumerator FillRoad(int start, int from, int to, PuzzleMapLook look)
+        {
+            for (int k = from; k < to; k++)
+            {
+                int index = start + k;
+                if (index < m_DotLit.Count) m_DotLit[index] = 1f;
+                if (index < m_Dots.Count)
+                {
+                    m_Dots[index].color = look.roadColour;
+                    var dot = m_Dots[index].rectTransform;
+                    if (!m_SkipCelebration) StartCoroutine(UITween.Run(UITween.Scaled(0.2f), t => dot.localScale = Vector3.one * Mathf.LerpUnclamped(1.9f, 1f, UITween.EaseOutBack(t))));
+                }
+                if ((k - from) % 3 == 0) AudioService.Play(Sfx.Coin);
+                if (!m_SkipCelebration) yield return Wait(look.roadFillSecondsPerDot);
+            }
+        }
+
+        /// <summary>An exit icon opens (2026-12-19): its padlock shakes and breaks, and it lights up in the next area's colours.</summary>
+        IEnumerator OpenGate(Gate gate, PuzzleMapLook look)
+        {
+            gate.Shake = 1f;
+            AudioService.Play(Sfx.DoorKnock);
+            if (!m_SkipCelebration) yield return Wait(0.45f);
+            var lockRect = gate.Lock.rectTransform;
+            if (!m_SkipCelebration)
+                yield return UITween.Run(UITween.Scaled(0.22f), t =>
+                {
+                    lockRect.localScale = Vector3.one * Mathf.Lerp(1f, 1.8f, t);
+                    gate.Lock.color = new Color(1f, 1f, 1f, 0.75f * (1f - t));
+                });
+            m_OpenedGates.Add(gate.Seg);
+            PaintGate(gate, look);
+            gate.Punch = 1f;
+            Burst(gate.Root.position, AreaLook(gate.Target, look).Accent(look), 1.2f);
+            AudioService.Play(Sfx.Expand);
+            if (!m_SkipCelebration) yield return Wait(0.3f);
         }
 
         /// <summary>The map left mid-celebration: everything shows as saved and counts as seen.</summary>

@@ -4495,6 +4495,574 @@ MonoBehaviour:
     m_Key: puzzles.streak_restart
     m_Metadata:
       m_Items: []
+  - m_Id: 17329172130652160
+    m_Key: menu.achievements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172210343936
+    m_Key: achievements.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315456
+    m_Key: achievements.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315457
+    m_Key: achievements.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315458
+    m_Key: achievements.popup_kicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315459
+    m_Key: achievements.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315460
+    m_Key: achievements.secret_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315461
+    m_Key: achievements.unlocked_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315462
+    m_Key: achievements.section.GettingStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315463
+    m_Key: achievements.section.Puzzles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315464
+    m_Key: achievements.section.BigStreams
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315465
+    m_Key: achievements.section.Winning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315466
+    m_Key: achievements.section.Mishaps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315467
+    m_Key: achievements.section.Viewers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315468
+    m_Key: achievements.section.Unlocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315469
+    m_Key: achievements.section.Modes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315470
+    m_Key: achievement.first_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315471
+    m_Key: achievement.first_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315472
+    m_Key: achievement.wins_10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315473
+    m_Key: achievement.wins_10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315474
+    m_Key: achievement.streams_100.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315475
+    m_Key: achievement.streams_100.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315476
+    m_Key: achievement.streams_500.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315477
+    m_Key: achievement.streams_500.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315478
+    m_Key: achievement.area_basement.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315479
+    m_Key: achievement.area_basement.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315480
+    m_Key: achievement.area_studio_apartment.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315481
+    m_Key: achievement.area_studio_apartment.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315482
+    m_Key: achievement.area_big_leagues.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315483
+    m_Key: achievement.area_big_leagues.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315484
+    m_Key: achievement.stars_15.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315485
+    m_Key: achievement.stars_15.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315486
+    m_Key: achievement.stars_all.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315487
+    m_Key: achievement.stars_all.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315488
+    m_Key: achievement.perfect_level.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315489
+    m_Key: achievement.perfect_level.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315490
+    m_Key: achievement.stream_cash_40.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315491
+    m_Key: achievement.stream_cash_40.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315492
+    m_Key: achievement.stream_cash_100.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315493
+    m_Key: achievement.stream_cash_100.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315494
+    m_Key: achievement.stream_influence_15.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315495
+    m_Key: achievement.stream_influence_15.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315496
+    m_Key: achievement.stream_trophies_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315497
+    m_Key: achievement.stream_trophies_5.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315498
+    m_Key: achievement.chat_25.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315499
+    m_Key: achievement.chat_25.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315500
+    m_Key: achievement.sub_cap_40.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315501
+    m_Key: achievement.sub_cap_40.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315502
+    m_Key: achievement.influence_held_40.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315503
+    m_Key: achievement.influence_held_40.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315504
+    m_Key: achievement.streak_8.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315505
+    m_Key: achievement.streak_8.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315506
+    m_Key: achievement.streak_15.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315507
+    m_Key: achievement.streak_15.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315508
+    m_Key: achievement.clean_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315509
+    m_Key: achievement.clean_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315510
+    m_Key: achievement.fast_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315511
+    m_Key: achievement.fast_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315512
+    m_Key: achievement.last_stream_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315513
+    m_Key: achievement.last_stream_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315514
+    m_Key: achievement.custom_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315515
+    m_Key: achievement.custom_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315516
+    m_Key: achievement.random_streak_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315517
+    m_Key: achievement.random_streak_3.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315518
+    m_Key: achievement.streamers_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315519
+    m_Key: achievement.streamers_5.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315520
+    m_Key: achievement.first_deplatform.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315521
+    m_Key: achievement.first_deplatform.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315522
+    m_Key: achievement.deplatform_25.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315523
+    m_Key: achievement.deplatform_25.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315524
+    m_Key: achievement.first_server_down.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315525
+    m_Key: achievement.first_server_down.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315526
+    m_Key: achievement.edge_stream.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315527
+    m_Key: achievement.edge_stream.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315528
+    m_Key: achievement.payroll_problems.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315529
+    m_Key: achievement.payroll_problems.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315530
+    m_Key: achievement.viewers_100.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315531
+    m_Key: achievement.viewers_100.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315532
+    m_Key: achievement.trophies_25.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315533
+    m_Key: achievement.trophies_25.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315534
+    m_Key: achievement.actions_200.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315535
+    m_Key: achievement.actions_200.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315536
+    m_Key: achievement.actives_50.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315537
+    m_Key: achievement.actives_50.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315538
+    m_Key: achievement.remove_viewer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315539
+    m_Key: achievement.remove_viewer.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315540
+    m_Key: achievement.retirements_10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315541
+    m_Key: achievement.retirements_10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315542
+    m_Key: achievement.copy_forever.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315543
+    m_Key: achievement.copy_forever.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315544
+    m_Key: achievement.kicks_50.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315545
+    m_Key: achievement.kicks_50.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315546
+    m_Key: achievement.hype_25.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315547
+    m_Key: achievement.hype_25.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315548
+    m_Key: achievement.community_max.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315549
+    m_Key: achievement.community_max.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315550
+    m_Key: achievement.communities_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315551
+    m_Key: achievement.communities_6.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315552
+    m_Key: achievement.all_streamers.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315553
+    m_Key: achievement.all_streamers.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315554
+    m_Key: achievement.endless_30.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315555
+    m_Key: achievement.endless_30.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315556
+    m_Key: achievement.endless_50.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315557
+    m_Key: achievement.endless_50.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315558
+    m_Key: achievement.versus_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315559
+    m_Key: achievement.versus_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315560
+    m_Key: achievement.mp_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315561
+    m_Key: achievement.mp_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315562
+    m_Key: achievement.team_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315563
+    m_Key: achievement.team_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315564
+    m_Key: achievement.coop_25.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315565
+    m_Key: achievement.coop_25.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315566
+    m_Key: achievement.auction_win.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315567
+    m_Key: achievement.auction_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315568
+    m_Key: puzzles.section.basement.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315569
+    m_Key: puzzles.section.basement.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315570
+    m_Key: puzzles.section.studio_apartment.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315571
+    m_Key: puzzles.section.studio_apartment.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315572
+    m_Key: puzzles.section.big_leagues.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315573
+    m_Key: puzzles.section.big_leagues.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315574
+    m_Key: puzzles.section.afterparty.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315575
+    m_Key: puzzles.section.afterparty.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315576
+    m_Key: puzzles.header_kicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315577
+    m_Key: puzzles.area_kicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315578
+    m_Key: puzzles.area_new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315579
+    m_Key: puzzles.area_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315580
+    m_Key: puzzles.custom_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315581
+    m_Key: puzzles.custom_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315582
+    m_Key: puzzles.custom_rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315583
+    m_Key: puzzles.key_viewers_custom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315584
+    m_Key: puzzles.blurb.custom_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315585
+    m_Key: puzzles.streamer_fixed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315586
+    m_Key: puzzles.streamer_any
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315587
+    m_Key: puzzles.unlock_both
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315588
+    m_Key: puzzles.unlock_set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315589
+    m_Key: puzzles.unlocked_set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315590
+    m_Key: puzzles.unlocked_both
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315591
+    m_Key: sets.unlock_beat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17329172231315592
+    m_Key: unlock.puzzle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252195573760
+    m_Key: puzzles.gate_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252254294016
+    m_Key: puzzles.gate_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17557252254294017
+    m_Key: puzzles.area_stars
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
