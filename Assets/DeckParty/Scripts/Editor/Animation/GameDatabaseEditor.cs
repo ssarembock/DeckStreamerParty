@@ -13,7 +13,7 @@ namespace DeckParty.EditorTools
     /// framing, and a checklist of the animation states the game looks for.
     /// </summary>
     [CustomEditor(typeof(GameDatabase))]
-    internal sealed class GameDatabaseEditor : Editor
+    internal sealed partial class GameDatabaseEditor : Editor
     {
         enum Filter
         {
@@ -166,7 +166,7 @@ namespace DeckParty.EditorTools
         void DrawStreamArt()
         {
             EditorGUILayout.HelpBox(
-                "Emojis and Emotes: slice the sheet (Sprite Mode Multiple), select every slice in the Project window and drag them onto the list. " +
+                "Viewer Emojis: animated emoji prefabs per mood (see their own box). Emotes: slice the sheet (Sprite Mode Multiple), select every slice in the Project window and drag them onto the list. " +
                 "Stream Endings show full-screen when a stream gets deplatformed or the server goes down. " +
                 "Community Icons appear on cards, shop tiles, tooltips, inside text and on the Community Beats chips. " +
                 "The resource icons (Cash, Influence, Deplatform Risk, Trophies) and the button icons live in the UI Skin: IconCash, IconInfluence, IconTrouble, " +
@@ -177,7 +177,8 @@ namespace DeckParty.EditorTools
                 {
                     var property = serializedObject.FindProperty(name);
                     if (property == null) continue;
-                    if (name == "communityIcons") DrawCommunityIcons(property);
+                    if (name == "viewerEmojis") DrawViewerEmojis(property);
+                    else if (name == "communityIcons") DrawCommunityIcons(property);
                     else EditorGUILayout.PropertyField(property, true);
                     if (name == "emotes") DrawEmoteUnlocks();
                 }

@@ -122,6 +122,9 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Puzzle Areas and Achievements Guide (four areas, fixed streamers, 57 achievements)", priority = 80)]
         public static void OpenPuzzleAreasGuide() => OpenDoc("PuzzleAreasAndAchievements_Guide.md");
 
+        [MenuItem("Deck Party/Open Animated Emojis and Achievement Icons Guide", priority = 80)]
+        public static void OpenEmojisGuide() => OpenDoc("AnimatedEmojisAndAchievementIcons_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

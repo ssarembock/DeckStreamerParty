@@ -1700,27 +1700,47 @@ MonoBehaviour:
   chatBubbleTail: {fileID: 0}
   chatBubbleTint: {r: 1, g: 1, b: 1, a: 1}
   viewerEmojis:
-    peaceful:
-    - {fileID: -5829815243304860919, guid: b8f36099b75dba94280e08d85a3a184f, type: 3}
-    - {fileID: -1303079210186327544, guid: b8f36099b75dba94280e08d85a3a184f, type: 3}
-    - {fileID: 4165859800542272815, guid: b8f36099b75dba94280e08d85a3a184f, type: 3}
-    - {fileID: -180748632207136293, guid: b8f36099b75dba94280e08d85a3a184f, type: 3}
-    - {fileID: -1234557451402715931, guid: b8f36099b75dba94280e08d85a3a184f, type: 3}
-    - {fileID: -216906659084114682, guid: b8f36099b75dba94280e08d85a3a184f, type: 3}
-    argumentative:
-    - {fileID: -4817286675488006880, guid: fd4fe310a36021143980e6c6319140fa, type: 3}
-    - {fileID: 1417266304235375654, guid: fd4fe310a36021143980e6c6319140fa, type: 3}
-    - {fileID: -2515000732024824202, guid: fd4fe310a36021143980e6c6319140fa, type: 3}
-    - {fileID: 5171921728076206801, guid: fd4fe310a36021143980e6c6319140fa, type: 3}
-    - {fileID: 3455371997778700155, guid: fd4fe310a36021143980e6c6319140fa, type: 3}
-    - {fileID: -4543687338035063588, guid: fd4fe310a36021143980e6c6319140fa, type: 3}
-    angry:
-    - {fileID: 6934204898008747404, guid: 81237588d90cd814ebb99d7a0157be14, type: 3}
-    - {fileID: 1464235996162006602, guid: 81237588d90cd814ebb99d7a0157be14, type: 3}
-    - {fileID: 5807940798594734346, guid: 81237588d90cd814ebb99d7a0157be14, type: 3}
-    - {fileID: -3853156051452739233, guid: 81237588d90cd814ebb99d7a0157be14, type: 3}
-    - {fileID: 96307011405003670, guid: 81237588d90cd814ebb99d7a0157be14, type: 3}
-    - {fileID: -2452615842964545730, guid: 81237588d90cd814ebb99d7a0157be14, type: 3}
+    peacefulAnimated:
+    - {fileID: 6378920270611689624, guid: da59665e4c28a4c89a208cce18324ca4, type: 3}
+    - {fileID: 8732516923769889884, guid: dd829ffd681eb4beb89584fe82bc6be5, type: 3}
+    - {fileID: 3966296210076906501, guid: 032f323a6cdbf4a50adac7d8d68340ea, type: 3}
+    - {fileID: 1417559542527695237, guid: 46e594a5abfae48b1b33864a746870d9, type: 3}
+    - {fileID: 4144230108554299202, guid: e4d77751555fe4087a9367f5841c80bf, type: 3}
+    - {fileID: 8566715627299825964, guid: a51642409fe144f2782258e481b46de1, type: 3}
+    - {fileID: 482929855538702246, guid: 19a482ba6a52845c0b1045bee667a854, type: 3}
+    - {fileID: 4254186903795283343, guid: f836105d5868741878ba2ed66682980f, type: 3}
+    - {fileID: 2824061339530029239, guid: 2fe3322b843a44016ae1fd13ac5685fc, type: 3}
+    - {fileID: 5476089522290311367, guid: 833d96cd8488842488fa131662dead2f, type: 3}
+    - {fileID: 167839697673909480, guid: 8ee97538c5b4548e780163fe1907aadc, type: 3}
+    - {fileID: 5383497766657430015, guid: 7010baeec626b46c7b5b66ea9a44a022, type: 3}
+    - {fileID: 4384304436512283409, guid: 5c1a90ecdad634991a952186449881a0, type: 3}
+    - {fileID: 4335008138161105642, guid: 8a00551ead3514ab2b0dff64581d9ae1, type: 3}
+    - {fileID: 3068638222813981540, guid: ff389dd93b82f43a592c64b2b5cca2ae, type: 3}
+    argumentativeAnimated:
+    - {fileID: 6632481745704958647, guid: d1688581e19fb4d22b4f396f2a44ea5f, type: 3}
+    - {fileID: 6831209986328972844, guid: a942c1f1eedd645ab981bfc1c01ff476, type: 3}
+    - {fileID: 7205235307397499529, guid: 17efc4c8fc9ab4a2f813d1f644904f11, type: 3}
+    - {fileID: 913416356924849616, guid: ae8c59ee934e24d69bc64a2d71980ad0, type: 3}
+    - {fileID: 7177686029802670937, guid: 40536f504d223492d803782e492ff62e, type: 3}
+    - {fileID: 7323160115943861938, guid: cea4ea6e779d94b68877f7724ffe7a07, type: 3}
+    - {fileID: 2472437984586054060, guid: c7f2dfa01a39e4b8c99677a3c1fbe8ff, type: 3}
+    - {fileID: 2988364476607926076, guid: 4a6180cc6043a466fbeb0376e6659028, type: 3}
+    - {fileID: 6203784492278143523, guid: f14822385f6074cd285c064e7c30400c, type: 3}
+    - {fileID: 9146470620651442833, guid: 56a34cc12f47841518ca0da74a621275, type: 3}
+    - {fileID: 5655034178743034666, guid: 442a4757ac9bb455da0d38d303ac67fd, type: 3}
+    - {fileID: 7319859733674795616, guid: 1cc60d05b47c444078ea6e8f141c9555, type: 3}
+    - {fileID: 1489094217931126629, guid: efb106b9f595d4cc7be2c0cfe713aaf5, type: 3}
+    - {fileID: 5104801898251652179, guid: 4a0afc78444544255949edeedfbb4254, type: 3}
+    - {fileID: 4873243147812348188, guid: dbfe6f44a4e91495fa57511de9224fc8, type: 3}
+    angryAnimated:
+    - {fileID: 8489665268301111955, guid: 09d56f759ea6142ec9f33e2dfb7f5587, type: 3}
+    - {fileID: 8848027087616429023, guid: b841cbd3b021245a0ad1430bd5a5f435, type: 3}
+    - {fileID: 1149860274832788461, guid: 62de8b0c10e5a409792937b47f2d1c7c, type: 3}
+    - {fileID: 564009319928871935, guid: d45a52e9170524298af5f9fbd382e629, type: 3}
+    animationSpeed: 1
+    peaceful: []
+    argumentative: []
+    angry: []
     calmInterval: 7
     tenseInterval: 4.65
     heatedInterval: 3.48

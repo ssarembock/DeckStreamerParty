@@ -111,15 +111,28 @@ namespace DeckParty
     /// <summary>
     /// Emojis that float up from the viewers in chat. Three moods, picked by how close the stream is to being deplatformed:
     /// calm streams send mostly peaceful ones, tense streams argue, and one Deplatform Risk from the limit they get angry.
+    /// Each mood has animated emojis (UI prefabs with their own Animator, e.g. the 90 Animated Emojis 2D pack's
+    /// Prefabs/Emojis) and still sprites. Once any animated emoji is set the game uses only the animated lists; the sprites
+    /// are the fallback while all three animated lists are empty.
     /// </summary>
     [Serializable]
     public sealed class ViewerEmojiSet
     {
-        [Tooltip("Happy / peaceful emojis. Slice your sprite sheet, select all the slices and drag them onto this list.")]
+        [Tooltip("Animated happy / peaceful emojis: UI prefabs (RectTransform root, Images and an Animator), such as the ones in " +
+                 "90 Animated emojis 2D/Prefabs/Emojis. Not the 'Canvas Emoji' versions, which carry their own Canvas.")]
+        public List<GameObject> peacefulAnimated = new List<GameObject>();
+        [Tooltip("Animated slightly argumentative emojis (UI prefabs with an Animator).")]
+        public List<GameObject> argumentativeAnimated = new List<GameObject>();
+        [Tooltip("Animated very angry emojis (UI prefabs with an Animator).")]
+        public List<GameObject> angryAnimated = new List<GameObject>();
+        [Tooltip("Playback speed of the animated emojis' own animations (1 = as made).")]
+        [Range(0.25f, 3f)] public float animationSpeed = 1f;
+
+        [Tooltip("Still happy / peaceful emojis. Only used while every animated list is empty. Slice your sprite sheet, select all the slices and drag them onto this list.")]
         public List<Sprite> peaceful = new List<Sprite>();
-        [Tooltip("Slightly argumentative emojis.")]
+        [Tooltip("Still slightly argumentative emojis (only used while every animated list is empty).")]
         public List<Sprite> argumentative = new List<Sprite>();
-        [Tooltip("Very angry emojis.")]
+        [Tooltip("Still very angry emojis (only used while every animated list is empty).")]
         public List<Sprite> angry = new List<Sprite>();
 
         [Header("Timing (seconds between emojis across the whole chat)")]
@@ -136,7 +149,40 @@ namespace DeckParty
         [Tooltip("How long one emoji lasts.")]
         [Range(0.5f, 5f)] public float lifetime = 1.8f;
 
-        public bool HasArt => peaceful.Count + argumentative.Count + angry.Count > 0;
+        /// <summary>True when any animated emoji is set: then only the animated lists are used.</summary>
+        public bool HasAnimated => Any(peacefulAnimated) || Any(argumentativeAnimated) || Any(angryAnimated);
+
+        public bool HasArt => HasAnimated || Any(peaceful) || Any(argumentative) || Any(angry);
+
+        /// <summary>The animated list of a mood (0 peaceful, 1 argumentative, 2 angry).</summary>
+        public List<GameObject> AnimatedFor(int mood)
+        {
+            switch (mood)
+            {
+                case 0: return peacefulAnimated ??= new List<GameObject>();
+                case 1: return argumentativeAnimated ??= new List<GameObject>();
+                default: return angryAnimated ??= new List<GameObject>();
+            }
+        }
+
+        /// <summary>The still sprite list of a mood (0 peaceful, 1 argumentative, 2 angry).</summary>
+        public List<Sprite> SpritesFor(int mood)
+        {
+            switch (mood)
+            {
+                case 0: return peaceful ??= new List<Sprite>();
+                case 1: return argumentative ??= new List<Sprite>();
+                default: return angry ??= new List<Sprite>();
+            }
+        }
+
+        static bool Any<T>(List<T> list) where T : UnityEngine.Object
+        {
+            if (list == null) return false;
+            foreach (var item in list)
+                if (item != null) return true;
+            return false;
+        }
     }
 
     /// <summary>

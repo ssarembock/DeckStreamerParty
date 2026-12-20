@@ -53,6 +53,9 @@ namespace DeckParty.EditorTools
             {
                 if (GUILayout.Button(new GUIContent("Find by file name", "Fills empty rows with sprites named after the achievement's id.")))
                     FindAchievementIconsByName(skin, library);
+                if (GUILayout.Button(new GUIContent("Copy File Names", "Copies one line per achievement (file name to use, then its name) " +
+                                                                     "to the clipboard, to name the icon art before Find by file name.")))
+                    CopyAchievementFileNames(library);
                 if (GUILayout.Button(new GUIContent("Select Achievement Library", "The asset with the achievements' ids, counters and targets.")))
                     Selection.activeObject = AchievementLibrary.Current;
             }
@@ -109,6 +112,28 @@ namespace DeckParty.EditorTools
             entry = new AchievementIcon { id = id };
             look.icons.Add(entry);
             return entry;
+        }
+
+        /// <summary>The file names Find by file name looks for, one line per achievement in library order, on the clipboard.</summary>
+        static void CopyAchievementFileNames(AchievementLibrary library)
+        {
+            var text = new System.Text.StringBuilder();
+            AchievementCategory? current = null;
+            foreach (var definition in library.achievements)
+            {
+                if (definition == null || string.IsNullOrEmpty(definition.id)) continue;
+                if (current != definition.category)
+                {
+                    current = definition.category;
+                    if (text.Length > 0) text.AppendLine();
+                    text.AppendLine("# " + ObjectNames.NicifyVariableName(definition.category.ToString()));
+                }
+                text.AppendLine($"achievement_{definition.id}\t{Achievements.Name(definition)}{(definition.hidden ? " (secret)" : string.Empty)}");
+            }
+            text.AppendLine();
+            text.AppendLine("# Optional locked pictures: the same name ending in _locked (achievement_<id>_locked).");
+            EditorGUIUtility.systemCopyBuffer = text.ToString();
+            Debug.Log($"[DeckParty] Copied {library.achievements.Count} achievement icon file names to the clipboard.");
         }
 
         void FindAchievementIconsByName(UISkin skin, AchievementLibrary library)
