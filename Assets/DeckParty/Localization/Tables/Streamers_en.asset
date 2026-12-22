@@ -103,26 +103,6 @@ MonoBehaviour:
     m_Localized: Jamie, pull that up.
     m_Metadata:
       m_Items: []
-  - m_Id: 496189459
-    m_Localized: Shinobi
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189460
-    m_Localized: The Headband Legend
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189461
-    m_Localized: Smoke Bomb
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189462
-    m_Localized: Your next stream ignores 1 {icon:risk}.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189463
-    m_Localized: You didn't see that. Nobody did.
-    m_Metadata:
-      m_Items: []
   - m_Id: 496189464
     m_Localized: IRunFast
     m_Metadata:
@@ -181,26 +161,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 496189478
     m_Localized: Eat the rich. Not me, though.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189479
-    m_Localized: Soft Hard Body Man
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189480
-    m_Localized: Looks Hard, Is Soft
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189481
-    m_Localized: Soft Landing
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189482
-    m_Localized: If your next stream gets deplatformed, you still bank half its {icon:cash}.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189483
-    m_Localized: REFORMED. And a little bit squishy.
     m_Metadata:
       m_Items: []
   - m_Id: 496189484
@@ -264,26 +224,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 496189498
     m_Localized: Let's visualize that.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189499
-    m_Localized: Rude Radiologist
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189500
-    m_Localized: Two-Time Back-to-Back Diagnostician
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189501
-    m_Localized: X-Ray Vision
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189502
-    m_Localized: In your next stream, see the next 3 viewers in your queue.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189503
-    m_Localized: Violence. Speed. Radiology.
     m_Metadata:
       m_Items: []
   - m_Id: 496189504
@@ -381,22 +321,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 496189527
     m_Localized: 99
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189528
-    m_Localized: RIZZ
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189529
-    m_Localized: DRAMA
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189530
-    m_Localized: AURA
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189531
-    m_Localized: COPIUM
     m_Metadata:
       m_Items: []
   - m_Id: 496189532
@@ -653,10 +577,6 @@ MonoBehaviour:
     m_Localized: 0 the first time
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674588794895
-    m_Localized: Free
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108559484239872
     m_Localized: AsmonPyrite
     m_Metadata:
@@ -681,6 +601,91 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13722196267712512
     m_Localized: ROOM UNCLEANED!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201627246592
+    m_Localized: Alcohol Arms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161152
+    m_Localized: The 4 AM Mindset Podcaster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161153
+    m_Localized: Uncancellable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161154
+    m_Localized: Your next stream ignores 2 {icon:risk}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161155
+    m_Localized: Bro, what's your morning routine? Mine started yesterday.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161156
+    m_Localized: The Black Knight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161157
+    m_Localized: International Master of Clickbait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161158
+    m_Localized: Castling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161159
+    m_Localized: If your next stream gets deplatformed, you still bank half its {icon:cash}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161160
+    m_Localized: Ladies and gentlemen, that is a BRILLIANT move. Probably.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161161
+    m_Localized: The Lipstick Emperor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161162
+    m_Localized: Sold Out in Three, Two, One...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161163
+    m_Localized: OMG, Buy It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161164
+    m_Localized: The next viewer you buy in this shop costs 4 {icon:cash} less.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161165
+    m_Localized: Oh my god! Buy it, buy it, buy it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899776
+    m_Localized: Jinny Tea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899777
+    m_Localized: Live From Somewhere New
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899778
+    m_Localized: IRL World Tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899779
+    m_Localized: In your next stream, 3 random viewers from the shop join your queue,
+      for that stream only (never {icon:plays} Trophy viewers).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899780
+    m_Localized: New city, new chat, same power bank.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899781
+    m_Localized: IRL WORLD TOUR!
     m_Metadata:
       m_Items: []
   references:

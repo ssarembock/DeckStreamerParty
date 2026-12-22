@@ -32,64 +32,6 @@ MonoBehaviour:
       Trofeo por conseguir. Sin acciones que aprender."
     m_Metadata:
       m_Items: []
-  - m_Id: 433274882
-    m_Localized: Ruleta clickbait
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274883
-    m_Localized: "Grandes riesgos, n\xFAmeros m\xE1s grandes"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274884
-    m_Localized: "Colaboradores riesgosos y haters pagan bien, un {icon:Boomer} Boomer
-      saca provecho de cada uno, la {icon:GenZ} Gen Z crece y los {icon:Voyeurs}
-      Mirones esp\xEDan qui\xE9n viene."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274885
-    m_Localized: Lista de deseos de marcas
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274886
-    m_Localized: Cuidado con lo que deseas
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274887
-    m_Localized: "Fiebre cripto, c\xF3digos de descuento y giros de PR. Los {icon:HypeMen}
-      Animadores llenan el chat, los {icon:CopyPasta} Copypasta copian a quien est\xE9
-      de moda, un Perro Degen persigue cada comunidad y arriba esperan dos {icon:plays}
-      muy distintos."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274888
-    m_Localized: "Reuni\xF3n de monetizaci\xF3n"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274889
-    m_Localized: Cada centavo cuenta
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274890
-    m_Localized: "El {icon:Staff} Staff en n\xF3mina, patrocinadores a la orden y
-      un {icon:plays} que cuesta una fortuna. Cuenta cada moneda: un {icon:Millennial}
-      Millennial hereda cada vez que un {icon:Boomer} Boomer se desconecta."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274891
-    m_Localized: Magia del algoritmo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274892
-    m_Localized: Un stream perfecto
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274893
-    m_Localized: "{icon:Mods} Los Mods echan, {icon:Gatekeepers} los Guardianes vac\xEDan
-      la sala y los Aislacionistas sacan provecho de cada lugar libre. {icon:HypeMen}
-      Los Animadores vuelven a llenar el chat y los {icon:CopyPasta} Copypasta pueden
-      volverse cualquiera de los dos {icon:plays} raros por un stream."
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274894
     m_Localized: Mezcla al azar
     m_Metadata:
@@ -190,15 +132,6 @@ MonoBehaviour:
       cuatrocientos veinte."
     m_Metadata:
       m_Items: []
-  - m_Id: 433274918
-    m_Localized: Dojo del Pro Gamer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274919
-    m_Localized: "LEDs azules, un refrigerador de bebidas energ\xE9ticas y una bandana
-      en un pedestal."
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274920
     m_Localized: Cuarto de los Gritos
     m_Metadata:
@@ -225,15 +158,6 @@ MonoBehaviour:
       y el martillo."
     m_Metadata:
       m_Items: []
-  - m_Id: 433274926
-    m_Localized: Gimnasio de los Sentimientos
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274927
-    m_Localized: "Mancuernas, una bolsa de boxeo y una caja de pa\xF1uelos. Para
-      la bolsa."
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274928
     m_Localized: Arena del Tablero
     m_Metadata:
@@ -257,15 +181,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 433274933
     m_Localized: Un lienzo oscuro infinito donde los vectores giran suavemente.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274934
-    m_Localized: Arena del Club de Campeones
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274935
-    m_Localized: "Humo, l\xE1seres, un negatoscopio con radiograf\xEDas y un trofeo
-      enorme."
     m_Metadata:
       m_Items: []
   - m_Id: 416590601601024
@@ -460,6 +375,42 @@ MonoBehaviour:
     m_Localized: "El {icon:Staff} Staff cobra sueldo: casi todos cuestan {icon:influence}
       cada vez que el stream punt\xFAa. Pero contrata un departamento entero y la
       comunidad Staff pronto compensa la n\xF3mina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201321062400
+    m_Localized: "Estudio de Motivaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033920
+    m_Localized: "Un fondo negro, dos micr\xF3fonos, un aro de luz y una pizarra
+      que solo dice 4 AM."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033921
+    m_Localized: Club de Ajedrez de Medianoche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033922
+    m_Localized: "Una l\xE1mpara, un tablero, un aro de luz y una capa colgada en
+      la silla gamer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033923
+    m_Localized: Estudio de Ventas en Vivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033924
+    m_Localized: Una pared de labiales, un cartel con cuenta regresiva y un contador
+      de pedidos que nunca para.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201530777600
+    m_Localized: "Alg\xFAn lugar nuevo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201530777601
+    m_Localized: "Un palo selfie, un power bank del tama\xF1o de un ladrillo y una
+      estaci\xF3n de tren que no aparece en ning\xFAn mapa."
     m_Metadata:
       m_Items: []
   references:

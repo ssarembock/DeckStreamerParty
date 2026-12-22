@@ -329,10 +329,10 @@ namespace DeckParty.UI
                 UiFactory.Stretch(layer.Gradient.rectTransform);
                 layer.Gradient.raycastTarget = false;
                 layer.Art = UiFactory.Image("Art", layer.Root, Color.white);
-                // A little wider than the screen, so the sideways drift never shows an edge.
-                UiFactory.Stretch(layer.Art.rectTransform);
-                layer.Art.rectTransform.offsetMin = new Vector2(-420f, 0f);
-                layer.Art.rectTransform.offsetMax = new Vector2(420f, 0f);
+                // 2026-12-20: sized every frame to the picture's own shape over the visible screen (LayoutBackArt). It used to
+                // stretch over this whole oversized backdrop, so only the middle third of a picture showed, squashed.
+                layer.Art.rectTransform.anchorMin = layer.Art.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                layer.Art.rectTransform.pivot = new Vector2(0.5f, 0.5f);
                 layer.Art.raycastTarget = false;
                 layer.Art.preserveAspect = false;
                 m_Backs[i] = layer;
@@ -1226,6 +1226,8 @@ namespace DeckParty.UI
             layer.Art.sprite = art;
             layer.Art.color = area.BackgroundTint(look);
             layer.Section = section;
+            // Sized at once, so a new picture never shows a frame at the wrong size (Update keeps it fitted after that).
+            if (TryVisibleRect(layer.Root, out var screen)) LayoutBackArt(layer, look, screen);
         }
 
         /// <summary>The background straight to an area (opening the map, a skin change).</summary>
@@ -1311,8 +1313,56 @@ namespace DeckParty.UI
             foreach (var layer in m_Backs)
             {
                 if (layer == null || layer.Section < 0) continue;
-                layer.Art.rectTransform.anchoredPosition = new Vector2(-(m_Scroll - layer.Section) * look.areaParallax, 0f);
+                if (TryVisibleRect(layer.Root, out var screen)) LayoutBackArt(layer, look, screen);
             }
+        }
+
+        static readonly Vector3[] s_Corners = new Vector3[4];
+        RectTransform m_CanvasRect;
+
+        /// <summary>
+        /// The part of the screen you can see (the whole root canvas, past the 16:9 frame on wide or tall screens), in
+        /// <paramref name="space"/>'s coordinates. False while there's nothing usable (a window resized to nothing).
+        /// </summary>
+        bool TryVisibleRect(RectTransform space, out Rect visible)
+        {
+            visible = default;
+            if (m_CanvasRect == null)
+            {
+                var canvas = GetComponentInParent<Canvas>();
+                if (canvas != null) m_CanvasRect = canvas.rootCanvas.transform as RectTransform;
+            }
+            if (m_CanvasRect == null || space == null) return false;
+            m_CanvasRect.GetWorldCorners(s_Corners);
+            Vector2 a = space.InverseTransformPoint(s_Corners[0]);
+            Vector2 b = space.InverseTransformPoint(s_Corners[2]);
+            visible = Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
+            return visible.width > 1f && visible.height > 1f && !float.IsInfinity(visible.width) && !float.IsInfinity(visible.height);
+        }
+
+        /// <summary>
+        /// Sizes a background picture (2026-12-20) to its own shape over the visible screen: Fill Screen just covers it (times
+        /// Background Zoom), Whole Picture fits inside it (the area's colours show in the bars). As the map slides between
+        /// areas the picture drifts only as far as it reaches past the screen, so an edge never shows.
+        /// </summary>
+        void LayoutBackArt(BackLayer layer, PuzzleMapLook look, Rect screen)
+        {
+            var art = layer.Art;
+            var sprite = art.sprite;
+            if (sprite == null || !art.gameObject.activeSelf) return;
+            float aspect = sprite.rect.height > 0f ? sprite.rect.width / sprite.rect.height : 0f;
+            if (!(aspect > 0.01f) || float.IsInfinity(aspect)) aspect = 16f / 9f;
+            float height = look.backgroundFit == PuzzleBackgroundFit.WholePicture
+                ? Mathf.Min(screen.height, screen.width / aspect)
+                : Mathf.Max(screen.height, screen.width / aspect) * Mathf.Max(1f, look.backgroundZoom);
+            var size = new Vector2(height * aspect, height);
+            float room = Mathf.Max(0f, (size.x - screen.width) * 0.5f);
+            float drift = Mathf.Clamp(-(m_Scroll - layer.Section) * look.areaParallax, -room, room);
+            // Anchored to the layer's centre, so the screen's middle is measured from there.
+            var centre = screen.center - layer.Root.rect.center + new Vector2(drift, 0f);
+            var rect = art.rectTransform;
+            if ((rect.sizeDelta - size).sqrMagnitude > 0.01f) rect.sizeDelta = size;
+            if ((rect.anchoredPosition - centre).sqrMagnitude > 0.0001f) rect.anchoredPosition = centre;
         }
 
         // ================================================================== showing

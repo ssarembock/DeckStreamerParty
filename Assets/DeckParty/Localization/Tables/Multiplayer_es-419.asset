@@ -90,20 +90,12 @@ MonoBehaviour:
     m_Localized: Todos contra todos
     m_Metadata:
       m_Items: []
-  - m_Id: 437469201
-    m_Localized: Carrera (a tu ritmo)
-    m_Metadata:
-      m_Items: []
   - m_Id: 437469202
     m_Localized: por turnos
     m_Metadata:
       m_Items: []
   - m_Id: 437469203
     m_Localized: todos contra todos
-    m_Metadata:
-      m_Items: []
-  - m_Id: 437469204
-    m_Localized: carrera
     m_Metadata:
       m_Items: []
   - m_Id: 437469205
@@ -264,14 +256,6 @@ MonoBehaviour:
     m_Localized: "{0} sali\xF3 de la partida."
     m_Metadata:
       m_Items: []
-  - m_Id: 437469242
-    m_Localized: "\xA1La polic\xEDa lleg\xF3 al stream de {0}!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 437469243
-    m_Localized: "\xA1{0} se pas\xF3 de su cupo y se le cay\xF3 el stream!"
-    m_Metadata:
-      m_Items: []
   - m_Id: 437469244
     m_Localized: "{0} tuvo {1} Trofeos en un stream. \xA1Uno m\xE1s y gana!"
     m_Metadata:
@@ -291,10 +275,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 437469248
     m_Localized: "\xA1{0} le cobr\xF3 el impuesto a la riqueza a {1}!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 437469249
-    m_Localized: "\xA1{0} logr\xF3 un stream de {1} Trofeos y gana!"
     m_Metadata:
       m_Items: []
   - m_Id: 437469250

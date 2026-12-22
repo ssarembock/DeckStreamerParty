@@ -147,7 +147,9 @@ namespace DeckParty.Networking
         /// deckparty-43: NetPlayer.SubCap (each player's own Sub Cap, shown in the Players panel; 2026-12-09, fifth batch).
         /// </summary>
         /// deckparty-44: Power User costs 8 (a price set by hand, GuestPricing.TryGetSetPrice; 2026-12-10).
-        public const string ProtocolVersion = "deckparty-44";
+        /// deckparty-45: streamers replaced (Alcohol Arms, the Black Knight, the Lipstick Emperor) and Jinny Tea = 18, No Streamer gone
+        /// (2026-12-20).
+        public const string ProtocolVersion = "deckparty-45";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

@@ -2689,6 +2689,8 @@ MonoBehaviour:
     backgroundBottom: {r: 0.2, g: 0.08, b: 0.26, a: 1}
     backgroundArt: {fileID: 0}
     backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+    backgroundFit: 0
+    backgroundZoom: 1
     mapArt: {fileID: 0}
     mapArtTint: {r: 1, g: 1, b: 1, a: 1}
     sparkles: 26
@@ -2783,7 +2785,79 @@ MonoBehaviour:
     streakColdColour: {r: 1, g: 1, b: 1, a: 0.32}
     streakBox: {r: 1, g: 1, b: 1, a: 0.06}
     streakStepSeconds: 0.18
-    areas: []
+    areas:
+    - areaId: basement
+      background: {fileID: 21300000, guid: 6e03a632e90fa8e4098359ff4fc78b66, type: 3}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+      top:
+        use: 1
+        colour: {r: 0.09, g: 0.07, b: 0.1, a: 1}
+      bottom:
+        use: 1
+        colour: {r: 0.2, g: 0.13, b: 0.11, a: 1}
+      mapArt: {fileID: 0}
+      mapArtTint: {r: 1, g: 1, b: 1, a: 1}
+      accent:
+        use: 1
+        colour: {r: 0.93, g: 0.62, b: 0.38, a: 1}
+      icon: {fileID: 0}
+      sparkles:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 0.22}
+    - areaId: studio_apartment
+      background: {fileID: 21300000, guid: 2ae786c0e5c56a0479dae8fd937aa903, type: 3}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+      top:
+        use: 1
+        colour: {r: 0.05, g: 0.1, b: 0.18, a: 1}
+      bottom:
+        use: 1
+        colour: {r: 0.07, g: 0.22, b: 0.27, a: 1}
+      mapArt: {fileID: 0}
+      mapArtTint: {r: 1, g: 1, b: 1, a: 1}
+      accent:
+        use: 1
+        colour: {r: 0.35, g: 0.86, b: 0.9, a: 1}
+      icon: {fileID: 0}
+      sparkles:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 0.22}
+    - areaId: big_leagues
+      background: {fileID: 21300000, guid: 92db5e818b5146846b15a18760e74b66, type: 3}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+      top:
+        use: 1
+        colour: {r: 0.07, g: 0.05, b: 0.03, a: 1}
+      bottom:
+        use: 1
+        colour: {r: 0.27, g: 0.18, b: 0.05, a: 1}
+      mapArt: {fileID: 0}
+      mapArtTint: {r: 1, g: 1, b: 1, a: 1}
+      accent:
+        use: 1
+        colour: {r: 1, g: 0.8, b: 0.3, a: 1}
+      icon: {fileID: 0}
+      sparkles:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 0.22}
+    - areaId: afterparty
+      background: {fileID: 21300000, guid: b2ae6fcc1bdfd3442b59eb59cb7a9493, type: 3}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+      top:
+        use: 1
+        colour: {r: 0.14, g: 0.04, b: 0.2, a: 1}
+      bottom:
+        use: 1
+        colour: {r: 0.04, g: 0.09, b: 0.27, a: 1}
+      mapArt: {fileID: 0}
+      mapArtTint: {r: 1, g: 1, b: 1, a: 1}
+      accent:
+        use: 1
+        colour: {r: 1, g: 0.38, b: 0.82, a: 1}
+      icon: {fileID: 0}
+      sparkles:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 0.22}
     areaSlideSeconds: 0.7
     areaFadeSeconds: 0.6
     areaParallax: 140

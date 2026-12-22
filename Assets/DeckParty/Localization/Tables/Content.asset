@@ -19,6 +19,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 17b14303b57b6ec45bb42c7970260544, type: 2}
   - {fileID: 11400000, guid: f7829b019c5b1c840826e73c5a60b8fc, type: 2}
   - {fileID: 11400000, guid: 8b9786987ff49514eb0a6da206831aaf, type: 2}
+  - {fileID: 11400000, guid: ef0a806ff57711348a6580272a3f896c, type: 2}
+  - {fileID: 11400000, guid: 81282da3fdc3c0c44a7d357739b901f9, type: 2}
+  - {fileID: 11400000, guid: af1143655cf2c3a44b70ba76f60e88c6, type: 2}
   m_Extensions: []
   m_Group: String Table
   references:

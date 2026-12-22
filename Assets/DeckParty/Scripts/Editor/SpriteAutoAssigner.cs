@@ -28,9 +28,15 @@ namespace DeckParty.EditorTools
         static readonly (string alias, StreamerType type)[] s_StreamerAliases =
         {
             ("ethicalfkboi", StreamerType.EthicalFboi), ("ethicalfuckboi", StreamerType.EthicalFboi), ("ethicalfboy", StreamerType.EthicalFboi),
-            ("softhardbody", StreamerType.SoftHardBodyMan), ("abomination", StreamerType.StrategicAbomination),
-            ("manim", StreamerType.ManimMakethMan), ("radiologist", StreamerType.RudeRadiologist), ("jogan", StreamerType.BroJogan),
+            ("abomination", StreamerType.StrategicAbomination),
+            ("manim", StreamerType.ManimMakethMan), ("jogan", StreamerType.BroJogan),
             ("sonnet", StreamerType.KaiSonnet), ("wrex", StreamerType.TrainWrex),
+            // 2026-12-20 (the replaced streamers' old names are gone, so their old files don't land on the new characters)
+            ("alcohol", StreamerType.AlcoholArms),
+            ("chaibiceps", StreamerType.AlcoholArms), ("chai", StreamerType.AlcoholArms), ("biceps", StreamerType.AlcoholArms), // its name for a few hours on 20 December
+            ("theblackknight", StreamerType.BlackKnight),
+            ("darkknight", StreamerType.BlackKnight), ("thedarkknight", StreamerType.BlackKnight), // its name for a few hours on 20 December
+            ("lipstick", StreamerType.LipstickEmperor), ("lipstickemperor", StreamerType.LipstickEmperor), ("jinny", StreamerType.JinnyTea),
         };
 
         /// <summary>Short names people are likely to use for files, on top of the full names and enum names.</summary>

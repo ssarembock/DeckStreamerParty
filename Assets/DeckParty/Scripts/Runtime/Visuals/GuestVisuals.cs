@@ -24,18 +24,16 @@ namespace DeckParty
         }
 
         /// <summary>
-        /// What a community's action does (tooltips), or null for a card's own action (its description says it). Early
-        /// Retirement lists its chance to retire the Boomer by how many different Boomers are in chat.
+        /// What a community's action does (viewer pop-ups), or null for a card's own action (its description says it).
+        /// Only the basic effect since 2026-12-22 (user request): Copy Paste lasts this stream, a retiring Boomer takes its
+        /// seat. What more members change (a copy for good, the seat kept) is in the community's own pop-up.
         /// </summary>
         public static string CommunityActionText(GuestInfo info)
         {
             if (info == null || !info.HasCommunityAbility) return null;
-            // Copy Pasta (2026-12-06): every member's Copy Paste.
-            if (info.Ability == AbilityKind.CopyPaste)
-                return Loc.Get("ability.CopyPaste.desc", "members", Communities.MembersForPoint(Community.CopyPasta, 1));
-            if (info.Ability != AbilityKind.EarlyRetirement) return null;
-            // 2026-12-08: it always retires; with {m1} different Boomers in chat the seat stays (no more retire chances).
-            return Loc.Get("ability.EarlyRetirement.desc", "m1", Communities.MembersForPoint(Community.Boomer, Communities.BoomerMaxPoints));
+            if (info.Ability == AbilityKind.CopyPaste) return Loc.Get("ability.CopyPaste.desc");
+            if (info.Ability == AbilityKind.EarlyRetirement) return Loc.Get("ability.EarlyRetirement.desc");
+            return null;
         }
 
         /// <summary>The localized labels of an action's choices (Pepe's moods, Stonks' investments...), or null.</summary>
@@ -249,7 +247,11 @@ namespace DeckParty
         /// <summary>The card's key facts as coloured tags (Trophy, Risk, cancels, brings, size, action), dot-separated.</summary>
         public static string Tags(GuestInfo info) => Tags(info, true, TipText.Faint("  ·  "));
 
-        static string Tags(GuestInfo info, bool withAction, string separator)
+        /// <param name="scoringFacts">
+        /// False in the hover pop-up (2026-12-21): Risk and what it cancels are in its row of scoring icons, and what it brings
+        /// is in its effect line, so only the Trophy (and a two-seat size) stay as tags.
+        /// </param>
+        static string Tags(GuestInfo info, bool withAction, string separator, bool scoringFacts = true)
         {
             var sb = new StringBuilder();
             void Tag(string text, Color color)
@@ -258,40 +260,114 @@ namespace DeckParty
                 sb.Append(Colored(text, color));
             }
             if (info.IsDiamond) Tag(Loc.Get("card.tag.diamond"), UIPalette.Gold);
-            if (info.Trouble) Tag(Loc.Get("card.tag.risk"), UIPalette.Red);
-            else if (info.Type == GuestType.HateWatcher) Tag(Loc.Get("card.tag.risk_sometimes"), UIPalette.Red);
-            if (info.CancelsTrouble) Tag(Loc.Get("card.tag.cancels"), UIPalette.Teal);
-            if (info.Brings > 0) Tag(Loc.Get("card.tag.brings", "count", info.Brings), UIPalette.Orange);
+            if (scoringFacts && info.Trouble) Tag(Loc.Get("card.tag.risk"), UIPalette.Red);
+            else if (scoringFacts && info.Type == GuestType.HateWatcher) Tag(Loc.Get("card.tag.risk_sometimes"), UIPalette.Red);
+            if (scoringFacts && info.CancelsTrouble) Tag(Loc.Get("card.tag.cancels"), UIPalette.Teal);
+            if (scoringFacts && info.Brings > 0) Tag(Loc.Get("card.tag.brings", "count", info.Brings), UIPalette.Orange);
             if (info.Size > 1) Tag(Loc.Get("card.tag.size", "count", info.Size), UIPalette.Orange);
             if (withAction && info.HasAbility) Tag(Loc.Get("card.tag.action", "action", ActionName(info.Type)), UIPalette.Purple);
             return sb.ToString();
         }
 
         /// <summary>
-        /// A viewer's hover pop-up: name and price, what it does, its key facts and communities, its action; in the shop how
-        /// it scores and how many are left; in chat what it scores now and this stream's modifiers.
+        /// The localised word an action description starts with ("Action:", "技能：", "Действие:"...), taken from the
+        /// card.tag.action template ("Action: {action}").
         /// </summary>
-        /// <param name="shopState">In the shop: the player whose shop it is, for their owned and copies-left numbers.</param>
+        static string ActionWord()
+        {
+            string template = Loc.Raw("card.tag.action");
+            int at = template.IndexOf("{action}", System.StringComparison.Ordinal);
+            return at > 0 ? template.Substring(0, at).Trim() : "Action:";
+        }
+
+        /// <summary>
+        /// What the viewer does, at the top of its pop-up. One explanation per viewer (2026-12-22, user request: the action's
+        /// explanation was shown twice on some cards):
+        /// <list type="bullet">
+        /// <item>Its own action: only the action line (icon, name, what it does). Nothing from the description is shown above
+        /// it; a description without the "Action:" word becomes the action's text.</item>
+        /// <item>A community's action (a Boomer's Early Retirement, Copy Pasta's Copy Paste): the action line with the basic
+        /// effect. How more members of the community change it is in the community's own pop-up, not on each viewer. A card
+        /// that also has its own, different power (Executive PR's No Bad Press, the Billionaires' Cash per empty seat) shows
+        /// it under the action line; a description that only restates the action (it names it) is left out.</item>
+        /// <item>No action: just the description.</item>
+        /// </list>
+        /// </summary>
+        static void AddBehaviour(TipText tip, GuestType type, GuestInfo info)
+        {
+            string description = Description(type);
+            if (!info.HasAbility)
+            {
+                tip.Line(description);
+                return;
+            }
+
+            string action = ActionName(type);
+            string ActionLine(string text) => Loc.Get("card.action_line", ("icon", GameIcons.ActiveTag),
+                ("action", Colored("<b>" + action + "</b>", UIPalette.Purple)), ("text", text ?? string.Empty)).TrimEnd(' ', ':', '：');
+
+            string communityAction = CommunityActionText(info);
+            if (communityAction != null)
+            {
+                tip.Line(ActionLine(communityAction));
+                if (!string.IsNullOrEmpty(description) && !string.IsNullOrEmpty(action)
+                    && description.IndexOf(action, System.StringComparison.OrdinalIgnoreCase) < 0)
+                    tip.Line(description);
+                return;
+            }
+
+            tip.Line(ActionLine(OwnActionText(description)));
+        }
+
+        /// <summary>
+        /// What a card's own action does: its description after the action word (the current language's, else English, for
+        /// a description that isn't translated yet), or the whole description when it has no action word.
+        /// </summary>
+        static string OwnActionText(string description)
+        {
+            if (string.IsNullOrEmpty(description)) return null;
+            string word = ActionWord();
+            int at = description.IndexOf(word, System.StringComparison.Ordinal);
+            if (at < 0 && word != "Action:")
+            {
+                word = "Action:";
+                at = description.IndexOf(word, System.StringComparison.Ordinal);
+            }
+            return at < 0 ? description.Trim() : description.Substring(at + word.Length).Trim();
+        }
+
+        /// <summary>What a viewer in chat scores right now, as the shop's row of resource icons (Cash, Influence, Risk).</summary>
+        public static string LiveIcons(PlayerState state, GuestInstance g)
+        {
+            PartyEngine.ScoreGuest(state, g, out int cash, out int influence);
+            int risk = PartyEngine.GuestTrouble(state, g);
+            bool shield = risk <= 0 && g.Info.CancelsTrouble;
+            string Item(ResourceIcon icon, string value, bool zero, Color color) =>
+                GameIcons.Tag(icon) + " " + Colored(value, zero ? UIPalette.TextDim : color);
+            return Item(ResourceIcon.Cash, Signed(cash), cash == 0, UIPalette.Gold) + "     " +
+                   Item(ResourceIcon.Influence, Signed(influence), influence == 0, UIPalette.Green) + "     " +
+                   Item(ResourceIcon.Risk, risk > 0 ? "+" + risk : shield ? "-1" : "0", risk <= 0 && !shield, shield ? UIPalette.Teal : UIPalette.Red);
+        }
+
+        /// <summary>
+        /// A viewer's hover pop-up (simplified 2026-12-20): name (and price where it's for sale), what it does (action icon and
+        /// name, or the description), its key facts and communities; in the shop its scoring icons and how many remain; in
+        /// chat what it scores now as the same icons, and this stream's modifiers.
+        /// </summary>
+        /// <param name="shopState">In the shop: the player whose shop it is, for the copies-remaining number.</param>
         /// <param name="catalogue">Outside a season (the character set screen, the Custom Set pop-up): adds how it scores.</param>
-        /// <param name="shopMember">Teams: which player of the team is shopping (copy limits are per player).</param>
+        /// <param name="shopMember">Teams: which player of the team is shopping.</param>
         public static string Tooltip(GuestType type, GuestInstance instance = null, PlayerState state = null, PlayerState shopState = null,
             int shopMember = 0, bool catalogue = false)
         {
             var info = GuestCatalog.Get(type);
-            var tip = TipText.Titled(DisplayName(type), info.Purchasable ? GameIcons.Amount(ResourceIcon.Cash, info.Cost) : null);
-            tip.Line(Description(type));
+            // The price only where the card is for sale (shop, catalogue), not on a viewer you already have.
+            var tip = TipText.Titled(DisplayName(type), info.Purchasable && instance == null ? GameIcons.Amount(ResourceIcon.Cash, info.Cost) : null);
+            AddBehaviour(tip, type, info);
 
-            // At a glance: Trophy, Risk, what it cancels or brings, its size and its communities; then its action.
-            tip.Section().Line(TipText.Small(TipText.Join(Tags(info, false, TipText.Faint("  ·  ")), CommunityVisuals.Inline(type))));
-            if (info.HasAbility)
-            {
-                string action = Colored(Loc.Get("card.tag.action", "action", ActionName(type)), UIPalette.Purple);
-                string kind = ActionTypeName(info.ActionCategory);
-                tip.Line(TipText.Small(kind.Length > 0 ? TipText.Join(action, TipText.Faint(kind)) : action));
-                // A community's action (a Boomer's Early Retirement) isn't in the card's own description: say what it does.
-                string communityAction = CommunityActionText(info);
-                if (communityAction != null) tip.Line(TipText.Small(communityAction));
-            }
+            // At a glance: Trophy and its communities (Risk, what it cancels and what it brings are in the scoring icons and
+            // the effect line since 2026-12-21).
+            tip.Section().Line(TipText.Small(TipText.Join(Tags(info, false, TipText.Faint("  ·  "), scoringFacts: false), CommunityVisuals.Inline(type))));
 
             // Group cards (2026-11-28): what X is by how many are in chat (the card itself only says +X); in chat, the step now.
             if (IsGroupCard(type))
@@ -302,25 +378,19 @@ namespace DeckParty
 
             // Outside a season (2026-11-29): just how it scores, as in the shop.
             if (catalogue && shopState == null && info.Purchasable)
-                tip.Section().Line(TipText.Faint(Loc.Get("card.when_scored")) + "  " + ScoringIcons(info, 0));
+                tip.Section().Line(ScoringIcons(info, 0));
 
-            // In the shop: how it scores (the three resource icons), how many you own and how many are left (the tile's "x3").
+            // In the shop: how it scores (the three resource icons in a row, no caption since 2026-12-20) and how many remain.
             if (shopState != null && info.Purchasable)
             {
                 // A growing card (the Power User) scores what the next copy comes with.
                 int bonus = PartyEngine.NextCopyBonus(shopState, type);
-                tip.Section().Line(TipText.Faint(Loc.Get("card.when_scored")) + "  " + ScoringIcons(info, bonus));
+                tip.Section().Line(ScoringIcons(info, bonus));
                 if (info.GrowthPerPurchase > 0)
                     tip.Line(TipText.Small(Colored(Loc.Get("shop.tip_growth", "count", PartyEngine.BoughtInMatch(shopState, type), "step", info.GrowthPerPurchase), UIPalette.Green)));
                 if (info.OnePerShop) tip.Line(TipText.Small(Loc.Get("shop.tip_one_per_shop")));
-                int owned = shopState.CountOwned(type, shopMember);
                 int left = PartyEngine.ShopLeft(shopState, type, shopMember);
-                tip.Detail(TipText.Join(Loc.Get("shop.tip_owned", "count", owned),
-                    left == int.MaxValue ? Loc.Get("shop.left_unlimited") : Loc.Get("shop.tip_left", "count", left)));
-                // Copies you removed or retired are out of the game: they never come back to the stack (2026-11-28, said here
-                // so the copies still on sale aren't mistaken for them).
-                int gone = (int)type < shopState.GoneForGood.Length ? shopState.GoneForGood[(int)type] : 0;
-                if (gone > 0 && left != int.MaxValue) tip.Detail(Loc.Get("shop.tip_gone", "count", gone));
+                tip.Detail(left == int.MaxValue ? Loc.Get("shop.left_unlimited") : Loc.Get("shop.tip_remaining", "count", left));
             }
 
             if (instance != null)
@@ -350,12 +420,10 @@ namespace DeckParty
                 if (instance.TrolledCount > 0) tip.Detail(Loc.Get("card.trolled", "count", instance.TrolledCount));
                 if (instance.Temporary) tip.Detail(Loc.Get("card.temporary"));
 
+                // In chat (2026-12-20): what it scores now, as the shop's icon row without a caption.
                 if (state != null && state.House.Contains(instance.Id))
                 {
-                    string now = Loc.Get("card.now", "stats", LiveStats(state, instance));
-                    int risk = PartyEngine.GuestTrouble(state, instance);
-                    if (risk > 0) now += "  " + RiskText(risk);
-                    tip.Line(now);
+                    tip.Line(LiveIcons(state, instance));
                     tip.Line(StatusLine(state, instance));
                 }
                 if (state != null && state.BannedThisParty == instance.Id) tip.Warn(Loc.Get("card.banned_tonight"));

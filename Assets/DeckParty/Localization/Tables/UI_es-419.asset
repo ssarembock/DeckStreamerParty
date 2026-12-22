@@ -22,10 +22,6 @@ MonoBehaviour:
     m_Localized: "Men\xFA"
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125568
-    m_Localized: Registro del stream
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125569
     m_Localized: Chat
     m_Metadata:
@@ -46,31 +42,13 @@ MonoBehaviour:
     m_Localized: "- o \xFAnete a la partida de un amigo -"
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125574
-    m_Localized: "- o \xFAnete por direcci\xF3n -"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125575
     m_Localized: Ajustes de la partida
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125576
-    m_Localized: "<b>Fama</b>\\nLos espectadores la traen durante el stream. G\xE1stala
-      en la tienda para reclutar nuevos espectadores."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125577
-    m_Localized: <b>Plata</b>\nSube tu cupo del chat y paga el poder activo de tu
-      streamer.
     m_Metadata:
       m_Items: []
   - m_Id: 1574125578
     m_Localized: "<b>Cupo del chat</b>\\nCu\xE1ntos espectadores caben en el chat
       a la vez."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125579
-    m_Localized: 'Audiencia [R]'
     m_Metadata:
       m_Items: []
   - m_Id: 1574125580
@@ -89,28 +67,12 @@ MonoBehaviour:
     m_Localized: Trofeos {count}/{max}
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125584
-    m_Localized: "<b>{icon:risk} Riesgo de desplataformaci\xF3n</b>\\nCon {max} de
-      {icon:risk} neto en un stream, te desplataforman."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125585
-    m_Localized: "<b>{icon:risk} Riesgo de desplataformaci\xF3n</b>\\nSumado por
-      espectadores: {added}\\nAnulado: -{cancelled}\\nNeto: {net} (te desplataforman
-      con {max})"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125586
     m_Localized: 'Raid de un rival: +{count}'
     m_Metadata:
       m_Items: []
   - m_Id: 1574125587
     m_Localized: 'Ignorado en este stream: -{count}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125588
-    m_Localized: "<b>Trofeos</b>\\nEn este stream: {now}\\nEn tu Audiencia: {owned}\\nR\xE9cord
-      en un stream: {best}\\n\xA1Consigue {goal} en un stream para ganar!"
     m_Metadata:
       m_Items: []
   - m_Id: 1574125589
@@ -175,17 +137,9 @@ MonoBehaviour:
     m_Localized: 'Rayos X: {viewers}'
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125604
-    m_Localized: "Probabilidad de polic\xEDa: {percent}%"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125605
     m_Localized: '{count} {count:plural:espectador|espectadores} con {icon:risk}
       en la fila'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125606
-    m_Localized: 'Probabilidad de pasarte del cupo: {percent}%'
     m_Metadata:
       m_Items: []
   - m_Id: 1574125607
@@ -224,26 +178,6 @@ MonoBehaviour:
     m_Localized: "Haz clic en un espectador para sumarlo a tu Audiencia para todos
       los pr\xF3ximos streams. Pasa el cursor para ver detalles. El stock de la tienda
       es compartido entre todos."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125616
-    m_Localized: '{count:plural:Queda|Quedan} {count} {count:plural:noche|noches}.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125617
-    m_Localized: "Termin\xF3 la noche {night} de {total}."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125618
-    m_Localized: "Termin\xF3 la noche {night} de {total} de {player}."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125619
-    m_Localized: Tienes {subs} y {cash}
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125620
-    m_Localized: '{player} tiene {subs} y {cash}'
     m_Metadata:
       m_Items: []
   - m_Id: 1574125621
@@ -315,10 +249,6 @@ MonoBehaviour:
     m_Localized: Es el turno de {player}.
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125638
-    m_Localized: Cancelar listo
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125639
     m_Localized: Listo para el stream {night}
     m_Metadata:
@@ -341,47 +271,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514177
     m_Localized: "\xA1Gran stream!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514178
-    m_Localized: "\xA1Gran stream! Llegaron {diamonds}"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514179
-    m_Localized: Ganaste {subs} y {cash}
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514180
-    m_Localized: Las cuotas impagas costaron {count} Subs regaladas.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514181
-    m_Localized: "\xA1LLEG\xD3 LA POLIC\xCDA!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514182
-    m_Localized: Esta noche no hay ganancias.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514183
-    m_Localized: "{viewer} recibi\xF3 un baneo temporal y se pierde el pr\xF3ximo
-      stream."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514184
-    m_Localized: "\xA1Se cay\xF3 el stream! Cupo superado"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514185
-    m_Localized: Demasiados espectadores para tu cupo. Esta noche no hay ganancias.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514186
-    m_Localized: "Planificaci\xF3n"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514187
-    m_Localized: '{player}: {text}'
     m_Metadata:
       m_Items: []
   - m_Id: 1582514188
@@ -452,31 +341,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514204
     m_Localized: '{count} {count:plural:espectador|espectadores}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514205
-    m_Localized: "Trofeos: {owned}    R\xE9cord de Trofeos en un stream: {best}"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514206
-    m_Localized: 'En la fila: {queue}    En el chat: {chat}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514207
-    m_Localized: '{viewer} tiene un baneo temporal en este stream.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514208
-    m_Localized: "{viewer} tiene un baneo temporal para el pr\xF3ximo stream."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514209
-    m_Localized: 'Streamer: {streamer} ({power})'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514210
-    m_Localized: Los espectadores atenuados no pueden entrar a este stream. Pasa
-      el cursor para ver detalles.
     m_Metadata:
       m_Items: []
   - m_Id: 1582514211
@@ -647,10 +511,6 @@ MonoBehaviour:
     m_Localized: (el juego sigue corriendo)
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514252
-    m_Localized: Escenario del stream
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514253
     m_Localized: Salir del juego
     m_Metadata:
@@ -665,10 +525,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514256
     m_Localized: Audio
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514257
-    m_Localized: "Reglas r\xE1pidas"
     m_Metadata:
       m_Items: []
   - m_Id: 1582514258
@@ -722,10 +578,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514270
     m_Localized: Reducir destellos
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514271
-    m_Localized: Chat falso
     m_Metadata:
       m_Items: []
   - m_Id: 1582514272
@@ -882,19 +734,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514309
     m_Localized: "Se cancel\xF3 la desplataformaci\xF3n. {icon:risk} borrado."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514310
-    m_Localized: "Lleg\xF3 la polic\xEDa. Esta noche no hay ganancias"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514311
-    m_Localized: "La polic\xEDa lleg\xF3 al stream de {player}. Esta noche no hay
-      ganancias"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514312
-    m_Localized: '{filled} lugares ocupados con un cupo de {cap}'
     m_Metadata:
       m_Items: []
   - m_Id: 1582514313
@@ -1116,10 +955,6 @@ MonoBehaviour:
     m_Localized: '{actor}: elige al espectador que no gana nada esta noche.'
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514363
-    m_Localized: "{actor}: elige qui\xE9n duplica sus {icon:subs} base."
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514364
     m_Localized: "{actor}: elige qui\xE9n duplica sus {icon:cash} base."
     m_Metadata:
@@ -1133,20 +968,8 @@ MonoBehaviour:
     m_Localized: '{actor}: elige un objetivo.'
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514367
-    m_Localized: "Qui\xE9n sum\xF3:"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514368
-    m_Localized: "No hab\xEDa nadie en el chat cuando termin\xF3 el stream."
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514369
     m_Localized: EN VIVO
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514370
-    m_Localized: '{count} mirando'
     m_Metadata:
       m_Items: []
   - m_Id: 1582514371
@@ -1211,10 +1034,6 @@ MonoBehaviour:
     m_Localized: "\xA1En vivo!"
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514386
-    m_Localized: racha {count}
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514387
     m_Localized: "\xA1Completado!"
     m_Metadata:
@@ -1243,10 +1062,6 @@ MonoBehaviour:
   - m_Id: 1582514393
     m_Localized: Elenco ({count} espectadores). Pasa el cursor sobre uno para ver
       detalles.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514394
-    m_Localized: (mejora a medida que crece tu cupo)
     m_Metadata:
       m_Items: []
   - m_Id: 1582514395
@@ -1291,33 +1106,13 @@ MonoBehaviour:
     m_Localized: "C\xF3digo para unirse"
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514405
-    m_Localized: IP directa / LAN
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514406
-    m_Localized: Crear
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514407
     m_Localized: Unirse por IP
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514408
-    m_Localized: "Direcci\xF3n del host"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514409
-    m_Localized: Puerto
     m_Metadata:
       m_Items: []
   - m_Id: 1582514410
     m_Localized: "Juega por internet con un c\xF3digo (Unity Relay). No hace falta
       abrir puertos."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514411
-    m_Localized: "Misma Wi-Fi / LAN, o un puerto abierto. Tu direcci\xF3n: {address}"
     m_Metadata:
       m_Items: []
   - m_Id: 1582514412
@@ -1330,10 +1125,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514414
     m_Localized: Conectado a Relay. Esperando al host...
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514415
-    m_Localized: Conectando a {address}...
     m_Metadata:
       m_Items: []
   - m_Id: 1582514416
@@ -1393,15 +1184,6 @@ MonoBehaviour:
     m_Localized: Segundos
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514430
-    m_Localized: "Tu escenario (solo lo ves t\xFA)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514431
-    m_Localized: "Temporizador del stream: {timer}  \xB7  Temporizador de la tienda:
-      {shop}"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514432
     m_Localized: 'Streamer: {streamer}  (cambiar)'
     m_Metadata:
@@ -1436,25 +1218,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514440
     m_Localized: "Pulsa Listo cuando est\xE9s preparado."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514441
-    m_Localized: "en cada ronda los jugadores transmiten por turnos mientras los
-      dem\xE1s miran en vivo. La temporada termina tras la primera ronda en que alguien
-      junta {count} Trofeos."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514442
-    m_Localized: juega a tu ritmo. El primer stream de {count} Trofeos gana al instante.
-      Haz clic en un jugador para mirarlo.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514443
-    m_Localized: "todos transmiten a la vez (haz clic en un jugador para mirarlo
-      y en tu nombre para volver). Cuando terminan todos los streams, la tienda abre
-      para todos al mismo tiempo: el que llega primero se lo lleva. La temporada
-      termina tras la primera ronda en que alguien junta {count} Trofeos. El \xFAnico
-      modo para 3 o m\xE1s jugadores."
     m_Metadata:
       m_Items: []
   - m_Id: 1582514444
@@ -1538,14 +1301,6 @@ MonoBehaviour:
     m_Localized: AGOTADO
     m_Metadata:
       m_Items: []
-  - m_Id: 416593474699270
-    m_Localized: Tienes {count}
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416593474699271
-    m_Localized: "Puedes reclutar {count} m\xE1s"
-    m_Metadata:
-      m_Items: []
   - m_Id: 416593483087872
     m_Localized: "Mostrar registro de actividad (partidas en l\xEDnea)"
     m_Metadata:
@@ -1602,10 +1357,6 @@ MonoBehaviour:
     m_Localized: GRATIS
     m_Metadata:
       m_Items: []
-  - m_Id: 675191551377411
-    m_Localized: '{icon:cash} x2'
-    m_Metadata:
-      m_Items: []
   - m_Id: 675191551377412
     m_Localized: CONDENADO
     m_Metadata:
@@ -1637,10 +1388,6 @@ MonoBehaviour:
       tiene un {value}% de probabilidad de no puntuar."
     m_Metadata:
       m_Items: []
-  - m_Id: 736683764170752
-    m_Localized: EL PRIMERO SE LO LLEVA
-    m_Metadata:
-      m_Items: []
   - m_Id: 736683852251136
     m_Localized: La tienda abre para todos a la vez cuando terminen todos los streams.
     m_Metadata:
@@ -1648,11 +1395,6 @@ MonoBehaviour:
   - m_Id: 736683852251137
     m_Localized: "Primero la tienda: el pr\xF3ximo stream empieza cuando todos hayan
       comprado."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 736683852251138
-    m_Localized: 'La tienda es del que llega primero: todos entran juntos cuando
-      termina la cuenta regresiva y el stock es compartido.'
     m_Metadata:
       m_Items: []
   - m_Id: 736683852251139
@@ -1727,10 +1469,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 736683852251156
     m_Localized: "\xA1TIENDA ABIERTA!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 736683852251157
-    m_Localized: El que llega primero, se lo lleva
     m_Metadata:
       m_Items: []
   - m_Id: 736683852251158
@@ -1915,14 +1653,6 @@ MonoBehaviour:
     m_Localized: '{count} {count:plural:espectador distinto|espectadores distintos}'
     m_Metadata:
       m_Items: []
-  - m_Id: 2431125265408007
-    m_Localized: hasta {effect}
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2431125265408008
-    m_Localized: necesita {count} espectadores distintos para puntuar
-    m_Metadata:
-      m_Items: []
   - m_Id: 2431125265408009
     m_Localized: "Todav\xEDa no hay comunidades en esta audiencia."
     m_Metadata:
@@ -1933,10 +1663,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2431125265408011
     m_Localized: "\xA1Terminaron todos los streams!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2431125265408012
-    m_Localized: Quitar un espectador ({cost})
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408013
@@ -2231,10 +1957,6 @@ MonoBehaviour:
     m_Localized: Todos
     m_Metadata:
       m_Items: []
-  - m_Id: 5740695777796097
-    m_Localized: '{count} {count:plural:asiento|asientos}'
-    m_Metadata:
-      m_Items: []
   - m_Id: 5740695966539776
     m_Localized: "\xA1Asiento extra!"
     m_Metadata:
@@ -2315,10 +2037,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5802217975668752
     m_Localized: '{rival} (IA)'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5802217975668753
-    m_Localized: Duelo
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668754
@@ -2505,20 +2223,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5802217975668798
     m_Localized: Este modo necesita exactamente {count} jugadores.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5802217975668799
-    m_Localized: "dos equipos de dos que transmiten a la vez. Los compa\xF1eros comparten
-      Plata, Influencia, Trofeos y Riesgo (el l\xEDmite es {risk}), tienen su propia
-      Audiencia y cupo, y sus dos lados del stream punt\xFAan como uno. Gana el primer
-      equipo con {count} Trofeos en un stream."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5802217975668800
-    m_Localized: "dos jugadores comparten una partida Infinita: Plata, Influencia,
-      Trofeos y Riesgo (el l\xEDmite es {risk}) son compartidos, y cada uno tiene
-      su propia Audiencia y cupo. Empiezan con {count} streams y los Trofeos compran
-      m\xE1s. \xBFCu\xE1nto aguantan juntos?"
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668801
@@ -3095,12 +2799,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645376
-    m_Localized: 'Comprados hasta ahora: {count}. Cada compra hace que el siguiente
-      tenga +{step} {icon:cash} +{step} {icon:influence}.'
+    m_Localized: 'Comprados hasta ahora: {count}.'
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645377
-    m_Localized: Uno por jugador en cada tienda. Nunca se agota.
+    m_Localized: Uno por jugador en cada tienda.
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645378
@@ -3267,11 +2970,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9439572032839696
     m_Localized: 'Este stream anula {count} {icon:risk} (quedan: {left}).'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10134033662566400
-    m_Localized: "{count} de los tuyos dejaron el juego para siempre (eliminados
-      o retirados), as\xED que no vuelven a la tienda."
     m_Metadata:
       m_Items: []
   - m_Id: 10134033738063872
@@ -3485,10 +3183,6 @@ MonoBehaviour:
     m_Localized: "Tutorial saltado. Ju\xE9galo cuando quieras."
     m_Metadata:
       m_Items: []
-  - m_Id: 12587537462935569
-    m_Localized: Estrellas
-    m_Metadata:
-      m_Items: []
   - m_Id: 12587537462935570
     m_Localized: 'Gana: {trophies} espectadores Trofeo {icon:plays} en un stream'
     m_Metadata:
@@ -3499,27 +3193,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935572
     m_Localized: Gana sin que te desplataformen ni se caiga el servidor
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935573
-    m_Localized: 'Mejor victoria: stream {stream}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935574
-    m_Localized: Jugado {count} {count:plural:vez|veces}
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935575
-    m_Localized: Juego libre
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935576
-    m_Localized: Juega cualquier elenco que hayas abierto en el mapa, Lobby abierto
-      o tu elenco personalizado.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935577
-    m_Localized: "Flechas para elegir \xB7 Enter para jugar \xB7 Esc para volver"
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935578
@@ -3540,10 +3213,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935582
     m_Localized: Saltar tutorial
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935583
-    m_Localized: Ahora no
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935584
@@ -3600,43 +3269,6 @@ MonoBehaviour:
   - m_Id: 12587537462935596
     m_Localized: "Este es tu chat. Cuando termina el stream, todos los que est\xE1n
       en \xE9l suman. Pasa el cursor sobre un espectador para ver qu\xE9 hace."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935597
-    m_Localized: Cuidado con el riesgo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935598
-    m_Localized: 'Algunos espectadores traen riesgo {icon:risk}. Si el chat llega
-      a {risk} de riesgo, te desplataforman: el stream termina y nada suma.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935599
-    m_Localized: Ojo con el cupo del chat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935600
-    m_Localized: "Tu chat tiene lugar para {cap} espectadores: ese es tu cupo del
-      chat. Cuando se llena ya no puedes sumar a nadie t\xFA, pero los Animadores
-      siguen trayendo amigos. Si el chat pasa el cupo, se cae el servidor y el stream
-      no suma nada. Deja lugar o termina el stream a tiempo."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935601
-    m_Localized: "Sigue as\xED"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935602
-    m_Localized: "Trae a un espectador m\xE1s. Cada espectador pertenece a comunidades,
-      y la mezcla correcta da premio."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935603
-    m_Localized: "Trae a un espectador m\xE1s."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935604
-    m_Localized: Estoy listo
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935605
@@ -3697,32 +3329,9 @@ MonoBehaviour:
       cualquier stream posterior."
     m_Metadata:
       m_Items: []
-  - m_Id: 12587537462935617
-    m_Localized: Compra un espectador
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935618
-    m_Localized: "Elige un espectador que puedas pagar. Pasa el cursor sobre una
-      carta para ver qu\xE9 suma y qu\xE9 hace."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935619
-    m_Localized: Haz clic en la carta de un espectador para comprarlo.
-    m_Metadata:
-      m_Items: []
   - m_Id: 12587537462935620
     m_Localized: "Todav\xEDa no te alcanza para nadie, y est\xE1 bien. Haz otro stream
       para ganar m\xE1s {icon:cash} plata."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935621
-    m_Localized: "Ampl\xEDa el cupo del chat"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935622
-    m_Localized: "La {icon:influence} influencia ampl\xEDa el cupo del chat (m\xE1s
-      lugar) y paga la habilidad de tu streamer. M\xE1s lugar significa streams m\xE1s
-      grandes."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935623
@@ -3916,10 +3525,6 @@ MonoBehaviour:
     m_Localized: Trae espectadores hasta llenar el chat.
     m_Metadata:
       m_Items: []
-  - m_Id: 12690677298315291
-    m_Localized: "Ya no traigo m\xE1s"
-    m_Metadata:
-      m_Items: []
   - m_Id: 12690677298315292
     m_Localized: "Tu chat est\xE1 lleno, as\xED que no puedes agregar a nadie m\xE1s.
       Termina el stream ahora para que todos los del chat sumen."
@@ -3938,27 +3543,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690677298315295
     m_Localized: Haz clic en tu habilidad para usar el Descuento de estudiante.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690677298315296
-    m_Localized: "\xA1Tu pr\xF3ximo espectador es gratis! Elige cualquier carta,
-      incluso una cara. Pasa el cursor sobre una carta para ver qu\xE9 punt\xFAa
-      y qu\xE9 hace."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12761562151600128
-    m_Localized: Conoce a los Animadores
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12761562197737472
-    m_Localized: "Los espectadores marcados son {icon:HypeMen} Animadores, una comunidad
-      que ama tanto tu stream que trae espectadores extra y los hace puntuar al instante.
-      Cuantos m\xE1s Animadores distintos haya en el chat, m\xE1s punt\xFAan esos
-      espectadores."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12761562197737473
-    m_Localized: "Busca el \xEDcono {icon:HypeMen} en las cartas."
     m_Metadata:
       m_Items: []
   - m_Id: 12761562197737474
@@ -4008,20 +3592,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125441
     m_Localized: Haz clic en {admin} para comprarlo.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125442
-    m_Localized: "Ampl\xEDa el cupo del chat"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125443
-    m_Localized: "Tu cupo del chat es cu\xE1ntos espectadores caben en tu chat. La
-      {icon:influence} Influencia le suma un lugar, para todos los streams desde
-      ahora. Ampl\xEDalo ahora por {cost}."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125444
-    m_Localized: "Haz clic en \xABCupo +1\xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125445
@@ -4078,18 +3648,6 @@ MonoBehaviour:
     m_Localized: "Mucho m\xE1s seguro. Ahora llena el chat."
     m_Metadata:
       m_Items: []
-  - m_Id: 13108562072125457
-    m_Localized: Compra un Animador
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125458
-    m_Localized: "{manager} cuesta {cost} y trae a un amigo al chat. C\xF3mpralo."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125459
-    m_Localized: Haz clic en {manager} para comprarlo.
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108562072125460
     m_Localized: "\xA1Todo gratis!"
     m_Metadata:
@@ -4102,17 +3660,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125462
     m_Localized: "Haz clic en {youth} para llev\xE1rtelo gratis."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125463
-    m_Localized: "\xA1Desplataformado!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125464
-    m_Localized: "El chat lleg\xF3 a {risk} de riesgo {icon:risk}, as\xED que este
-      stream no suma. Ahora dale un baneo temporal a cualquier espectador de tu audiencia
-      (uno con riesgo es buena opci\xF3n): no estar\xE1 en tu pr\xF3ximo stream y
-      luego vuelve."
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125465
@@ -4144,21 +3691,6 @@ MonoBehaviour:
       n\xFAmero negativo significa que ese espectador te cuesta algo."
     m_Metadata:
       m_Items: []
-  - m_Id: 13127233972682753
-    m_Localized: "Pero no tienes que esperar a que el chat se llene. Si el stream
-      empieza a verse demasiado arriesgado, asegura lo que tienes y term\xEDnalo
-      antes."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13127233972682754
-    m_Localized: Animadores en vivo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13127233972682755
-    m_Localized: "Tu {manager} es el primero en la fila. Tr\xE1elo y mira a qui\xE9n
-      trae con \xE9l."
-    m_Metadata:
-      m_Items: []
   - m_Id: 13127233972682756
     m_Localized: "\xA1Tu primer espectador Trofeo!"
     m_Metadata:
@@ -4167,17 +3699,6 @@ MonoBehaviour:
     m_Localized: "\xA1Felicitaciones! {trophy} es un espectador Trofeo {icon:plays}.
       Re\xFAne {trophies} espectadores Trofeo en el mismo stream y term\xEDnalo sin
       que te desplataformen ni se caiga el servidor, y ganas el elenco."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13127233972682758
-    m_Localized: Quitar un espectador
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13127233972682759
-    m_Localized: "\xABQuitar un espectador\xBB saca para siempre una carta de tu
-      Audiencia, as\xED que no vuelve a aparecer en tus streams: \xFAtil para espectadores
-      flojos o riesgosos. Ahora cuesta {cost}, y cada vez {step} {icon:influence}
-      m\xE1s; tu Audiencia siempre conserva al menos {min} espectadores."
     m_Metadata:
       m_Items: []
   - m_Id: 13316315545812992
@@ -4305,14 +3826,6 @@ MonoBehaviour:
     m_Localized: 'Bloqueado: {how}'
     m_Metadata:
       m_Items: []
-  - m_Id: 13477881939443718
-    m_Localized: "Gana {set} en Desaf\xEDos para desbloquearlo."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13477881939443719
-    m_Localized: "Completa o salta el tutorial en Desaf\xEDos para desbloquearlo."
-    m_Metadata:
-      m_Items: []
   - m_Id: 13477881939443720
     m_Localized: "Gana una temporada de {set} en Desaf\xEDos para desbloquearlo."
     m_Metadata:
@@ -4379,20 +3892,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13722198884958213
     m_Localized: "<b>{power}</b>\\n{player} us\xF3 la habilidad activa de {streamer}.\\n{desc}"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13722198884958214
-    m_Localized: "\xBFMuy caro? \xA1Ya no!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13722198884958215
-    m_Localized: "{manager} suele costar {cost}, m\xE1s de lo que tienes. Pero mira
-      los precios: hasta tu pr\xF3xima compra, todas las cartas cuestan 0. Ll\xE9vate
-      a {manager}, un Animador que trae a un amigo al chat."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13722198884958216
-    m_Localized: "Haz clic en {manager} para llev\xE1rtelo gratis."
     m_Metadata:
       m_Items: []
   - m_Id: 13762020785733632
@@ -4553,63 +4052,6 @@ MonoBehaviour:
     m_Localized: No volver a mostrar
     m_Metadata:
       m_Items: []
-  - m_Id: 13772975972237324
-    m_Localized: Estrellas
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237325
-    m_Localized: "Espectadores sencillos, buenos n\xFAmeros. Llena el chat, termina
-      el stream antes de que el {icon:risk} riesgo te desplataforme y ahorra para
-      el espectador {icon:plays} Trofeo."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237326
-    m_Localized: "Los {icon:HypeMen} Animadores traen amigos que punt\xFAan en cuanto
-      llegan. Cuenta los asientos: si un Animador entra a un chat casi lleno, se
-      cae el servidor."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237327
-    m_Localized: "Las Jen la Bailarina y los Criptobros punt\xFAan en grupo: cada
-      copia hace que todo el grupo gane m\xE1s. C\xF3mpralos en mont\xF3n y esp\xEDa
-      la fila para juntarlos."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237328
-    m_Localized: Los espectadores expulsados vuelven a la fila y pueden entrar otra
-      vez. Cada vez que Centennial con trabajo o Conejo maratonero entran, crecen
-      para siempre, hasta 9.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237329
-    m_Localized: "Cada {icon:Boomer} Boomer puede tomar la Jubilaci\xF3n anticipada:
-      todo el chat punt\xFAa ya y el stream sigue. Luego el Boomer se va para siempre
-      y un {icon:Millennial} Millennial tuyo hereda."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237330
-    m_Localized: "A los {icon:Lurkers} Fantasmas les encanta una sala vac\xEDa: ganan
-      por cada asiento libre, y Forever Alone gana mucho cuando solo hay Fantasmas
-      en el chat. Usa a los {icon:Mods} Mods para vaciar la sala."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237331
-    m_Localized: "La tienda no vende Fans incondicionales y casi nadie da {icon:influence}.
-      Planea cada ampliaci\xF3n del cupo y quema una Cuenta desechable por +10 {icon:influence}
-      cuando la necesites."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237332
-    m_Localized: Los espectadores {icon:CopyPasta} Copypasta copian a alguien del
-      chat durante este stream. Con dos distintos en el chat, la copia es para siempre,
-      incluso de un espectador {icon:plays} Trofeo.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237333
-    m_Localized: Una mezcla nueva de espectadores en cada partida, con al menos tres
-      que llevan {icon:risk} riesgo. Lee la tienda y encuentra tu plan.
-    m_Metadata:
-      m_Items: []
   - m_Id: 13772975972237334
     m_Localized: Animadores
     m_Metadata:
@@ -4642,7 +4084,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237340
-    m_Localized: Un vistazo
+    m_Localized: Espiar
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237341
@@ -5397,6 +4839,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17557252254294017
     m_Localized: 'Estrellas: {stars} / {max}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948204592619520
+    m_Localized: Quedan {count}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948204617785344
+    m_Localized: "Eligiendo\u2026"
     m_Metadata:
       m_Items: []
   references:

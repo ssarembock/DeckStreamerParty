@@ -1442,17 +1442,17 @@ MonoBehaviour:
     quotesSeeded: 1
     unlockAchievement: 
     unlockSeeded: 1
-  - name: Shinobi
+  - name: AlcoholArms
     type: 3
     portrait: {fileID: 345372882, guid: af58419dfba16a343a30c74215ab9f5d, type: 3}
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
-    platform: 1
+    platform: 0
     platformSeeded: 1
     venue: {fileID: 11400000, guid: 65d7e3e1d1686fe4eab873a6cb1b2fc8, type: 2}
     color: {r: 1, g: 1, b: 1, a: 0}
     quotes:
-    - You didn't see that. Nobody did.
+    - Bro, what's your morning routine? Mine started yesterday.
     quotesSeeded: 1
     unlockAchievement: 
     unlockSeeded: 1
@@ -1498,17 +1498,17 @@ MonoBehaviour:
     quotesSeeded: 1
     unlockAchievement: 
     unlockSeeded: 1
-  - name: SoftHardBodyMan
+  - name: BlackKnight
     type: 7
     portrait: {fileID: 862293246, guid: 51f17463cbdae8e42a6eeb36b407cd1d, type: 3}
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
-    platform: 5
+    platform: 0
     platformSeeded: 1
     venue: {fileID: 11400000, guid: 8e7fb000acf9e52439c24329987f771b, type: 2}
     color: {r: 1, g: 1, b: 1, a: 0}
     quotes:
-    - REFORMED. And a little bit squishy.
+    - Ladies and gentlemen, that is a BRILLIANT move. Probably.
     quotesSeeded: 1
     unlockAchievement: 
     unlockSeeded: 1
@@ -1554,17 +1554,17 @@ MonoBehaviour:
     quotesSeeded: 1
     unlockAchievement: 
     unlockSeeded: 1
-  - name: RudeRadiologist
+  - name: LipstickEmperor
     type: 11
     portrait: {fileID: -127041018, guid: 4840cbe81dc6bcb49a4382169e07ac35, type: 3}
     characterPrefab: {fileID: 0}
     animatorController: {fileID: 0}
-    platform: 3
+    platform: 5
     platformSeeded: 1
     venue: {fileID: 11400000, guid: 672b7d3c34c954f4689f74de010f836b, type: 2}
     color: {r: 1, g: 1, b: 1, a: 0}
     quotes:
-    - Violence. Speed. Radiology.
+    - Oh my god! Buy it, buy it, buy it!
     quotesSeeded: 1
     unlockAchievement: 
     unlockSeeded: 1
@@ -1652,6 +1652,20 @@ MonoBehaviour:
     quotesSeeded: 1
     unlockAchievement: 
     unlockSeeded: 1
+  - name: JinnyTea
+    type: 18
+    portrait: {fileID: 0}
+    characterPrefab: {fileID: 0}
+    animatorController: {fileID: 0}
+    platform: 1
+    platformSeeded: 1
+    venue: {fileID: 11400000, guid: e33e469bd7c234d42984f71e094d0479, type: 2}
+    color: {r: 1, g: 1, b: 1, a: 0}
+    quotes:
+    - New city, new chat, same power bank.
+    quotesSeeded: 1
+    unlockAchievement: 
+    unlockSeeded: 1
   venues:
   - {fileID: 11400000, guid: 9002b8f75c284d545a1546e75e1faf38, type: 2}
   - {fileID: 11400000, guid: 57a97ba0bf6f2014090485abfa1141c0, type: 2}
@@ -1677,6 +1691,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 32f2e6d514b35b8449e9b81bb4ab5fae, type: 2}
   - {fileID: 11400000, guid: 6090cf8e71940c0438229810918f8fcb, type: 2}
   - {fileID: 11400000, guid: e97bd86bbc43c8d468815533743e9ddd, type: 2}
+  - {fileID: 11400000, guid: e33e469bd7c234d42984f71e094d0479, type: 2}
   evolvingVenue:
   - minCapacity: 0
     venue: {fileID: 11400000, guid: 9002b8f75c284d545a1546e75e1faf38, type: 2}
@@ -1939,6 +1954,7 @@ MonoBehaviour:
     speed: 1
     rest: 0.35
   noStreamerPlatform: 1
+  algorithmPortrait: {fileID: 0}
   groupIcons:
   - name: Community
     group: 0
@@ -1966,3 +1982,4 @@ MonoBehaviour:
     icon: {fileID: 0}
   communitiesSeeded: 1
   communitiesRevision: 15
+  streamersRevision: 1

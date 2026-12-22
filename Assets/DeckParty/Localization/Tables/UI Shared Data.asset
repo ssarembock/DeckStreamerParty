@@ -19,10 +19,6 @@ MonoBehaviour:
     m_Key: hud.menu
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125568
-    m_Key: log.title
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125569
     m_Key: chat.panel_title
     m_Metadata:
@@ -43,28 +39,12 @@ MonoBehaviour:
     m_Key: mp.or_join
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125574
-    m_Key: mp.or_address
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125575
     m_Key: lobby.match_settings
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125576
-    m_Key: hud.tip.gifted_subs
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125577
-    m_Key: hud.tip.cash
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125578
     m_Key: hud.tip.sub_cap
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125579
-    m_Key: hud.audience_button
     m_Metadata:
       m_Items: []
   - m_Id: 1574125580
@@ -83,24 +63,12 @@ MonoBehaviour:
     m_Key: hud.diamonds
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125584
-    m_Key: hud.tip.risk_idle
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125585
-    m_Key: hud.tip.risk
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125586
     m_Key: hud.tip.risk_heat
     m_Metadata:
       m_Items: []
   - m_Id: 1574125587
     m_Key: hud.tip.risk_shield
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125588
-    m_Key: hud.tip.diamonds
     m_Metadata:
       m_Items: []
   - m_Id: 1574125589
@@ -163,16 +131,8 @@ MonoBehaviour:
     m_Key: controls.xray
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125604
-    m_Key: controls.swat_chance
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125605
     m_Key: controls.risky_waiting
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125606
-    m_Key: controls.overcap_chance
     m_Metadata:
       m_Items: []
   - m_Id: 1574125607
@@ -209,26 +169,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1574125615
     m_Key: shop.hint
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125616
-    m_Key: shop.nights_left
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125617
-    m_Key: shop.night_over
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125618
-    m_Key: shop.night_over_other
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125619
-    m_Key: shop.wallet
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1574125620
-    m_Key: shop.wallet_other
     m_Metadata:
       m_Items: []
   - m_Id: 1574125621
@@ -299,10 +239,6 @@ MonoBehaviour:
     m_Key: shop.their_turn
     m_Metadata:
       m_Items: []
-  - m_Id: 1574125638
-    m_Key: shop.cancel_ready
-    m_Metadata:
-      m_Items: []
   - m_Id: 1574125639
     m_Key: shop.ready_for
     m_Metadata:
@@ -325,46 +261,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514177
     m_Key: result.success
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514178
-    m_Key: result.success_diamonds
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514179
-    m_Key: result.earned
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514180
-    m_Key: result.fees
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514181
-    m_Key: result.swatted
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514182
-    m_Key: result.no_payout
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514183
-    m_Key: result.banned
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514184
-    m_Key: result.crashed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514185
-    m_Key: result.crashed_detail
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514186
-    m_Key: result.planning
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514187
-    m_Key: result.owner_prefix
     m_Metadata:
       m_Items: []
   - m_Id: 1582514188
@@ -433,30 +329,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514204
     m_Key: audience.count
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514205
-    m_Key: audience.summary
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514206
-    m_Key: audience.summary_live
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514207
-    m_Key: audience.banned_now
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514208
-    m_Key: audience.banned_next
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514209
-    m_Key: audience.streamer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514210
-    m_Key: audience.hint
     m_Metadata:
       m_Items: []
   - m_Id: 1582514211
@@ -623,10 +495,6 @@ MonoBehaviour:
     m_Key: pause.keeps_running
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514252
-    m_Key: pause.setup
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514253
     m_Key: pause.leave
     m_Metadata:
@@ -641,10 +509,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514256
     m_Key: pause.audio
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514257
-    m_Key: pause.rules
     m_Metadata:
       m_Items: []
   - m_Id: 1582514258
@@ -697,10 +561,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514270
     m_Key: settings.reduce_flashing
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514271
-    m_Key: settings.fake_chat
     m_Metadata:
       m_Items: []
   - m_Id: 1582514272
@@ -853,18 +713,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514309
     m_Key: game.this_is_fine_sub
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514310
-    m_Key: game.swatted_sub
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514311
-    m_Key: game.swatted_sub_other
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514312
-    m_Key: game.overload_sub
     m_Metadata:
       m_Items: []
   - m_Id: 1582514313
@@ -1067,10 +915,6 @@ MonoBehaviour:
     m_Key: target.drake_first
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514363
-    m_Key: target.drake_second_subs
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514364
     m_Key: target.drake_second_cash
     m_Metadata:
@@ -1083,20 +927,8 @@ MonoBehaviour:
     m_Key: target.default
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514367
-    m_Key: result.who_scored
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514368
-    m_Key: result.nobody_scored
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514369
     m_Key: overlay.live
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514370
-    m_Key: overlay.viewers
     m_Metadata:
       m_Items: []
   - m_Id: 1582514371
@@ -1159,10 +991,6 @@ MonoBehaviour:
     m_Key: single.start
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514386
-    m_Key: single.streak_short
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514387
     m_Key: single.cleared
     m_Metadata:
@@ -1189,10 +1017,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514393
     m_Key: single.set_header
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514394
-    m_Key: single.evolving_note
     m_Metadata:
       m_Items: []
   - m_Id: 1582514395
@@ -1235,32 +1059,12 @@ MonoBehaviour:
     m_Key: mp.code_placeholder
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514405
-    m_Key: mp.lan_header
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514406
-    m_Key: mp.host_lan
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514407
     m_Key: mp.join_lan
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514408
-    m_Key: mp.ip_placeholder
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514409
-    m_Key: mp.port_placeholder
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514410
     m_Key: mp.online_note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514411
-    m_Key: mp.lan_note
     m_Metadata:
       m_Items: []
   - m_Id: 1582514412
@@ -1273,10 +1077,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514414
     m_Key: mp.connected_relay
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514415
-    m_Key: mp.connecting
     m_Metadata:
       m_Items: []
   - m_Id: 1582514416
@@ -1335,14 +1135,6 @@ MonoBehaviour:
     m_Key: lobby.custom_seconds
     m_Metadata:
       m_Items: []
-  - m_Id: 1582514430
-    m_Key: lobby.your_setup
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514431
-    m_Key: lobby.timer_summary
-    m_Metadata:
-      m_Items: []
   - m_Id: 1582514432
     m_Key: lobby.change_streamer
     m_Metadata:
@@ -1377,18 +1169,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1582514440
     m_Key: lobby.press_ready
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514441
-    m_Key: lobby.mode_turns
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514442
-    m_Key: lobby.mode_race
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1582514443
-    m_Key: lobby.mode_sync
     m_Metadata:
       m_Items: []
   - m_Id: 1582514444
@@ -1471,14 +1251,6 @@ MonoBehaviour:
     m_Key: shop.sold_out
     m_Metadata:
       m_Items: []
-  - m_Id: 416593474699270
-    m_Key: shop.tip_owned
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416593474699271
-    m_Key: shop.tip_left
-    m_Metadata:
-      m_Items: []
   - m_Id: 416593483087872
     m_Key: settings.activity_log
     m_Metadata:
@@ -1531,10 +1303,6 @@ MonoBehaviour:
     m_Key: score.tag.free
     m_Metadata:
       m_Items: []
-  - m_Id: 675191551377411
-    m_Key: score.tag.cash_double
-    m_Metadata:
-      m_Items: []
   - m_Id: 675191551377412
     m_Key: score.tag.doomed
     m_Metadata:
@@ -1563,20 +1331,12 @@ MonoBehaviour:
     m_Key: game.doom_other
     m_Metadata:
       m_Items: []
-  - m_Id: 736683764170752
-    m_Key: shop.first_come
-    m_Metadata:
-      m_Items: []
   - m_Id: 736683852251136
     m_Key: shop.lock_gate
     m_Metadata:
       m_Items: []
   - m_Id: 736683852251137
     m_Key: shop.gate_hint
-    m_Metadata:
-      m_Items: []
-  - m_Id: 736683852251138
-    m_Key: gate.notice
     m_Metadata:
       m_Items: []
   - m_Id: 736683852251139
@@ -1649,10 +1409,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 736683852251156
     m_Key: game.shop_open
-    m_Metadata:
-      m_Items: []
-  - m_Id: 736683852251157
-    m_Key: game.shop_open_sub
     m_Metadata:
       m_Items: []
   - m_Id: 736683852251158
@@ -1831,14 +1587,6 @@ MonoBehaviour:
     m_Key: audience.community_types
     m_Metadata:
       m_Items: []
-  - m_Id: 2431125265408007
-    m_Key: audience.community_best
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2431125265408008
-    m_Key: audience.community_needs
-    m_Metadata:
-      m_Items: []
   - m_Id: 2431125265408009
     m_Key: audience.no_communities
     m_Metadata:
@@ -1849,10 +1597,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2431125265408011
     m_Key: gate.streams_over_title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2431125265408012
-    m_Key: shop.remove_viewer
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408013
@@ -2139,10 +1883,6 @@ MonoBehaviour:
     m_Key: beats.gatekeepers_all
     m_Metadata:
       m_Items: []
-  - m_Id: 5740695777796097
-    m_Key: beats.seats
-    m_Metadata:
-      m_Items: []
   - m_Id: 5740695966539776
     m_Key: game.hype_seat
     m_Metadata:
@@ -2217,10 +1957,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5802217975668752
     m_Key: game.ai_name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5802217975668753
-    m_Key: players.title_versus
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668754
@@ -2401,14 +2137,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5802217975668798
     m_Key: lobby.mode_needs
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5802217975668799
-    m_Key: lobby.mode_two_vs_two
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5802217975668800
-    m_Key: lobby.mode_coop
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668801
@@ -3131,10 +2859,6 @@ MonoBehaviour:
     m_Key: auction.shield_banner_sub
     m_Metadata:
       m_Items: []
-  - m_Id: 10134033662566400
-    m_Key: shop.tip_gone
-    m_Metadata:
-      m_Items: []
   - m_Id: 10134033738063872
     m_Key: gate.watching
     m_Metadata:
@@ -3331,10 +3055,6 @@ MonoBehaviour:
     m_Key: puzzles.tutorial_skipped
     m_Metadata:
       m_Items: []
-  - m_Id: 12587537462935569
-    m_Key: puzzles.goals
-    m_Metadata:
-      m_Items: []
   - m_Id: 12587537462935570
     m_Key: puzzles.goal_clear
     m_Metadata:
@@ -3345,26 +3065,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935572
     m_Key: puzzles.goal_clean
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935573
-    m_Key: puzzles.best_win
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935574
-    m_Key: puzzles.plays
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935575
-    m_Key: puzzles.free_play
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935576
-    m_Key: puzzles.free_play_tip
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935577
-    m_Key: puzzles.hint
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935578
@@ -3385,10 +3085,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935582
     m_Key: tutorial.skip
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935583
-    m_Key: tutorial.not_now
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935584
@@ -3443,38 +3139,6 @@ MonoBehaviour:
     m_Key: tutorial.your_chat.body
     m_Metadata:
       m_Items: []
-  - m_Id: 12587537462935597
-    m_Key: tutorial.risk.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935598
-    m_Key: tutorial.risk.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935599
-    m_Key: tutorial.sub_cap.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935600
-    m_Key: tutorial.sub_cap.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935601
-    m_Key: tutorial.add_more.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935602
-    m_Key: tutorial.add_more.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935603
-    m_Key: tutorial.add_more.hint
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935604
-    m_Key: tutorial.add_more.enough
-    m_Metadata:
-      m_Items: []
   - m_Id: 12587537462935605
     m_Key: tutorial.end_stream.title
     m_Metadata:
@@ -3523,28 +3187,8 @@ MonoBehaviour:
     m_Key: tutorial.shop.body
     m_Metadata:
       m_Items: []
-  - m_Id: 12587537462935617
-    m_Key: tutorial.buy.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935618
-    m_Key: tutorial.buy.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935619
-    m_Key: tutorial.buy.hint
-    m_Metadata:
-      m_Items: []
   - m_Id: 12587537462935620
     m_Key: tutorial.buy.body_broke
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935621
-    m_Key: tutorial.influence.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12587537462935622
-    m_Key: tutorial.influence.body
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935623
@@ -3723,10 +3367,6 @@ MonoBehaviour:
     m_Key: tutorial.fill_chat.hint
     m_Metadata:
       m_Items: []
-  - m_Id: 12690677298315291
-    m_Key: tutorial.fill_chat.enough
-    m_Metadata:
-      m_Items: []
   - m_Id: 12690677298315292
     m_Key: tutorial.end_stream.body_full
     m_Metadata:
@@ -3741,22 +3381,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690677298315295
     m_Key: tutorial.student_discount.hint
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690677298315296
-    m_Key: tutorial.buy.body_free
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12761562151600128
-    m_Key: tutorial.hype_men.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12761562197737472
-    m_Key: tutorial.hype_men.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12761562197737473
-    m_Key: tutorial.hype_men.hint
     m_Metadata:
       m_Items: []
   - m_Id: 12761562197737474
@@ -3801,18 +3425,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125441
     m_Key: tutorial.buy_chat_admin.hint
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125442
-    m_Key: tutorial.raise_sub_cap.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125443
-    m_Key: tutorial.raise_sub_cap.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125444
-    m_Key: tutorial.raise_sub_cap.hint
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125445
@@ -3863,18 +3475,6 @@ MonoBehaviour:
     m_Key: tutorial.fill_again.body
     m_Metadata:
       m_Items: []
-  - m_Id: 13108562072125457
-    m_Key: tutorial.buy_marketing.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125458
-    m_Key: tutorial.buy_marketing.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125459
-    m_Key: tutorial.buy_marketing.hint
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108562072125460
     m_Key: tutorial.buy_free.title
     m_Metadata:
@@ -3885,14 +3485,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13108562072125462
     m_Key: tutorial.buy_free.hint
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125463
-    m_Key: tutorial.info_deplatformed.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13108562072125464
-    m_Key: tutorial.info_deplatformed.body
     m_Metadata:
       m_Items: []
   - m_Id: 13108562072125465
@@ -3919,32 +3511,12 @@ MonoBehaviour:
     m_Key: tutorial.score_values.body
     m_Metadata:
       m_Items: []
-  - m_Id: 13127233972682753
-    m_Key: tutorial.end_stream.early
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13127233972682754
-    m_Key: tutorial.third_stream.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13127233972682755
-    m_Key: tutorial.third_stream.body
-    m_Metadata:
-      m_Items: []
   - m_Id: 13127233972682756
     m_Key: tutorial.info_trophy.title
     m_Metadata:
       m_Items: []
   - m_Id: 13127233972682757
     m_Key: tutorial.info_trophy.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13127233972682758
-    m_Key: tutorial.info_remove_viewer.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13127233972682759
-    m_Key: tutorial.info_remove_viewer.body
     m_Metadata:
       m_Items: []
   - m_Id: 13316315545812992
@@ -4051,14 +3623,6 @@ MonoBehaviour:
     m_Key: sets.locked_line
     m_Metadata:
       m_Items: []
-  - m_Id: 13477881939443718
-    m_Key: sets.unlock_level
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13477881939443719
-    m_Key: sets.unlock_tutorial
-    m_Metadata:
-      m_Items: []
   - m_Id: 13477881939443720
     m_Key: sets.unlock_random
     m_Metadata:
@@ -4117,18 +3681,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13722198884958213
     m_Key: players.active_tip
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13722198884958214
-    m_Key: tutorial.buy_free_manager.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13722198884958215
-    m_Key: tutorial.buy_free_manager.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13722198884958216
-    m_Key: tutorial.buy_free_manager.hint
     m_Metadata:
       m_Items: []
   - m_Id: 13762020785733632
@@ -4273,46 +3825,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772975972237323
     m_Key: tip.never_show
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237324
-    m_Key: tip.stars_header
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237325
-    m_Key: tip.intro.going_live
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237326
-    m_Key: tip.intro.hype_train
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237327
-    m_Key: tip.intro.birds_of_a_feather
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237328
-    m_Key: tip.intro.revolving_door
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237329
-    m_Key: tip.intro.generational_trauma
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237330
-    m_Key: tip.intro.ghost_town
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237331
-    m_Key: tip.intro.exchange_programme
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237332
-    m_Key: tip.intro.copy_that
-    m_Metadata:
-      m_Items: []
-  - m_Id: 13772975972237333
-    m_Key: tip.intro.random_mix
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237334
@@ -5061,6 +4573,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17557252254294017
     m_Key: puzzles.area_stars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948204592619520
+    m_Key: shop.tip_remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948204617785344
+    m_Key: select.choosing
     m_Metadata:
       m_Items: []
   m_Metadata:

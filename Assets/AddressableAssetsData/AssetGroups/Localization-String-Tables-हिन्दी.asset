@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: "Localization-String-Tables-\u0939\u093F\u0928\u094D\u0926\u0940"
+  m_EditorClassIdentifier: 
+  m_GroupName: "Localization-String-Tables-\u0939\u093F\u0928\u094D\u0926\u0940"
+  m_GUID: 6dc1cc6802b53074180f7382f3c62c87
+  m_SerializeEntries:
+  - m_GUID: 1b50e6fc133e69f479dc8f4556934d5e
+    m_Address: Gameplay_hi
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-hi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2092b84c35b525e49b85efffc2a9bf81
+    m_Address: Streamers_hi
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-hi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a64b59bbef9c634e8c6527741291ec0
+    m_Address: Characters_hi
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-hi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 75f4a43ba22285f45a752054311b55a8
+    m_Address: Multiplayer_hi
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-hi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81282da3fdc3c0c44a7d357739b901f9
+    m_Address: Content_hi
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-hi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba57a5dab3da60d4b89a43eac0ff04bc
+    m_Address: UI_hi
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-hi
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 3ebf2177ef15f954dbacc13bcd6fe205, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 89d39a13a54d5cf4289ff995b351e622, type: 2}
+    - {fileID: 11400000, guid: 3ba27771ba73b7e49950db2dfe9f1595, type: 2}

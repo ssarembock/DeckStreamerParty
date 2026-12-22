@@ -92,7 +92,7 @@ namespace DeckParty.EditorTools
             var p2Sub = EditorUI.Text(p2, "Sub", "-", 22, UIPalette.TextDim, TextAlignmentOptions.MidlineRight, false, false, false);
             p2Sub.rectTransform.Box(new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 0), new Vector2(0, 40));
 
-            // --- Roster grid (two rows of the same length: the streamers, Random and No Streamer)
+            // --- Roster grid (two rows of the same length: the streamers, then Random in the bottom-right corner)
             var rosterPanel = EditorUI.Panel(screen, "Roster", UIPalette.PanelDeep.WithAlpha(0.88f));
             rosterPanel.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, 118), new Vector2(1300, 300), new Vector2(0.5f, 0));
             var grid = EditorUI.Rect(rosterPanel.transform, "Grid").Stretch(20, 16, 20, 16);
@@ -103,7 +103,7 @@ namespace DeckParty.EditorTools
             layout.spacing = new Vector2(10, 12);
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = Mathf.Max(1, Mathf.CeilToInt((Core.StreamerCatalog.Roster.Length + 2) / 2f));
+            layout.constraintCount = Mathf.Max(1, Mathf.CeilToInt((Core.StreamerCatalog.Roster.Length + 1) / 2f));
 
             var tile = BuildTile(screen);
 

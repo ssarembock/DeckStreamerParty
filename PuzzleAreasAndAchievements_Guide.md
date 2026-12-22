@@ -85,7 +85,7 @@ in the CSV (`puzzles.section.<id>.name` / `.tagline`), in all 5 languages.
 
     | Setting | What it does |
     |---|---|
-    | **Background** + **Background Tint** | The picture over the whole screen. It's stretched to cover the screen, with a little extra for the drift. |
+    | **Background** + **Background Tint** | The picture over the whole screen. It keeps its shape and just covers the screen (see **Background Fit** at the top of the Puzzles map, 20 December), so a 16:9 picture shows whole. |
     | **Top** / **Bottom** | The colours behind the picture. Unticked: the map's Background Top / Bottom. |
     | **Map Art** + tint | Art behind this area's part of the road. It slides with the levels. |
     | **Accent** | The area's banner name, the lit road, and the ring and words of the icons leading to it. |
@@ -99,7 +99,7 @@ in the CSV (`puzzles.section.<id>.name` / `.tagline`), in all 5 languages.
   |---|---|
   | **Area Slide Seconds** | How long the map takes to slide to another area. |
   | **Area Fade Seconds** | How long the backgrounds take to crossfade. |
-  | **Area Parallax** | How far the background drifts during a slide. |
+  | **Area Parallax** | How far the background drifts during a slide. It only drifts into picture that is off screen, so a picture that fits exactly stays put unless you raise **Background Zoom**. |
   | **Area Banner** / **Area Banner Seconds** / **Area Banner Band** | The name banner: on or off, how long it stays, and its band colour. |
   | **Gate Scale** | The size of the area icons against a level's node (0.84 = a little smaller). |
   | **Gate Art** | The area icons' round badge (empty: the level nodes' picture). |

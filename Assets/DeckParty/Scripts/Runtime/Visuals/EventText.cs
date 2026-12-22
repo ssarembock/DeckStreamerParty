@@ -259,6 +259,12 @@ namespace DeckParty
                         StreamerVisuals.Color(StreamerType.AsmonPyrite));
                 case GameEventType.RoomUncleaned:
                     return GuestVisuals.Colored(Loc.Get("log.room_uncleaned", "count", e.A), StreamerVisuals.Color(StreamerType.AsmonPyrite));
+                // --- 2026-12-20: the new streamers ---
+                case GameEventType.FlashSaleArmed:
+                    return GuestVisuals.Colored(Loc.Get("log.flash_sale_armed", "cash", GameIcons.Amount(ResourceIcon.Cash, e.A)),
+                        StreamerVisuals.Color(StreamerType.LipstickEmperor));
+                case GameEventType.WorldTourArrived:
+                    return GuestVisuals.Colored(Loc.Get("log.world_tour", "count", e.A), StreamerVisuals.Color(StreamerType.JinnyTea));
                 // --- Game modes (2026-11-16) ---
                 case GameEventType.StreamBought:
                     return GuestVisuals.Colored(Loc.Get("log.stream_bought", "cost", GameIcons.Amount(ResourceIcon.Plays, e.A), "total", e.B), UIPalette.Teal);

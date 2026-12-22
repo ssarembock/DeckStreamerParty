@@ -90,20 +90,12 @@ MonoBehaviour:
     m_Localized: Todos contra todos
     m_Metadata:
       m_Items: []
-  - m_Id: 437469201
-    m_Localized: Corrida (no seu ritmo)
-    m_Metadata:
-      m_Items: []
   - m_Id: 437469202
     m_Localized: em turnos
     m_Metadata:
       m_Items: []
   - m_Id: 437469203
     m_Localized: todos contra todos
-    m_Metadata:
-      m_Items: []
-  - m_Id: 437469204
-    m_Localized: corrida
     m_Metadata:
       m_Items: []
   - m_Id: 437469205
@@ -263,14 +255,6 @@ MonoBehaviour:
     m_Localized: '{0} saiu da partida.'
     m_Metadata:
       m_Items: []
-  - m_Id: 437469242
-    m_Localized: "A pol\xEDcia chegou na live de {0}!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 437469243
-    m_Localized: '{0} estourou o limite e a live caiu!'
-    m_Metadata:
-      m_Items: []
   - m_Id: 437469244
     m_Localized: "{0} teve {1} Trof\xE9us numa live. Mais um e vence!"
     m_Metadata:
@@ -289,10 +273,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 437469248
     m_Localized: '{0} cobrou imposto sobre fortunas de {1}!'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 437469249
-    m_Localized: "{0} fez uma live de {1} Trof\xE9us e vence!"
     m_Metadata:
       m_Items: []
   - m_Id: 437469250

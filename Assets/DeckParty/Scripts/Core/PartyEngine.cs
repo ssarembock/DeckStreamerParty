@@ -177,7 +177,7 @@ namespace DeckParty.Core
             return g.Kind == GuestType.Cheems && s.CountInHouse(GuestType.DegenDog) > 0;
         }
 
-        /// <summary>Deplatform Risk cancelled by viewers, the Core Fanbase (1 per 3 points) and Shinobi's Smoke Bomb.</summary>
+        /// <summary>Deplatform Risk cancelled by viewers, the Core Fanbase (1 per 3 points) and Alcohol Arms' Uncancellable.</summary>
         public static int CancelCount(PlayerState s)
         {
             // Smoke Bomb, the Core Fanbase and the hidden auction's Shield (2026-11-26).
@@ -1272,6 +1272,8 @@ namespace DeckParty.Core
             // back in the Audience for this stream only. Temporary, so ClearParty takes them away again when it ends.
             int uncleaned = UncleanRoomPending(s) ? ReturnShopRemoved(s) : 0;
             s.IncomingUnclean = false;
+            // Jinny Tea's IRL World Tour (2026-12-20): viewers from the shop join this stream's queue, for this stream only.
+            int toured = JoinWorldTour(s);
 
             for (int i = 0; i < s.Rolodex.Count; i++)
             {
@@ -1294,6 +1296,7 @@ namespace DeckParty.Core
             Emit(ev, GameEventType.NightStarted, null, s.Night);
             if (bots > 0) Emit(ev, GameEventType.BotsArrived, null, bots);
             if (uncleaned > 0) Emit(ev, GameEventType.RoomUncleaned, null, uncleaned);
+            if (toured > 0) Emit(ev, GameEventType.WorldTourArrived, null, toured, 0, Math.Max(0, s.MemberWithStreamer(StreamerType.JinnyTea)));
             ApplyStreamerEffects(s, ev);
             // The hidden auction's Risk (a rival won it) and Shield (this season won it), for their two streams.
             ApplyAuctionEffects(s, ev);
@@ -1418,6 +1421,40 @@ namespace DeckParty.Core
         /// <summary>One of the tutorial's guided streams (2026-12-09): fixed queues, kicked viewers go to the back of the queue.</summary>
         public static bool GuidedTutorialStream(PlayerState s) =>
             s != null && ScenarioCatalog.IsTutorial(s.ScenarioId) && s.Night <= GameRules.TutorialGuidedStreams;
+
+        // ------------------------------------------------------------------ Jinny Tea: IRL World Tour (2026-12-20)
+
+        /// <summary>
+        /// When this season armed IRL World Tour (a team: the Jinny Tea member), adds temporary copies of up to
+        /// <see cref="StreamerCatalog.WorldTourGuests"/> different viewers from the shop (never Trophy viewers) to the
+        /// Audience, owned by that member. Called before the queue is dealt; ClearParty takes them away when the stream ends.
+        /// Returns how many joined.
+        /// </summary>
+        static int JoinWorldTour(PlayerState s)
+        {
+            int member = -1;
+            for (int m = 0; m < (s.IsTeam ? 2 : 1); m++)
+                if (s.PowerArmedOf(m) && s.StreamerOf(m) == StreamerType.JinnyTea) member = m;
+            if (member < 0) return 0;
+
+            var choices = new List<GuestType>();
+            foreach (var type in s.Shop)
+            {
+                if (!GuestCatalog.IsValid(type) || GuestCatalog.IsToken(type) || choices.Contains(type)) continue;
+                var info = GuestCatalog.Get(type);
+                if (!info.Purchasable || info.IsDiamond) continue;
+                choices.Add(type);
+            }
+            int count = 0;
+            while (count < StreamerCatalog.WorldTourGuests && choices.Count > 0)
+            {
+                int pick = DeterministicRandom.Range(ref s.RngState, choices.Count);
+                AddGuest(s, choices[pick], true, member);
+                choices.RemoveAt(pick);
+                count++;
+            }
+            return count;
+        }
 
         // ------------------------------------------------------------------ AsmonPyrite: Unclean The Room (2026-12-07)
 
@@ -3261,6 +3298,7 @@ namespace DeckParty.Core
             if (streamer == StreamerType.Palmane && PalSphereChoices(s).Count == 0) return Err.Of("err.power_no_pals");
             if (streamer == StreamerType.ManimMakethMan && s.Streak <= 0) return Err.Of("err.power_no_streak");
             if (streamer == StreamerType.TheStudent && s.FreeBuys > 0) return Err.Of("err.power_free_pending");
+            if (streamer == StreamerType.LipstickEmperor && s.RecruitDiscount > 0) return Err.Of("err.power_sale_pending");
             if (streamer == StreamerType.BroJogan && EpisodeRoom(s, member) <= 0) return Err.Of("err.sub_cap_maxed");
 
             int cost = StreamerCatalog.Cost(s, member);
@@ -3333,6 +3371,12 @@ namespace DeckParty.Core
                 // Student Discount: the next viewer bought from the shop costs nothing (kept until it's used).
                 s.FreeBuys += StreamerCatalog.StudentFreeBuys;
                 Emit(ev, GameEventType.FreeBuyArmed, null, s.FreeBuys, 0, member);
+            }
+            else if (streamer == StreamerType.LipstickEmperor)
+            {
+                // OMG, Buy It! (2026-12-20): Cash off the next viewer bought in this shop (Buy spends it; going live drops it).
+                s.RecruitDiscount += StreamerCatalog.FlashSaleDiscount;
+                Emit(ev, GameEventType.FlashSaleArmed, null, s.RecruitDiscount, 0, member);
             }
             return CommandResult.Success;
         }
@@ -3435,8 +3479,8 @@ namespace DeckParty.Core
         {
             switch (streamer)
             {
-                case StreamerType.Shinobi:
-                    s.PartyShield = StreamerCatalog.SmokeBombShield;
+                case StreamerType.AlcoholArms:
+                    s.PartyShield = StreamerCatalog.UncancellableShield;
                     Emit(ev, GameEventType.ShieldApplied, null, s.PartyShield, 0, member);
                     break;
                 case StreamerType.MrShark:
@@ -3447,10 +3491,8 @@ namespace DeckParty.Core
                     s.PartyFreeActions = 1;
                     Emit(ev, GameEventType.DoubleMoveActive, null, s.PartyFreeActions, 0, member);
                     break;
-                case StreamerType.RudeRadiologist:
-                    s.PartyXRay = true;
-                    Emit(ev, GameEventType.XRayActive, null, StreamerCatalog.XRayCount, 0, member);
-                    break;
+                // (2026-12-20) X-Ray Vision left with the Rude Radiologist; the Lipstick Emperor's OMG, Buy It! is instant.
+                // Jinny Tea's IRL World Tour already joined the queue in BeginParty (JoinWorldTour), before it was dealt.
                 case StreamerType.BroJogan:
                     // Taken back off in ClearParty when the stream ends, however it ends. Never past the seat limit (30, or
                     // 40 on the Bro Jogan player's side of a team's chat; only that side gets the seat).
@@ -3463,7 +3505,7 @@ namespace DeckParty.Core
                     s.PartyBark = StreamerCatalog.BarkBonus;
                     Emit(ev, GameEventType.BarkActive, null, s.PartyBark, 0, member);
                     break;
-                case StreamerType.SoftHardBodyMan:
+                case StreamerType.BlackKnight:
                     s.PartySoftLanding = true;
                     Emit(ev, GameEventType.SoftLandingReady, null, 0, 0, member);
                     break;
@@ -3537,7 +3579,7 @@ namespace DeckParty.Core
             Emit(ev, GameEventType.FreeActionUsed, s.Find(actorId));
         }
 
-        /// <summary>Soft Hard Body Man's Soft Landing (armed for this stream): a deplatformed stream still banks half its Cash.</summary>
+        /// <summary>The Black Knight's Castling (was Soft Hard Body Man's Soft Landing; armed for this stream): a deplatformed stream still banks half its Cash.</summary>
         static void SoftLanding(PlayerState s, List<GameEvent> ev)
         {
             if (!s.PartySoftLanding) return;
@@ -3550,15 +3592,13 @@ namespace DeckParty.Core
         }
 
         /// <summary>
-        /// The next viewers in the queue that X-Ray Vision reveals this stream (empty without it). In a team only the Rude
-        /// Radiologist player's queue shows.
+        /// The next viewers in the queue that X-Ray Vision reveals this stream (empty without it). Nothing turns it on since
+        /// 2026-12-20 (it left with the Rude Radiologist); kept for the views that still ask.
         /// </summary>
         public static List<int> XRayQueue(PlayerState s, int member = 0)
         {
             var result = new List<int>();
             if (!s.PartyXRay || s.Phase != GamePhase.Party) return result;
-            int owner = s.MemberWithStreamer(StreamerType.RudeRadiologist);
-            if (s.IsTeam && owner >= 0 && owner != member) return result;
             for (int i = 0; i < s.Pool.Count && result.Count < StreamerCatalog.XRayCount; i++)
                 if (s.Owns(s.Find(s.Pool[i]), member)) result.Add(s.Pool[i]);
             return result;

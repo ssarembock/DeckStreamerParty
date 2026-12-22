@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab204480c86566540b91b06faaa369a4, type: 3}
+  m_Name: Venue_stage_blackknight
+  m_EditorClassIdentifier: 
+  id: stage_blackknight
+  displayName: Midnight Chess Club
+  description: One lamp, one chessboard, one ring light and a cape draped over the
+    gaming chair.
+  background: {fileID: 0}
+  foreground: {fileID: 0}
+  thumbnail: {fileID: 0}
+  chatTailPosition: 0.5
+  header: {fileID: 0}
+  skyTop: {r: 0.019607844, g: 0.023529412, b: 0.05490196, a: 1}
+  skyBottom: {r: 0.101960786, g: 0.1254902, b: 0.21960784, a: 1}
+  wallColor: {r: 0.05490196, g: 0.07058824, b: 0.13333334, a: 1}
+  floorColor: {r: 0.08627451, g: 0.101960786, b: 0.14901961, a: 1}
+  accentA: {r: 0.5176471, g: 0.57254905, b: 0.76862746, a: 1}
+  accentB: {r: 1, g: 0.84705883, b: 0.2901961, a: 1}
+  style: 5
+  partyLights: 1
+  music: {fileID: 0}

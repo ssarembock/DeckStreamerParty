@@ -42,6 +42,12 @@ namespace UnityEngine.Localization.Tables
         public string TableCollectionName { get; set; }
     }
 
+    public struct TableEntryReference
+    {
+        public string Key;
+        public static implicit operator TableEntryReference(string key) => new TableEntryReference { Key = key };
+    }
+
     public class TableEntry
     {
         public string Key { get; set; }

@@ -35,10 +35,13 @@ namespace DeckParty
     public static class Loc
     {
         public const string English = "en";
-        public const string Pseudo = "pseudo";
         public const string CsvResource = "Localization/AudienceCapture_Strings";
         const string PrefKey = "dp.language";
 
+        /// <summary>
+        /// The picker lists these in this order. Korean, Hindi and Tamil were added 2026-12-21 (their glyphs come from the
+        /// Noto Sans KR / Devanagari / Tamil fallback fonts that Deck Party > Localization sets up).
+        /// </summary>
         public static readonly LanguageInfo[] Languages =
         {
             new LanguageInfo("en", "English", "English"),
@@ -46,6 +49,9 @@ namespace DeckParty
             new LanguageInfo("ru", "Русский", "Русский"),
             new LanguageInfo("es-419", "Español (Latinoamérica)", "Español (Latinoamérica)"),
             new LanguageInfo("pt-BR", "Português (Brasil)", "Português (Brasil)"),
+            new LanguageInfo("ko", "한국어", "한국어"),
+            new LanguageInfo("hi", "हिन्दी", "हिन्दी"),
+            new LanguageInfo("ta", "தமிழ்", "தமிழ்"),
         };
 
         /// <summary>Fires after the language changes (and once the first time text is ready).</summary>
@@ -73,9 +79,6 @@ namespace DeckParty
 
         public static bool IsChinese => LanguageCode == "zh-Hans";
 
-        /// <summary>The pseudo-language (stretched, accented English) for finding text that overflows. Editor and development builds only.</summary>
-        public static bool PseudoAvailable => Application.isEditor || Debug.isDebugBuild;
-
         // ================================================================== setup
 
         public static void EnsureInitialized()
@@ -88,8 +91,9 @@ namespace DeckParty
 
         static string PickStartupLanguage()
         {
+            // A saved code that is no longer offered (the old "pseudo" test language) falls through to the system language.
             var saved = PlayerPrefs.GetString(PrefKey, string.Empty);
-            if (IsSupported(saved) || (saved == Pseudo && PseudoAvailable)) return saved;
+            if (IsSupported(saved)) return saved;
 
             switch (Application.systemLanguage)
             {
@@ -99,8 +103,29 @@ namespace DeckParty
                 case SystemLanguage.Russian: return "ru";
                 case SystemLanguage.Spanish: return "es-419";
                 case SystemLanguage.Portuguese: return "pt-BR";
-                default: return English;
+                case SystemLanguage.Korean: return "ko";
+                case SystemLanguage.Hindi: return "hi";
+                default: return FromCulture() ?? English;
             }
+        }
+
+        /// <summary>Unity has no SystemLanguage for Tamil (and some systems report Unknown), so the OS culture decides.</summary>
+        static string FromCulture()
+        {
+            try
+            {
+                switch (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)
+                {
+                    case "ta": return "ta";
+                    case "hi": return "hi";
+                    case "ko": return "ko";
+                }
+            }
+            catch (Exception)
+            {
+                // Invariant-globalization builds can throw here; English is fine.
+            }
+            return null;
         }
 
         public static bool IsSupported(string code)
@@ -113,12 +138,12 @@ namespace DeckParty
         public static void SetLanguage(string code)
         {
             EnsureInitialized();
-            if (!IsSupported(code) && !(code == Pseudo && PseudoAvailable)) code = English;
+            if (!IsSupported(code)) code = English;
             PlayerPrefs.SetString(PrefKey, code);
             if (code == s_Code) return;
             s_Code = code;
             Load();
-            try { LocaleSelector?.Invoke(code == Pseudo ? English : code); }
+            try { LocaleSelector?.Invoke(code); }
             catch (Exception e) { Debug.LogException(e); }
             RaiseChanged();
         }
@@ -144,9 +169,8 @@ namespace DeckParty
 
         static void Load()
         {
-            string code = s_Code == Pseudo ? English : s_Code;
             s_English = LoadLanguage(English);
-            s_Current = code == English ? s_English : LoadLanguage(code);
+            s_Current = s_Code == English ? s_English : LoadLanguage(s_Code);
         }
 
         static Dictionary<string, string> LoadLanguage(string code)
@@ -157,7 +181,12 @@ namespace DeckParty
             var csv = Csv();
             if (csv != null && csv.TryGetValue(code, out var column))
                 foreach (var kv in column)
-                    if (!string.IsNullOrEmpty(kv.Value)) result[kv.Key] = Prepare(kv.Value);
+                    if (!string.IsNullOrEmpty(kv.Value)) result[kv.Key] = Prepare(kv.Value, code);
+
+            // (2026-12-22) Only keys the CSV still has: a row deleted from the CSV may linger in string tables built before
+            // the import started removing them, and its old text would win (it showed old viewer descriptions twice).
+            Dictionary<string, string> known = null;
+            if (csv != null && csv.TryGetValue("en", out var english) && english.Count > 0) known = english;
 
             if (TableProvider != null)
             {
@@ -166,7 +195,8 @@ namespace DeckParty
                     var tables = TableProvider(code);
                     if (tables != null)
                         foreach (var kv in tables)
-                            if (!string.IsNullOrEmpty(kv.Value)) result[kv.Key] = Prepare(kv.Value);
+                            if (!string.IsNullOrEmpty(kv.Value) && (known == null || known.ContainsKey(kv.Key)))
+                                result[kv.Key] = Prepare(kv.Value, code);
                 }
                 catch (Exception e)
                 {
@@ -176,7 +206,16 @@ namespace DeckParty
             return result;
         }
 
-        static string Prepare(string value) => ExpandIcons(Unescape(value));
+        /// <summary>
+        /// Hindi and Tamil also go through <see cref="IndicText.ToVisualOrder"/>: TextMeshPro draws characters in the order
+        /// they're stored and never moves a vowel sign that is written before its consonant, so that is done here, once,
+        /// when the language loads (placeholders and tags are plain ASCII and are never touched).
+        /// </summary>
+        static string Prepare(string value, string code)
+        {
+            value = ExpandIcons(Unescape(value));
+            return IndicText.NeedsShaping(code) ? IndicText.ToVisualOrder(value) : value;
+        }
 
         /// <summary>The CSV writes line breaks as "\n" so every string stays on one row.</summary>
         static string Unescape(string value) => value.IndexOf('\\') >= 0 ? value.Replace("\\n", "\n") : value;
@@ -254,7 +293,7 @@ namespace DeckParty
             if (string.IsNullOrEmpty(key)) return string.Empty;
             if (!s_Current.TryGetValue(key, out var value) && !s_English.TryGetValue(key, out value))
                 return "[" + key + "]";
-            return s_Code == Pseudo ? Pseudoize(value) : value;
+            return value;
         }
 
         /// <summary>The raw string, or <paramref name="fallback"/> when the key doesn't exist.</summary>
@@ -388,7 +427,12 @@ namespace DeckParty
             switch (s_Code)
             {
                 case "zh-Hans":
+                case "ko":
+                    // One form: the last one, so "one|other" rows still read right if a translator wrote two.
                     return formCount - 1;
+                case "hi":
+                    // CLDR: 0 and 1 take the singular.
+                    return n <= 1 ? 0 : 1;
                 case "ru":
                 {
                     long mod10 = n % 10, mod100 = n % 100;
@@ -403,52 +447,6 @@ namespace DeckParty
             }
         }
 
-        /// <summary>Stretches and accents English so untranslated or overflowing text stands out.</summary>
-        static string Pseudoize(string value)
-        {
-            var sb = new StringBuilder(value.Length * 2 + 4);
-            sb.Append('[');
-            bool tag = false;
-            int braces = 0;
-            int letters = 0;
-            foreach (char c in value)
-            {
-                if (c == '<') tag = true;
-                if (c == '{') braces++;
-                if (tag || braces > 0)
-                {
-                    sb.Append(c);
-                }
-                else
-                {
-                    sb.Append(Accent(c));
-                    if (char.IsLetter(c) && ++letters % 3 == 0) sb.Append('~');
-                }
-                if (c == '>') tag = false;
-                if (c == '}') braces--;
-            }
-            sb.Append(']');
-            return sb.ToString();
-        }
-
-        static char Accent(char c)
-        {
-            switch (c)
-            {
-                case 'a': return 'á';
-                case 'e': return 'é';
-                case 'i': return 'î';
-                case 'o': return 'ö';
-                case 'u': return 'ü';
-                case 'n': return 'ñ';
-                case 'c': return 'ç';
-                case 'A': return 'Å';
-                case 'E': return 'É';
-                case 'O': return 'Ø';
-                case 'U': return 'Ü';
-                default: return c;
-            }
-        }
     }
 
     /// <summary>A small RFC 4180 CSV reader (quoted fields, doubled quotes, newlines inside quotes).</summary>

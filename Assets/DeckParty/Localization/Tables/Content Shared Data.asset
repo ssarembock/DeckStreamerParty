@@ -27,54 +27,6 @@ MonoBehaviour:
     m_Key: scenario.0.desc
     m_Metadata:
       m_Items: []
-  - m_Id: 433274882
-    m_Key: scenario.1.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274883
-    m_Key: scenario.1.tagline
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274884
-    m_Key: scenario.1.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274885
-    m_Key: scenario.2.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274886
-    m_Key: scenario.2.tagline
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274887
-    m_Key: scenario.2.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274888
-    m_Key: scenario.3.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274889
-    m_Key: scenario.3.tagline
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274890
-    m_Key: scenario.3.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274891
-    m_Key: scenario.4.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274892
-    m_Key: scenario.4.tagline
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274893
-    m_Key: scenario.4.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274894
     m_Key: scenario.5.name
     m_Metadata:
@@ -171,14 +123,6 @@ MonoBehaviour:
     m_Key: venue.stage_brojogan.desc
     m_Metadata:
       m_Items: []
-  - m_Id: 433274918
-    m_Key: venue.stage_shinobi
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274919
-    m_Key: venue.stage_shinobi.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274920
     m_Key: venue.stage_irunfast
     m_Metadata:
@@ -203,14 +147,6 @@ MonoBehaviour:
     m_Key: venue.stage_ethicalfboi.desc
     m_Metadata:
       m_Items: []
-  - m_Id: 433274926
-    m_Key: venue.stage_softhardbodyman
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274927
-    m_Key: venue.stage_softhardbodyman.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274928
     m_Key: venue.stage_strategicabomination
     m_Metadata:
@@ -233,14 +169,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 433274933
     m_Key: venue.stage_manimmakethman.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274934
-    m_Key: venue.stage_ruderadiologist
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274935
-    m_Key: venue.stage_ruderadiologist.desc
     m_Metadata:
       m_Items: []
   - m_Id: 416590601601024
@@ -409,6 +337,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13865563391737857
     m_Key: scenario.16.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201321062400
+    m_Key: venue.stage_alcoholarms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033920
+    m_Key: venue.stage_alcoholarms.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033921
+    m_Key: venue.stage_blackknight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033922
+    m_Key: venue.stage_blackknight.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033923
+    m_Key: venue.stage_lipstickemperor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033924
+    m_Key: venue.stage_lipstickemperor.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201530777600
+    m_Key: venue.stage_jinnytea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201530777601
+    m_Key: venue.stage_jinnytea.desc
     m_Metadata:
       m_Items: []
   m_Metadata:

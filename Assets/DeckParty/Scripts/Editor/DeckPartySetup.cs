@@ -125,6 +125,12 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Animated Emojis and Achievement Icons Guide", priority = 80)]
         public static void OpenEmojisGuide() => OpenDoc("AnimatedEmojisAndAchievementIcons_Guide.md");
 
+        [MenuItem("Deck Party/Open New Streamers, Select Screen and Pop-ups Guide", priority = 80)]
+        public static void OpenNewStreamersGuide() => OpenDoc("NewStreamersAndPopUps_Guide.md");
+
+        [MenuItem("Deck Party/Open Action Names and Languages Guide (Korean, Hindi, Tamil)", priority = 80)]
+        public static void OpenLanguagesGuide() => OpenDoc("ActionNamesAndLanguages_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

@@ -35,6 +35,9 @@ MonoBehaviour:
   m_IsTextObjectScaleStatic: 0
   m_fallbackFontAssets:
   - {fileID: 11400000, guid: 878138f2de9e31f479016a40e37708ab, type: 2}
+  - {fileID: 11400000, guid: d43ae1f3e9c4342498987cb14f650621, type: 2}
+  - {fileID: 11400000, guid: e35e39b260fcba64388cfd92fe10a6cd, type: 2}
+  - {fileID: 11400000, guid: 6d0e8b3625609894e92351b410372d42, type: 2}
   m_matchMaterialPreset: 1
   m_HideSubTextObjects: 0
   m_defaultSpriteAsset: {fileID: 11400000, guid: c41005c129ba4d66911b75229fd70b45, type: 2}
@@ -47,4 +50,4 @@ MonoBehaviour:
   m_StyleSheetsResourcePath: 
   m_leadingCharacters: {fileID: 4900000, guid: d82c1b31c7e74239bff1220585707d2b, type: 3}
   m_followingCharacters: {fileID: 4900000, guid: fade42e8bc714b018fac513c043d323b, type: 3}
-  m_UseModernHangulLineBreakingRules: 0
+  m_UseModernHangulLineBreakingRules: 1

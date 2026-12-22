@@ -99,26 +99,6 @@ MonoBehaviour:
     m_Key: streamer.BroJogan.quote
     m_Metadata:
       m_Items: []
-  - m_Id: 496189459
-    m_Key: streamer.Shinobi.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189460
-    m_Key: streamer.Shinobi.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189461
-    m_Key: streamer.Shinobi.power
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189462
-    m_Key: streamer.Shinobi.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189463
-    m_Key: streamer.Shinobi.quote
-    m_Metadata:
-      m_Items: []
   - m_Id: 496189464
     m_Key: streamer.IRunFast.name
     m_Metadata:
@@ -179,26 +159,6 @@ MonoBehaviour:
     m_Key: streamer.EthicalFboi.quote
     m_Metadata:
       m_Items: []
-  - m_Id: 496189479
-    m_Key: streamer.SoftHardBodyMan.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189480
-    m_Key: streamer.SoftHardBodyMan.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189481
-    m_Key: streamer.SoftHardBodyMan.power
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189482
-    m_Key: streamer.SoftHardBodyMan.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189483
-    m_Key: streamer.SoftHardBodyMan.quote
-    m_Metadata:
-      m_Items: []
   - m_Id: 496189484
     m_Key: streamer.StrategicAbomination.name
     m_Metadata:
@@ -257,26 +217,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 496189498
     m_Key: streamer.ManimMakethMan.quote
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189499
-    m_Key: streamer.RudeRadiologist.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189500
-    m_Key: streamer.RudeRadiologist.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189501
-    m_Key: streamer.RudeRadiologist.power
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189502
-    m_Key: streamer.RudeRadiologist.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189503
-    m_Key: streamer.RudeRadiologist.quote
     m_Metadata:
       m_Items: []
   - m_Id: 496189504
@@ -373,22 +313,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 496189527
     m_Key: select.timer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189528
-    m_Key: select.stat.rizz
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189529
-    m_Key: select.stat.drama
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189530
-    m_Key: select.stat.aura
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189531
-    m_Key: select.stat.copium
     m_Metadata:
       m_Items: []
   - m_Id: 496189532
@@ -639,10 +563,6 @@ MonoBehaviour:
     m_Key: streamer.cost_free_first
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674588794895
-    m_Key: streamer.free
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108559484239872
     m_Key: streamer.AsmonPyrite.name
     m_Metadata:
@@ -665,6 +585,90 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13722196267712512
     m_Key: power.uncleaned_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201627246592
+    m_Key: streamer.AlcoholArms.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161152
+    m_Key: streamer.AlcoholArms.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161153
+    m_Key: streamer.AlcoholArms.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161154
+    m_Key: streamer.AlcoholArms.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161155
+    m_Key: streamer.AlcoholArms.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161156
+    m_Key: streamer.BlackKnight.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161157
+    m_Key: streamer.BlackKnight.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161158
+    m_Key: streamer.BlackKnight.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161159
+    m_Key: streamer.BlackKnight.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161160
+    m_Key: streamer.BlackKnight.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161161
+    m_Key: streamer.LipstickEmperor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161162
+    m_Key: streamer.LipstickEmperor.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161163
+    m_Key: streamer.LipstickEmperor.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161164
+    m_Key: streamer.LipstickEmperor.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161165
+    m_Key: streamer.LipstickEmperor.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899776
+    m_Key: streamer.JinnyTea.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899777
+    m_Key: streamer.JinnyTea.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899778
+    m_Key: streamer.JinnyTea.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899779
+    m_Key: streamer.JinnyTea.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899780
+    m_Key: streamer.JinnyTea.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899781
+    m_Key: power.world_tour_title
     m_Metadata:
       m_Items: []
   m_Metadata:

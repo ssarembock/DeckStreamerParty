@@ -17,9 +17,17 @@ namespace DeckParty
         public Color backgroundTop = new Color(0.09f, 0.07f, 0.2f);
         [Tooltip("The colour at the bottom of the screen behind the map.")]
         public Color backgroundBottom = new Color(0.2f, 0.08f, 0.26f);
-        [Tooltip("Optional picture over the whole screen (stretched to cover it). Tinted by Background tint.")]
+        [Tooltip("Optional picture over the whole screen (it keeps its shape; see Background Fit). Tinted by Background tint.")]
         public Sprite backgroundArt;
         public Color backgroundTint = Color.white;
+        // 2026-12-20: the pictures used to stretch over an oversized backdrop, so only their middle third showed.
+        [Tooltip("How the background pictures (this one and each area's) fit the screen. Fill Screen: they keep their shape " +
+                 "and just cover the screen, so a 16:9 picture shows whole on a 16:9 screen and other screen shapes lose a little " +
+                 "at two edges. Whole Picture: all of the picture always shows, and the background colours fill any bars.")]
+        public PuzzleBackgroundFit backgroundFit = PuzzleBackgroundFit.FillScreen;
+        [Tooltip("Extra zoom on the background pictures (1 = none, Fill Screen only). A little zoom gives them room to drift " +
+                 "sideways as the map slides between areas; at 1 a picture that fits the screen exactly stays put.")]
+        [Range(1f, 1.5f)] public float backgroundZoom = 1f;
         [Tooltip("Optional picture of the map itself, behind the road and the nodes (fits the map area).")]
         public Sprite mapArt;
         public Color mapArtTint = Color.white;
@@ -158,7 +166,8 @@ namespace DeckParty
         [Range(0.2f, 2f)] public float areaSlideSeconds = 0.7f;
         [Tooltip("Seconds one area's background takes to fade into the next.")]
         [Range(0f, 2f)] public float areaFadeSeconds = 0.6f;
-        [Tooltip("How far the background drifts sideways as the map slides (0 = it stays put).")]
+        [Tooltip("How far the background drifts sideways as the map slides (0 = it stays put). It only drifts into the part " +
+                 "of the picture that's off screen, so no edge ever shows (raise Background Zoom to give it room).")]
         [Range(0f, 400f)] public float areaParallax = 140f;
         [Tooltip("Show the area's name across the map when you arrive in it (and NEW AREA when one opens).")]
         public bool areaBanner = true;
@@ -350,7 +359,8 @@ namespace DeckParty
     {
         [Tooltip("The area (its id in the Puzzle Library) this look is for.")]
         public string areaId;
-        [Tooltip("The picture over the whole screen while this area is on the map (stretched to cover it). Empty: the map's Background Art.")]
+        [Tooltip("The picture over the whole screen while this area is on the map (it keeps its shape; see Background Fit at " +
+                 "the top of the Puzzles map). Empty: the map's Background Art.")]
         public Sprite background;
         [Tooltip("Tints the background picture (white = its own colours).")]
         public Color backgroundTint = Color.white;
@@ -387,6 +397,15 @@ namespace DeckParty
         public Color MapArtTint(PuzzleMapLook map) => mapArt != null ? mapArtTint : map.mapArtTint;
         public Color Accent(PuzzleMapLook map) => accent.Or(map.accent);
         public Color Sparkles(PuzzleMapLook map) => sparkles.Or(map.sparkleColour);
+    }
+
+    /// <summary>How the Puzzles map's background pictures fit the screen (2026-12-20). Stored as an int: only append.</summary>
+    public enum PuzzleBackgroundFit
+    {
+        /// <summary>Keeps its shape and just covers the visible screen (a little is cut off when the shapes differ).</summary>
+        FillScreen = 0,
+        /// <summary>Keeps its shape and fits inside the visible screen (the background colours fill any bars).</summary>
+        WholePicture = 1,
     }
 
     /// <summary>UI Skin > Puzzles map > Level icons: one character set's picture on its node (2026-12-05).</summary>

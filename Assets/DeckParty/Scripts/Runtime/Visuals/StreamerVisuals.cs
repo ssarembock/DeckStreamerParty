@@ -67,21 +67,22 @@ namespace DeckParty
             {
                 case StreamerType.Fate: return new Color32(124, 108, 255, 255);
                 case StreamerType.BroJogan: return new Color32(224, 122, 47, 255);
-                case StreamerType.Shinobi: return new Color32(46, 197, 255, 255);
+                case StreamerType.AlcoholArms: return new Color32(240, 146, 40, 255); // amber ale
                 case StreamerType.IRunFast: return new Color32(255, 70, 70, 255);
                 case StreamerType.MrShark: return new Color32(63, 169, 245, 255);
                 case StreamerType.EthicalFboi: return new Color32(232, 54, 79, 255);
-                case StreamerType.SoftHardBodyMan: return new Color32(245, 196, 220, 255);
+                case StreamerType.BlackKnight: return new Color32(132, 146, 196, 255); // knight's steel
                 case StreamerType.StrategicAbomination: return new Color32(61, 190, 107, 255);
                 case StreamerType.Palmane: return new Color32(255, 122, 198, 255);
                 case StreamerType.ManimMakethMan: return new Color32(76, 142, 234, 255);
-                case StreamerType.RudeRadiologist: return new Color32(210, 30, 50, 255);
+                case StreamerType.LipstickEmperor: return new Color32(232, 36, 96, 255); // lipstick rose-red
                 case StreamerType.KaiSonnet: return new Color32(255, 176, 32, 255);
                 case StreamerType.TrainWrex: return new Color32(46, 204, 113, 255);
                 case StreamerType.TheStudent: return new Color32(255, 140, 90, 255);
                 case StreamerType.XQueue: return new Color32(0, 200, 220, 255);
                 case StreamerType.Streamhoven: return new Color32(214, 168, 64, 255);
                 case StreamerType.AsmonPyrite: return new Color32(132, 156, 58, 255); // fool's-gold olive
+                case StreamerType.JinnyTea: return new Color32(96, 206, 178, 255); // jasmine-tea mint
                 default: return UIPalette.TextDim;
             }
         }
@@ -94,21 +95,22 @@ namespace DeckParty
                 case StreamerType.None: return "--";
                 case StreamerType.Fate: return "F";
                 case StreamerType.BroJogan: return "BJ";
-                case StreamerType.Shinobi: return "SH";
+                case StreamerType.AlcoholArms: return "AA";
                 case StreamerType.IRunFast: return "IR";
                 case StreamerType.MrShark: return "MS";
                 case StreamerType.EthicalFboi: return "EF";
-                case StreamerType.SoftHardBodyMan: return "SB";
+                case StreamerType.BlackKnight: return "BK";
                 case StreamerType.StrategicAbomination: return "SA";
                 case StreamerType.Palmane: return "PM";
                 case StreamerType.ManimMakethMan: return "MM";
-                case StreamerType.RudeRadiologist: return "RR";
+                case StreamerType.LipstickEmperor: return "LE";
                 case StreamerType.KaiSonnet: return "KS";
                 case StreamerType.TrainWrex: return "TW";
                 case StreamerType.TheStudent: return "ST";
                 case StreamerType.XQueue: return "XQ";
                 case StreamerType.Streamhoven: return "LV";
                 case StreamerType.AsmonPyrite: return "AP";
+                case StreamerType.JinnyTea: return "JT";
                 default: return "?";
             }
         }
@@ -167,10 +169,11 @@ namespace DeckParty
                 case StreamerType.MrShark:
                 case StreamerType.IRunFast:
                 case StreamerType.Streamhoven:
+                case StreamerType.AlcoholArms:
+                case StreamerType.BlackKnight:
                     return StreamPlatform.Cough;
                 case StreamerType.BroJogan:
                     return StreamPlatform.Tunes;
-                case StreamerType.RudeRadiologist:
                 case StreamerType.EthicalFboi:
                 case StreamerType.TrainWrex:
                 case StreamerType.XQueue:
@@ -178,7 +181,7 @@ namespace DeckParty
                 case StreamerType.ManimMakethMan:
                 case StreamerType.StrategicAbomination:
                     return StreamPlatform.Post;
-                case StreamerType.SoftHardBodyMan:
+                case StreamerType.LipstickEmperor:
                 case StreamerType.Palmane:
                     return StreamPlatform.Swipe;
                 default:

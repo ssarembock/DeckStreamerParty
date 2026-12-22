@@ -48,6 +48,7 @@ If you hand-edit a scene, keep a note of what you changed or stop using Rebuild.
 | Character set screen: the set's viewer cards | MainMenu > **SinglePlayerScreen** > Details > **Shop** (a grid of the shop's card: yours from UI Skin > Shop > Card Prefab, or the built-in one) | Card size and spacing: UI Skin > **Custom set pop-up** > Character set screen. Hover a card for its pop-up. Since 29 November (before: a list of rows). |
 | The Custom Set pop-up (pick your own viewers) | Built at runtime under the dialog (**CustomSetView**); opened by the Custom Set entry, its **Edit Set** button and the lobby's button after the Character Set arrows | Everything about its look: UI Skin > **Custom set pop-up** (colours from a Site Colours panel, Pop-ups by default; picked outline and tick badge, faded cards, buttons, size). Rules: `Core/CustomSet.cs` (at least 1 Trophy viewer, Loyal Fan and Fish always in). Text: CSV `custom.*`. Guide: CustomSets_Guide.md. |
 | Puzzles map areas (The Basement, The Studio Apartment, The Big Leagues, The Afterparty; 2026-12-18) | UI Skin > **Puzzles map** > **Areas** (one block per area: background picture and tint, top / bottom colours, map art, accent, icon on the map icons leading to the area, sparkles); the slide, banner and those area icons (Gate Scale / Art / Arrow / Nudge; 2026-12-19, they replaced the tabs) are the Puzzles map settings under **Areas** | Which levels are in which area, the areas' names and each level's fixed streamer: **Deck Party > Select Puzzle Library** (Sections; each level's Section and Streamer). Names in the CSV `puzzles.section.<id>.name / .tagline`. See `PuzzleAreasAndAchievements_Guide.md`. |
+| How the Puzzles map background pictures fit the screen (20 December) | UI Skin > **Puzzles map** > **Background Fit** (Fill Screen = keeps its shape and just covers the screen / Whole Picture = all of it, colours in the bars) and **Background Zoom** (room for the drift) | Sized in code by `PuzzleMapScreen.LayoutBackArt`. See `NewStreamersAndPopUps_Guide.md` section 6. |
 | The Achievements screen and the unlock pop-up (2026-12-18) | Main menu > **Achievements** (built at runtime: **AchievementsScreen**); the pop-up is **AchievementPopUp** (its own canvas, any scene) | Icons per achievement (UI Skin > **Achievements** > **Achievement icons**: one row per achievement; Copy File Names + Find by file name fill them in one go), colours, card size, pop-up corner and timing: UI Skin > **Achievements**. The achievements themselves: `Resources/AchievementLibrary.asset`; names in the CSV `achievement.<id>.name / .desc`. |
 
 ### Streamer select screen
@@ -60,6 +61,9 @@ If you hand-edit a scene, keep a note of what you changed or stop using Rebuild.
 | Quotes (one at random each time a streamer is highlighted) | **Deck Party > Select Game Database > Streamers** > **Quotes** on each row | Click **+** to add lines. They show as typed in every language. The original catchphrase (CSV `streamer.<Type>.quote`) stays translated while its text is unchanged. No Character uses `streamer.None.quote`. |
 | Names, titles, powers | CSV keys `streamer.<Type>.name/title/power/desc` | Edit and re-import |
 | The confirm announcer | The CSV `select.announce` and the FX Library cue **SelectConfirm** | – |
+| The Algorithm's picture (right side in Puzzles, Endless, Versus the AI, Co-Op Endless) | **Deck Party > Select Game Database > Streamers**, the first box **The Algorithm** > **Picture** | Empty = a gold "A" circle (20 December) |
+| The other side: you / the AI / Player 2 / online rivals / your teammate's corner card | Built at runtime by `Runtime/UI/Menu/SelectLineup.cs` (sizes at the top of the file); which figures show is `StreamerSelectScreen.OpponentFigures` / `FirstPickFigure` / `PartnerFigure` | Rival column: up to 5 rows that share the height. When you pick the AI's or Player 2's streamer, the details mirror onto the right half (20 December) |
+| Tile order (Random bottom right) | `StreamerCatalog.Roster` (Random is added after it) | No Streamer was removed on 20 December |
 
 ---
 
@@ -171,21 +175,21 @@ The main menu has its own backgrounds (section 2); this section is about the str
 ## 7. Text and languages
 
 **The CSV is the master copy:** `Resources/Localization/AudienceCapture_Strings.csv`.
-- **Columns:** Table, Key, Context, English, 简体中文, Русский, Español (Latinoamérica), Português (Brasil), Status.
+- **Columns:** Table, Key, Context, English, 简体中文, Русский, Español (Latinoamérica), Português (Brasil), 한국어, हिन्दी, தமிழ், Status. An empty cell shows the English text.
 - **Saving:** open it in Excel or Google Sheets and save as **CSV UTF-8**.
 - **Fallback:** the game reads the CSV directly if the string tables are missing.
 
 | To | Do |
 |---|---|
 | Change any text | Edit the cell, then **Deck Party > Localization > Import CSV into String Tables**. In the editor, **Build Everything** also re-imports it. |
-| Edit inside Unity instead | **Window > Asset Management > Localization Tables**. Then run **Localization > Export String Tables to CSV** *before* the next Build Everything, or the CSV import overwrites your edits. |
-| Use placeholders | `{name}` placeholders must stay exactly as in English. Plurals look like `{count:plural:viewer|viewers}`; Russian takes 3 forms (`one|few|many`), Chinese 1. `\n` is a line break. Rich text (`<b>`, `<color=#...>`) is allowed. |
+| Edit inside Unity instead | **Window > Asset Management > Localization Tables**. Then run **Localization > Export String Tables to CSV** *before* the next Build Everything, or the CSV import overwrites your edits. Since 22 December the import also deletes table keys that are no longer in the CSV, and the game ignores table text whose key the CSV doesn't have. |
+| Use placeholders | `{name}` placeholders must stay exactly as in English. Plurals look like `{count:plural:viewer|viewers}`; Russian takes 3 forms (`one|few|many`), Chinese and Korean 1 (the plural part can be left out), Hindi and Tamil 2. `\n` is a line break. Rich text (`<b>`, `<color=#...>`) is allowed. |
 | Caption a static text in a scene | Add **LocalizedLabel** with a key (plus an optional prefix or suffix). The builders do this automatically for every caption that is a CSV key. |
 | Use text from code | `Loc.Get("key", "name", value, ...)`. Rules-engine errors are `Err.Of("key", args)`. |
 | Add a language | Add a column to the CSV (header = the language's display name). Add it to `Loc.Languages` in `Runtime/Localization/Loc.cs` (code + column name) and to the plural rules if needed. Then run Build Everything (it creates the locale) and re-import. |
-| Find untranslated or overflowing text | Pick **Pseudo** in Settings > Language (editor and development builds). Real text is stretched and accented, so plain English is a missed string. |
-| Fix squares / missing glyphs | **Deck Party > Localization > Rebuild Fonts**. All fonts are dynamic with fallbacks: Noto Sans SC covers Chinese, and Noto Sans covers Cyrillic and accents. |
-| Use your own font | Make a TMP font asset (dynamic). Assign it to the UI Skin, then add `Fonts/NotoSans SDF` and `Fonts/NotoSansSC SDF` to its **Fallback Font Assets** so other languages still render. |
+| Find untranslated text | An empty cell falls back to English, so look for empty cells in the CSV column. (The Pseudo test language was removed on 21 December.) |
+| Fix squares / missing glyphs | **Deck Party > Localization > Rebuild Fonts**. All fonts are dynamic with fallbacks: Noto Sans SC covers Chinese, Noto Sans KR Korean, Noto Sans Devanagari Hindi, Noto Sans Tamil Tamil, and Noto Sans covers Cyrillic and accents. See `ActionNamesAndLanguages_Guide.md` for what TextMeshPro can and can't draw in Hindi and Tamil. |
+| Use your own font | Make a TMP font asset (dynamic). Assign it to the UI Skin, then add `Fonts/NotoSans SDF`, `Fonts/NotoSansSC SDF`, `Fonts/NotoSansKR SDF`, `Fonts/NotoSansDevanagari SDF` and `Fonts/NotoSansTamil SDF` to its **Fallback Font Assets** so other languages still render. |
 
 Language-specific terms: the title differs per language (`menu.title`). Deplatform Risk, DEPLATFORMED! and Server Down are `term.risk`, `term.raid` and `term.overload`. Resources are never written as words in game text: use `{icon:cash}`, `{icon:influence}` and `{icon:risk}` (their names live in `term.*` and the `hud.tip.*` tooltips). Communities are `community.<Community>.name / .desc / .now`.
 

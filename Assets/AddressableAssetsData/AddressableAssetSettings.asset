@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: e95fbcbe9d8d15f4f955c5a678bee913
   m_currentHash:
     serializedVersion: 2
-    Hash: 0b72d10e068321973ddd7473aa0ffa88
+    Hash: dbbf54a876b90ac0683b77dcf1821676
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -66,7 +66,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: de834e23de3a1724e9296e556c8054e8, type: 2}
   - {fileID: 11400000, guid: e4cb3645268031a488e4ee67b5d593fa, type: 2}
   - {fileID: 11400000, guid: f1a7cb7f07d9e2247bdfc9772b8a39ff, type: 2}
+  - {fileID: 11400000, guid: cb11aabf268c6bf4d86311a54afd84b5, type: 2}
+  - {fileID: 11400000, guid: d9a0002370755f64cae881d311b051ea, type: 2}
   - {fileID: 11400000, guid: ef581d7702fede84f8dfb4f3e9e67a30, type: 2}
+  - {fileID: 11400000, guid: dd2b0c35a697144448f553200c9f25a5, type: 2}
   - {fileID: 11400000, guid: cbdf004f85a31c74bb46c62d6051f4eb, type: 2}
   - {fileID: 11400000, guid: fbc87671572660942928eb589199621d, type: 2}
   m_BuildSettings:
@@ -114,6 +117,9 @@ MonoBehaviour:
     - Locale-ru
     - Locale-es-419
     - Locale-pt-BR
+    - Locale-ko
+    - Locale-hi
+    - Locale-ta
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 45995c458b7496c4da7642a8878d6618, type: 2}

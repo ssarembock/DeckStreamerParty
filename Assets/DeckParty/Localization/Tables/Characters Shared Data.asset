@@ -19,24 +19,8 @@ MonoBehaviour:
     m_Key: char.LoyalFan.name
     m_Metadata:
       m_Items: []
-  - m_Id: 500383744
-    m_Key: char.LoyalFan.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 500383745
     m_Key: char.Whale.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383746
-    m_Key: char.Whale.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383747
-    m_Key: char.BotFarm.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383748
-    m_Key: char.BotFarm.desc
     m_Metadata:
       m_Items: []
   - m_Id: 500383749
@@ -49,70 +33,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 500383751
     m_Key: char.SocialMediaManager.action
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383752
-    m_Key: char.Moderator.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383753
-    m_Key: char.Moderator.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383754
-    m_Key: char.Moderator.action
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383755
-    m_Key: char.AutoMod.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383756
-    m_Key: char.AutoMod.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383757
-    m_Key: char.Collaborator.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383758
-    m_Key: char.Collaborator.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383759
-    m_Key: char.Hodl.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383760
-    m_Key: char.Hodl.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383761
-    m_Key: char.Hodl.action
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383762
-    m_Key: char.Vips.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383763
-    m_Key: char.Vips.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383764
-    m_Key: char.Parasocialite.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383765
-    m_Key: char.Parasocialite.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383766
-    m_Key: char.Doge.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383767
-    m_Key: char.Doge.desc
     m_Metadata:
       m_Items: []
   - m_Id: 500383768
@@ -483,100 +403,12 @@ MonoBehaviour:
     m_Key: char.RollSafe.action
     m_Metadata:
       m_Items: []
-  - m_Id: 504578128
-    m_Key: char.CryingCat.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578129
-    m_Key: char.CryingCat.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 504578130
     m_Key: char.DancingBaby.name
     m_Metadata:
       m_Items: []
   - m_Id: 504578131
     m_Key: char.DancingBaby.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578132
-    m_Key: char.DramaChannel.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578133
-    m_Key: char.DramaChannel.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578134
-    m_Key: char.DivaStreamer.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578135
-    m_Key: char.DivaStreamer.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578136
-    m_Key: char.RaidLeader.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578137
-    m_Key: char.RaidLeader.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578138
-    m_Key: char.MysteryVTuber.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578139
-    m_Key: char.MysteryVTuber.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578140
-    m_Key: char.WholesomeIcon.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578141
-    m_Key: char.WholesomeIcon.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578142
-    m_Key: char.PlatformAdmin.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578143
-    m_Key: char.PlatformAdmin.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578144
-    m_Key: char.PlatformAdmin.action
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578145
-    m_Key: char.MegaInfluencer.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578146
-    m_Key: char.MegaInfluencer.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578147
-    m_Key: char.BrandSponsor.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578148
-    m_Key: char.BrandSponsor.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578149
-    m_Key: char.Algorithm.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578150
-    m_Key: char.Algorithm.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578151
-    m_Key: char.Algorithm.action
     m_Metadata:
       m_Items: []
   - m_Id: 504578152
@@ -627,10 +459,6 @@ MonoBehaviour:
     m_Key: char.IneffectiveTroll.name
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262464
-    m_Key: char.IneffectiveTroll.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262465
     m_Key: char.Producer.name
     m_Metadata:
@@ -667,10 +495,6 @@ MonoBehaviour:
     m_Key: char.MildlyRiskyCollaborator.name
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262474
-    m_Key: char.MildlyRiskyCollaborator.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262475
     m_Key: char.JuniorPrManager.name
     m_Metadata:
@@ -703,16 +527,8 @@ MonoBehaviour:
     m_Key: char.BigBoomer.name
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262483
-    m_Key: char.BigBoomer.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262484
     m_Key: char.ClippoTheClanker.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262485
-    m_Key: char.ClippoTheClanker.desc
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262486
@@ -725,10 +541,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262488
     m_Key: char.PrecociousYouth.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262489
-    m_Key: char.PrecociousYouth.desc
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262490
@@ -755,36 +567,12 @@ MonoBehaviour:
     m_Key: char.MainstreamCelebrity.name
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262496
-    m_Key: char.MainstreamCelebrity.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262497
     m_Key: char.SeniorMarketingManager.name
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262498
-    m_Key: char.SeniorMarketingManager.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262499
-    m_Key: char.SurpriseGuest.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262500
-    m_Key: char.SurpriseGuest.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262501
-    m_Key: char.SurpriseGuest.action
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262502
     m_Key: char.InfluentialTroll.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262503
-    m_Key: char.InfluentialTroll.desc
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262504
@@ -803,36 +591,12 @@ MonoBehaviour:
     m_Key: char.PaidSponsorship.name
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262508
-    m_Key: char.PaidSponsorship.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262509
-    m_Key: char.ComedianWithAPodcast.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262510
-    m_Key: char.ComedianWithAPodcast.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262511
     m_Key: char.AccountManager.name
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262512
     m_Key: char.AccountManager.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262513
-    m_Key: char.CryptoGuy.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262514
-    m_Key: char.CryptoGuy.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262515
-    m_Key: char.CryptoGuy.action
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262516
@@ -857,10 +621,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262521
     m_Key: char.HighlyRiskyCollaborator.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262522
-    m_Key: char.HighlyRiskyCollaborator.desc
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262523
@@ -891,20 +651,8 @@ MonoBehaviour:
     m_Key: char.RiskyOrbiter.name
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262530
-    m_Key: char.RiskyOrbiter.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262531
     m_Key: char.BillionaireBenefactor.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262532
-    m_Key: char.BillionaireBenefactor.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262533
-    m_Key: char.BillionaireBenefactor.action
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262534
@@ -917,22 +665,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262536
     m_Key: char.TechAdmin.action
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262537
-    m_Key: char.OnlineScandal.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262538
-    m_Key: char.OnlineScandal.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591591456768
-    m_Key: char.Gatekeeper.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591591456769
-    m_Key: char.Gatekeeper.desc
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456770
@@ -957,10 +689,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591591456775
     m_Key: char.Affiliate.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591591456776
-    m_Key: char.Affiliate.action
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456777
@@ -1031,10 +759,6 @@ MonoBehaviour:
     m_Key: char.CryptoEnthusiast.desc
     m_Metadata:
       m_Items: []
-  - m_Id: 736681969008650
-    m_Key: char.CryptoEnthusiast.action
-    m_Metadata:
-      m_Items: []
   - m_Id: 736681969008651
     m_Key: char.Bot.name
     m_Metadata:
@@ -1057,10 +781,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3526868587864064
     m_Key: char.Fish.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3526868738859008
-    m_Key: char.Fish.desc
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441920
@@ -1089,10 +809,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5740693831639043
     m_Key: char.BoomerTroll.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5740693831639044
-    m_Key: char.BoomerTroll.desc
     m_Metadata:
       m_Items: []
   - m_Id: 6380295349166080
@@ -1147,10 +863,6 @@ MonoBehaviour:
     m_Key: char.LegacyMediaMogul.name
     m_Metadata:
       m_Items: []
-  - m_Id: 6526835241869312
-    m_Key: char.LegacyMediaMogul.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 9439570006990848
     m_Key: char.PowerUser.name
     m_Metadata:
@@ -1199,16 +911,8 @@ MonoBehaviour:
     m_Key: char.ParodyAccount.name
     m_Metadata:
       m_Items: []
-  - m_Id: 12761560155111424
-    m_Key: char.ParodyAccount.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 12761560155111425
     m_Key: char.ClipReuploader.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12761560155111426
-    m_Key: char.ClipReuploader.desc
     m_Metadata:
       m_Items: []
   m_Metadata:

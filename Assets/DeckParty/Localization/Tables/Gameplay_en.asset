@@ -18,342 +18,6 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 408109056
-    m_Localized: SNEAK PEEK
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412224
-    m_Localized: BANNED!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412225
-    m_Localized: HODL!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412226
-    m_Localized: U MAD?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412227
-    m_Localized: FEELS.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412228
-    m_Localized: NO.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412229
-    m_Localized: STONKS
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412230
-    m_Localized: MOGGED
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412231
-    m_Localized: PLAYED OFF
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412232
-    m_Localized: OOPS.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412233
-    m_Localized: NAILED IT
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412234
-    m_Localized: BONK!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412235
-    m_Localized: SPLASH!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412236
-    m_Localized: KABOOM!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412237
-    m_Localized: PIROUETTE!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412238
-    m_Localized: MANAGER!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412239
-    m_Localized: RICKROLLED
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412240
-    m_Localized: YEAH.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412241
-    m_Localized: ???
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412242
-    m_Localized: ...
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412243
-    m_Localized: BIG BRAIN
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412244
-    m_Localized: BAN WAVE
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412245
-    m_Localized: TRENDING
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412246
-    m_Localized: SKIBIDI!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412247
-    m_Localized: SAME.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412248
-    m_Localized: MINE.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412249
-    m_Localized: FOLLOW ME
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412250
-    m_Localized: OOH...
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412251
-    m_Localized: THIS IS FINE
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412252
-    m_Localized: first
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412253
-    m_Localized: hi chat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412254
-    m_Localized: what game is this
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412255
-    m_Localized: mods are asleep post memes
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412256
-    m_Localized: LUL
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412257
-    m_Localized: can we get a hype train
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412258
-    m_Localized: streamer is cooking
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412259
-    m_Localized: o7
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412260
-    m_Localized: W viewer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412261
-    m_Localized: welcome welcome
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412262
-    m_Localized: new frien :)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412263
-    m_Localized: lets gooo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412264
-    m_Localized: who invited them KEKW
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412265
-    m_Localized: F
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412266
-    m_Localized: F F F F
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412267
-    m_Localized: NOOOOO
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412268
-    m_Localized: clip it
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412269
-    m_Localized: he got got
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412270
-    m_Localized: unlucky
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412271
-    m_Localized: buffering...
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412272
-    m_Localized: stream died
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412273
-    m_Localized: too many people LUL
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412274
-    m_Localized: refresh refresh
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412275
-    m_Localized: GG
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412276
-    m_Localized: good stream
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412277
-    m_Localized: W stream
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412278
-    m_Localized: see you tomorrow
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412279
-    m_Localized: POG
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412280
-    m_Localized: POGGERS
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412281
-    m_Localized: HISTORY
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412282
-    m_Localized: GOAT
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412283
-    m_Localized: I was here
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412284
-    m_Localized: L
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412285
-    m_Localized: next season for sure
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412286
-    m_Localized: copium
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412287
-    m_Localized: big brain play
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412288
-    m_Localized: what was that
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412289
-    m_Localized: KEKW
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412290
-    m_Localized: calculated
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412291
-    m_Localized: actual 200 IQ
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412292
-    m_Localized: BANNED
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412293
-    m_Localized: get out LUL
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412294
-    m_Localized: rip bozo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412295
-    m_Localized: monkaS
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412296
-    m_Localized: uh oh
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412297
-    m_Localized: this is getting spicy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412298
-    m_Localized: someone call the mods
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412299
-    m_Localized: new sub hype
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412300
-    m_Localized: big spender
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412301
-    m_Localized: W recruit
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412302
-    m_Localized: HE DID IT
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412303
-    m_Localized: ultimate ability
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412304
-    m_Localized: clip that
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412305
-    m_Localized: Clout
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412306
-    m_Localized: Clout
-    m_Metadata:
-      m_Items: []
   - m_Id: 479412307
     m_Localized: Cash
     m_Metadata:
@@ -402,16 +66,8 @@ MonoBehaviour:
     m_Localized: '{count} {count:plural:Trophy|Trophies}'
     m_Metadata:
       m_Items: []
-  - m_Id: 479412319
-    m_Localized: '{value} {icon:subs}'
-    m_Metadata:
-      m_Items: []
   - m_Id: 479412320
     m_Localized: '{value} {icon:risk}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412321
-    m_Localized: '{icon:subs} {value}'
     m_Metadata:
       m_Items: []
   - m_Id: 479412322
@@ -522,10 +178,6 @@ MonoBehaviour:
     m_Localized: '{family} family'
     m_Metadata:
       m_Items: []
-  - m_Id: 479412349
-    m_Localized: '{type} action'
-    m_Metadata:
-      m_Items: []
   - m_Id: 479412350
     m_Localized: Rickrolled! It's really {viewer}.
     m_Metadata:
@@ -544,10 +196,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 479412354
     m_Localized: 'Temporary copy: gone after this stream.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412355
-    m_Localized: <b>Now:</b> {stats}
     m_Metadata:
       m_Items: []
   - m_Id: 479412356
@@ -570,20 +218,8 @@ MonoBehaviour:
     m_Localized: Zeroed
     m_Metadata:
       m_Items: []
-  - m_Id: 479412361
-    m_Localized: Double {icon:subs}
-    m_Metadata:
-      m_Items: []
   - m_Id: 479412362
     m_Localized: Double {icon:cash}
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412363
-    m_Localized: '{icon:subs} to {icon:cash}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412364
-    m_Localized: '{icon:cash} to {icon:subs}'
     m_Metadata:
       m_Items: []
   - m_Id: 479412365
@@ -701,16 +337,6 @@ MonoBehaviour:
   - m_Id: 479412393
     m_Localized: '{viewer} resets the stream: {count} {count:plural:viewer|viewers}
       sent back to the queue!'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412394
-    m_Localized: SWATTED! Swatting Risk hit {risk}. The SWAT team ends the stream.
-      No payout tonight.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412395
-    m_Localized: SUB CAP EXCEEDED! {filled} spaces filled with a Sub Cap of {cap}.
-      Stream crashed.
     m_Metadata:
       m_Items: []
   - m_Id: 479412396
@@ -845,16 +471,8 @@ MonoBehaviour:
       stream.'
     m_Metadata:
       m_Items: []
-  - m_Id: 483606556
-    m_Localized: '{viewer} will turn their {icon:cash} into {icon:subs} tonight.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 483606557
     m_Localized: '{viewer} earns nothing this stream.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 483606558
-    m_Localized: '{viewer}''s printed {icon:subs} are doubled tonight.'
     m_Metadata:
       m_Items: []
   - m_Id: 483606559
@@ -888,7 +506,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 483606566
-    m_Localized: Smoke Bomb! This stream ignores {count} {icon:risk}.
+    m_Localized: Uncancellable! This stream ignores {count} {icon:risk}.
     m_Metadata:
       m_Items: []
   - m_Id: 483606567
@@ -900,7 +518,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 483606569
-    m_Localized: 'Soft landing: {value} {icon:cash} banked anyway.'
+    m_Localized: 'Castling: {value} {icon:cash} banked anyway.'
     m_Metadata:
       m_Items: []
   - m_Id: 483606570
@@ -993,10 +611,6 @@ MonoBehaviour:
     m_Localized: Nothing to reroll and nobody in the queue.
     m_Metadata:
       m_Items: []
-  - m_Id: 483606592
-    m_Localized: That would bring the SWAT team.
-    m_Metadata:
-      m_Items: []
   - m_Id: 483606593
     m_Localized: No viewer can be chosen right now.
     m_Metadata:
@@ -1007,14 +621,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606595
     m_Localized: Pick one of the options.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 483606596
-    m_Localized: Needs {0} {icon:subs}.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 483606597
-    m_Localized: Needs {0} {icon:cash}.
     m_Metadata:
       m_Items: []
   - m_Id: 483606598
@@ -1053,10 +659,6 @@ MonoBehaviour:
     m_Localized: '{0} can''t be bought.'
     m_Metadata:
       m_Items: []
-  - m_Id: 483606607
-    m_Localized: You already have {0} {1}.
-    m_Metadata:
-      m_Items: []
   - m_Id: 483606608
     m_Localized: You can only upgrade between streams.
     m_Metadata:
@@ -1087,10 +689,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606615
     m_Localized: There's nobody to ban.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 483606616
-    m_Localized: That viewer wasn't in the swatted stream.
     m_Metadata:
       m_Items: []
   - m_Id: 483606617
@@ -1265,81 +863,6 @@ MonoBehaviour:
       count in a successful stream takes it.'
     m_Metadata:
       m_Items: []
-  - m_Id: 483606649
-    m_Localized: <b>Win:</b> {count} {icon:plays} Trophies in one successful stream.\n<b>Icons:</b>
-      {icon:cash} Cash   {icon:influence} Influence   {icon:risk} Deplatform Risk  
-      {icon:plays} Trophies (hover any icon to see what it is).\n<b>Add Viewer:</b>
-      the next viewer in the queue joins chat.  <b>End the Stream:</b> banks everyone's
-      {icon:cash} and {icon:influence}.\n<b>3 net {icon:risk}</b> = deplatformed
-      (no payout, one viewer gets a Temporary Ban).\n<b>Over your Sub Cap</b> = Server
-      Down (no payout).\n<b>Communities:</b> each different viewer in chat scores
-      a point for their community; points give growing bonuses (Community Beats,
-      top of the chat).\n<b>Shop:</b> {icon:cash} recruit viewers (the stock is shared
-      by every player), {icon:influence} raises your Sub Cap and pays for streamer
-      actives.\n<b>Keys:</b> Space add viewer/confirm/next night, E end the stream,
-      R Audience, Esc menu, F11 fullscreen.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591918612480
-    m_Localized: SHOUTOUT!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721344
-    m_Localized: BANNED!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721345
-    m_Localized: DEFUSED!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721346
-    m_Localized: FREE SPEECH!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721347
-    m_Localized: SURPRISE!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721348
-    m_Localized: DAMAGE CONTROL
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721349
-    m_Localized: ACCESS GRANTED
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721350
-    m_Localized: RUG PULL!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721351
-    m_Localized: PEACE.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721352
-    m_Localized: BOTS BEGONE!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721353
-    m_Localized: NO COMMENT.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721354
-    m_Localized: SUDO!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721355
-    m_Localized: LINK IN BIO
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721356
-    m_Localized: TAKE MY MONEY!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721357
-    m_Localized: HATE-WATCHING
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591985721358
     m_Localized: TBD
     m_Metadata:
@@ -1372,10 +895,6 @@ MonoBehaviour:
     m_Localized: Sometimes +1 {icon:risk}
     m_Metadata:
       m_Items: []
-  - m_Id: 416591985721366
-    m_Localized: No {icon:subs} tonight
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591985721367
     m_Localized: DEPLATFORMED! {icon:risk} hit {risk}. No payout.
     m_Metadata:
@@ -1392,10 +911,6 @@ MonoBehaviour:
   - m_Id: 416591985721370
     m_Localized: '{viewer} gives a softball interview: everyone here earns 0 {icon:cash}
       this stream, {influence} banked.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721371
-    m_Localized: '{viewer} now earns {total} more for good.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591985721372
@@ -1592,21 +1107,9 @@ MonoBehaviour:
     m_Localized: 'Now: {value}% chance each Armchair Activist scores nothing.'
     m_Metadata:
       m_Items: []
-  - m_Id: 675190142091297
-    m_Localized: '{count} {count:plural:point|points}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 675190142091298
-    m_Localized: '{count}/{max} points'
-    m_Metadata:
-      m_Items: []
   - m_Id: 675190142091299
     m_Localized: <b>{icon:Doomsdayers} Cursed by rival Doomsdayers</b>\nEach viewer
       in this stream has a {value}% chance to score nothing.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 675190142091300
-    m_Localized: When scored
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091301
@@ -1933,14 +1436,6 @@ MonoBehaviour:
       {icon:influence}).'
     m_Metadata:
       m_Items: []
-  - m_Id: 2838162222702592
-    m_Localized: UPSOLD!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2838162356920320
-    m_Localized: '{value} together'
-    m_Metadata:
-      m_Items: []
   - m_Id: 5311983949275136
     m_Localized: Three-Hour Episode! This stream has +{count} Sub Cap.
     m_Metadata:
@@ -1951,8 +1446,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5311984024772609
-    m_Localized: 'Soft Landing is on: if this stream gets deplatformed, you keep
-      half its {icon:cash}.'
+    m_Localized: 'Castling is on: if this stream gets deplatformed, you keep half
+      its {icon:cash}.'
     m_Metadata:
       m_Items: []
   - m_Id: 5311984037355520
@@ -2014,10 +1509,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5322683555864585
     m_Localized: Needs {0} {icon:influence}.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5740694234292224
-    m_Localized: Level {count}/{max}
     m_Metadata:
       m_Items: []
   - m_Id: 5740694381092864
@@ -2133,18 +1624,6 @@ MonoBehaviour:
     m_Localized: "Best stream: {first} {first_best} \xB7 {second} {second_best}"
     m_Metadata:
       m_Items: []
-  - m_Id: 6046008489893904
-    m_Localized: Couch 1v1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6380295613407232
-    m_Localized: BANNED!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6380295638573056
-    m_Localized: DATA SOLD!
-    m_Metadata:
-      m_Items: []
   - m_Id: 6380296380964864
     m_Localized: Lurkers
     m_Metadata:
@@ -2194,8 +1673,7 @@ MonoBehaviour:
   - m_Id: 6526835720019968
     m_Localized: 'The whole chat scores right now and the stream goes on. Then this
       Boomer and every copy of it in chat retire: they leave your Audience for good
-      and each takes its seat (Sub Cap -1 each), unless {m1} different Boomers are
-      in chat (then an empty seat takes each one''s place).'
+      and each takes its seat (Sub Cap -1 each).'
     m_Metadata:
       m_Items: []
   - m_Id: 6526835761963008
@@ -2333,8 +1811,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205123
-    m_Localized: Turn into another viewer in chat for this stream. With {members}
-      different Copy Pasta viewers in chat, for good (Trophy viewers too).
+    m_Localized: Turn into another viewer in chat for this stream.
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205124
@@ -2444,6 +1921,33 @@ MonoBehaviour:
   - m_Id: 13722197299511296
     m_Localized: '{player} uncleaned your room: {count} removed {count:plural:viewer
       is|viewers are} back for this stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202994589696
+    m_Localized: '{icon} {action}: {text}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338432
+    m_Localized: 'Your next viewer is already discounted: buy one first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338433
+    m_Localized: OMG, Buy It! Your next viewer costs {cash} less.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338434
+    m_Localized: 'OMG, Buy It!: the next viewer bought in this shop costs {cash}
+      less.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338435
+    m_Localized: '{count} {count:plural:viewer|viewers} from the shop joined your
+      queue for this stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338436
+    m_Localized: 'IRL World Tour: {count} {count:plural:viewer|viewers} from the
+      shop joined the queue for this stream.'
     m_Metadata:
       m_Items: []
   references:

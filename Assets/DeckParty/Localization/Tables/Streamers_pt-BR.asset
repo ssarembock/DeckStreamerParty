@@ -104,26 +104,6 @@ MonoBehaviour:
     m_Localized: "Jamie, puxa isso a\xED."
     m_Metadata:
       m_Items: []
-  - m_Id: 496189459
-    m_Localized: Shinobi
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189460
-    m_Localized: A Lenda da Bandana
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189461
-    m_Localized: "Bomba de fuma\xE7a"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189462
-    m_Localized: "Sua pr\xF3xima live ignora 1 {icon:risk}."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189463
-    m_Localized: "Voc\xEA n\xE3o viu nada. Ningu\xE9m viu."
-    m_Metadata:
-      m_Items: []
   - m_Id: 496189464
     m_Localized: IRunFast
     m_Metadata:
@@ -183,27 +163,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 496189478
     m_Localized: Comam os ricos. Menos eu, claro.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189479
-    m_Localized: Sr. Corpo Duro Molenga
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189480
-    m_Localized: "Parece duro, \xE9 molenga"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189481
-    m_Localized: Pouso suave
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189482
-    m_Localized: "Se sua pr\xF3xima live for desplataformizada, voc\xEA ainda fica
-      com metade dos {icon:cash} dela."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189483
-    m_Localized: REGENERADO. E um pouquinho molenga.
     m_Metadata:
       m_Items: []
   - m_Id: 496189484
@@ -267,27 +226,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 496189498
     m_Localized: Vamos visualizar isso.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189499
-    m_Localized: Radiologista Grosso
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189500
-    m_Localized: "Bicampe\xE3o Consecutivo do Diagn\xF3stico"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189501
-    m_Localized: "Vis\xE3o de raio X"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189502
-    m_Localized: "Na sua pr\xF3xima live, voc\xEA v\xEA os pr\xF3ximos 3 espectadores
-      da sua fila."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189503
-    m_Localized: "Viol\xEAncia. Velocidade. Radiologia."
     m_Metadata:
       m_Items: []
   - m_Id: 496189504
@@ -385,22 +323,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 496189527
     m_Localized: 99
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189528
-    m_Localized: RIZZ
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189529
-    m_Localized: TRETA
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189530
-    m_Localized: AURA
-    m_Metadata:
-      m_Items: []
-  - m_Id: 496189531
-    m_Localized: COPIUM
     m_Metadata:
       m_Items: []
   - m_Id: 496189532
@@ -658,10 +580,6 @@ MonoBehaviour:
     m_Localized: 0 na primeira vez
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674588794895
-    m_Localized: "Gr\xE1tis"
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108559484239872
     m_Localized: AsmonPyrite
     m_Metadata:
@@ -686,6 +604,93 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13722196267712512
     m_Localized: "QUARTO BAGUN\xC7ADO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201627246592
+    m_Localized: "Bra\xE7os B\xEAbados"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161152
+    m_Localized: "O podcaster da mentalidade das 4 da manh\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161153
+    m_Localized: "Incancel\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161154
+    m_Localized: "Sua pr\xF3xima live ignora 2 {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161155
+    m_Localized: "Mano, qual \xE9 a sua rotina matinal? A minha come\xE7ou ontem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161156
+    m_Localized: O Cavalo Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161157
+    m_Localized: Mestre Internacional do Clickbait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161158
+    m_Localized: Roque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161159
+    m_Localized: "Se sua pr\xF3xima live for desplataformizada, voc\xEA ainda fica
+      com metade dos {icon:cash} dela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161160
+    m_Localized: "Senhoras e senhores, esse \xE9 um lance BRILHANTE. Acho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161161
+    m_Localized: O Imperador do Batom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161162
+    m_Localized: "Esgotado em tr\xEAs, dois, um\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161163
+    m_Localized: Meu Deus, compra!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161164
+    m_Localized: "O pr\xF3ximo espectador que voc\xEA comprar nesta loja custa 4
+      {icon:cash} a menos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201690161165
+    m_Localized: Meu Deus! Compra, compra, compra!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899776
+    m_Localized: Jinny Tea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899777
+    m_Localized: Ao vivo de algum lugar novo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899778
+    m_Localized: "Turn\xEA mundial IRL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899779
+    m_Localized: "Na sua pr\xF3xima live, 3 espectadores aleat\xF3rios da loja entram
+      na sua fila, s\xF3 nessa live (nunca Espectadores Trof\xE9u {icon:plays})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899780
+    m_Localized: Cidade nova, chat novo, o mesmo power bank.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202029899781
+    m_Localized: "TURN\xCA MUNDIAL IRL!"
     m_Metadata:
       m_Items: []
   references:

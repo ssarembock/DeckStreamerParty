@@ -266,6 +266,12 @@ namespace DeckParty
         [Tooltip("The platform shown when a player has no streamer.")]
         public StreamPlatform noStreamerPlatform = StreamPlatform.Lookout;
 
+        [Header("The Algorithm (2026-12-20)")]
+        [Tooltip("The picture on the right of Select Your Streamer when you play alone or together (Puzzles, Endless, Versus the AI " +
+                 "and Co-Op Endless): The Algorithm is who you stream against. Empty = a gold \"A\" circle. Drawn at the top of the " +
+                 "Streamers section.")]
+        public Sprite algorithmPortrait;
+
         /// <summary>Old character group icons (groups were replaced by communities). Hidden; kept so nothing you assigned is lost.</summary>
         [HideInInspector] public List<GroupIcon> groupIcons = new List<GroupIcon>();
 
@@ -300,6 +306,18 @@ namespace DeckParty
         /// viewer scores on arrival; added, nothing else changes).
         /// </summary>
         public const int CommunityDefaultsRevision = 15;
+
+        /// <summary>Which batch of built-in streamer changes this database has taken in (see <see cref="StreamerDefaultsRevision"/>).</summary>
+        [HideInInspector] public int streamersRevision;
+
+        /// <summary>
+        /// 1 (2026-12-20): Shinobi, Soft Hard Body Man and the Rude Radiologist were replaced by Alcohol Arms, the Black Knight and
+        /// the Lipstick Emperor (same slots): their quotes, platform and colour go back to the new built-in ones once. Portraits,
+        /// animations and the stream setup link are kept until you assign new ones.
+        /// </summary>
+        public const int StreamerDefaultsRevision = 1;
+
+        static readonly StreamerType[] s_ReplacedStreamers = { StreamerType.AlcoholArms, StreamerType.BlackKnight, StreamerType.LipstickEmperor };
 
         /// <summary>Whether a revision's built-in communities replace a roster card's (instead of merging into them).</summary>
         static bool IsRosterTableRevision(int revision) => revision == 3 || revision == 4 || revision == 6 || revision == 7;
@@ -685,6 +703,18 @@ namespace DeckParty
         public void EnsureAllStreamers()
         {
             streamers.RemoveAll(s => s == null || !StreamerCatalog.IsValid(s.type) || s.type == StreamerType.None);
+            if (streamersRevision < 1)
+            {
+                foreach (var art in streamers)
+                {
+                    if (System.Array.IndexOf(s_ReplacedStreamers, art.type) < 0) continue;
+                    art.quotes = new List<string>();
+                    art.quotesSeeded = false;
+                    art.platformSeeded = false;
+                    art.color = new Color(1f, 1f, 1f, 0f);
+                }
+            }
+            streamersRevision = StreamerDefaultsRevision;
             foreach (var type in StreamerCatalog.WithArt)
             {
                 var existing = streamers.Find(s => s.type == type);
@@ -698,9 +728,10 @@ namespace DeckParty
                 if (existing.quotes == null) existing.quotes = new List<string>();
                 if (!existing.quotesSeeded)
                 {
-                    existing.quotesSeeded = true;
                     string original = Loc.EnglishRaw(StreamerVisuals.OriginalQuoteKey(type));
                     if (existing.quotes.Count == 0 && !string.IsNullOrEmpty(original)) existing.quotes.Add(original);
+                    // Seeded once a quote is there (2026-12-20: text not loaded yet tries again next time instead of leaving none).
+                    existing.quotesSeeded = existing.quotes.Count > 0 || !string.IsNullOrEmpty(original);
                 }
                 // Unlock conditions: the built-in one is copied in once (Kai Sonnet and Train Wrex start locked); yours rule after.
                 if (!existing.unlockSeeded)

@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b4021abb7d74bd40a6464031ede2e0b
+    m_Address: "\u0BA4\u0BAE\u0BBF\u0BB4\u0BCD"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35d7104119d395a44aab54f1507b7740
     m_Address: English
     m_ReadOnly: 1
@@ -41,6 +47,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c529fbf0911858e45b4fa3cc5104bdb4
     m_Address: "Portugu\xEAs (Brasil)"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d006201e1f2483d44b9d3843c7d48768
+    m_Address: "\uD55C\uAD6D\uC5B4"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7f198127b3746f41a820ce673009b6e
+    m_Address: "\u0939\u093F\u0928\u094D\u0926\u0940"
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale

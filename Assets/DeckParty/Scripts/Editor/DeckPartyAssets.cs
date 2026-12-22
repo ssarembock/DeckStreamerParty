@@ -216,6 +216,23 @@ namespace DeckParty.EditorTools
 
             // One stream setup per streamer, linked in the database (art you assign is kept).
             db.EnsureAllStreamers();
+            // Replaced streamers (2026-12-20): their old setup asset moves to the new id (same asset, so the database link and
+            // any picture you dropped into it stay) and takes the new preset's name, description and drawn-scene colours.
+            foreach (var (oldId, newId) in VenuePresets.RenamedStages)
+            {
+                string oldPath = $"{DeckPartyPaths.Venues}/Venue_{oldId}.asset";
+                string newPath = $"{DeckPartyPaths.Venues}/Venue_{newId}.asset";
+                if (AssetDatabase.LoadAssetAtPath<VenueDefinition>(oldPath) == null || AssetDatabase.LoadAssetAtPath<VenueDefinition>(newPath) != null) continue;
+                string error = AssetDatabase.MoveAsset(oldPath, newPath);
+                if (!string.IsNullOrEmpty(error)) { Debug.LogWarning($"[DeckParty] Couldn't rename {oldPath}: {error}"); continue; }
+                var moved = AssetDatabase.LoadAssetAtPath<VenueDefinition>(newPath);
+                int presetIndex = System.Array.FindIndex(VenuePresets.StreamerStages, p => p.Id == newId);
+                if (moved != null && presetIndex >= 0)
+                {
+                    VenuePresets.Apply(moved, VenuePresets.StreamerStages[presetIndex]);
+                    EditorUtility.SetDirty(moved);
+                }
+            }
             foreach (var preset in VenuePresets.StreamerStages)
             {
                 string path = $"{DeckPartyPaths.Venues}/Venue_{preset.Id}.asset";

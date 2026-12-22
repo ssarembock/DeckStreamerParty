@@ -219,7 +219,7 @@ namespace DeckParty.UI
         /// <summary>The shop's parts: price, copies left, pile, sold out, can't-buy look and the shop tooltip.</summary>
         void BindShopParts(GuestType type, GuestInfo info, PlayerState state, string blocker, int member, ShopLook look)
         {
-            // A price that isn't the printed one shows the old price struck through before it: Shop Control's discount, a
+            // A price that isn't the printed one shows the old price struck through before it: the Lipstick Emperor's OMG, Buy It!, a
             // rival's Saboteurs' surcharge, and The Student's Student Discount (every price 0 until the next buy; the struck
             // price is what the card would cost without it).
             int cost = PartyEngine.RecruitCost(state, type);

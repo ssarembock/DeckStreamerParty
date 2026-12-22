@@ -15,342 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: Gameplay
   m_TableCollectionNameGuidString: d723f8508718bec46b4afcfbe53d2ca7
   m_Entries:
-  - m_Id: 408109056
-    m_Key: stamp.SocialMediaManager
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412224
-    m_Key: stamp.Moderator
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412225
-    m_Key: stamp.Hodl
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412226
-    m_Key: stamp.Trollface
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412227
-    m_Key: stamp.Pepe
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412228
-    m_Key: stamp.GrumpyCat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412229
-    m_Key: stamp.StonksGuy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412230
-    m_Key: stamp.ChadVsVirgin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412231
-    m_Key: stamp.KeyboardCat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412232
-    m_Key: stamp.DisasterGirl
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412233
-    m_Key: stamp.SuccessKid
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412234
-    m_Key: stamp.TungTungTungSahur
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412235
-    m_Key: stamp.TralaleroTralala
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412236
-    m_Key: stamp.BombardiroCrocodilo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412237
-    m_Key: stamp.BallerinaCappuccina
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412238
-    m_Key: stamp.Karen
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412239
-    m_Key: stamp.Rickroll
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412240
-    m_Key: stamp.Drakeposting
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412241
-    m_Key: stamp.ConfusedMathLady
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412242
-    m_Key: stamp.SideEyeChloe
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412243
-    m_Key: stamp.RollSafe
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412244
-    m_Key: stamp.PlatformAdmin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412245
-    m_Key: stamp.Algorithm
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412246
-    m_Key: stamp.SkibidiToilet
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412247
-    m_Key: stamp.NpcWojak
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412248
-    m_Key: stamp.OverlyAttachedGirlfriend
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412249
-    m_Key: stamp.UgandanKnuckles
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412250
-    m_Key: stamp.DistractedBoyfriend
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412251
-    m_Key: stamp.ThisIsFineDog
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412252
-    m_Key: fakechat.ambient.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412253
-    m_Key: fakechat.ambient.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412254
-    m_Key: fakechat.ambient.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412255
-    m_Key: fakechat.ambient.3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412256
-    m_Key: fakechat.ambient.4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412257
-    m_Key: fakechat.ambient.5
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412258
-    m_Key: fakechat.ambient.6
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412259
-    m_Key: fakechat.ambient.7
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412260
-    m_Key: fakechat.join.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412261
-    m_Key: fakechat.join.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412262
-    m_Key: fakechat.join.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412263
-    m_Key: fakechat.join.3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412264
-    m_Key: fakechat.join.4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412265
-    m_Key: fakechat.swatted.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412266
-    m_Key: fakechat.swatted.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412267
-    m_Key: fakechat.swatted.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412268
-    m_Key: fakechat.swatted.3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412269
-    m_Key: fakechat.swatted.4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412270
-    m_Key: fakechat.swatted.5
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412271
-    m_Key: fakechat.crashed.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412272
-    m_Key: fakechat.crashed.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412273
-    m_Key: fakechat.crashed.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412274
-    m_Key: fakechat.crashed.3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412275
-    m_Key: fakechat.ended.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412276
-    m_Key: fakechat.ended.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412277
-    m_Key: fakechat.ended.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412278
-    m_Key: fakechat.ended.3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412279
-    m_Key: fakechat.victory.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412280
-    m_Key: fakechat.victory.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412281
-    m_Key: fakechat.victory.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412282
-    m_Key: fakechat.victory.3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412283
-    m_Key: fakechat.victory.4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412284
-    m_Key: fakechat.defeat.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412285
-    m_Key: fakechat.defeat.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412286
-    m_Key: fakechat.defeat.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412287
-    m_Key: fakechat.action.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412288
-    m_Key: fakechat.action.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412289
-    m_Key: fakechat.action.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412290
-    m_Key: fakechat.action.3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412291
-    m_Key: fakechat.action.4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412292
-    m_Key: fakechat.kick.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412293
-    m_Key: fakechat.kick.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412294
-    m_Key: fakechat.kick.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412295
-    m_Key: fakechat.risk.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412296
-    m_Key: fakechat.risk.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412297
-    m_Key: fakechat.risk.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412298
-    m_Key: fakechat.risk.3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412299
-    m_Key: fakechat.buy.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412300
-    m_Key: fakechat.buy.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412301
-    m_Key: fakechat.buy.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412302
-    m_Key: fakechat.power.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412303
-    m_Key: fakechat.power.1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412304
-    m_Key: fakechat.power.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412305
-    m_Key: term.subs
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412306
-    m_Key: term.gifted_subs
-    m_Metadata:
-      m_Items: []
   - m_Id: 479412307
     m_Key: term.cash
     m_Metadata:
@@ -399,16 +63,8 @@ MonoBehaviour:
     m_Key: term.diamond_count
     m_Metadata:
       m_Items: []
-  - m_Id: 479412319
-    m_Key: fmt.subs
-    m_Metadata:
-      m_Items: []
   - m_Id: 479412320
     m_Key: fmt.risk
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412321
-    m_Key: fmt.gifted_subs
     m_Metadata:
       m_Items: []
   - m_Id: 479412322
@@ -519,10 +175,6 @@ MonoBehaviour:
     m_Key: card.family
     m_Metadata:
       m_Items: []
-  - m_Id: 479412349
-    m_Key: card.action_type
-    m_Metadata:
-      m_Items: []
   - m_Id: 479412350
     m_Key: card.rickrolled
     m_Metadata:
@@ -541,10 +193,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 479412354
     m_Key: card.temporary
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412355
-    m_Key: card.now
     m_Metadata:
       m_Items: []
   - m_Id: 479412356
@@ -567,20 +215,8 @@ MonoBehaviour:
     m_Key: status.zeroed
     m_Metadata:
       m_Items: []
-  - m_Id: 479412361
-    m_Key: status.double_subs
-    m_Metadata:
-      m_Items: []
   - m_Id: 479412362
     m_Key: status.double_cash
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412363
-    m_Key: status.subs_to_cash
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412364
-    m_Key: status.cash_to_subs
     m_Metadata:
       m_Items: []
   - m_Id: 479412365
@@ -697,14 +333,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 479412393
     m_Key: log.everyone_out
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412394
-    m_Key: log.swatted
-    m_Metadata:
-      m_Items: []
-  - m_Id: 479412395
-    m_Key: log.overload
     m_Metadata:
       m_Items: []
   - m_Id: 479412396
@@ -835,16 +463,8 @@ MonoBehaviour:
     m_Key: log.convert_cash
     m_Metadata:
       m_Items: []
-  - m_Id: 483606556
-    m_Key: log.convert_subs
-    m_Metadata:
-      m_Items: []
   - m_Id: 483606557
     m_Key: log.zeroed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 483606558
-    m_Key: log.doubled_subs
     m_Metadata:
       m_Items: []
   - m_Id: 483606559
@@ -979,10 +599,6 @@ MonoBehaviour:
     m_Key: err.nothing_to_reroll
     m_Metadata:
       m_Items: []
-  - m_Id: 483606592
-    m_Key: err.would_swat
-    m_Metadata:
-      m_Items: []
   - m_Id: 483606593
     m_Key: err.no_target
     m_Metadata:
@@ -993,14 +609,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606595
     m_Key: err.pick_option
-    m_Metadata:
-      m_Items: []
-  - m_Id: 483606596
-    m_Key: err.needs_gifted_subs
-    m_Metadata:
-      m_Items: []
-  - m_Id: 483606597
-    m_Key: err.needs_cash
     m_Metadata:
       m_Items: []
   - m_Id: 483606598
@@ -1039,10 +647,6 @@ MonoBehaviour:
     m_Key: err.cant_buy
     m_Metadata:
       m_Items: []
-  - m_Id: 483606607
-    m_Key: err.max_copies
-    m_Metadata:
-      m_Items: []
   - m_Id: 483606608
     m_Key: err.upgrade_between
     m_Metadata:
@@ -1073,10 +677,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606615
     m_Key: err.nobody_to_ban
-    m_Metadata:
-      m_Items: []
-  - m_Id: 483606616
-    m_Key: err.not_swatted
     m_Metadata:
       m_Items: []
   - m_Id: 483606617
@@ -1207,70 +807,6 @@ MonoBehaviour:
     m_Key: rules.multiplayer.body
     m_Metadata:
       m_Items: []
-  - m_Id: 483606649
-    m_Key: rules.quick
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591918612480
-    m_Key: stamp.Producer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721344
-    m_Key: stamp.ChatAdmin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721345
-    m_Key: stamp.JuniorPrManager
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721346
-    m_Key: stamp.PlatformOwner
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721347
-    m_Key: stamp.SurpriseGuest
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721348
-    m_Key: stamp.PrManager
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721349
-    m_Key: stamp.CybersecurityEngineer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721350
-    m_Key: stamp.CryptoGuy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721351
-    m_Key: stamp.ChatArbitrator
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721352
-    m_Key: stamp.BotDetector
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721353
-    m_Key: stamp.BillionaireBenefactor
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721354
-    m_Key: stamp.TechAdmin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721355
-    m_Key: stamp.Affiliate
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721356
-    m_Key: stamp.GenerousDonator
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721357
-    m_Key: stamp.HateWatcher
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591985721358
     m_Key: family.Tbd
     m_Metadata:
@@ -1303,10 +839,6 @@ MonoBehaviour:
     m_Key: card.tag.risk_sometimes
     m_Metadata:
       m_Items: []
-  - m_Id: 416591985721366
-    m_Key: status.no_subs
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591985721367
     m_Key: log.platform_ban
     m_Metadata:
@@ -1321,10 +853,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591985721370
     m_Key: log.interview
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591985721371
-    m_Key: log.cash_boosted
     m_Metadata:
       m_Items: []
   - m_Id: 416591985721372
@@ -1491,20 +1019,8 @@ MonoBehaviour:
     m_Key: community.ArmchairActivists.now
     m_Metadata:
       m_Items: []
-  - m_Id: 675190142091297
-    m_Key: community.points
-    m_Metadata:
-      m_Items: []
-  - m_Id: 675190142091298
-    m_Key: community.points_max
-    m_Metadata:
-      m_Items: []
   - m_Id: 675190142091299
     m_Key: community.cursed_tip
-    m_Metadata:
-      m_Items: []
-  - m_Id: 675190142091300
-    m_Key: card.when_scored
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091301
@@ -1771,14 +1287,6 @@ MonoBehaviour:
     m_Key: log.removed_other
     m_Metadata:
       m_Items: []
-  - m_Id: 2838162222702592
-    m_Key: stamp.AccountManager
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2838162356920320
-    m_Key: card.together
-    m_Metadata:
-      m_Items: []
   - m_Id: 5311983949275136
     m_Key: log.extra_seat
     m_Metadata:
@@ -1849,10 +1357,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5322683555864585
     m_Key: err.needs_influence
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5740694234292224
-    m_Key: community.level_max
     m_Metadata:
       m_Items: []
   - m_Id: 5740694381092864
@@ -1965,18 +1469,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6046008489893903
     m_Key: couch.best_line
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6046008489893904
-    m_Key: players.title_couch
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6380295613407232
-    m_Key: stamp.PowerTrippingMod
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6380295638573056
-    m_Key: stamp.DataBroker
     m_Metadata:
       m_Items: []
   - m_Id: 6380296380964864
@@ -2249,6 +1741,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13722197299511296
     m_Key: game.room_uncleaned_by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948202994589696
+    m_Key: card.action_line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338432
+    m_Key: err.power_sale_pending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338433
+    m_Key: game.flash_sale_armed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338434
+    m_Key: log.flash_sale_armed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338435
+    m_Key: game.world_tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948203032338436
+    m_Key: log.world_tour
     m_Metadata:
       m_Items: []
   m_Metadata:

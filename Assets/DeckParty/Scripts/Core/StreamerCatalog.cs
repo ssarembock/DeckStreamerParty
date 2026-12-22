@@ -6,18 +6,22 @@ namespace DeckParty.Core
     /// <summary>The streamer a player plays as (chosen on the Select Your Streamer screen). Values are saved and sent over the network.</summary>
     public enum StreamerType : byte
     {
+        /// <summary>No streamer: an internal default only since 2026-12-20 (it's no longer on the select screen).</summary>
         None = 0,
         Fate = 1,
         BroJogan = 2,
-        Shinobi = 3,
+        /// <summary>Alcohol Arms (2026-12-20, replaced Shinobi; parody of a motivational podcaster): Uncancellable ignores 2 Risk next stream.</summary>
+        AlcoholArms = 3,
         IRunFast = 4,
         MrShark = 5,
         EthicalFboi = 6,
-        SoftHardBodyMan = 7,
+        /// <summary>The Black Knight (2026-12-20, replaced Soft Hard Body Man; parody of a chess streamer): Castling banks half a deplatformed stream's Cash.</summary>
+        BlackKnight = 7,
         StrategicAbomination = 8,
         Palmane = 9,
         ManimMakethMan = 10,
-        RudeRadiologist = 11,
+        /// <summary>The Lipstick Emperor (2026-12-20, replaced the Rude Radiologist; parody of a live-shopping host): OMG, Buy It! takes Cash off the next viewer bought.</summary>
+        LipstickEmperor = 11,
 
         // --- 2026-11-18: locked until their unlock achievement (Game Database > Streamers > Unlock Condition) ---
         /// <summary>The Subathon King (parody of a subathon streamer): Subathon saves the first Server Down.</summary>
@@ -42,6 +46,13 @@ namespace DeckParty.Core
         /// with Remove a Viewer are back in their Audience for their next stream (and gone again when it ends).
         /// </summary>
         AsmonPyrite = 17,
+
+        // --- 2026-12-20 ---
+        /// <summary>
+        /// Jinny Tea (parody of an IRL travel streamer; took No Streamer's place on the select screen): IRL World Tour, random
+        /// viewers from the shop join the next stream's queue for that stream only.
+        /// </summary>
+        JinnyTea = 18,
     }
 
     public enum PowerKind : byte
@@ -96,7 +107,12 @@ namespace DeckParty.Core
         public const int RaidHeat = 1;
         /// <summary>Raids alone can't push a solo stream past this much Deplatform Risk (a team's: <see cref="PartyEngine.RiskLimit"/> - 1).</summary>
         public const int MaxRaidHeat = GameRules.RaidTroubleThreshold - 1;
-        public const int SmokeBombShield = 1;
+        /// <summary>Uncancellable (Alcohol Arms, 2026-12-20): Deplatform Risk the next stream ignores (Shinobi's Smoke Bomb was 1).</summary>
+        public const int UncancellableShield = 2;
+        /// <summary>OMG, Buy It! (the Lipstick Emperor): Cash off the next viewer bought in this shop.</summary>
+        public const int FlashSaleDiscount = 4;
+        /// <summary>IRL World Tour (Jinny Tea): random viewers from the shop that join the next stream's queue, for that stream only.</summary>
+        public const int WorldTourGuests = 3;
         public const int GiveawayBonus = 1;
         public const int WealthTaxAmount = 2;
         // Pal Sphere (Palmane) has had no price limit since 2026-12-05 (it was 6 or less); it still never gives a Trophy viewer.
@@ -127,15 +143,17 @@ namespace DeckParty.Core
             new StreamerInfo(StreamerType.None, PowerKind.None),
             new StreamerInfo(StreamerType.Fate, PowerKind.Rival, influence: 1, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.BroJogan, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
-            new StreamerInfo(StreamerType.Shinobi, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
+            // Uncancellable (2026-12-20): ignores 2 Risk, so it costs 3, 4, 5... (Smoke Bomb ignored 1 for 2, 3, 4...).
+            new StreamerInfo(StreamerType.AlcoholArms, PowerKind.NextStream, influence: 3, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.IRunFast, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.MrShark, PowerKind.NextStream, influence: 5, influenceStep: 5, cooldown: 2), // 5, 10, 15, 20... since 2026-11-19 (was 3, +1)
             new StreamerInfo(StreamerType.EthicalFboi, PowerKind.Rival, influence: 1, influenceStep: 1, cooldown: 2),
-            new StreamerInfo(StreamerType.SoftHardBodyMan, PowerKind.NextStream, influence: 1, influenceStep: 1),
+            new StreamerInfo(StreamerType.BlackKnight, PowerKind.NextStream, influence: 1, influenceStep: 1),
             new StreamerInfo(StreamerType.StrategicAbomination, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.Palmane, PowerKind.Instant, influence: 2, influenceStep: 1, cooldown: 3),
             new StreamerInfo(StreamerType.ManimMakethMan, PowerKind.Instant, influence: 1, influenceStep: 1, cooldown: 2),
-            new StreamerInfo(StreamerType.RudeRadiologist, PowerKind.NextStream, influence: 1, influenceStep: 1),
+            // OMG, Buy It! (2026-12-20): 1, 2, 3... Influence; usable again once the discount has been spent on a viewer.
+            new StreamerInfo(StreamerType.LipstickEmperor, PowerKind.Instant, influence: 1, influenceStep: 1),
             new StreamerInfo(StreamerType.KaiSonnet, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
             new StreamerInfo(StreamerType.TrainWrex, PowerKind.NextStream, influence: 1, influenceStep: 1, cooldown: 2),
             // Student Discount: 0, 5, 10, 15... Influence; cooldown 0 = once per shop, so it's back in the next shop.
@@ -144,15 +162,20 @@ namespace DeckParty.Core
             new StreamerInfo(StreamerType.Streamhoven, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
             // Unclean The Room (2026-12-07, user request): 5, 10, 15... Influence, no cooldown (the rising price is the limit).
             new StreamerInfo(StreamerType.AsmonPyrite, PowerKind.NextStream, influence: 5, influenceStep: 5),
+            // IRL World Tour (2026-12-20): 2, 3, 4... Influence, then a shop without it.
+            new StreamerInfo(StreamerType.JinnyTea, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 1),
         };
 
-        /// <summary>Real streamers in select-screen order (None and Random are extra tiles). The Student isn't one.</summary>
+        /// <summary>
+        /// Real streamers in select-screen order (Random is an extra tile after them, bottom right since 2026-12-20, when Jinny Tea
+        /// took No Streamer's place). The Student isn't one.
+        /// </summary>
         public static readonly StreamerType[] Roster =
         {
-            StreamerType.Fate, StreamerType.BroJogan, StreamerType.Shinobi, StreamerType.IRunFast,
-            StreamerType.MrShark, StreamerType.EthicalFboi, StreamerType.SoftHardBodyMan, StreamerType.StrategicAbomination,
-            StreamerType.Palmane, StreamerType.ManimMakethMan, StreamerType.RudeRadiologist, StreamerType.KaiSonnet, StreamerType.TrainWrex,
-            StreamerType.XQueue, StreamerType.Streamhoven, StreamerType.AsmonPyrite,
+            StreamerType.Fate, StreamerType.BroJogan, StreamerType.AlcoholArms, StreamerType.IRunFast,
+            StreamerType.MrShark, StreamerType.EthicalFboi, StreamerType.BlackKnight, StreamerType.StrategicAbomination,
+            StreamerType.Palmane, StreamerType.ManimMakethMan, StreamerType.LipstickEmperor, StreamerType.KaiSonnet, StreamerType.TrainWrex,
+            StreamerType.XQueue, StreamerType.Streamhoven, StreamerType.AsmonPyrite, StreamerType.JinnyTea,
         };
 
         /// <summary>
@@ -188,8 +211,8 @@ namespace DeckParty.Core
         {
             if (unlockedMask == 0) unlockedMask = AllUnlocked;
             var type = (StreamerType)pick;
-            if (pick != RandomPick && IsValid(type) && (type == StreamerType.None || InMask(type, unlockedMask))) return type;
-            if (pick != RandomPick && !IsValid(type)) return StreamerType.None;
+            // No Streamer can't be picked any more (2026-12-20): a None pick (a player who never chose) plays a random streamer.
+            if (pick != RandomPick && IsValid(type) && type != StreamerType.None && !IsTutorialOnly(type) && InMask(type, unlockedMask)) return type;
 
             var pool = new List<StreamerType>();
             foreach (var candidate in Roster)

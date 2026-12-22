@@ -34,6 +34,12 @@ namespace DeckParty
         /// <summary>1 = the built-in achievements have their Achievements screen section (2026-12-18).</summary>
         [SerializeField, HideInInspector] int categoryRevision;
 
+        /// <summary>
+        /// 1 = Full Roster counts Jinny Tea (2026-12-20: 16 streamers became 17). Only a target still at the old built-in value
+        /// moves, so one you set yourself is kept.
+        /// </summary>
+        [SerializeField, HideInInspector] int targetRevision;
+
         static AchievementLibrary s_Current;
         static AchievementLibrary s_BuiltInOnly;
 
@@ -144,7 +150,7 @@ namespace DeckParty
 
             // ---------------- Streamers and unlocks
             Make(AchievementCategory.Unlocks, FirstStreamerUnlock, AchievementStat.StreamersUnlocked, 1, "New Talent", "Unlock your first streamer."),
-            Make(AchievementCategory.Unlocks, "all_streamers", AchievementStat.StreamersOwned, 16, "Full Roster", "Unlock every streamer."),
+            Make(AchievementCategory.Unlocks, "all_streamers", AchievementStat.StreamersOwned, Core.StreamerCatalog.Roster.Length, "Full Roster", "Unlock every streamer."),
             Make(AchievementCategory.Unlocks, FirstEmoteUnlock, AchievementStat.EmotesUnlocked, 1, "Emote-Only Mode", "Unlock your first emote."),
 
             // ---------------- Modes
@@ -203,6 +209,13 @@ namespace DeckParty
                     if (existing != null && existing.category == AchievementCategory.GettingStarted) existing.category = starter.category;
                 }
                 categoryRevision = 1;
+                changed = true;
+            }
+            if (targetRevision < 1)
+            {
+                var roster = Find("all_streamers");
+                if (roster != null && roster.target == 16) roster.target = Core.StreamerCatalog.Roster.Length;
+                targetRevision = 1;
                 changed = true;
             }
             return changed;

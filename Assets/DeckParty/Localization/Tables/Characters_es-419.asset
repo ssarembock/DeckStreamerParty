@@ -22,25 +22,8 @@ MonoBehaviour:
     m_Localized: Fan incondicional
     m_Metadata:
       m_Items: []
-  - m_Id: 500383744
-    m_Localized: "Espectador inicial b\xE1sico que paga tus primeras ampliaciones
-      de cupo."
-    m_Metadata:
-      m_Items: []
   - m_Id: 500383745
     m_Localized: Ballena
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383746
-    m_Localized: 'Sin rodeos: da mucha {icon:cash}.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383747
-    m_Localized: Granja de bots
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383748
-    m_Localized: "Vistas baratas, atenci\xF3n riesgosa. Solo espectador inicial."
     m_Metadata:
       m_Items: []
   - m_Id: 500383749
@@ -49,79 +32,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 500383750
     m_Localized: "Acci\xF3n: mira al pr\xF3ximo espectador de la fila y d\xE9jalo
-      entrar o m\xE1ndalo a un lugar al azar de la fila (puede volver a entrar en
-      este stream)."
+      entrar o m\xE1ndalo a un lugar al azar de la fila."
     m_Metadata:
       m_Items: []
   - m_Id: 500383751
-    m_Localized: Adelanto
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383752
-    m_Localized: Moderador
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383753
-    m_Localized: "Acci\xF3n: echa a un espectador del chat por el resto del stream
-      (incluso al Moderador)."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383754
-    m_Localized: Echar del chat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383755
-    m_Localized: AutoMod
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383756
-    m_Localized: "Mientras est\xE1 en el chat, anula 1 de riesgo de polic\xEDa."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383757
-    m_Localized: Colaborador
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383758
-    m_Localized: "N\xFAmeros grandes, riesgo m\xE1s grande."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383759
-    m_Localized: HODL
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383760
-    m_Localized: "Acci\xF3n: manda a todos de vuelta a la fila para que vuelvan a
-      entrar."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383761
-    m_Localized: Reiniciar el stream
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383762
-    m_Localized: VIPs
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383763
-    m_Localized: "Mientras est\xE1 en el chat, anula 1 de riesgo de polic\xEDa."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383764
-    m_Localized: Parasocial
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383765
-    m_Localized: Trae a un espectador al azar.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383766
-    m_Localized: Doge
-    m_Metadata:
-      m_Items: []
-  - m_Id: 500383767
-    m_Localized: "Tanta sinergia: +1 {icon:subs} por cada comunidad distinta en el
-      chat (m\xE1x. +5). Otros Doge no cuentan."
+    m_Localized: Espiar
     m_Metadata:
       m_Items: []
   - m_Id: 500383768
@@ -260,8 +175,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 504578066
-    m_Localized: "Mesa para uno: +1 {icon:cash} por lugar vac\xEDo al puntuar, y
-      +10 {icon:cash} m\xE1s si en el chat solo quedan Fantasmas."
+    m_Localized: "Mesa para uno: +1 {icon:cash} por lugar libre, y +10 {icon:cash}
+      m\xE1s si en el chat solo hay Fantasmas."
     m_Metadata:
       m_Items: []
   - m_Id: 504578067
@@ -542,15 +457,6 @@ MonoBehaviour:
     m_Localized: Si no juegas no pierdes
     m_Metadata:
       m_Items: []
-  - m_Id: 504578128
-    m_Localized: "Gato Llor\xF3n"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578129
-    m_Localized: 'Todos me abandonan: gana +2 {icon:subs} y +1 {icon:cash} cada vez
-      que otro espectador se va o lo echan.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 504578130
     m_Localized: "Beb\xE9 Bailar\xEDn"
     m_Metadata:
@@ -558,87 +464,6 @@ MonoBehaviour:
   - m_Id: 504578131
     m_Localized: "Animaci\xF3n en bucle: cada vez que dos acciones seguidas son del
       mismo tipo, gana +3 {icon:cash} (m\xE1x. +9 por stream)."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578132
-    m_Localized: Canal de Chismes
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578133
-    m_Localized: DIAMANTE. Trae el chisme.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578134
-    m_Localized: Streamer Diva
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578135
-    m_Localized: DIAMANTE. Gustos caros.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578136
-    m_Localized: "L\xEDder de Raid"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578137
-    m_Localized: DIAMANTE. Trae a un espectador al azar.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578138
-    m_Localized: VTuber Misteriosa
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578139
-    m_Localized: DIAMANTE. Sin gastos, sin cara, sin drama.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578140
-    m_Localized: "\xCDcono Sano"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578141
-    m_Localized: "DIAMANTE. Mientras est\xE1 en el chat, anula 1 de riesgo de polic\xEDa."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578142
-    m_Localized: Admin de la Plataforma
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578143
-    m_Localized: "DIAMANTE. Acci\xF3n: echa a un espectador por el resto del stream
-      (incluso a s\xED mismo)."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578144
-    m_Localized: Ola de baneos
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578145
-    m_Localized: Megainfluencer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578146
-    m_Localized: DIAMANTE. Puro alcance.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578147
-    m_Localized: Marca Patrocinadora
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578148
-    m_Localized: DIAMANTE. Paga para que lo vean.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578149
-    m_Localized: El Algoritmo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578150
-    m_Localized: "DIAMANTE. Acci\xF3n: invoca a cualquier espectador de la fila."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 504578151
-    m_Localized: Tendencia
     m_Metadata:
       m_Items: []
   - m_Id: 504578152
@@ -689,17 +514,13 @@ MonoBehaviour:
     m_Localized: Trol ineficaz
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262464
-    m_Localized: Solo espectador inicial. Mucho ruido, un poco de {icon:risk}.
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262465
     m_Localized: Productor
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262466
-    m_Localized: "Acci\xF3n: elige a cualquier espectador de la fila para que entre
-      al chat, si hay lugar, y punt\xFAa una vez al instante."
+    m_Localized: "Acci\xF3n: trae al chat a cualquier espectador de la fila (necesita
+      un lugar libre)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262467
@@ -711,12 +532,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262469
-    m_Localized: "Acci\xF3n: echa a un espectador del chat a un lugar al azar de
-      la fila; puede volver a entrar en este stream (incluso el Admin del chat)."
+    m_Localized: "Acci\xF3n: manda a un espectador del chat (incluido \xE9l mismo)
+      a un lugar al azar de la fila. Puede volver a entrar en este stream."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262470
-    m_Localized: Echar del chat
+    m_Localized: Expulsar
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262471
@@ -724,15 +545,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262472
-    m_Localized: "Mientras est\xE1 en el chat, anula 1 {icon:risk}."
+    m_Localized: "Refugio: mientras est\xE1 en el chat, anula 1 {icon:risk}."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262473
     m_Localized: Colaborador algo riesgoso
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262474
-    m_Localized: "N\xFAmeros grandes, un poco de {icon:risk}."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262475
@@ -741,8 +558,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262476
     m_Localized: "Acci\xF3n: manda 1 espectador al azar del chat de vuelta a la fila.
-      Cada uso manda uno m\xE1s (2, 3...) para siempre. Las acciones usadas siguen
-      usadas."
+      Cada uso manda 1 m\xE1s, para siempre."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262477
@@ -754,7 +570,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262479
-    m_Localized: "Incancelable: mientras est\xE1 en el chat, anula 1 {icon:risk}."
+    m_Localized: "Refugio: mientras est\xE1 en el chat, anula 1 {icon:risk}."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262480
@@ -762,25 +578,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262481
-    m_Localized: "Momento viral: al entrar trae a un espectador al azar, que punt\xFAa
-      una vez al instante. Puede hacer que el chat pase el cupo."
+    m_Localized: 'Momento viral: al entrar trae a 1 espectador al azar de la fila.
+      Puede hacer que el chat pase el cupo.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262482
     m_Localized: Gran Boomer
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262483
-    m_Localized: '{icon:plays} Expreso de opiniones: suma 1 {icon:risk}.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262484
     m_Localized: Clippo el Chatarra
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262485
-    m_Localized: '{icon:plays} Colapso del mercado: cuesta 1 {icon:influence} y 2
-      {icon:cash} al puntuar.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262486
@@ -788,16 +595,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262487
-    m_Localized: "{icon:plays} Inspirador: al entrar trae a un espectador al azar,
-      que punt\xFAa una vez al instante."
+    m_Localized: 'Momento viral: al entrar trae a 1 espectador al azar de la fila.
+      Puede hacer que el chat pase el cupo.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262488
     m_Localized: Joven precoz
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262489
-    m_Localized: '{icon:plays} Sin efecto extra.'
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262490
@@ -805,8 +608,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262491
-    m_Localized: "{icon:plays} No puede equivocarse: mientras est\xE1 en el chat,
-      anula 1 {icon:risk}."
+    m_Localized: "Refugio: mientras est\xE1 en el chat, anula 1 {icon:risk}."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262492
@@ -814,49 +616,24 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262493
-    m_Localized: "{icon:plays} Acci\xF3n: echa a un espectador a un lugar al azar
-      de la fila; puede volver a entrar en este stream (incluso a s\xED mismo)."
+    m_Localized: "Acci\xF3n: manda a un espectador del chat (incluido \xE9l mismo)
+      a un lugar al azar de la fila. Puede volver a entrar en este stream."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262494
-    m_Localized: "\xA1Libertad de expresi\xF3n!"
+    m_Localized: Expulsar
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262495
     m_Localized: Celebridad mainstream
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262496
-    m_Localized: '{icon:plays} Atractivo masivo.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262497
     m_Localized: "Gerente s\xE9nior de marketing"
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262498
-    m_Localized: "{icon:plays} Colocaci\xF3n de producto."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262499
-    m_Localized: Invitado sorpresa
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262500
-    m_Localized: "DIAMANTE. Acci\xF3n: invoca a cualquier espectador de la fila,
-      incluso a otro Diamante."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262501
-    m_Localized: "\xA12x1!"
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262502
     m_Localized: Trol influyente
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262503
-    m_Localized: Mucha {icon:influence}, pero trae problemas.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262504
@@ -865,29 +642,15 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262505
     m_Localized: "Acci\xF3n: mira al pr\xF3ximo espectador de la fila y d\xE9jalo
-      entrar o m\xE1ndalo a un lugar al azar de la fila (puede volver a entrar en
-      este stream)."
+      entrar o m\xE1ndalo a un lugar al azar de la fila."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262506
-    m_Localized: Acceso de lectura
+    m_Localized: Espiar
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262507
     m_Localized: Patrocinio pagado
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262508
-    m_Localized: Paga muy bien, pero el patrocinador trae {icon:risk}.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262509
-    m_Localized: "Comediante con p\xF3dcast"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262510
-    m_Localized: "+5 {icon:subs}, pero solo si el chat est\xE1 lleno al puntuar.
-      Siempre cuesta 1 {icon:cash}."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262511
@@ -895,21 +658,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262512
-    m_Localized: "Acci\xF3n: un espectador del chat gana +1 {icon:influence} m\xE1s
-      para siempre (hasta 9 {icon:influence}). Cuesta 1 {icon:influence} al puntuar."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262513
-    m_Localized: Tipo cripto
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262514
-    m_Localized: "Acci\xF3n: punt\xFAa ahora mismo a otro espectador del chat, penalizaciones
-      incluidas (se cobra al instante). Igual vuelve a puntuar al terminar el stream."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262515
-    m_Localized: Rug Pull
+    m_Localized: "Acci\xF3n: un espectador del chat gana +1 {icon:influence} para
+      siempre (hasta 9)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262516
@@ -918,7 +668,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262517
     m_Localized: "\xA1Dale a los ricos!: al entrar trae al pr\xF3ximo espectador
-      de la fila y lo punt\xFAa una vez al instante (se cobra)."
+      de la fila. Punt\xFAa al instante. Puede hacer que el chat pase el cupo."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262518
@@ -926,9 +676,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262519
-    m_Localized: "Acci\xF3n: manda espectadores al azar del chat de vuelta a la fila
-      para que vuelvan a entrar: 3, 6 o todos los dem\xE1s, seg\xFAn los puntos de
-      los {icon:Gatekeepers} Guardianes. Las acciones usadas siguen usadas."
+    m_Localized: "Acci\xF3n: manda a otros 3 espectadores al azar del chat de vuelta
+      a la fila."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262520
@@ -939,17 +688,13 @@ MonoBehaviour:
     m_Localized: Colaborador muy riesgoso
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262522
-    m_Localized: "#\xBF\xC9lTambi\xE9n?: mucha {icon:influence}, mucho {icon:risk}."
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262523
     m_Localized: "\xC1rbitro del chat"
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262524
-    m_Localized: "Acci\xF3n: quita el {icon:risk} a todos los espectadores riesgosos
-      del chat por el resto del stream, aunque salgan y vuelvan."
+    m_Localized: "Acci\xF3n: todos los espectadores riesgosos del chat pierden su
+      {icon:risk} por el resto del stream."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262525
@@ -961,9 +706,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262527
-    m_Localized: "Acci\xF3n: echa a dos espectadores que est\xE1n uno al lado del
-      otro en el chat a lugares al azar de la fila; pueden volver a entrar en este
-      stream (el Detector de bots puede ser uno de ellos)."
+    m_Localized: "Acci\xF3n: manda a 2 espectadores que est\xE1n uno al lado del
+      otro en el chat (incluido \xE9l mismo) a lugares al azar de la fila."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262528
@@ -974,20 +718,8 @@ MonoBehaviour:
     m_Localized: Orbitador riesgoso
     m_Metadata:
       m_Items: []
-  - m_Id: 416591587262530
-    m_Localized: Trae {icon:cash} y {icon:influence}, y un poco de {icon:risk}.
-    m_Metadata:
-      m_Items: []
   - m_Id: 416591587262531
     m_Localized: Benefactor multimillonario
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262532
-    m_Localized: Plata vieja, mucha {icon:influence}. Sin rodeos.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262533
-    m_Localized: Entrevista complaciente
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262534
@@ -995,30 +727,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262535
-    m_Localized: "Acci\xF3n: echa a un espectador a un lugar al azar de la fila;
-      puede volver a entrar en este stream (incluso al Admin t\xE9cnico)."
+    m_Localized: "Acci\xF3n: manda a un espectador del chat (incluido \xE9l mismo)
+      a un lugar al azar de la fila. Puede volver a entrar en este stream."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262536
-    m_Localized: Permisos de admin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262537
-    m_Localized: "Esc\xE1ndalo en l\xEDnea"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591587262538
-    m_Localized: 'Invitados no deseados: al entrar trae a dos espectadores al azar.
-      Puede hacer que el chat pase el cupo.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591591456768
-    m_Localized: "Guardi\xE1n"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591591456769
-    m_Localized: "\xA1No ver\xE1s nada!: +1 {icon:cash} por cada lugar libre en el
-      chat al puntuar."
+    m_Localized: Expulsar
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456770
@@ -1026,9 +740,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456771
-    m_Localized: "Madriguera algor\xEDtmica: gana +1 {icon:influence} para siempre
-      cada vez que entra al chat (hasta 9 {icon:influence}), aunque el stream termine
-      mal."
+    m_Localized: "Madriguera algor\xEDtmica: +1 {icon:influence} para siempre cada
+      vez que entra al chat (hasta 9)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456772
@@ -1036,8 +749,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456773
-    m_Localized: "Cambia de humor cada vez que entra al chat: la primera vez mira
-      por odio (+1 {icon:risk}), la siguiente es inofensivo, y as\xED sucesivamente."
+    m_Localized: +1 {icon:risk} en cada segunda entrada al chat, empezando por la
+      primera.
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456774
@@ -1046,11 +759,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591591456775
     m_Localized: "C\xF3digo de descuento: cuando el stream punt\xFAa, un espectador
-      al azar del chat gana +1 {icon:influence} m\xE1s para siempre (hasta 9 {icon:influence})."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 416591591456776
-    m_Localized: "C\xF3digo de descuento"
+      al azar del chat gana +1 {icon:influence} para siempre (hasta 9)."
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456777
@@ -1058,8 +767,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456778
-    m_Localized: "Escalera del caos: +2 {icon:influence} por cada espectador del
-      chat que todav\xEDa tiene {icon:risk} (el {icon:risk} anulado tambi\xE9n cuenta)."
+    m_Localized: 'Escalera del caos: +2 {icon:influence} por cada espectador del
+      chat con {icon:risk} (el {icon:risk} anulado cuenta).'
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456779
@@ -1067,8 +776,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456780
-    m_Localized: "No hay mala prensa: +2 {icon:cash} por cada espectador del chat
-      que todav\xEDa tiene {icon:risk} (el {icon:risk} anulado tambi\xE9n cuenta)."
+    m_Localized: 'No hay mala prensa: +2 {icon:cash} por cada espectador del chat
+      con {icon:risk} (el {icon:risk} anulado cuenta).'
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456781
@@ -1076,8 +785,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456782
-    m_Localized: 'Asegurar la plata: gana +1 {icon:cash} para siempre cada vez que
-      entra al chat (hasta 9 {icon:cash}), aunque el stream termine mal.'
+    m_Localized: 'Asegurar la plata: +1 {icon:cash} para siempre cada vez que entra
+      al chat (hasta 9).'
     m_Metadata:
       m_Items: []
   - m_Id: 736681897705472
@@ -1086,7 +795,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 736681969008640
     m_Localized: "Tanta sinergia: +1 {icon:cash} por cada comunidad distinta en el
-      chat (m\xE1x. +5). Otros Perros Degen no cuentan."
+      chat (m\xE1x. +5)."
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008641
@@ -1094,8 +803,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008642
-    m_Localized: 'Todos me abandonan: gana +1 {icon:cash} o +1 {icon:influence} (al
-      azar) cada vez que otro espectador se va o lo echan.'
+    m_Localized: 'Todos me abandonan: +1 {icon:cash} o +1 {icon:influence} (al azar)
+      cada vez que otro espectador sale del chat.'
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008643
@@ -1103,12 +812,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008644
-    m_Localized: "{icon:plays} Acci\xF3n: invoca a cualquier espectador de la fila,
-      incluso a otro Trofeo, que punt\xFAa una vez al instante."
+    m_Localized: "Acci\xF3n: trae al chat a cualquier espectador de la fila (necesita
+      un lugar libre)."
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008645
-    m_Localized: "\xA12x1!"
+    m_Localized: "Menci\xF3n"
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008646
@@ -1124,12 +833,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008649
-    m_Localized: "Hasta la luna: todos los Criptobros del chat punt\xFAan X {icon:influence}
-      juntos, y X crece con cada Criptobro (solo no da nada; se reparte entre ellos)."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 736681969008650
-    m_Localized: Rug Pull
+    m_Localized: 'Hasta la luna: todos los Criptobros del chat se reparten X {icon:influence}.
+      X crece con cada Criptobro.'
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008651
@@ -1150,16 +855,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2838162012987393
-    m_Localized: "Pausa de baile: todas las Jen la Bailarina del chat punt\xFAan
-      X {icon:cash} juntas, y X crece con cada Jen (se reparte entre ellas)."
+    m_Localized: 'Pausa de baile: todas las Jen la Bailarina del chat se reparten
+      X {icon:cash}. X crece con cada Jen.'
     m_Metadata:
       m_Items: []
   - m_Id: 3526868587864064
     m_Localized: Pececito
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3526868738859008
-    m_Localized: "Espectador inicial b\xE1sico. Siempre est\xE1."
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441920
@@ -1167,9 +868,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441921
-    m_Localized: "Invitados no deseados: al entrar trae a dos espectadores al azar,
-      que punt\xFAan una vez al instante cada uno. Puede hacer que el chat pase el
-      cupo."
+    m_Localized: 'Invitados no deseados: al entrar trae a 2 espectadores al azar
+      de la fila. Puede hacer que el chat pase el cupo.'
     m_Metadata:
       m_Items: []
   - m_Id: 5740693806473216
@@ -1177,8 +877,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5740693831639040
-    m_Localized: "\xA1No ver\xE1s nada!: +1 {icon:influence} por cada lugar libre
-      en el chat al puntuar."
+    m_Localized: "\xA1No ver\xE1s nada!: +1 {icon:influence} por lugar libre."
     m_Metadata:
       m_Items: []
   - m_Id: 5740693831639041
@@ -1186,16 +885,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5740693831639042
-    m_Localized: "\xA1No ver\xE1s nada!: +1 {icon:cash} por cada lugar libre en el
-      chat al puntuar."
+    m_Localized: "\xA1No ver\xE1s nada!: +1 {icon:cash} por lugar libre."
     m_Metadata:
       m_Items: []
   - m_Id: 5740693831639043
     m_Localized: Trol boomer
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5740693831639044
-    m_Localized: Muchos {icon:cash}, pero trae problemas.
     m_Metadata:
       m_Items: []
   - m_Id: 6380295349166080
@@ -1203,8 +897,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943296
-    m_Localized: "B\xFAnker del fin del mundo: +1 {icon:cash} por cada lugar libre
-      en el chat al puntuar."
+    m_Localized: "\xA1No ver\xE1s nada!: +1 {icon:cash} por lugar libre."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943297
@@ -1212,9 +905,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943298
-    m_Localized: "Nunca se desconecta: +2 {icon:cash} por lugar vac\xEDo al puntuar,
-      y +15 {icon:cash} m\xE1s si en el chat solo quedan Fantasmas. No se puede quitar,
-      echar ni banear."
+    m_Localized: "Nunca se desconecta: +2 {icon:cash} por lugar libre, y +15 {icon:cash}
+      m\xE1s si en el chat solo hay Fantasmas. No se puede quitar, echar ni banear."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943299
@@ -1222,12 +914,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943300
-    m_Localized: "Acci\xF3n: echa a un espectador a un lugar al azar de la fila;
-      puede volver a entrar en este stream (incluso al Mod tirano)."
+    m_Localized: "Acci\xF3n: manda a un espectador del chat (incluido \xE9l mismo)
+      a un lugar al azar de la fila. Puede volver a entrar en este stream."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943301
-    m_Localized: Martillo del ban
+    m_Localized: Expulsar
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943302
@@ -1236,12 +928,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6380295365943303
     m_Localized: "Acci\xF3n: mira al pr\xF3ximo espectador de la fila y d\xE9jalo
-      entrar o m\xE1ndalo a un lugar al azar de la fila (puede volver a entrar en
-      este stream)."
+      entrar o m\xE1ndalo a un lugar al azar de la fila."
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943304
-    m_Localized: Cosecha de datos
+    m_Localized: Espiar
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943305
@@ -1249,17 +940,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943306
-    m_Localized: "Exclusiva: al entrar trae a dos espectadores al azar, que punt\xFAan
-      una vez al instante cada uno. Puede hacer que el chat pase el cupo."
+    m_Localized: 'Invitados no deseados: al entrar trae a 2 espectadores al azar
+      de la fila. Puede hacer que el chat pase el cupo.'
     m_Metadata:
       m_Items: []
   - m_Id: 6526835229286400
     m_Localized: Magnate de los medios tradicionales
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6526835241869312
-    m_Localized: "Compr\xF3 un canal para seguir siendo relevante. N\xFAmeros grandes,
-      y su Jubilaci\xF3n anticipada cobra un stream entero."
     m_Metadata:
       m_Items: []
   - m_Id: 9439570006990848
@@ -1267,9 +953,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962368
-    m_Localized: 'Sube de nivel: uno por jugador en cada tienda, y hay 4 en la tienda
-      por cada jugador de la partida. Cada Usuario avanzado que alguien compra hace
-      que el siguiente tenga +1 {icon:cash} y +1 {icon:influence}.'
+    m_Localized: 'Sube de nivel: cada Usuario avanzado comprado hace que el siguiente
+      tenga +1 {icon:cash} y +1 {icon:influence}.'
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962369
@@ -1296,9 +981,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220224
-    m_Localized: "Qu\xEDtalo con \xABQuitar un espectador\xBB en la tienda y el clip
-      del baneo se hace viral: recibes en {icon:cash} el doble de lo que cost\xF3
-      quitarlo."
+    m_Localized: "Clip viral del baneo: qu\xEDtalo con \xABQuitar un espectador\xBB
+      y recupera el doble del precio en {icon:cash}."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220225
@@ -1306,8 +990,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220226
-    m_Localized: "Acci\xF3n: quema la cuenta. Recibes +10 {icon:influence} al instante
-      y luego deja tu audiencia para siempre."
+    m_Localized: "Acci\xF3n: recibe +10 {icon:influence} al instante y luego deja
+      tu audiencia para siempre."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220227
@@ -1318,20 +1002,8 @@ MonoBehaviour:
     m_Localized: Cuenta parodia
     m_Metadata:
       m_Items: []
-  - m_Id: 12761560155111424
-    m_Localized: 'Copiar y pegar: se convierte en otro espectador del chat durante
-      este stream. Con 2 espectadores {icon:CopyPasta} Copypasta distintos en el
-      chat, es para siempre, incluso un Trofeo.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 12761560155111425
     m_Localized: Resubidor de clips
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12761560155111426
-    m_Localized: 'Copiar y pegar: se convierte en otro espectador del chat durante
-      este stream. Con 2 espectadores {icon:CopyPasta} Copypasta distintos en el
-      chat, es para siempre, incluso un Trofeo.'
     m_Metadata:
       m_Items: []
   references:

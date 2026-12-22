@@ -304,7 +304,7 @@ namespace DeckParty.UI
             if (first >= 0 && s.CountInHouse(GuestType.SideEyeChloe) > 0) into.Add(first);
         }
 
-        /// <summary>Side Eye Chloe shows who's next in the queue; the Rude Radiologist's X-Ray shows the next three (tooltip text).</summary>
+        /// <summary>Side Eye Chloe shows who's next in the queue; X-Ray (nothing turns it on since 2026-12-20) showed the next three (tooltip text).</summary>
         static string NextGuestPreview(PlayerState s, int member)
         {
             var xray = PartyEngine.XRayQueue(s, member);

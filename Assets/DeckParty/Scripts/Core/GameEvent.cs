@@ -139,6 +139,9 @@ namespace DeckParty.Core
         // --- 2026-12-07: AsmonPyrite's Unclean The Room ---
         UncleanReceived = 104, // Unclean The Room reached this season (a rival's, or your own): your removed cards come back for your next stream. A = the user's player index (-1 = this season's own), B = cards that will come back
         RoomUncleaned = 105,   // This stream started with the removed cards back in the Audience (they leave when it ends). A = cards back
+        // --- 2026-12-20: the new streamers ---
+        FlashSaleArmed = 106,  // The Lipstick Emperor's OMG, Buy It!: the next viewer bought in this shop costs A less Cash
+        WorldTourArrived = 107, // Jinny Tea's IRL World Tour: this stream started with A viewers from the shop in the queue (temporary; they leave when it ends)
     }
 
     public struct GameEvent

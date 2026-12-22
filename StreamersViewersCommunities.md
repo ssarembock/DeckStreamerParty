@@ -1,6 +1,6 @@
 # Audience Capture: Streamers, Viewers and Communities
 
-**Current rules (9 December 2026).** Everything below is what the game does today, including the card edits of 16
+**Current rules (20 December 2026: section 2 has the four new streamers).** Everything below is what the game does today, including the card edits of 16
 November (Mods and the new Gatekeepers, Hype Men spare seats, Boomer levels, the Boomer Troll and the two
 Isolationists, and Loyal Fan and Fish in every shop) and of 18 November (the **Lurkers** community and five **risky
 variants**, section 3.4), two new streamers that start **locked** (Kai Sonnet and Train Wrex, section 2), and the
@@ -131,13 +131,17 @@ When you hand the file back, I compare it with this version to see exactly what 
 
 ## 2. Streamers
 
-Each player picks one streamer, or **No Streamer** (classic rules, no power), or **Random**.
+Each player picks one streamer, or **Random** (the bottom-right tile). **No Streamer** was removed on 20 December:
+Jinny Tea took its place on the select screen, and a player who never picks plays a random streamer.
+
+**20 December:** Shinobi, Soft Hard Body Man and the Rude Radiologist were replaced by **Alcohol Arms**, **The Black Knight**
+and **The Lipstick Emperor** (same code slots, so their Game Database rows carry over), and **Jinny Tea** is new.
 
 In the team modes (2v2, co-op) each player also picks their own streamer (since 18 November; a team used to play one),
 and teammates can't pick the same one. Each player's active has its own price, cooldown and armed state, paid from the
-team's shared Influence. In a team, Giveaway, Bark at Chat, Double Move, X-Ray Vision, Three-Hour Episode and Pal Sphere
-work on the player's own side of the chat; Smoke Bomb, Soft Landing, Subathon, Double or Nothing, Beautiful Sequence and
-the rival powers work for the whole team.
+team's shared Influence. In a team, Giveaway, Bark at Chat, Double Move, Three-Hour Episode, Pal Sphere and IRL World Tour
+work on the player's own side of the chat; Uncancellable, Castling, OMG Buy It!, Subathon, Double or Nothing, Beautiful
+Sequence and the rival powers work for the whole team.
 
 **How the powers work:**
 - **Actives** are bought in the shop with Influence. Each use costs 1 more than the last, with no maximum (it stopped
@@ -171,11 +175,13 @@ included).
   start, Sub Cap upgrades cost 1 Influence more).
 - **Quote:** "Jamie, pull that up."
 
-### Shinobi · `Shinobi`
-- **Title:** The Headband Legend · **Platform:** Lookout
-- **Power: Smoke Bomb** (active, next stream). Costs 2 Influence (+1 per use), cooldown 2.
-- **Rule:** your next stream ignores 1 Risk.
-- **Quote:** "You didn't see that. Nobody did."
+### Alcohol Arms · `AlcoholArms` (NEW 20 December, replaced Shinobi)
+- **Parody of:** a motivational podcaster (the name is an alliterative drink pun on his arms; it was Chai Biceps for a few hours on 20 December). **Title:** The 4 AM Mindset Podcaster · **Platform:** Cough
+- **Power: Uncancellable** (active, next stream). Costs 3 Influence (+1 per use), cooldown 2.
+- **Rule:** your next stream ignores 2 Risk (Shinobi's Smoke Bomb ignored 1 for 2 Influence). Die Hard Fan's effect,
+  which was also called Uncancellable, is now **Safe-House**.
+- **Puzzles:** plays Going Live until it's beaten.
+- **Quote:** "Bro, what's your morning routine? Mine started yesterday."
 
 ### IRunFast · `IRunFast`
 - **Title:** The Human Siren · **Platform:** Cough
@@ -199,12 +205,12 @@ included).
   most Influence pays.
 - **Quote:** "Eat the rich. Not me, though."
 
-### Soft Hard Body Man · `SoftHardBodyMan`
-- **Title:** Looks Hard, Is Soft · **Platform:** Swipe
-- **Power: Soft Landing** (active, next stream). Costs 1 Influence (+1 per use), no cooldown (once per turn).
-- **Rule:** if your next stream gets deplatformed, you still bank half of that stream's Cash. Was a passive until 15
-  November (every stream).
-- **Quote:** "REFORMED. And a little bit squishy."
+### The Black Knight · `BlackKnight` (NEW 20 December, replaced Soft Hard Body Man)
+- **Parody of:** a chess streamer (all ages). **Title:** International Master of Clickbait · **Platform:** Cough
+- **Power: Castling** (active, next stream). Costs 1 Influence (+1 per use), no cooldown (once per turn).
+- **Rule:** if your next stream gets deplatformed, you still bank half of that stream's Cash (the king tucked away
+  safe; Soft Hard Body Man's Soft Landing, unchanged).
+- **Quote:** "Ladies and gentlemen, that is a BRILLIANT move. Probably."
 
 ### Strategic Abomination · `StrategicAbomination`
 - **Title:** Two Heads, Zero Chill · **Platform:** Post
@@ -227,11 +233,15 @@ included).
   November (each scored stream in a row earned +1, +2, +3... Cash, max +5).
 - **Quote:** "Let's visualize that."
 
-### Rude Radiologist · `RudeRadiologist`
-- **Title:** Two-Time Back-to-Back Diagnostician · **Platform:** Stomp
-- **Power: X-Ray Vision** (active, next stream). Costs 1 Influence (+1 per use), no cooldown (once per turn).
-- **Rule:** in your next stream, you see the next 3 viewers in your queue.
-- **Quote:** "Violence. Speed. Radiology."
+### The Lipstick Emperor · `LipstickEmperor` (NEW 20 December, replaced the Rude Radiologist)
+- **Parody of:** a Chinese live-shopping host (all ages). **Title:** Sold Out in Three, Two, One... · **Platform:** Swipe
+- **Power: OMG, Buy It!** (active, instant). Costs 1 Influence (+1 per use), no cooldown.
+- **Rule:** the next viewer you buy in this shop costs 4 Cash less (never below 0; Trophy viewers too). The discount is
+  lost if you go live without buying, and the power can't be used again while a discount waits; once it's spent, it can
+  be used again in the same shop at the higher price. The shop shows the struck-out old price.
+- **Puzzles:** plays Birds of a Feather until it's beaten (the discount helps buy the whole flock).
+- **Quote:** "Oh my god! Buy it, buy it, buy it!"
+- X-Ray Vision left with the Rude Radiologist (its code is kept, but nothing turns it on).
 
 ### Kai Sonnet · `KaiSonnet` (NEW 18 November, locked)
 - **Title:** The Subathon King · **Platform:** Lookout
@@ -293,15 +303,19 @@ included).
   use it, even into a later shop, and Student Discount can't be used again while one is waiting.
 - **Quote:** "Okay chat, I read the rules twice. Let's go!"
 
-### No Streamer · `None`
-- **Title:** Classic rules
-- **Power:** none. The power slot stays empty.
-- **Quote:** "Just here for the vibes."
+### Jinny Tea · `JinnyTea` (NEW 20 December, in No Streamer's place)
+- **Parody of:** a Korean IRL travel streamer (all ages). **Title:** Live From Somewhere New · **Platform:** Lookout
+- **Unlock:** none (unlocked from the start).
+- **Power: IRL World Tour** (active, next stream). Costs 2 Influence (+1 per use), cooldown 1.
+- **Rule:** in your next stream, 3 different random viewers from your shop (never Trophy viewers) join your queue as
+  temporary copies, for that stream only. They score and act like your own, carry their Risk, and leave when it ends.
+  In a team they join your side of the chat.
+- **Quote:** "New city, new chat, same power bank."
 
 ### Random · `Random`
 - **Title:** Let chat decide
 - **Rule:** one of the streamers above is picked at random when the match starts, from the ones the player has
-  unlocked (in multiplayer the host picks from each player's own unlocks).
+  unlocked (in multiplayer the host picks from each player's own unlocks). It's the bottom-right tile.
 
 ---
 
@@ -316,6 +330,8 @@ Each block lists:
 - **Effect**: anything else it does.
 - **Communities**.
 - **Sets**: the preset character sets whose shop sells it.
+
+Since 21 December, viewers with exactly the same action or effect share one name: **Kick** (Chat Admin, Tech Admin, Platform Owner, Power-Tripping Mod), **Peek** (Cybersecurity Engineer, Social Media Manager, Data Broker), **Shoutout** (Producer, Evangelist), **Safe-House** (Normie, Die Hard Fan, Internet Starpower), **Viral Moment** (Marketing Manager, Bigger Star), **Unwanted Guests** (Online Journalist, Tabloid Reporter) and **You Shall Not Watch!** (Billionaire Isolationist, Influential Isolationist, Bunker Billionaire). Actions whose rules differ keep their own names.
 
 Every viewer also appears in **Open Lobby**, and every buyable one can appear in **Random Mix** (Loyal Fan and Fish,
 13 random regular viewers, at least 3 of them carrying Risk, and 3 random Trophy viewers).
@@ -376,7 +392,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Chat Admin · `ChatAdmin`
 - **Cost** 4 · **Scores** +1 Cash, −1 Influence
-- **Action · Remove From Chat:** kick one viewer back to a random spot in the queue (it can kick itself). They can join
+- **Action · Kick:** kick one viewer back to a random spot in the queue (it can kick itself). They can join
   again later in the same stream (since 7 December; before, they were out for the rest of the stream). A kicked Mod
   that joins again can't use its action a second time that stream.
 - **Communities:** Staff, Mods (Mods points give extra uses)
@@ -384,12 +400,13 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Normie · `Normie`
 - **Cost** 8 (pricing model since 8 December; was 4) · **Scores** +1 Cash · **Risk** cancels 1
+- **Effect · Safe-House:** cancels 1 Risk while in chat (named on 21 December, like Die Hard Fan and Internet Starpower: one name per identical effect).
 - **Communities:** Core Fanbase
 - **Sets:** Hype Train, Birds of a Feather, Revolving Door, Generational Trauma, Ghost Town, Exchange Programme, Copy That, Tutorial
 
 #### Cybersecurity Engineer · `CybersecurityEngineer`
 - **Cost** 7 (pricing model since 8 December; was 4) · **Scores** +3 Cash, −1 Influence
-- **Action · Read Access:** look at the next viewer in the queue, then let them in or send them back to a random spot in
+- **Action · Peek:** look at the next viewer in the queue, then let them in or send them back to a random spot in
   the queue, where they can be drawn again this stream (since 7 December; before, they sat out the rest of the stream).
 - **Communities:** Staff, Voyeurs (Voyeurs points give extra uses)
 - **Sets:** Birds of a Feather
@@ -507,7 +524,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Die Hard Fan · `DieHardFan`
 - **Cost** 13 (pricing model since 8 December; was 7) · **Scores** +2 Cash, +1 Influence · **Risk** cancels 1
-- **Effect · Uncancellable:** the name only; it works exactly like Normie's cancel.
+- **Effect · Safe-House** (called Uncancellable until 20 December; that name went to Alcohol Arms' active): the name only; it works exactly like Normie's cancel.
 - **Communities:** Core Fanbase
 - **Sets:** Going Live, Copy That, Tutorial
 
@@ -567,7 +584,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Social Media Manager · `SocialMediaManager`
 - **Cost** 7 (pricing model since 8 December; was 8) · **Scores** +3 Cash, −1 Influence
-- **Action · Sneak Peek:** look at the next viewer in the queue, then let them in or send them back to a random spot in
+- **Action · Peek:** look at the next viewer in the queue, then let them in or send them back to a random spot in
   the queue (since 7 December; before, they sat out the rest of the stream). This is the same action as the
   Cybersecurity Engineer's.
 - **Communities:** Staff, Voyeurs (Voyeurs points give extra uses)
@@ -600,7 +617,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Tech Admin · `TechAdmin`
 - **Cost** 8 (pricing model since 8 December; was 9) · **Scores** +2 Cash
-- **Action · Admin Rights:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
+- **Action · Kick:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
   again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses)
 - **Sets:** Ghost Town, Exchange Programme
@@ -692,7 +709,7 @@ them.
 
 #### Bigger Star · `BiggerStar`
 - **Cost** 33 (pricing model since 8 December; was 35) · **Scores** nothing
-- **Effect · Uplifting:** brings the next viewer from the queue along when joining, who scores right away (since 6
+- **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores right away (since 6
   December; once more per Hype Men point since 7 December) and again with the stream.
 - **Communities:** Hype Men
 - **Sets:** Hype Train, Copy That
@@ -705,13 +722,13 @@ them.
 
 #### Internet Starpower · `InternetStarpower`
 - **Cost** 36 (pricing model since 8 December; was 45) · **Scores** nothing · **Risk** cancels 1
-- **Effect · Can Do No Wrong:** cancels 1 Risk while in chat.
+- **Effect · Safe-House:** cancels 1 Risk while in chat.
 - **Communities:** Millennials (since 8 December)
 - **Sets:** Going Live, Birds of a Feather, Ghost Town, Exchange Programme, Copy That
 
 #### Platform Owner · `PlatformOwner`
 - **Cost** 43 (pricing model since 8 December; was 45) · **Scores** +3 Influence
-- **Action · Free The Speech!:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
+- **Action · Kick:** kick one viewer back to a random spot in the queue (it can kick itself); they can join
   again later in the same stream (since 7 December).
 - **Communities:** Mods (Mods points give extra uses; no longer a Boomer since 18 November, it has its own action)
 - **Sets:** Ghost Town
@@ -730,7 +747,7 @@ them.
 
 #### Evangelist · `Evangelist`
 - **Cost** 38 (9 December; was 35) · **Scores** nothing
-- **Action · 2-for-1!:** choose any viewer in the queue to join chat, even another Trophy viewer; they score right away
+- **Action · Shoutout:** choose any viewer in the queue to join chat, even another Trophy viewer; they score right away
   (since 6 December, as a Hype Man's guest; once more per Hype Men point since 7 December) and again with the stream.
   It needs a free seat (until 7 December a Hype Men spare seat also counted).
 - **Communities:** Hype Men
@@ -747,7 +764,7 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 #### Bunker Billionaire · `BunkerBillionaire`
 - **Variant of** Billionaire Isolationist
 - **Cost** 7 (pricing model since 8 December; also 7 before) · **Scores** +1 Cash · **Risk** 1
-- **Effect · Doomsday Bunker:** +1 Cash for every empty seat in chat when scored.
+- **Effect · You Shall Not Watch!:** +1 Cash for every empty seat in chat when scored.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
   stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
@@ -767,7 +784,7 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 #### Power-Tripping Mod · `PowerTrippingMod`
 - **Variant of** Tech Admin
 - **Cost** 2 (pricing model since 8 December; was 6) · **Scores** +2 Cash · **Risk** 1
-- **Action · Ban Hammer:** kick one viewer back to a random spot in the queue (it can kick itself, taking its Risk out
+- **Action · Kick:** kick one viewer back to a random spot in the queue (it can kick itself, taking its Risk out
   of chat with it). Since 7 December the kicked viewer can join again later in the same stream, Risk and all.
 - **Communities:** Mods (Mods points give extra uses)
 - **Sets:** none (Random Mix, Open Lobby and the custom set only)
@@ -775,7 +792,7 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 #### Data Broker · `DataBroker`
 - **Variant of** Social Media Manager (since 7 December it no longer matches it exactly: no Staff, no −1 Influence)
 - **Cost** 3 (pricing model since 8 December; was 5) · **Scores** +3 Cash · **Risk** 1 (the −1 Influence was removed on 7 December)
-- **Action · Harvest Data:** look at the next viewer in the queue, then let them in or send them back to a random spot in
+- **Action · Peek:** look at the next viewer in the queue, then let them in or send them back to a random spot in
   the queue (since 7 December; before, they sat out the rest of the stream).
 - **Communities:** Voyeurs (Voyeurs points give extra uses). It left the Staff on 7 December.
 - **Sets:** Birds of a Feather
@@ -783,7 +800,7 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 #### Tabloid Reporter · `TabloidReporter`
 - **Variant of** Online Journalist
 - **Cost** 13 (pricing model since 8 December; was 8) · **Scores** +2 Cash, +3 Influence · **Risk** 1
-- **Effect · Exclusive Scoop:** brings the next two viewers from the queue along when joining, who each score right
+- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score right
   away (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
   over the Sub Cap.
 - **Communities:** Hype Men
@@ -899,7 +916,7 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **Kicks (7 December):** a Mod's kick sends the viewer back to a **random spot in the queue**, so it can join again
   later in the same stream (until then it was out for the rest of the stream). The difference from the Gatekeepers:
   Mods choose who goes; Gatekeepers send random viewers.
-- **Which actions count:** Remove From Chat, Admin Rights, Ban Hammer, Free The Speech!, Bot Removal (and sending
+- **Which actions count:** Kick (Chat Admin, Tech Admin, Platform Owner, Power-Tripping Mod), Bot Removal (and sending
   viewers back, if a Mod ever has that action).
 - **Cap:** none.
 - **Members (5):** Chat Admin, Bot Detector, Tech Admin, Platform Owner, Power-Tripping Mod.
@@ -918,7 +935,7 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   even if the stream then fails. The guest also scores normally when the stream is scored.
 - **What counts as "brought in by a Hype Man":** the viewers Marketing Manager (since 26 November), Online Journalist,
   Tabloid Reporter and Bigger Star bring along, the viewer Generous Donator brings in, and the viewer the Evangelist's
-  2-for-1! or (since 9 December, second batch) the Producer's Shoutout fetches. Every viewer that brings others in as it joins is a Hype Man (26 November;
+  or (since 9 December, second batch) the Producer's Shoutout fetches. Every viewer that brings others in as it joins is a Hype Man (26 November;
   `GuestCatalog.BringsOnJoin`, Game Database communities revision 11 adds it to your edits once).
 - **Details:** a guest who isn't still in chat once its own arrival is over (it crashed the server, for example)
   doesn't score. The number of arrival scorings is read when the guest arrives, so a Hype Man who joins and lifts the
@@ -954,8 +971,8 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   (joined), Doomer, Boomer Troll, Master of Currency.
 
 ### Voyeurs · `Voyeurs`
-- **Rule:** each point gives **one more use of a Voyeur's peek action** this stream (shared): Read Access, Sneak
-  Peek and Harvest Data.
+- **Rule:** each point gives **one more use of a Voyeur's peek action** this stream (shared): Peek (Cybersecurity Engineer,
+  Social Media Manager, Data Broker).
 - **Deny (7 December):** a Voyeur's Deny sends the peeked viewer back to a **random spot in the queue**, so they can
   join again later in the same stream, like a Mod's kick. It used to keep them out for the rest of the stream.
 - **Cap:** 1 point.
@@ -1188,7 +1205,7 @@ Trolls from the starting Audience count too):
 
 These are how the game behaves today. They look unintended or unfinished:
 
-1. **Streamer actives:** Bro Jogan, IRunFast, Soft Hard Body Man and Manim Maketh Man got first-draft actives on 15
+1. **Streamer actives:** Bro Jogan, IRunFast, Soft Hard Body Man (now the Black Knight) and Manim Maketh Man got first-draft actives on 15
    November (see section 2). Change them if you have better ideas.
 2. **Gatekeepers** have only two members (PR Manager, Distraught Cat), so they top out at 1 point: the PR Manager
    sends 3 or 6 viewers back, never "everyone else". A third Gatekeeper would unlock that.
@@ -1198,7 +1215,7 @@ These are how the game behaves today. They look unintended or unfinished:
    PR Manager's send-back).
 6. **Producer's Shoutout** can already pull Trophy viewers from the queue, the same as the Evangelist's action, which
    is described as the one that can.
-7. **Die Hard Fan's "Uncancellable"** is only a name: it behaves exactly like Normie.
+7. **Die Hard Fan's "Safe-House"** (Uncancellable until 20 December) is only a name: it behaves exactly like Normie.
 8. **Crypto Bro** still has an unused action name ("Rug Pull") in the strings, left from before it lost its
    action.
 9. **Wealth Tax's in-game description** says "the most influential rival pays you", but the player picks the rival

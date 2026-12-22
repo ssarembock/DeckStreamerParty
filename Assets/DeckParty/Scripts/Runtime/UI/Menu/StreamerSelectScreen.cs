@@ -26,10 +26,13 @@ namespace DeckParty.UI
     }
 
     /// <summary>
-    /// "SELECT YOUR STREAMER": a fighting-game style character select. The roster grid sits at the bottom, your pick
-    /// fills the left side (name, power, a random quote from the Game Database) and your opponent the right (THE
-    /// ALGORITHM in single player, a mystery challenger online). Arrow keys or the mouse to choose, Enter to go live,
-    /// Esc to go back.
+    /// "SELECT YOUR STREAMER": a fighting-game style character select. The roster grid sits at the bottom (the streamers, then
+    /// Random in the bottom-right corner). The streamer being picked fills its side in full (name, power, a random quote from
+    /// the Game Database): you on the left, the other side on the right (2026-12-20, <see cref="SelectLineup"/>): THE ALGORITHM
+    /// with its Game Database picture when you play alone or together, Player 2 on the couch, the AI in Versus, and online
+    /// up to five rivals in a column; your teammate stands in the bottom-left corner. When you pick the AI's (or Player 2's)
+    /// streamer, the details move to the right and your own pick waits on the left. Arrow keys or the mouse to choose, Enter to
+    /// go live, Esc to go back.
     /// </summary>
     public sealed class StreamerSelectScreen : UIScreen
     {
@@ -89,6 +92,15 @@ namespace DeckParty.UI
         StreamerType m_Taken;
         bool m_PickHooked;
         float m_Timer = 99f;
+        /// <summary>The figures on both sides of the pick (built at runtime on first show).</summary>
+        SelectLineup m_Lineup;
+        /// <summary>The detailed pick's layout as built (the left half), restored when it comes back from the right.</summary>
+        readonly List<(RectTransform rect, Vector2 min, Vector2 max, Vector2 offsetMin, Vector2 offsetMax, Vector2 pivot)> m_PickRects =
+            new List<(RectTransform, Vector2, Vector2, Vector2, Vector2, Vector2)>();
+        readonly List<(TMP_Text text, TextAlignmentOptions alignment)> m_PickTexts = new List<(TMP_Text, TextAlignmentOptions)>();
+        readonly List<(HorizontalOrVerticalLayoutGroup layout, TextAnchor anchor)> m_PickLayouts = new List<(HorizontalOrVerticalLayoutGroup, TextAnchor)>();
+        bool m_PickOnRight;
+        float m_NextLineupRefresh;
 
         // The quote is re-rolled each time a streamer is highlighted (avoiding the one they said last) and kept
         // through language changes.
@@ -131,7 +143,7 @@ namespace DeckParty.UI
         /// </summary>
         public bool Couch { get; set; }
 
-        /// <summary>Opens the select screen. <paramref name="onConfirmed"/> receives the pick (a real streamer or None).</summary>
+        /// <summary>Opens the select screen. <paramref name="onConfirmed"/> receives the pick (a real streamer).</summary>
         public void Open(StreamerSelectMode mode, Action<byte> onConfirmed, Action onBack)
         {
             m_Mode = mode;
@@ -159,7 +171,7 @@ namespace DeckParty.UI
             Highlight(start >= 0 ? start : 0, false);
             AudioService.Play(Sfx.Notify);
             Fx.Play(FxCue.MenuIn, p1Root);
-            Fx.Play(FxCue.MenuIn, p2Root);
+            if (m_Lineup != null) Fx.Play(FxCue.MenuIn, m_PickOnRight ? m_Lineup.Left : m_Lineup.Right);
         }
 
         void BuildTiles()
@@ -167,8 +179,8 @@ namespace DeckParty.UI
             if (m_Tiles.Count > 0) return;
             var picks = new List<byte>();
             foreach (var type in StreamerCatalog.Roster) picks.Add((byte)type);
+            // Random last, so it's the bottom-right tile (2026-12-20: No Streamer is gone; Jinny Tea took its place).
             picks.Add(StreamerCatalog.RandomPick);
-            picks.Add((byte)StreamerType.None);
 
             foreach (var pick in picks)
             {
@@ -220,7 +232,7 @@ namespace DeckParty.UI
             }
         }
 
-        /// <summary>Streamers still locked (their unlock achievement not earned) show a lock; Random and No Streamer never do.</summary>
+        /// <summary>Streamers still locked (their unlock achievement not earned) show a lock; Random never does.</summary>
         void RefreshLocks()
         {
             foreach (var tile in m_Tiles)
@@ -246,6 +258,7 @@ namespace DeckParty.UI
 
         void ApplyStatic()
         {
+            ApplyLineup();
             if (Couch && (m_Mode == StreamerSelectMode.VersusAi || m_Mode == StreamerSelectMode.Opponent))
             {
                 ApplyCouch(m_Mode == StreamerSelectMode.Opponent);
@@ -262,28 +275,10 @@ namespace DeckParty.UI
             if (vsLabel != null) vsLabel.text = Loc.Get("select.vs");
             if (backButton != null) backButton.gameObject.SetActive(m_Mode != StreamerSelectMode.MatchPick);
             if (confirmLabel != null) confirmLabel.text = Loc.Get(rivalPick ? "select.confirm_rival" : "select.confirm");
-
-            if (rivalPick)
-            {
-                // Picking the AI's streamer: you (already picked) stand on the right.
-                bool random = PlayerPick == StreamerCatalog.RandomPick;
-                var you = random ? StreamerType.None : (StreamerType)PlayerPick;
-                if (p2Name != null) p2Name.text = Loc.Get("select.you", "streamer", random ? Loc.Get("streamer.Random.name") : StreamerVisuals.Name(you));
-                if (p2Sub != null) p2Sub.text = Loc.Get("select.you_sub");
-                if (p2Initials != null) p2Initials.text = random ? "?" : StreamerVisuals.Initials(you);
-                if (p2Placeholder != null) p2Placeholder.color = random ? UIPalette.Purple : StreamerVisuals.Color(you);
-                return;
-            }
-
-            bool single = m_Mode == StreamerSelectMode.SinglePlayer;
-            bool versus = m_Mode == StreamerSelectMode.VersusAi;
-            if (p2Name != null) p2Name.text = Loc.Get(single || versus ? "select.opponent_algorithm" : "select.opponent_unknown");
-            if (p2Sub != null) p2Sub.text = Loc.Get(versus ? "select.opponent_versus_sub" : single ? "select.opponent_algorithm_sub" : "select.opponent_unknown_sub");
-            if (p2Initials != null) p2Initials.text = single || versus ? "A" : "?";
-            if (p2Placeholder != null) p2Placeholder.color = single || versus ? UIPalette.Gold : UIPalette.TextDim;
+            // The figures on either side (The Algorithm, the AI, rivals, your teammate...) are the lineup's (ApplyLineup).
         }
 
-        /// <summary>Couch play: "PLAYER 1 / PLAYER 2: SELECT YOUR STREAMER", the other player on the right.</summary>
+        /// <summary>Couch play: "PLAYER 1 / PLAYER 2: SELECT YOUR STREAMER" (the lineup shows the other player).</summary>
         void ApplyCouch(bool second)
         {
             if (titleLabel != null) titleLabel.text = Loc.Get("select.title_couch", "player", second ? 2 : 1);
@@ -292,23 +287,204 @@ namespace DeckParty.UI
             if (vsLabel != null) vsLabel.text = Loc.Get("select.vs");
             if (backButton != null) backButton.gameObject.SetActive(true);
             if (confirmLabel != null) confirmLabel.text = Loc.Get("select.confirm");
+        }
 
-            if (second)
+        // ------------------------------------------------------------------ the two sides (2026-12-20)
+
+        /// <summary>
+        /// Builds the lineup once and hides the old opponent placeholder (its circle, name and line), which the lineup replaces.
+        /// Also records the detailed pick's layout so it can be mirrored onto the right half and back.
+        /// </summary>
+        void EnsureLineup()
+        {
+            if (m_Lineup != null || p1Root == null) return;
+            var parent = p1Root.parent as RectTransform;
+            if (parent == null) return;
+            m_Lineup = new SelectLineup(parent, p2Root != null ? p2Root : p1Root);
+            if (p2Placeholder != null) p2Placeholder.gameObject.SetActive(false);
+            if (p2Name != null) p2Name.gameObject.SetActive(false);
+            if (p2Sub != null) p2Sub.gameObject.SetActive(false);
+
+            Record(p1Root);
+            foreach (RectTransform child in p1Root) Record(child);
+            foreach (var text in p1Root.GetComponentsInChildren<TMP_Text>(true)) m_PickTexts.Add((text, text.alignment));
+            foreach (var layout in p1Root.GetComponentsInChildren<HorizontalOrVerticalLayoutGroup>(true)) m_PickLayouts.Add((layout, layout.childAlignment));
+        }
+
+        void Record(RectTransform rect) => m_PickRects.Add((rect, rect.anchorMin, rect.anchorMax, rect.offsetMin, rect.offsetMax, rect.pivot));
+
+        /// <summary>
+        /// Puts the detailed pick on the left half as built, or mirrors it onto the right half (portrait on the outer edge, text
+        /// reading towards the middle) for the AI's or Player 2's pick.
+        /// </summary>
+        void MirrorPick(bool right)
+        {
+            m_PickOnRight = right;
+            foreach (var r in m_PickRects)
             {
-                // Player 2 picks: Player 1 (already picked) stands on the right.
-                bool random = PlayerPick == StreamerCatalog.RandomPick;
-                var first = random ? StreamerType.None : (StreamerType)PlayerPick;
-                string name = random ? Loc.Get("streamer.Random.name") : StreamerVisuals.Name(first);
-                if (p2Name != null) p2Name.text = Loc.Get("couch.player_streamer", "player", Loc.Get("couch.player", "number", 1), "streamer", name);
-                if (p2Sub != null) p2Sub.text = Loc.Get("select.couch_p1_sub");
-                if (p2Initials != null) p2Initials.text = random ? "?" : StreamerVisuals.Initials(first);
-                if (p2Placeholder != null) p2Placeholder.color = random ? UIPalette.Purple : StreamerVisuals.Color(first);
-                return;
+                if (r.rect == null) continue;
+                if (!right)
+                {
+                    r.rect.anchorMin = r.min;
+                    r.rect.anchorMax = r.max;
+                    r.rect.pivot = r.pivot;
+                    r.rect.offsetMin = r.offsetMin;
+                    r.rect.offsetMax = r.offsetMax;
+                    continue;
+                }
+                r.rect.anchorMin = new Vector2(1f - r.max.x, r.min.y);
+                r.rect.anchorMax = new Vector2(1f - r.min.x, r.max.y);
+                r.rect.pivot = new Vector2(1f - r.pivot.x, r.pivot.y);
+                r.rect.offsetMin = new Vector2(-r.offsetMax.x, r.offsetMin.y);
+                r.rect.offsetMax = new Vector2(-r.offsetMin.x, r.offsetMax.y);
             }
-            if (p2Name != null) p2Name.text = Loc.Get("couch.player", "number", 2);
-            if (p2Sub != null) p2Sub.text = Loc.Get("select.couch_p2_sub");
-            if (p2Initials != null) p2Initials.text = "2";
-            if (p2Placeholder != null) p2Placeholder.color = UIPalette.PlayerColor(1);
+            foreach (var t in m_PickTexts)
+                if (t.text != null) t.text.alignment = right ? MirrorAlignment(t.alignment) : t.alignment;
+            foreach (var l in m_PickLayouts)
+                if (l.layout != null) l.layout.childAlignment = right ? MirrorAnchor(l.anchor) : l.anchor;
+        }
+
+        static TextAlignmentOptions MirrorAlignment(TextAlignmentOptions alignment)
+        {
+            // TMP packs the horizontal part in the low byte: Left 0x1, Right 0x4 (Center, Justified... stay).
+            int value = (int)alignment;
+            int horizontal = value & 0xFF;
+            if (horizontal == 0x1) horizontal = 0x4;
+            else if (horizontal == 0x4) horizontal = 0x1;
+            return (TextAlignmentOptions)((value & ~0xFF) | horizontal);
+        }
+
+        static TextAnchor MirrorAnchor(TextAnchor anchor)
+        {
+            switch (anchor)
+            {
+                case TextAnchor.UpperLeft: return TextAnchor.UpperRight;
+                case TextAnchor.UpperRight: return TextAnchor.UpperLeft;
+                case TextAnchor.MiddleLeft: return TextAnchor.MiddleRight;
+                case TextAnchor.MiddleRight: return TextAnchor.MiddleLeft;
+                case TextAnchor.LowerLeft: return TextAnchor.LowerRight;
+                case TextAnchor.LowerRight: return TextAnchor.LowerLeft;
+                default: return anchor;
+            }
+        }
+
+        /// <summary>The AI's or Player 2's pick: the details move to the right, and the streamer picked first waits on the left.</summary>
+        bool PickingTheOtherSide => m_Mode == StreamerSelectMode.Opponent;
+
+        void ApplyLineup()
+        {
+            EnsureLineup();
+            if (m_Lineup == null) return;
+            MirrorPick(PickingTheOtherSide);
+            RefreshLineup(force: true);
+        }
+
+        /// <summary>Fills both sides. Online they follow the players (who joined, who's locked in), so this runs a few times a second.</summary>
+        void RefreshLineup(bool force = false)
+        {
+            if (m_Lineup == null) return;
+            if (!force && Time.unscaledTime < m_NextLineupRefresh) return;
+            m_NextLineupRefresh = Time.unscaledTime + 0.2f;
+
+            if (PickingTheOtherSide)
+            {
+                m_Lineup.Set(false, new[] { FirstPickFigure() });
+                m_Lineup.Set(true, null);
+            }
+            else
+            {
+                m_Lineup.Set(false, null);
+                m_Lineup.Set(true, OpponentFigures());
+            }
+            var partner = PartnerFigure();
+            m_Lineup.SetPartner(partner, Loc.Get("select.taken"));
+        }
+
+        /// <summary>The streamer picked first (yours in Versus, Player 1's on the couch), shown on the left while the other is picked.</summary>
+        SelectLineup.Figure FirstPickFigure()
+        {
+            bool random = PlayerPick == StreamerCatalog.RandomPick;
+            var type = random ? StreamerType.None : (StreamerType)PlayerPick;
+            string streamer = random ? Loc.Get("streamer.Random.name") : StreamerVisuals.Name(type);
+            string name = Couch
+                ? Loc.Get("couch.player_streamer", "player", Loc.Get("couch.player", "number", 1), "streamer", streamer)
+                : Loc.Get("select.you", "streamer", streamer);
+            string sub = Loc.Get(Couch ? "select.couch_p1_sub" : "select.you_sub");
+            var colour = random ? UIPalette.Purple : StreamerVisuals.Color(type);
+            return SelectLineup.Figure.Make(name, sub, random ? null : StreamerVisuals.Portrait(type),
+                random ? "?" : StreamerVisuals.Initials(type), colour, random ? UIPalette.Text : colour);
+        }
+
+        /// <summary>
+        /// Who you're up against: The Algorithm alone or together (Puzzles, Endless, Free Play, Co-Op Endless) and in Versus
+        /// before you pick its streamer; Player 2 on the couch; online, the rivals in a column (their streamers stay hidden
+        /// until the match starts), or the old "challenger approaching" card while nobody else is there.
+        /// </summary>
+        List<SelectLineup.Figure> OpponentFigures()
+        {
+            var figures = new List<SelectLineup.Figure>();
+            if (Couch && m_Mode == StreamerSelectMode.VersusAi)
+            {
+                var p2 = SelectLineup.Figure.Make(Loc.Get("couch.player", "number", 2), Loc.Get("select.couch_p2_sub"), null, "2",
+                    UIPalette.PlayerColor(1), UIPalette.PlayerColor(1));
+                figures.Add(p2);
+                return figures;
+            }
+
+            var net = Net;
+            bool online = m_Mode == StreamerSelectMode.MatchPick || m_Mode == StreamerSelectMode.Multiplayer || m_Mode == StreamerSelectMode.Lobby;
+            bool coop = online && net != null && net.Settings.Mode == Networking.MatchMode.CoopEndless;
+            if (!online || coop)
+            {
+                figures.Add(AlgorithmFigure(m_Mode == StreamerSelectMode.VersusAi ? "select.opponent_versus_sub" : "select.opponent_algorithm_sub"));
+                return figures;
+            }
+
+            if (net != null && net.IsSpawned)
+            {
+                foreach (var rival in net.PickRivals(net.LocalClientId))
+                {
+                    if (figures.Count >= SelectLineup.MaxGroup) break;
+                    var colour = UIPalette.PlayerColor(rival.ColorIndex);
+                    string status = Loc.Get(rival.StreamerLocked ? "select.you_sub" : "select.choosing");
+                    figures.Add(SelectLineup.Figure.Make(rival.DisplayName, status, null, "?", colour, colour));
+                }
+            }
+            if (figures.Count == 0)
+                figures.Add(SelectLineup.Figure.Make(Loc.Get("select.opponent_unknown"), Loc.Get("select.opponent_unknown_sub"), null, "?",
+                    UIPalette.TextDim, UIPalette.Text));
+            return figures;
+        }
+
+        static SelectLineup.Figure AlgorithmFigure(string subKey)
+        {
+            var db = GameDatabase.Instance;
+            var figure = SelectLineup.Figure.Make(Loc.Get("select.opponent_algorithm"), Loc.Get(subKey), db != null ? db.algorithmPortrait : null, "A",
+                UIPalette.Gold, UIPalette.Text);
+            figure.InitialsColour = UIPalette.Night;
+            return figure;
+        }
+
+        /// <summary>Team modes: the teammate, with their streamer once they've locked one in (null without a teammate).</summary>
+        SelectLineup.Figure? PartnerFigure()
+        {
+            var net = Net;
+            bool online = m_Mode == StreamerSelectMode.MatchPick || m_Mode == StreamerSelectMode.Multiplayer || m_Mode == StreamerSelectMode.Lobby;
+            if (!online || net == null || !net.IsSpawned || !net.IsTeamMode) return null;
+            var mates = net.PickTeammates(net.LocalClientId);
+            if (mates.Count == 0) return null;
+            var mate = mates[0];
+            var colour = UIPalette.PlayerColor(mate.ColorIndex);
+            var streamer = (StreamerType)mate.Streamer;
+            bool shown = mate.StreamerLocked && mate.Streamer != StreamerCatalog.RandomPick && streamer != StreamerType.None && StreamerCatalog.IsValid(streamer);
+            if (!shown)
+            {
+                string status = Loc.Get(mate.StreamerLocked ? "select.you_sub" : "select.choosing");
+                return SelectLineup.Figure.Make(mate.DisplayName, status, null, "?", colour, colour);
+            }
+            var figure = SelectLineup.Figure.Make(mate.DisplayName, GuestVisuals.Colored(StreamerVisuals.Name(streamer), StreamerVisuals.Color(streamer)),
+                StreamerVisuals.Portrait(streamer), StreamerVisuals.Initials(streamer), StreamerVisuals.Color(streamer), colour);
+            return figure;
         }
 
         void Highlight(int index, bool feedback)
@@ -405,6 +581,7 @@ namespace DeckParty.UI
             m_Timer -= Time.unscaledDeltaTime;
             if (m_Timer < 10f) m_Timer = 99f;
             if (timerLabel != null) timerLabel.text = Mathf.CeilToInt(m_Timer).ToString("00");
+            RefreshLineup();
 
             if (m_Locked || InputHelper.IsTyping || ModalDialog.IsOpen) return;
             if (InputHelper.MenuPressed(HotKey.Left)) Move(-1, 0);
@@ -483,6 +660,7 @@ namespace DeckParty.UI
             }
             if (timerLabel != null) timerLabel.text = Mathf.CeilToInt(net.PickSecondsLeft).ToString("00");
             RefreshTaken(net);
+            RefreshLineup();
             if (m_Locked)
             {
                 if (hintLabel != null) hintLabel.text = Loc.Get("select.waiting_players", "count", net.PlayersStillPicking);

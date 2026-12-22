@@ -72,11 +72,7 @@ namespace DeckParty.UI
                     m_LanguageCodes.Add(language.Code);
                     labels.Add(language.NativeName);
                 }
-                if (Loc.PseudoAvailable)
-                {
-                    m_LanguageCodes.Add(Loc.Pseudo);
-                    labels.Add("English (Pseudo)");
-                }
+                // (2026-12-21) The "English (Pseudo)" test option is gone: English is the only English.
                 languageSelector.SetTitle(Loc.Get("settings.language"));
                 languageSelector.SetOptions(labels, Mathf.Max(0, m_LanguageCodes.IndexOf(Loc.LanguageCode)));
             }

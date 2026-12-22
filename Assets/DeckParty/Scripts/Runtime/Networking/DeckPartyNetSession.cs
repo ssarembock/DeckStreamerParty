@@ -167,6 +167,28 @@ namespace DeckParty.Networking
             return mates.Count > 0 ? mates[0].DisplayName.ToString() : null;
         }
 
+        /// <summary>Select screen (2026-12-20): the players picking beside this one (the 2v2 teammate, the other co-op player).</summary>
+        public List<NetPlayer> PickTeammates(ulong clientId) => PickMates(clientId);
+
+        /// <summary>
+        /// Select screen (2026-12-20): the connected players this one plays against, in lobby order: everyone else in Take Turns
+        /// and Free For All, the other team in 2v2, nobody in co-op.
+        /// </summary>
+        public List<NetPlayer> PickRivals(ulong clientId)
+        {
+            var rivals = new List<NetPlayer>();
+            if (Settings.Mode == MatchMode.CoopEndless) return rivals;
+            int myTeam = -1;
+            if (IsTeamMode && TryGetPlayer(clientId, out var me)) myTeam = me.Team;
+            for (int i = 0; i < m_Players.Count; i++)
+            {
+                var p = m_Players[i];
+                if (p.ClientId == clientId || !p.Connected || (myTeam >= 0 && p.Team == myTeam)) continue;
+                rivals.Add(p);
+            }
+            return rivals;
+        }
+
         /// <summary>A pick naming one streamer (not Random, not No Streamer).</summary>
         static bool IsRealPick(byte pick) => pick != StreamerCatalog.RandomPick && pick != (byte)StreamerType.None && StreamerCatalog.IsValid((StreamerType)pick);
 

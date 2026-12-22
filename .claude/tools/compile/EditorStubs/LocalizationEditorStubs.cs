@@ -16,7 +16,11 @@ namespace UnityEditor.Localization
         public virtual LocalizationTable GetTable(LocaleIdentifier localeIdentifier) => null;
     }
 
-    public class StringTableCollection : LocalizationTableCollection { }
+    public class StringTableCollection : LocalizationTableCollection
+    {
+        public virtual ReadOnlyCollection<StringTable> StringTables => null;
+        public void RemoveEntry(TableEntryReference entryReference) { }
+    }
 
     public static class LocalizationEditorSettings
     {

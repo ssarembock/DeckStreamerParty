@@ -462,22 +462,22 @@ namespace DeckParty
             // ----- The Basement -----
             Level(TutorialId, BasementId, ScenarioCatalog.TutorialScenarioId, new Vector2(0.1f, 0.3f), new Color(0.24f, 0.86f, 0.85f), null, null,
                 Focus(Community.CoreFanbase), Viewers(GuestType.ChatAdmin, GuestType.Normie, GuestType.PrecociousYouth), StreamerType.TheStudent, tutorial: true),
-            // 1 The starter: win quickly, and stay on the platform. Shinobi's Smoke Bomb ignores a Risk.
+            // 1 The starter: win quickly, and stay on the platform. Alcohol Arms' Uncancellable ignores two Risk.
             Level("going_live", BasementId, ScenarioCatalog.GoingLiveScenarioId, new Vector2(0.36f, 0.64f), new Color(0.42f, 0.89f, 0.55f),
                 new PuzzleGoal(PuzzleGoalKind.WinBy, 20), new PuzzleGoal(PuzzleGoalKind.NeverDeplatformed),
-                Focus(Community.CoreFanbase), Viewers(GuestType.Whale, GuestType.DieHardFan, GuestType.InternetStarpower), StreamerType.Shinobi),
+                Focus(Community.CoreFanbase), Viewers(GuestType.Whale, GuestType.DieHardFan, GuestType.InternetStarpower), StreamerType.AlcoholArms),
             // 2 Hype Men fill the chat: never go over the Sub Cap. Bro Jogan's Three-Hour Episode gives the room.
             Level("hype_train", BasementId, ScenarioCatalog.HypeTrainScenarioId, new Vector2(0.62f, 0.3f), new Color(1f, 0.31f, 0.55f),
                 new PuzzleGoal(PuzzleGoalKind.WinBy, 18), new PuzzleGoal(PuzzleGoalKind.NeverServerDown),
                 Focus(Community.HypeMen), Viewers(GuestType.GenerousDonator, GuestType.OnlineJournalist, GuestType.Evangelist,
                     GuestType.TabloidReporter, GuestType.BiggerStar, GuestType.Normie), StreamerType.BroJogan),
-            // 3 Group cards: the whole flock in one scored stream (5 is each card's copy limit). The Rude Radiologist sees the
-            //   queue coming, like the Voyeurs.
+            // 3 Group cards: the whole flock in one scored stream (5 is each card's copy limit). The Lipstick Emperor's OMG, Buy It!
+            //   takes Cash off the copies (2026-12-20; it was the Rude Radiologist's X-Ray).
             Level("birds_of_a_feather", BasementId, ScenarioCatalog.BirdsOfAFeatherScenarioId, new Vector2(0.88f, 0.62f), new Color(0.98f, 0.62f, 0.86f),
                 new PuzzleGoal(PuzzleGoalKind.CopiesInStream, GameRules.GroupCardMaxCopies, GuestType.DancingJen),
                 new PuzzleGoal(PuzzleGoalKind.CopiesInStream, GameRules.GroupCardMaxCopies, GuestType.CryptoEnthusiast),
                 Focus(Community.Millennial, Community.Voyeurs), Viewers(GuestType.DancingJen, GuestType.CryptoEnthusiast, GuestType.CybersecurityEngineer,
-                    GuestType.SocialMediaManager, GuestType.DataBroker, GuestType.MainstreamCelebrity), StreamerType.RudeRadiologist),
+                    GuestType.SocialMediaManager, GuestType.DataBroker, GuestType.MainstreamCelebrity), StreamerType.LipstickEmperor),
 
             // ----- The Studio Apartment -----
             // 4 Entrance growth to the cap (9). xQueue's React Content scores the newest arrival again.

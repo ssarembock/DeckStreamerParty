@@ -338,6 +338,14 @@ namespace DeckParty.UI
                         }
                         Consider(Sfx.Notify, 5);
                         break;
+                    // --- 2026-12-20: the new streamers ---
+                    case GameEventType.WorldTourArrived:
+                        // Jinny Tea's IRL World Tour: a callout after the stream count, like the Unclean The Room one.
+                        if (who == null && banner != null)
+                            banner.ShowAfter(Loc.Get("power.world_tour_title"), Loc.Get("game.world_tour", "count", e.A),
+                                StreamerVisuals.Color(Core.StreamerType.JinnyTea), 1.5f);
+                        Consider(Sfx.Notify, 5);
+                        break;
                     case GameEventType.BotsArrived:
                         ToastView.Show(GameIcons.Tag(Community.Bots) + " " + Loc.Get(who == null ? "game.bots_you" : "game.bots_other", "count", e.A, "player", who ?? string.Empty), ToastKind.Warning);
                         Consider(Sfx.Notify, 4);
@@ -504,6 +512,12 @@ namespace DeckParty.UI
                         // Student Discount: the shop's prices drop to 0 until the next purchase (the tiles re-render).
                         if (partner == null && who == null)
                             ToastView.Show(Loc.Get("game.free_buy_armed"), ToastKind.Success);
+                        Consider(Sfx.Coin, 5);
+                        break;
+                    case GameEventType.FlashSaleArmed:
+                        // The Lipstick Emperor's OMG, Buy It!: the shop's prices drop by the discount until the next purchase.
+                        if (partner == null && who == null)
+                            ToastView.Show(Loc.Get("game.flash_sale_armed", "cash", GameIcons.Amount(ResourceIcon.Cash, e.A)), ToastKind.Success);
                         Consider(Sfx.Coin, 5);
                         break;
                     case GameEventType.FreeBuyUsed:

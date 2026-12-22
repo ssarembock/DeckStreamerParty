@@ -144,7 +144,8 @@ namespace DeckParty
             }
 
             // The comic stamps ("BANNED!", "BOTS BEGONE!"...) were removed from viewer actions on 2026-11-21 (user request):
-            // the pulses and shakes above are the whole effect now. The stamp.* strings and the FX Library switch are kept.
+            // the pulses and shakes above are the whole effect now. The FX Library switch is kept; the unused stamp.* strings were
+            // deleted from the CSV on 2026-12-21.
         }
     }
 }

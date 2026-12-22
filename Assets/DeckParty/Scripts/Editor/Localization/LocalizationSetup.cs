@@ -111,6 +111,7 @@ namespace DeckParty.EditorTools
             }
 
             var collections = new Dictionary<string, StringTableCollection>();
+            var csvKeys = new Dictionary<string, HashSet<string>>();
             int imported = 0;
             for (int r = 1; r < rows.Count; r++)
             {
@@ -120,6 +121,8 @@ namespace DeckParty.EditorTools
                 if (!collections.TryGetValue(tableName, out var collection)) collections[tableName] = collection = Collection(tableName, locales);
 
                 string key = row[keyColumn];
+                if (!csvKeys.TryGetValue(tableName, out var keys)) csvKeys[tableName] = keys = new HashSet<string>();
+                keys.Add(key);
                 if (collection.SharedData.GetEntry(key) == null) collection.SharedData.AddKey(key);
                 foreach (var (locale, column) in columns)
                 {
@@ -138,6 +141,8 @@ namespace DeckParty.EditorTools
                 imported++;
             }
 
+            int pruned = PruneStaleKeys(collections, csvKeys);
+
             foreach (var collection in collections.Values)
             {
                 EditorUtility.SetDirty(collection);
@@ -149,13 +154,49 @@ namespace DeckParty.EditorTools
                 }
             }
             AssetDatabase.SaveAssets();
-            Debug.Log($"[DeckParty] Imported {imported} strings into {collections.Count} string table collections.");
+            Debug.Log($"[DeckParty] Imported {imported} strings into {collections.Count} string table collections"
+                + (pruned > 0 ? $" and removed {pruned} keys that are no longer in the CSV." : "."));
             return imported;
 #else
             Debug.LogWarning("[DeckParty] The Localization package isn't installed: the game reads the CSV directly.");
             return 0;
 #endif
         }
+
+#if DECKPARTY_LOCALIZATION
+        /// <summary>
+        /// (2026-12-22) The CSV is the master copy, so a key deleted from it is deleted from the string tables too. Before,
+        /// the import only added and updated keys: rows removed from the CSV (old viewer descriptions, the action stamps)
+        /// stayed in the tables, and the tables win over the CSV in game, so the old text kept showing.
+        /// Covers every collection the game reads (<see cref="LocUnityTables.TableNames"/>) plus any the CSV names; a key
+        /// that moved to another table in the CSV leaves its old one. Returns how many keys were removed.
+        /// </summary>
+        static int PruneStaleKeys(Dictionary<string, StringTableCollection> collections, Dictionary<string, HashSet<string>> csvKeys)
+        {
+            var names = new HashSet<string>(LocUnityTables.TableNames);
+            names.UnionWith(collections.Keys);
+            int removed = 0;
+            foreach (var name in names)
+            {
+                if (!collections.TryGetValue(name, out var collection)) collection = LocalizationEditorSettings.GetStringTableCollection(name);
+                if (collection == null || collection.SharedData == null) continue;
+                csvKeys.TryGetValue(name, out var keep);
+
+                var stale = new List<string>();
+                foreach (var entry in collection.SharedData.Entries)
+                    if (entry != null && (keep == null || !keep.Contains(entry.Key))) stale.Add(entry.Key);
+                if (stale.Count == 0) continue;
+
+                foreach (var key in stale) collection.RemoveEntry(key);
+                removed += stale.Count;
+                EditorUtility.SetDirty(collection);
+                EditorUtility.SetDirty(collection.SharedData);
+                foreach (var table in collection.StringTables)
+                    if (table != null) EditorUtility.SetDirty(table);
+            }
+            return removed;
+        }
+#endif
 
         /// <summary>Writes the string tables back to the CSV (keeping each row's Context and Status). Returns rows written, or -1.</summary>
         public static int ExportCsv()
@@ -281,7 +322,9 @@ namespace DeckParty.EditorTools
 
         /// <summary>
         /// Dynamic TextMeshPro font assets for every language: Noto Sans (Latin + Cyrillic) with Noto Sans SC as the Chinese
-        /// fallback for body text, and Rubik with ZCOOL KuaiLe / Noto Sans SC for titles. All SIL Open Font License.
+        /// fallback for body text, and Rubik with ZCOOL KuaiLe / Noto Sans SC for titles. Korean, Hindi and Tamil (2026-12-21)
+        /// come from Noto Sans KR / Devanagari / Tamil, always AFTER the Chinese font, so Chinese text never borrows the Korean
+        /// font's shapes for the characters both fonts have. All SIL Open Font License.
         /// </summary>
         public static void EnsureFonts(bool overwrite)
         {
@@ -290,16 +333,19 @@ namespace DeckParty.EditorTools
             var chinese = FontAsset("NotoSansSC.ttf", "NotoSansSC SDF", overwrite);
             var header = FontAsset("Rubik.ttf", "Rubik SDF", overwrite);
             var headerChinese = FontAsset("ZCOOLKuaiLe-Regular.ttf", "ZCOOLKuaiLe SDF", overwrite);
+            var korean = FontAsset("NotoSansKR-Regular.otf", "NotoSansKR SDF", overwrite);
+            var hindi = FontAsset("NotoSansDevanagari-Regular.ttf", "NotoSansDevanagari SDF", overwrite);
+            var tamil = FontAsset("NotoSansTamil-Regular.ttf", "NotoSansTamil SDF", overwrite);
             if (body == null || chinese == null)
             {
                 Debug.LogWarning($"[DeckParty] Font files missing from {FontsFolder}: text keeps the default font (no Chinese glyphs).");
                 return;
             }
 
-            SetFallbacks(body, chinese);
+            SetFallbacks(body, chinese, korean, hindi, tamil);
             if (bodyBold != null)
             {
-                SetFallbacks(bodyBold, chinese);
+                SetFallbacks(bodyBold, chinese, korean, hindi, tamil);
                 var weights = body.fontWeightTable;
                 if (weights != null && weights.Length > 7)
                 {
@@ -307,25 +353,32 @@ namespace DeckParty.EditorTools
 
                 }
             }
-            if (header != null) SetFallbacks(header, headerChinese, chinese, body);
-            if (headerChinese != null) SetFallbacks(headerChinese, chinese);
+            if (header != null) SetFallbacks(header, headerChinese, chinese, korean, hindi, tamil, body);
+            if (headerChinese != null) SetFallbacks(headerChinese, chinese, korean, hindi, tamil);
 
-            // Every text (including the TMP default font) can fall back to Chinese.
+            // Every text (including the TMP default font) can fall back to Chinese, Korean, Hindi and Tamil, and Korean lines
+            // break between words (TextMeshPro's modern Hangul rules) as Korean is written.
             var tmpSettings = Resources.Load<TMP_Settings>("TMP Settings");
             if (tmpSettings != null)
             {
                 var so = new SerializedObject(tmpSettings);
                 var list = so.FindProperty("m_fallbackFontAssets");
-                bool present = false;
-                for (int i = 0; list != null && i < list.arraySize; i++)
-                    if (list.GetArrayElementAtIndex(i).objectReferenceValue == chinese) present = true;
-                if (list != null && !present)
+                foreach (var fallback in new[] { chinese, korean, hindi, tamil })
                 {
+                    if (fallback == null || list == null) continue;
+                    bool present = false;
+                    for (int i = 0; i < list.arraySize; i++)
+                        if (list.GetArrayElementAtIndex(i).objectReferenceValue == fallback) present = true;
+                    if (present) continue;
                     list.InsertArrayElementAtIndex(list.arraySize);
-                    list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = chinese;
-                    so.ApplyModifiedPropertiesWithoutUndo();
+                    list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = fallback;
                 }
+                var hangul = so.FindProperty("m_UseModernHangulLineBreakingRules");
+                if (hangul != null) hangul.boolValue = true;
+                so.ApplyModifiedPropertiesWithoutUndo();
             }
+            if (korean == null || hindi == null || tamil == null)
+                Debug.LogWarning($"[DeckParty] Noto Sans KR / Devanagari / Tamil missing from {FontsFolder}: Korean, Hindi or Tamil text will show empty boxes.");
 
             var skin = AssetDatabase.LoadAssetAtPath<UISkin>(DeckPartyPaths.Skin);
             if (skin != null)

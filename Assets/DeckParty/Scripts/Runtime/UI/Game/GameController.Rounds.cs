@@ -236,6 +236,8 @@ namespace DeckParty.UI
                 case GameEventType.CopyPasted:
                 case GameEventType.UncleanReceived:
                 case GameEventType.RoomUncleaned:
+                case GameEventType.FlashSaleArmed:
+                case GameEventType.WorldTourArrived:
                 case GameEventType.AuctionWon:
                 case GameEventType.AuctionRiskReceived:
                 case GameEventType.AuctionRiskApplied:

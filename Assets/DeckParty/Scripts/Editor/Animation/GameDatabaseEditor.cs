@@ -42,6 +42,8 @@ namespace DeckParty.EditorTools
             "emoteUnlocks",
             // Drawn in the Special Event section (2026-11-26).
             "auctionRiskImage", "auctionShieldImage", "auctionBanner",
+            // Drawn at the top of the Streamers section (2026-12-20).
+            "algorithmPortrait",
         };
 
         string m_Search = string.Empty;
@@ -394,6 +396,22 @@ namespace DeckParty.EditorTools
 
         void DrawStreamers(GameDatabase db)
         {
+            // The Algorithm (2026-12-20): the opponent on the right of the select screen when you play alone or together.
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    var preview = db.algorithmPortrait != null ? AssetPreview.GetAssetPreview(db.algorithmPortrait) : null;
+                    GUILayout.Label(preview != null ? preview : Texture2D.grayTexture, GUILayout.Width(40), GUILayout.Height(40));
+                    using (new EditorGUILayout.VerticalScope())
+                    {
+                        EditorGUILayout.LabelField("The Algorithm", db.algorithmPortrait != null ? "[sprite]" : "[placeholder: gold \"A\"]", EditorStyles.boldLabel);
+                        EditorGUILayout.PropertyField(serializedObject.FindProperty("algorithmPortrait"), new GUIContent("Picture"));
+                    }
+                }
+                EditorGUILayout.LabelField("Shown on the right of Select Your Streamer in Puzzles, Endless, Versus the AI and Co-Op Endless.", EditorStyles.miniLabel);
+            }
+
             if (db.streamers.Count == 0)
             {
                 EditorGUILayout.HelpBox("No streamers yet. Run Deck Party > Setup > Build Everything to add one entry per streamer.", MessageType.Warning);

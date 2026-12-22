@@ -32,64 +32,6 @@ MonoBehaviour:
       to collect. No actions to learn.'
     m_Metadata:
       m_Items: []
-  - m_Id: 433274882
-    m_Localized: Clickbait Roulette
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274883
-    m_Localized: Big risks, bigger numbers
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274884
-    m_Localized: Risky collaborators and hate-watchers pay well, a {icon:Boomer}
-      Boomer profits from every one of them, {icon:GenZ} Gen-Z grows and {icon:Voyeurs}
-      Voyeurs peek at who's next.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274885
-    m_Localized: Brand Deal Wishlist
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274886
-    m_Localized: Be careful what you wish for
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274887
-    m_Localized: Crypto hype, checkout codes and PR spin. {icon:HypeMen} Hype Men
-      keep the chat packed, {icon:CopyPasta} Copy Pasta copies whoever's hot, a Degen
-      Dog chases every community, and two very different {icon:plays} wait at the
-      top.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274888
-    m_Localized: Monetization Meeting
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274889
-    m_Localized: Every cent accounted for
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274890
-    m_Localized: '{icon:Staff} Staff on payroll, sponsors on call and a {icon:plays}
-      that costs a fortune. Count every coin: a {icon:Millennial} Millennial inherits
-      whenever a {icon:Boomer} Boomer logs off.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274891
-    m_Localized: Algorithm Magic
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274892
-    m_Localized: One perfect stream
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274893
-    m_Localized: '{icon:Mods} Mods kick, {icon:Gatekeepers} Gatekeepers clear the
-      room and the Isolationists profit from every empty seat. {icon:HypeMen} Hype
-      Men refill the chat, and {icon:CopyPasta} Copy Pasta can become either of the
-      two rare {icon:plays} for a stream.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274894
     m_Localized: Random Mix
     m_Metadata:
@@ -188,14 +130,6 @@ MonoBehaviour:
     m_Localized: Wood panels, neon sign, elk jerky. Episode four hundred and twenty.
     m_Metadata:
       m_Items: []
-  - m_Id: 433274918
-    m_Localized: Pro Gamer Dojo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274919
-    m_Localized: Blue LEDs, an energy drink fridge and a headband on a pedestal.
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274920
     m_Localized: Screaming Room
     m_Metadata:
@@ -221,15 +155,6 @@ MonoBehaviour:
       pillow.
     m_Metadata:
       m_Items: []
-  - m_Id: 433274926
-    m_Localized: Gym of Feelings
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274927
-    m_Localized: Dumbbells, a punching bag and a box of tissues. For the punching
-      bag.
-    m_Metadata:
-      m_Items: []
   - m_Id: 433274928
     m_Localized: Chessboard Arena
     m_Metadata:
@@ -253,14 +178,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 433274933
     m_Localized: An infinite dark canvas where vectors gently rotate.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274934
-    m_Localized: Champions Club Arena
-    m_Metadata:
-      m_Items: []
-  - m_Id: 433274935
-    m_Localized: Smoke, lasers, a lightbox of X-rays and a very large trophy.
     m_Metadata:
       m_Items: []
   - m_Id: 416590601601024
@@ -450,6 +367,42 @@ MonoBehaviour:
     m_Localized: '{icon:Staff} Staff draw a salary: most cost {icon:influence} every
       time the stream scores. Hire a whole department, though, and the Staff community
       soon makes up for the payroll.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201321062400
+    m_Localized: Motivation Studio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033920
+    m_Localized: A black backdrop, two microphones, a ring light and a whiteboard
+      that just says 4 AM.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033921
+    m_Localized: Midnight Chess Club
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033922
+    m_Localized: One lamp, one chessboard, one ring light and a cape draped over
+      the gaming chair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033923
+    m_Localized: Live Shopping Studio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201342033924
+    m_Localized: A wall of lipsticks, a countdown banner and an order counter that
+      never stops ticking.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201530777600
+    m_Localized: Somewhere New
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17948201530777601
+    m_Localized: A selfie stick, a power bank the size of a brick and a train station
+      that isn't on any map.
     m_Metadata:
       m_Items: []
   references:
