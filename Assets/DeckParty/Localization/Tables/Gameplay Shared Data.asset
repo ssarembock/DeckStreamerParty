@@ -1743,10 +1743,6 @@ MonoBehaviour:
     m_Key: game.room_uncleaned_by
     m_Metadata:
       m_Items: []
-  - m_Id: 17948202994589696
-    m_Key: card.action_line
-    m_Metadata:
-      m_Items: []
   - m_Id: 17948203032338432
     m_Key: err.power_sale_pending
     m_Metadata:
@@ -1765,6 +1761,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17948203032338436
     m_Key: log.world_tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874292879360
+    m_Key: card.duration_stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874376765440
+    m_Key: card.duration_permanent
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -915,6 +915,106 @@ MonoBehaviour:
     m_Key: char.ClipReuploader.name
     m_Metadata:
       m_Items: []
+  - m_Id: 18732874175438848
+    m_Key: char.Normie.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874204798976
+    m_Key: char.DieHardFan.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874204798977
+    m_Key: char.MarketingManager.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874204798978
+    m_Key: char.DegenDog.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993280
+    m_Key: char.Doomer.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993281
+    m_Key: char.ForeverAlone.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993282
+    m_Key: char.DistraughtCat.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993283
+    m_Key: char.BiggerStar.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993284
+    m_Key: char.InternetStarpower.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993285
+    m_Key: char.CryptoEnthusiast.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993286
+    m_Key: char.GenerousDonator.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993287
+    m_Key: char.OnlineJournalist.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993288
+    m_Key: char.InfluentialIsolationist.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993289
+    m_Key: char.BillionaireIsolationist.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993290
+    m_Key: char.BunkerBillionaire.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993291
+    m_Key: char.TerminallyOnline.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993292
+    m_Key: char.TabloidReporter.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993293
+    m_Key: char.BingeBunny.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993294
+    m_Key: char.Affiliate.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993295
+    m_Key: char.MasterOfCurrency.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993296
+    m_Key: char.ExecutivePr.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993297
+    m_Key: char.GenZWithJob.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993298
+    m_Key: char.DancingJen.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732875039465472
+    m_Key: char.PowerUser.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732875043659776
+    m_Key: char.BanSpeedrunner.effect
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

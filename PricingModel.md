@@ -43,7 +43,7 @@
 | Group cards (Dancing Jen, Crypto Bro) | one card's share with 4 copies in chat | Group scoring only pays off with copies. 4 is where the table gets good. |
 | Hate-Watcher's Risk on every other entrance | -3 | Half a Risk. |
 | Ban Speedrunner's viral ban clip | +4 | Removing it pays twice the removal price in Cash, but the removal costs Influence first. |
-| Distraught Cat (+1 Cash or Influence per viewer who leaves) | +5 | Two leavers at the average of Cash and Influence. |
+| Distraught Cat (+1 Cash or Influence permanently per viewer who leaves) | +15 | Two leavers at the average of Cash and Influence, kept like every growth (×3). It was +5 while the gain lasted one stream (permanent since 22 December). |
 | Copy Paste can copy a Trophy viewer for good | +10 on top of the action | Two Copy Pasta cards can mint a permanent Trophy viewer (9 December; it was +5 while a Trophy copy lasted one stream). |
 | A one-off Influence payout (Burner Account's Burn It, +10 Influence) | +7 (`GuestPricing.BurnPayout`) | It comes once and the card is gone, so it's worth far less than an Influence printed for every stream; 7 puts the card at the 10 you set (9 December). |
 | Keep the Peace clears every Risk | +6 on top of the action (a Shield) | It does at least what a Shield does. |
@@ -65,7 +65,6 @@ Sorted by new price. "Old" is the price before this change.
 | Loyal Fan | 2 | **3** | +1 | 1 Influence +3 (9 December: it swapped with the Fish) |
 | Data Broker | 5 | **3** | -2 | 3 Cash +6, Risk -6, action Peek +3 |
 | Chat Admin | 4 | **4** | 0 | 1 Cash +2, -1 Influence -3, negative Influence -1, action Boot +4, 2 communities +2 |
-| Distraught Cat | 7 | **5** | -2 | +1 Cash or Influence per viewer who leaves +5 |
 | Hate-Watcher | 5 | **5** | 0 | 4 Cash +8, Risk every other entrance -3 |
 | Junior PR Manager | 5 | **5** | 0 | 2 Cash +4, -1 Influence -3, negative Influence -1, action Send Back +3, 2 communities +2 |
 | Account Manager | 5 | **6** | +1 | 3 Cash +6, -1 Influence -3, negative Influence -1, action Style +4 |
@@ -106,6 +105,7 @@ Sorted by new price. "Old" is the price before this change.
 | Forever Alone | 8 | **13** | +5 | 1 Cash +2, +10 Cash with only Lurkers +5, +1 Cash per empty space +4, 2 communities +2 |
 | Tabloid Reporter | 8 | **13** | +5 | 2 Cash +4, 3 Influence +9, Risk -6, brings 2 +6 |
 | Master of Currency | 12 | **15** | +3 | 1 Influence +3, +2 Influence per risky viewer +12 |
+| Distraught Cat | 7 | **15** | +8 | +1 Cash or Influence permanently per viewer who leaves +15 (22 December: the gain is permanent now; it was +5 while it lasted one stream) |
 | Parody Account | 12 | **17** | +5 | 1 Cash +2, 2 Influence +6, Risk -6, Copy Paste +5, can copy a Trophy viewer for good +10 |
 | Online Journalist | 11 | **19** | +8 | 2 Cash +4, 3 Influence +9, brings 2 +6 |
 | Legacy Media Mogul | 16 | **22** | +6 | 4 Cash +8, 3 Influence +9, Early Retirement +3, Boomer +2 |

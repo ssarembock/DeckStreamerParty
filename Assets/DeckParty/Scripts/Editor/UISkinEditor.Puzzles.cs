@@ -27,6 +27,13 @@ namespace DeckParty.EditorTools
             "what to press, the pulsing ring and arrow, and the Next / Skip buttons. Marked cards are the extra rings (with the " +
             "community icon) round every Hype Man in the shop on the Hype Men step. The words are in the strings CSV (tutorial.*).";
 
+        const string ViewerPopUpHelp =
+            "Every viewer's hover pop-up (shop cards, chat avatars, the Audience, How to Play): an action's name and an effect's " +
+            "name are bold titles with the explanation underneath. Actions are the viewers with a button (the action icon in front, " +
+            "UI Skin > Action button icon); effects work on their own (Safe-House, Viral Moment...). A number in brackets, like (3), " +
+            "can change with the player's communities: on a viewer in chat it shows the value right now, in Changed Colour when it " +
+            "isn't the card's normal value. The names and explanations are in the strings CSV (char.<viewer>.action / .effect / .desc).";
+
         const string ViewerFilterHelp =
             "Main menu > How to Play > Viewers: the shop's filter (All, each community, Risk, Shield, Trophies, Has Active) above the " +
             "list of every viewer. It is the same control as in the shop and takes the shop's colours (Site Colours > Shop) unless you " +
@@ -63,6 +70,7 @@ namespace DeckParty.EditorTools
         bool m_ShowStreamAlerts;
         bool m_ShowViewerFilter;
         bool m_ShowDonation;
+        bool m_ShowViewerPopUps;
 
         void DrawPuzzleSections()
         {
@@ -92,6 +100,9 @@ namespace DeckParty.EditorTools
                 skin => skin.viewerFilter = new ViewerFilterLook());
             EditorGUILayout.Space(6);
             DrawLook(ref m_ShowDonation, "donation", "Donation pop-up (Hype Men)", DonationHelp, skin => skin.donation = new DonationLook());
+            EditorGUILayout.Space(6);
+            DrawLook(ref m_ShowViewerPopUps, "viewerPopUps", "Viewer pop-ups (action and effect names)", ViewerPopUpHelp,
+                skin => skin.viewerPopUps = new ViewerPopUpLook());
         }
 
         /// <summary>

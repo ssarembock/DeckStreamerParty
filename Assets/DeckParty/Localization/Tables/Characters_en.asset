@@ -31,8 +31,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 500383750
-    m_Localized: 'Action: look at the next viewer in the queue, then let them in
-      or send them back to a random spot in the queue.'
+    m_Localized: Look at the next viewer in the queue, then let them in or send them
+      back to a random spot in the queue.
     m_Metadata:
       m_Items: []
   - m_Id: 500383751
@@ -158,7 +158,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 504578062
-    m_Localized: 'Doomscroll: +2 {icon:cash} per {icon:risk} in chat.'
+    m_Localized: +2 {icon:cash} per {icon:risk} in chat.
     m_Metadata:
       m_Items: []
   - m_Id: 504578063
@@ -176,8 +176,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 504578066
-    m_Localized: 'Table for One: +1 {icon:cash} per empty seat, and +10 {icon:cash}
-      more if only Lurkers are in chat.'
+    m_Localized: +1 {icon:cash} per empty seat, and +10 {icon:cash} more if only
+      Lurkers are in chat.
     m_Metadata:
       m_Items: []
   - m_Id: 504578067
@@ -518,8 +518,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262466
-    m_Localized: 'Action: bring any viewer from the queue into chat (needs a free
-      seat).'
+    m_Localized: Bring any viewer from the queue into chat (needs a free seat).
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262467
@@ -531,8 +530,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262469
-    m_Localized: 'Action: send one viewer in chat (itself included) back to a random
-      spot in the queue. They can join again this stream.'
+    m_Localized: Send one viewer in chat (itself included) back to a random spot
+      in the queue. They can join again this stream.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262470
@@ -544,7 +543,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262472
-    m_Localized: 'Safe-House: cancels 1 {icon:risk} while in chat.'
+    m_Localized: Cancels 1 {icon:risk} while in chat.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262473
@@ -556,8 +555,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262476
-    m_Localized: 'Action: send 1 random viewer in chat back to the queue. Each use
-      sends 1 more, for good.'
+    m_Localized: Send {sendback} random {n:plural:viewer|viewers} in chat back to
+      the queue. Each use permanently adds 1 more.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262477
@@ -569,7 +568,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262479
-    m_Localized: 'Safe-House: cancels 1 {icon:risk} while in chat.'
+    m_Localized: Cancels 1 {icon:risk} while in chat.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262480
@@ -577,8 +576,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262481
-    m_Localized: 'Viral Moment: brings 1 random viewer from the queue when joining.
-      Can push chat over the Sub Cap.'
+    m_Localized: Brings 1 random viewer from the queue when joining. Can push chat
+      over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262482
@@ -594,8 +593,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262487
-    m_Localized: 'Viral Moment: brings 1 random viewer from the queue when joining.
-      Can push chat over the Sub Cap.'
+    m_Localized: Brings 1 random viewer from the queue when joining. Can push chat
+      over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262488
@@ -607,7 +606,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262491
-    m_Localized: 'Safe-House: cancels 1 {icon:risk} while in chat.'
+    m_Localized: Cancels 1 {icon:risk} while in chat.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262492
@@ -615,8 +614,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262493
-    m_Localized: 'Action: send one viewer in chat (itself included) back to a random
-      spot in the queue. They can join again this stream.'
+    m_Localized: Send one viewer in chat (itself included) back to a random spot
+      in the queue. They can join again this stream.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262494
@@ -640,8 +639,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262505
-    m_Localized: 'Action: look at the next viewer in the queue, then let them in
-      or send them back to a random spot in the queue.'
+    m_Localized: Look at the next viewer in the queue, then let them in or send them
+      back to a random spot in the queue.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262506
@@ -657,8 +656,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262512
-    m_Localized: 'Action: a viewer in chat earns +1 {icon:influence} for good (up
-      to 9).'
+    m_Localized: A viewer in chat permanently earns +1 {icon:influence} (up to 9).
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262516
@@ -666,8 +664,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262517
-    m_Localized: 'Give to the Rich!: brings the next viewer in the queue when joining.
-      They score right away. Can push chat over the Sub Cap.'
+    m_Localized: Brings the next viewer in the queue when joining. They score {times}
+      {n:plural:time|times} right away. Can push chat over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262518
@@ -675,7 +673,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262519
-    m_Localized: 'Action: send 3 other random viewers in chat back to the queue.'
+    m_Localized: Send {sendback} other random {n:plural:viewer|viewers} in chat back
+      to the queue.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262520
@@ -691,8 +690,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262524
-    m_Localized: 'Action: every risky viewer in chat loses its {icon:risk} for the
-      rest of the stream.'
+    m_Localized: Every risky viewer in chat loses its {icon:risk} for the rest of
+      the stream.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262525
@@ -704,8 +703,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262527
-    m_Localized: 'Action: send 2 viewers sitting next to each other in chat (itself
-      included) back to random spots in the queue.'
+    m_Localized: Send 2 viewers sitting next to each other in chat (itself included)
+      back to random spots in the queue.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262528
@@ -725,8 +724,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262535
-    m_Localized: 'Action: send one viewer in chat (itself included) back to a random
-      spot in the queue. They can join again this stream.'
+    m_Localized: Send one viewer in chat (itself included) back to a random spot
+      in the queue. They can join again this stream.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262536
@@ -738,8 +737,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456771
-    m_Localized: 'Algorithmic Rabbit Hole: +1 {icon:influence} for good each time
-      they join chat (up to 9).'
+    m_Localized: Permanently gains +1 {icon:influence} each time they join chat (up
+      to 9).
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456772
@@ -756,8 +755,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456775
-    m_Localized: 'Checkout Code: when the stream is scored, a random viewer in chat
-      earns +1 {icon:influence} for good (up to 9).'
+    m_Localized: When the stream is scored, a random viewer in chat permanently earns
+      +1 {icon:influence} (up to 9).
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456777
@@ -765,8 +764,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456778
-    m_Localized: 'Chaos Ladder: +2 {icon:influence} per viewer in chat with {icon:risk}
-      (cancelled {icon:risk} counts).'
+    m_Localized: +2 {icon:influence} per viewer in chat with {icon:risk} (cancelled
+      {icon:risk} counts).
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456779
@@ -774,8 +773,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456780
-    m_Localized: 'No Bad Press: +2 {icon:cash} per viewer in chat with {icon:risk}
-      (cancelled {icon:risk} counts).'
+    m_Localized: +2 {icon:cash} per viewer in chat with {icon:risk} (cancelled {icon:risk}
+      counts).
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456781
@@ -783,8 +782,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591591456782
-    m_Localized: 'Secure The Bag: +1 {icon:cash} for good each time they join chat
-      (up to 9).'
+    m_Localized: Permanently gains +1 {icon:cash} each time they join chat (up to
+      9).
     m_Metadata:
       m_Items: []
   - m_Id: 736681897705472
@@ -792,8 +791,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008640
-    m_Localized: 'Such Synergy: +1 {icon:cash} for each different community in chat
-      (max +5).'
+    m_Localized: +1 {icon:cash} for each different community in chat (max +5).
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008641
@@ -801,8 +799,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008642
-    m_Localized: 'Everyone Leaves Me: +1 {icon:cash} or +1 {icon:influence} (at random)
-      each time another viewer leaves chat.'
+    m_Localized: Permanently gains +1 {icon:cash} or +1 {icon:influence} (at random)
+      each time another viewer leaves chat (up to 9 in all).
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008643
@@ -810,8 +808,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008644
-    m_Localized: 'Action: bring any viewer from the queue into chat (needs a free
-      seat).'
+    m_Localized: Bring any viewer from the queue into chat (needs a free seat).
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008645
@@ -831,8 +828,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008649
-    m_Localized: 'To the Moon: all Crypto Bros in chat share X {icon:influence}.
-      X grows with every Bro.'
+    m_Localized: All Crypto Bros in chat share X {icon:influence}. X grows with every
+      Bro.
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008651
@@ -853,8 +850,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2838162012987393
-    m_Localized: 'Dance Break: all Dancing Jens in chat share X {icon:cash}. X grows
-      with every Jen.'
+    m_Localized: All Dancing Jens in chat share X {icon:cash}. X grows with every
+      Jen.
     m_Metadata:
       m_Items: []
   - m_Id: 3526868587864064
@@ -866,8 +863,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441921
-    m_Localized: 'Unwanted Guests: brings 2 random viewers from the queue when joining.
-      Can push chat over the Sub Cap.'
+    m_Localized: Brings 2 random viewers from the queue when joining. Can push chat
+      over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 5740693806473216
@@ -875,7 +872,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5740693831639040
-    m_Localized: 'You Shall Not Watch!: +1 {icon:influence} per empty seat.'
+    m_Localized: +1 {icon:influence} per empty seat.
     m_Metadata:
       m_Items: []
   - m_Id: 5740693831639041
@@ -883,7 +880,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5740693831639042
-    m_Localized: 'You Shall Not Watch!: +1 {icon:cash} per empty seat.'
+    m_Localized: +1 {icon:cash} per empty seat.
     m_Metadata:
       m_Items: []
   - m_Id: 5740693831639043
@@ -895,7 +892,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943296
-    m_Localized: 'You Shall Not Watch!: +1 {icon:cash} per empty seat.'
+    m_Localized: +1 {icon:cash} per empty seat.
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943297
@@ -903,8 +900,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943298
-    m_Localized: 'Never Logs Off: +2 {icon:cash} per empty seat, and +15 {icon:cash}
-      more if only Lurkers are in chat. Can''t be removed, kicked or banned.'
+    m_Localized: +2 {icon:cash} per empty seat, and +15 {icon:cash} more if only
+      Lurkers are in chat. Can't be removed, kicked or banned.
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943299
@@ -912,8 +909,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943300
-    m_Localized: 'Action: send one viewer in chat (itself included) back to a random
-      spot in the queue. They can join again this stream.'
+    m_Localized: Send one viewer in chat (itself included) back to a random spot
+      in the queue. They can join again this stream.
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943301
@@ -925,8 +922,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943303
-    m_Localized: 'Action: look at the next viewer in the queue, then let them in
-      or send them back to a random spot in the queue.'
+    m_Localized: Look at the next viewer in the queue, then let them in or send them
+      back to a random spot in the queue.
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943304
@@ -938,8 +935,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943306
-    m_Localized: 'Unwanted Guests: brings 2 random viewers from the queue when joining.
-      Can push chat over the Sub Cap.'
+    m_Localized: Brings 2 random viewers from the queue when joining. Can push chat
+      over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 6526835229286400
@@ -951,8 +948,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962368
-    m_Localized: 'Levels Up: every Power User bought makes the next one +1 {icon:cash}
-      and +1 {icon:influence}.'
+    m_Localized: Each Power User bought permanently gives the next one +1 {icon:cash}
+      and +1 {icon:influence}.
     m_Metadata:
       m_Items: []
   - m_Id: 9439570027962369
@@ -978,8 +975,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220224
-    m_Localized: 'Viral Ban Clip: remove it with Remove a Viewer and get twice the
-      price back as {icon:cash}.'
+    m_Localized: Remove it with Remove a Viewer and get twice the price back as {icon:cash}.
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220225
@@ -987,8 +983,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220226
-    m_Localized: 'Action: bank +10 {icon:influence} at once, then it leaves your
-      Audience for good.'
+    m_Localized: Bank +10 {icon:influence} at once, then it permanently leaves your
+      Audience.
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220227
@@ -1001,6 +997,106 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12761560155111425
     m_Localized: Clip Reuploader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874175438848
+    m_Localized: Safe-House
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874204798976
+    m_Localized: Safe-House
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874204798977
+    m_Localized: Viral Moment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874204798978
+    m_Localized: Such Synergy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993280
+    m_Localized: Doomscroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993281
+    m_Localized: Table for One
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993282
+    m_Localized: Everyone Leaves Me
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993283
+    m_Localized: Viral Moment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993284
+    m_Localized: Safe-House
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993285
+    m_Localized: To the Moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993286
+    m_Localized: Give to the Rich!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993287
+    m_Localized: Unwanted Guests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993288
+    m_Localized: You Shall Not Watch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993289
+    m_Localized: You Shall Not Watch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993290
+    m_Localized: You Shall Not Watch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993291
+    m_Localized: Never Logs Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993292
+    m_Localized: Unwanted Guests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993293
+    m_Localized: Algorithmic Rabbit Hole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993294
+    m_Localized: Checkout Code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993295
+    m_Localized: Chaos Ladder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993296
+    m_Localized: No Bad Press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993297
+    m_Localized: Secure The Bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874208993298
+    m_Localized: Dance Break
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732875039465472
+    m_Localized: Levels Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732875043659776
+    m_Localized: Viral Ban Clip
     m_Metadata:
       m_Items: []
   references:

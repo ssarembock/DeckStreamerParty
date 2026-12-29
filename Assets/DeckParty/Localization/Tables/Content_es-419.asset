@@ -304,7 +304,7 @@ MonoBehaviour:
   - m_Id: 13772972918784004
     m_Localized: Los {icon:Gatekeepers} Guardianes mandan espectadores de vuelta
       a la fila, y cada vez que Centennial con trabajo o Conejo maratonero vuelven
-      a entrar, crecen para siempre.
+      a entrar, crecen permanentemente.
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784005
@@ -317,8 +317,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772972918784007
     m_Localized: "Los {icon:Boomer} Boomers cobran todo el chat con la Jubilaci\xF3n
-      anticipada y se van para siempre, y un {icon:Millennial} Millennial tuyo hereda
-      cada vez. \xBFQui\xE9n se queda con la fortuna familiar?"
+      anticipada y se van permanentemente, y un {icon:Millennial} Millennial tuyo
+      hereda cada vez. \xBFQui\xE9n se queda con la fortuna familiar?"
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784008
@@ -359,7 +359,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772972922978309
     m_Localized: Los espectadores {icon:CopyPasta} Copypasta se convierten en otro
-      del chat. Con dos distintos en el chat, la copia es para siempre, incluso de
+      del chat. Con dos distintos en el chat, la copia es permanente, incluso de
       un espectador {icon:plays} Trofeo.
     m_Metadata:
       m_Items: []

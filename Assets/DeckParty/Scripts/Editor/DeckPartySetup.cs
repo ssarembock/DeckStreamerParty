@@ -131,6 +131,10 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Action Names and Languages Guide (Korean, Hindi, Tamil)", priority = 80)]
         public static void OpenLanguagesGuide() => OpenDoc("ActionNamesAndLanguages_Guide.md");
 
+        // 2026-12-22, second batch: action and effect names as titles, numbers in brackets, "permanently".
+        [MenuItem("Deck Party/Open Viewer Pop-ups Guide (titles, brackets, permanently)", priority = 81)]
+        public static void OpenViewerPopUpsGuide() => OpenDoc("ViewerPopUps_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

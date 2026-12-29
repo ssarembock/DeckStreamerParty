@@ -149,7 +149,8 @@ namespace DeckParty.Networking
         /// deckparty-44: Power User costs 8 (a price set by hand, GuestPricing.TryGetSetPrice; 2026-12-10).
         /// deckparty-45: streamers replaced (Alcohol Arms, the Black Knight, the Lipstick Emperor) and Jinny Tea = 18, No Streamer gone
         /// (2026-12-20).
-        public const string ProtocolVersion = "deckparty-45";
+        /// deckparty-46: the Distraught Cat's Everyone Leaves Me is permanent (BonusCash / BonusInfluence, capped at 9 in all).
+        public const string ProtocolVersion = "deckparty-46";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

@@ -299,11 +299,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 479412384
-    m_Localized: '{viewer} leaves your Audience for good.'
+    m_Localized: '{viewer} leaves your Audience permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 479412385
-    m_Localized: '{viewer} leaves {player}''s Audience for good.'
+    m_Localized: '{viewer} leaves {player}''s Audience permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 479412386
@@ -806,20 +806,22 @@ MonoBehaviour:
       any unpaid amount costs <b>7 {icon:cash} per {icon:influence}</b>.\nThe shop''s
       stock is <b>shared by every player</b>: each normal viewer has 4 copies for
       the whole match, and you can own at most 4 of each; Trophies are unlimited.
-      <b>Remove a Viewer</b> in the shop takes a card out of the game for good (it
-      doesn''t go back to the shop): 5 {icon:influence}, then 5 more each time.'
+      <b>Remove a Viewer</b> in the shop takes a card out of the game permanently
+      (it doesn''t go back to the shop): 5 {icon:influence}, then 5 more each time.'
     m_Metadata:
       m_Items: []
   - m_Id: 483606641
-    m_Localized: Actions and families
+    m_Localized: Actions and effects
     m_Metadata:
       m_Items: []
   - m_Id: 483606642
-    m_Localized: Every action has a type (Recruit, Remove, Modify, Shuffle, Scout,
-      Economy). Some actions ask you to pick one or two viewers; actions that take
-      several viewers show a Confirm button. Permanent changes (the Affiliate's Checkout
-      Code, Gen Z with Job) stay with that viewer card forever. Hover any viewer
-      to see its communities, action type and tonight's effects.
+    m_Localized: 'Viewers with an <b>action</b> have a purple button you can use
+      once per stream; some ask you to pick a viewer. Other viewers have an <b>effect</b>
+      that works on its own. Hover any viewer to see what it does. A number in brackets,
+      like (3), can change with your communities; on a viewer in chat it shows the
+      value right now. <b>Permanently</b> means until the end of this game: permanent
+      changes (Checkout Code, Gen Z with Job, Binge Bunny) stay on that viewer card
+      for the rest of the game, and nothing carries over to your next game.'
     m_Metadata:
       m_Items: []
   - m_Id: 483606643
@@ -1053,7 +1055,7 @@ MonoBehaviour:
   - m_Id: 675190142091286
     m_Localized: 'Old money, old opinions. Every Boomer has the action <b>Early Retirement</b>:
       the whole chat scores right now and the stream goes on, then the Boomer logs
-      off for good, and so does every copy of the same card in chat. On its own,
+      off permanently, and so does every copy of the same card in chat. On its own,
       each takes its seat with it (Sub Cap -1). With {first} different Boomers in
       chat (the most this community scores), the seats stay: an empty seat takes
       each one''s place.'
@@ -1069,7 +1071,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 675190142091289
     m_Localized: Very online, waiting on the inheritance. Whenever a Boomer retires,
-      a random Millennial you own gains +{base} {icon:cash} for good. With {first}
+      a random Millennial you own gains +{base} {icon:cash} permanently. With {first}
       different Millennials in chat it also gains +{per} {icon:cash} and +{inf} {icon:influence},
       and as much again for every extra one (+{top} {icon:cash} in all with {maxv}).
     m_Metadata:
@@ -1170,24 +1172,24 @@ MonoBehaviour:
       point (up to 3) when the stream is scored.\n{icon:Boomer} <b>Boomers</b>: each
       Boomer has the action <b>Early Retirement</b>: the whole chat scores right
       now and the stream goes on, then the Boomer and every copy of the same card
-      in chat leave your Audience for good, each taking its seat (Sub Cap -1 each).
+      in chat leave your Audience permanently, each taking its seat (Sub Cap -1 each).
       At 1 point (the most) the seats stay: an empty seat takes each one''s place.\n{icon:Millennial}
       <b>Millennials</b>: when a Boomer retires, a random Millennial you own earns
-      +1 {icon:cash} for good, and +1 {icon:cash} +1 {icon:influence} more per point
-      (up to 2).\n{icon:GenZ} <b>Gen-Z</b>: when the stream is scored, each Gen-Z
-      viewer first grows +1 {icon:cash} or {icon:influence} for good per point (up
-      to 2), and scores with it.\n{icon:Mods} <b>Mods</b>: one more removal per point
-      this stream.\n{icon:Gatekeepers} <b>Gatekeepers</b>: a Gatekeeper''s action
-      sends 3 random viewers back to the queue, 6 at 1 point, everyone else at 2.\n{icon:HypeMen}
-      <b>Hype Men</b>: every viewer they bring in scores once right away, and once
-      more per point (up to 3 more).\n{icon:Lurkers} <b>Lurkers</b>: when the stream
-      is scored, +1 {icon:cash} and +1 {icon:influence} per empty space per point
-      (up to 2).\n{icon:Trolls} <b>Troll Army</b>: when the stream is scored, +1
-      {icon:cash} and +1 {icon:influence} per point (up to 5) for every {icon:risk}
-      in it (cancelled {icon:risk} counts).\n{icon:Voyeurs} <b>Voyeurs</b>: one more
-      peek per point this stream (up to 1).\n{icon:CopyPasta} <b>Copy Pasta</b>:
+      +1 {icon:cash} permanently, and +1 {icon:cash} +1 {icon:influence} more per
+      point (up to 2).\n{icon:GenZ} <b>Gen-Z</b>: when the stream is scored, each
+      Gen-Z viewer first grows +1 {icon:cash} or {icon:influence} permanently per
+      point (up to 2), and scores with it.\n{icon:Mods} <b>Mods</b>: one more removal
+      per point this stream.\n{icon:Gatekeepers} <b>Gatekeepers</b>: a Gatekeeper''s
+      action sends 3 random viewers back to the queue, 6 at 1 point, everyone else
+      at 2.\n{icon:HypeMen} <b>Hype Men</b>: every viewer they bring in scores once
+      right away, and once more per point (up to 3 more).\n{icon:Lurkers} <b>Lurkers</b>:
+      when the stream is scored, +1 {icon:cash} and +1 {icon:influence} per empty
+      space per point (up to 2).\n{icon:Trolls} <b>Troll Army</b>: when the stream
+      is scored, +1 {icon:cash} and +1 {icon:influence} per point (up to 5) for every
+      {icon:risk} in it (cancelled {icon:risk} counts).\n{icon:Voyeurs} <b>Voyeurs</b>:
+      one more peek per point this stream (up to 1).\n{icon:CopyPasta} <b>Copy Pasta</b>:
       each has the action <b>Copy Paste</b> (become another viewer in chat for this
-      stream); at 1 point (the most) the copy is for good, Trophy viewers included.'
+      stream); at 1 point (the most) the copy is permanent, Trophy viewers included.'
     m_Metadata:
       m_Items: []
   - m_Id: 736682300358656
@@ -1261,7 +1263,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1670123028570112
     m_Localized: 'Start weak, grow fast. When the stream is scored, each Gen-Z viewer
-      in chat first gains +1 {icon:cash} or +1 {icon:influence} for good (at random),
+      in chat first gains +1 {icon:cash} or +1 {icon:influence} permanently (at random),
       so it scores with it: once for each different Gen-Z viewer in chat after the
       first (up to {max} times).'
     m_Metadata:
@@ -1387,7 +1389,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123070513153
-    m_Localized: '{viewer} grows for good: {values}.'
+    m_Localized: '{viewer} grows permanently: {values}.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123070513154
@@ -1412,11 +1414,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123070513159
-    m_Localized: '{viewer} logged off for good and left your Audience.'
+    m_Localized: '{viewer} logged off permanently and left your Audience.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123070513160
-    m_Localized: '{viewer} inherits {amount} for good.'
+    m_Localized: '{viewer} inherits {amount} permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 2431123679961088
@@ -1428,11 +1430,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431123721904129
-    m_Localized: You removed {viewer} from your Audience for good (-{influence} {icon:influence}).
+    m_Localized: You removed {viewer} from your Audience permanently (-{influence}
+      {icon:influence}).
     m_Metadata:
       m_Items: []
   - m_Id: 2431123721904130
-    m_Localized: '{player} removed {viewer} from their Audience for good (-{influence}
+    m_Localized: '{player} removed {viewer} from their Audience permanently (-{influence}
       {icon:influence}).'
     m_Metadata:
       m_Items: []
@@ -1500,7 +1503,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5322683555864583
-    m_Localized: '{viewer} now earns {total} more for good.'
+    m_Localized: '{viewer} now earns {total} more permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 5322683555864584
@@ -1672,8 +1675,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526835720019968
     m_Localized: 'The whole chat scores right now and the stream goes on. Then this
-      Boomer and every copy of it in chat retire: they leave your Audience for good
-      and each takes its seat (Sub Cap -1 each).'
+      Boomer and every copy of it in chat retire: each one leaves your Audience and
+      lowers your Sub Cap by {seats}, permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 6526835761963008
@@ -1686,8 +1689,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6901320981766144
-    m_Localized: '{viewer} logged off for good and took their seat with them: Sub
-      Cap -1.'
+    m_Localized: '{viewer} logged off permanently and took their seat with them:
+      Sub Cap -1.'
     m_Metadata:
       m_Items: []
   - m_Id: 9439570447392768
@@ -1788,7 +1791,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675712868363
-    m_Localized: '{viewer} burns the account and leaves your Audience for good: {influence}.'
+    m_Localized: '{viewer} burns the account and leaves your Audience permanently:
+      {influence}.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560645844992
@@ -1799,11 +1803,11 @@ MonoBehaviour:
     m_Localized: 'Copycats. Every Copy Pasta viewer has the action <b>Copy Paste</b>:
       it turns into another viewer in chat for this stream, scoring and acting as
       that viewer, and stops counting as Copy Pasta. With {first} different Copy
-      Pasta viewers in chat the copy is for good, Trophy viewers included.'
+      Pasta viewers in chat the copy is permanent, Trophy viewers included.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205121
-    m_Localized: 'Now: the next Copy Paste is for good.'
+    m_Localized: 'Now: the next Copy Paste is permanent.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205122
@@ -1811,11 +1815,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205123
-    m_Localized: Turn into another viewer in chat for this stream.
+    m_Localized: Turn into another viewer in chat {duration}.
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205124
-    m_Localized: For good
+    m_Localized: Permanent
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205125
@@ -1827,7 +1831,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205127
-    m_Localized: 'COPIED FOR GOOD: {viewer}'
+    m_Localized: 'COPIED PERMANENTLY: {viewer}'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205128
@@ -1835,7 +1839,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205129
-    m_Localized: '{viewer} copy-pastes {other} for good.'
+    m_Localized: '{viewer} copy-pastes {other} permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205130
@@ -1843,7 +1847,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205131
-    m_Localized: 'Copied for good: this card was {viewer}.'
+    m_Localized: 'Copied permanently: this card was {viewer}.'
     m_Metadata:
       m_Items: []
   - m_Id: 13108560545398784
@@ -1914,17 +1918,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13722197270151171
-    m_Localized: '{viewer} logged off for good. The Boomers kept the seat: an empty
-      one takes its place.'
+    m_Localized: '{viewer} logged off permanently. The Boomers kept the seat: an
+      empty one takes its place.'
     m_Metadata:
       m_Items: []
   - m_Id: 13722197299511296
     m_Localized: '{player} uncleaned your room: {count} removed {count:plural:viewer
       is|viewers are} back for this stream.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 17948202994589696
-    m_Localized: '{icon} {action}: {text}'
     m_Metadata:
       m_Items: []
   - m_Id: 17948203032338432
@@ -1948,6 +1948,14 @@ MonoBehaviour:
   - m_Id: 17948203032338436
     m_Localized: 'IRL World Tour: {count} {count:plural:viewer|viewers} from the
       shop joined the queue for this stream.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874292879360
+    m_Localized: for this stream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874376765440
+    m_Localized: permanently
     m_Metadata:
       m_Items: []
   references:

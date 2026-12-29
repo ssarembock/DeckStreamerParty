@@ -304,7 +304,7 @@ MonoBehaviour:
   - m_Id: 13772972918784004
     m_Localized: "Os {icon:Gatekeepers} Porteiros mandam espectadores de volta pra
       fila, e toda vez que Gera\xE7\xE3o Z empregado ou Coelho maratonista entram
-      de novo, crescem pra sempre."
+      de novo, crescem permanentemente."
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784005
@@ -317,8 +317,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772972918784007
     m_Localized: "Os {icon:Boomer} Boomers faturam o chat inteiro com a Aposentadoria
-      antecipada e v\xE3o embora de vez, e um {icon:Millennial} Millennial seu herda
-      toda vez. Quem fica com a fortuna da fam\xEDlia?"
+      antecipada e v\xE3o embora permanentemente, e um {icon:Millennial} Millennial
+      seu herda toda vez. Quem fica com a fortuna da fam\xEDlia?"
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784008
@@ -359,7 +359,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772972922978309
     m_Localized: "Os espectadores {icon:CopyPasta} Copypasta viram outro do chat.
-      Com dois diferentes no chat, a c\xF3pia \xE9 pra sempre, at\xE9 de um espectador
+      Com dois diferentes no chat, a c\xF3pia \xE9 permanente, at\xE9 de um espectador
       {icon:plays} Trof\xE9u."
     m_Metadata:
       m_Items: []

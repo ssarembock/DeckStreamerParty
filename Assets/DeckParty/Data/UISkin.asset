@@ -3070,3 +3070,9 @@ MonoBehaviour:
         use: 0
         colour: {r: 0.76, g: 0.76, b: 0.832, a: 0.08}
       disabledOpacity: 0.45
+  viewerPopUps:
+    actionColour: {r: 0.654902, g: 0.48235294, b: 1, a: 1}
+    actionIcon: 1
+    effectColour: {r: 0.3529412, g: 0.65882355, b: 1, a: 1}
+    changedColour: {r: 0.41960785, g: 0.8901961, b: 0.54509807, a: 1}
+    colourChanged: 1

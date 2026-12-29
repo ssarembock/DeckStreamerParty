@@ -195,7 +195,8 @@ namespace DeckParty.UI
             }
             if (initialsLabel != null) initialsLabel.text = GuestVisuals.Initials(type);
             if (nameLabel != null) nameLabel.text = GuestVisuals.DisplayName(type);
-            if (descriptionLabel != null) descriptionLabel.text = GuestVisuals.Description(type);
+            // Each action or effect name over its explanation (2026-12-22); the Action part shows the action name itself.
+            if (descriptionLabel != null) descriptionLabel.text = GuestVisuals.CardDescription(type, actionTitle: actionLabel == null);
             if (statsLabel != null) statsLabel.text = GuestVisuals.ScoringIcons(info, bonusCash, bonusInfluence);
             if (cashLabel != null) cashLabel.text = GuestVisuals.CashValue(info, bonusCash);
             if (influenceLabel != null) influenceLabel.text = GuestVisuals.InfluenceValue(info, bonusInfluence);

@@ -299,11 +299,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 479412384
-    m_Localized: "{viewer} sai da sua Audi\xEAncia pra sempre."
+    m_Localized: "{viewer} sai da sua Audi\xEAncia permanentemente."
     m_Metadata:
       m_Items: []
   - m_Id: 479412385
-    m_Localized: "{viewer} sai da Audi\xEAncia de {player} pra sempre."
+    m_Localized: "{viewer} sai da Audi\xEAncia de {player} permanentemente."
     m_Metadata:
       m_Items: []
   - m_Id: 479412386
@@ -415,7 +415,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606542
     m_Localized: "O azar de {viewer} salva: n\xE3o funcionou e ele ganha +1 {icon:cash}
-      pra sempre."
+      permanentemente."
     m_Metadata:
       m_Items: []
   - m_Id: 483606543
@@ -423,11 +423,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 483606544
-    m_Localized: '{viewer} ganha {amount} {icon:cash} pra sempre (agora {total}).'
+    m_Localized: '{viewer} ganha {amount} {icon:cash} permanentemente (agora {total}).'
     m_Metadata:
       m_Items: []
   - m_Id: 483606545
-    m_Localized: '{viewer} perde {amount} {icon:cash} pra sempre (agora {total}).'
+    m_Localized: '{viewer} perde {amount} {icon:cash} permanentemente (agora {total}).'
     m_Metadata:
       m_Items: []
   - m_Id: 483606546
@@ -808,21 +808,24 @@ MonoBehaviour:
       da loja \xE9 <b>dividido entre todos os jogadores</b>: cada espectador normal
       tem 4 c\xF3pias pra partida inteira e voc\xEA pode ter no m\xE1ximo 4 de cada;
       Trof\xE9us s\xE3o ilimitados. <b>Remover um espectador</b> na loja tira uma
-      carta da partida de vez (ela n\xE3o volta pra loja): 5 {icon:influence}, e
-      5 a mais a cada vez."
+      carta da partida permanentemente (ela n\xE3o volta pra loja): 5 {icon:influence},
+      e 5 a mais a cada vez."
     m_Metadata:
       m_Items: []
   - m_Id: 483606641
-    m_Localized: "A\xE7\xF5es e fam\xEDlias"
+    m_Localized: "A\xE7\xF5es e efeitos"
     m_Metadata:
       m_Items: []
   - m_Id: 483606642
-    m_Localized: "Toda a\xE7\xE3o tem um tipo (Recrutar, Expulsar, Modificar, Embaralhar,
-      Espiar, Economia). Algumas a\xE7\xF5es pedem pra escolher um ou dois espectadores;
-      as que usam v\xE1rios espectadores mostram um bot\xE3o Confirmar. Mudan\xE7as
-      permanentes (o cupom do Afiliado, Gera\xE7\xE3o Z empregado) ficam naquela
-      carta pra sempre. Passe o mouse sobre um espectador pra ver as comunidades,
-      o tipo de a\xE7\xE3o e os efeitos desta noite."
+    m_Localized: "Espectadores com uma <b>a\xE7\xE3o</b> t\xEAm um bot\xE3o roxo
+      que voc\xEA pode usar uma vez por live; algumas pedem pra escolher um espectador.
+      Outros espectadores t\xEAm um <b>efeito</b> que funciona sozinho. Passe o mouse
+      sobre um espectador pra ver o que ele faz. Um n\xFAmero entre par\xEAnteses,
+      como (3), pode mudar com as suas comunidades; num espectador do chat ele mostra
+      o valor atual. <b>Permanentemente</b> quer dizer at\xE9 o fim desta partida:
+      mudan\xE7as permanentes (Cupom, Gera\xE7\xE3o Z empregado, Coelho maratonista)
+      ficam naquela carta pelo resto da partida, e nada passa pra sua pr\xF3xima
+      partida."
     m_Metadata:
       m_Items: []
   - m_Id: 483606643
@@ -1055,10 +1058,10 @@ MonoBehaviour:
   - m_Id: 675190142091286
     m_Localized: "Dinheiro velho, opini\xF5es velhas. Cada Boomer tem a a\xE7\xE3o
       <b>Aposentadoria antecipada</b>: o chat inteiro pontua na hora e a live continua;
-      depois o Boomer sai de vez, junto com todas as c\xF3pias da mesma carta no
-      chat. Normalmente cada um leva o lugar junto (limite -1). Com {first} Boomers
-      diferentes no chat (o m\xE1ximo que esta comunidade pontua), os lugares ficam:
-      uma vaga vazia entra no lugar de cada um."
+      depois o Boomer sai permanentemente, junto com todas as c\xF3pias da mesma
+      carta no chat. Normalmente cada um leva o lugar junto (limite -1). Com {first}
+      Boomers diferentes no chat (o m\xE1ximo que esta comunidade pontua), os lugares
+      ficam: uma vaga vazia entra no lugar de cada um."
     m_Metadata:
       m_Items: []
   - m_Id: 675190142091287
@@ -1072,7 +1075,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 675190142091289
     m_Localized: "Sempre online, esperando a heran\xE7a. Sempre que um Boomer se
-      aposenta, um Millennial seu aleat\xF3rio ganha +{base} {icon:cash} pra sempre.
+      aposenta, um Millennial seu aleat\xF3rio ganha +{base} {icon:cash} permanentemente.
       Com {first} Millennials diferentes no chat ele tamb\xE9m ganha +{per} {icon:cash}
       e +{inf} {icon:influence}, e o mesmo de novo por cada outro diferente (+{top}
       {icon:cash} no total com {maxv})."
@@ -1175,26 +1178,26 @@ MonoBehaviour:
       {icon:cash} por ponto (at\xE9 3) quando a live pontua.\\n{icon:Boomer} <b>Boomers</b>:
       cada Boomer tem a a\xE7\xE3o <b>Aposentadoria antecipada</b>: o chat inteiro
       pontua na hora e a live continua; depois o Boomer e todas as c\xF3pias dele
-      no chat deixam sua audi\xEAncia de vez e cada uma leva o lugar junto (limite
-      -1 por c\xF3pia). Com 1 ponto (o m\xE1ximo) os lugares ficam: uma vaga vazia
-      entra no lugar de cada um.\\n{icon:Millennial} <b>Millennials</b>: quando um
-      Boomer se aposenta, um Millennial seu aleat\xF3rio ganha +1 {icon:cash} pra
-      sempre, e +1 {icon:cash} +1 {icon:influence} a mais por ponto (at\xE9 2).\\n{icon:GenZ}
-      <b>Gera\xE7\xE3o Z</b>: quando a live pontua, cada espectador da Gera\xE7\xE3o
-      Z primeiro cresce +1 {icon:cash} ou {icon:influence} pra sempre por ponto (at\xE9
-      2) e j\xE1 pontua com isso.\\n{icon:Mods} <b>Mods</b>: mais uma expuls\xE3o
-      por ponto nesta live.\\n{icon:Gatekeepers} <b>Porteiros</b>: a a\xE7\xE3o de
-      um Porteiro manda 3 espectadores aleat\xF3rios de volta pra fila, 6 com 1 ponto
-      e todos os outros com 2.\\n{icon:HypeMen} <b>Animadores</b>: cada espectador
-      que eles trazem pontua uma vez na hora, e mais uma por ponto (at\xE9 3 a mais).\\n{icon:Lurkers}
-      <b>Fantasmas</b>: quando a live pontua, +1 {icon:cash} e +1 {icon:influence}
-      por vaga livre por ponto (at\xE9 2).\\n{icon:Trolls} <b>Ex\xE9rcito troll</b>:
-      quando a live pontua, +1 {icon:cash} e +1 {icon:influence} por ponto (at\xE9
-      5) por cada {icon:risk} nela ({icon:risk} anulado conta).\\n{icon:Voyeurs}
+      no chat deixam sua audi\xEAncia permanentemente e cada uma leva o lugar junto
+      (limite -1 por c\xF3pia). Com 1 ponto (o m\xE1ximo) os lugares ficam: uma vaga
+      vazia entra no lugar de cada um.\\n{icon:Millennial} <b>Millennials</b>: quando
+      um Boomer se aposenta, um Millennial seu aleat\xF3rio ganha +1 {icon:cash}
+      permanentemente, e +1 {icon:cash} +1 {icon:influence} a mais por ponto (at\xE9
+      2).\\n{icon:GenZ} <b>Gera\xE7\xE3o Z</b>: quando a live pontua, cada espectador
+      da Gera\xE7\xE3o Z primeiro cresce +1 {icon:cash} ou {icon:influence} permanentemente
+      por ponto (at\xE9 2) e j\xE1 pontua com isso.\\n{icon:Mods} <b>Mods</b>: mais
+      uma expuls\xE3o por ponto nesta live.\\n{icon:Gatekeepers} <b>Porteiros</b>:
+      a a\xE7\xE3o de um Porteiro manda 3 espectadores aleat\xF3rios de volta pra
+      fila, 6 com 1 ponto e todos os outros com 2.\\n{icon:HypeMen} <b>Animadores</b>:
+      cada espectador que eles trazem pontua uma vez na hora, e mais uma por ponto
+      (at\xE9 3 a mais).\\n{icon:Lurkers} <b>Fantasmas</b>: quando a live pontua,
+      +1 {icon:cash} e +1 {icon:influence} por vaga livre por ponto (at\xE9 2).\\n{icon:Trolls}
+      <b>Ex\xE9rcito troll</b>: quando a live pontua, +1 {icon:cash} e +1 {icon:influence}
+      por ponto (at\xE9 5) por cada {icon:risk} nela ({icon:risk} anulado conta).\\n{icon:Voyeurs}
       <b>Bisbilhoteiros</b>: mais uma espiada por ponto nesta live (at\xE9 1).\\n{icon:CopyPasta}
       <b>Copypasta</b>: cada um tem a a\xE7\xE3o <b>Copiar e colar</b> (virar outro
-      espectador do chat nesta live); com 1 ponto (o m\xE1ximo) a c\xF3pia \xE9 pra
-      sempre, at\xE9 a de um Trof\xE9u."
+      espectador do chat nesta live); com 1 ponto (o m\xE1ximo) a c\xF3pia \xE9 permanente,
+      at\xE9 a de um Trof\xE9u."
     m_Metadata:
       m_Items: []
   - m_Id: 736682300358656
@@ -1271,7 +1274,7 @@ MonoBehaviour:
   - m_Id: 1670123028570112
     m_Localized: "Come\xE7am fracos, crescem r\xE1pido. Quando a live pontua, cada
       espectador da Gera\xE7\xE3o Z no chat primeiro ganha +1 {icon:cash} ou +1 {icon:influence}
-      pra sempre (aleat\xF3rio) e j\xE1 pontua com isso: uma vez por cada espectador
+      permanentemente (aleat\xF3rio) e j\xE1 pontua com isso: uma vez por cada espectador
       diferente da Gera\xE7\xE3o Z no chat depois do primeiro (at\xE9 {max} vezes)."
     m_Metadata:
       m_Items: []
@@ -1402,7 +1405,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123070513153
-    m_Localized: '{viewer} cresce pra sempre: {values}.'
+    m_Localized: '{viewer} cresce permanentemente: {values}.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670123070513154
@@ -1429,11 +1432,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670123070513159
-    m_Localized: "{viewer} saiu de vez e deixou sua audi\xEAncia."
+    m_Localized: "{viewer} saiu permanentemente e deixou sua audi\xEAncia."
     m_Metadata:
       m_Items: []
   - m_Id: 1670123070513160
-    m_Localized: '{viewer} herda {amount} pra sempre.'
+    m_Localized: '{viewer} herda {amount} permanentemente.'
     m_Metadata:
       m_Items: []
   - m_Id: 2431123679961088
@@ -1445,12 +1448,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431123721904129
-    m_Localized: "Voc\xEA removeu {viewer} da sua audi\xEAncia de vez (-{influence}
+    m_Localized: "Voc\xEA removeu {viewer} da sua audi\xEAncia permanentemente (-{influence}
       {icon:influence})."
     m_Metadata:
       m_Items: []
   - m_Id: 2431123721904130
-    m_Localized: "{player} removeu {viewer} da audi\xEAncia de vez (-{influence}
+    m_Localized: "{player} removeu {viewer} da audi\xEAncia permanentemente (-{influence}
       {icon:influence})."
     m_Metadata:
       m_Items: []
@@ -1518,7 +1521,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5322683555864583
-    m_Localized: '{viewer} agora ganha {total} a mais pra sempre.'
+    m_Localized: '{viewer} agora ganha {total} a mais permanentemente.'
     m_Metadata:
       m_Items: []
   - m_Id: 5322683555864584
@@ -1690,8 +1693,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526835720019968
     m_Localized: "O chat inteiro pontua na hora e a live continua. Depois este Boomer
-      e todas as c\xF3pias dele no chat se aposentam: deixam sua audi\xEAncia de
-      vez e cada um leva o lugar junto (limite -1 por c\xF3pia)."
+      e todas as c\xF3pias dele no chat se aposentam: cada um deixa sua audi\xEAncia
+      e reduz seu limite em {seats}, permanentemente."
     m_Metadata:
       m_Items: []
   - m_Id: 6526835761963008
@@ -1703,7 +1706,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6901320981766144
-    m_Localized: '{viewer} saiu de vez e levou o lugar junto: limite -1.'
+    m_Localized: '{viewer} saiu permanentemente e levou o lugar junto: limite -1.'
     m_Metadata:
       m_Items: []
   - m_Id: 9439570447392768
@@ -1807,7 +1810,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675712868363
-    m_Localized: "{viewer} queima a conta e deixa sua audi\xEAncia de vez: {influence}."
+    m_Localized: "{viewer} queima a conta e deixa sua audi\xEAncia permanentemente:
+      {influence}."
     m_Metadata:
       m_Items: []
   - m_Id: 12761560645844992
@@ -1818,11 +1822,11 @@ MonoBehaviour:
     m_Localized: "Imitadores. Cada espectador Copypasta tem a a\xE7\xE3o <b>Copiar
       e colar</b>: vira outro espectador do chat nesta live, pontua e age como ele,
       e deixa de contar como Copypasta. Com {first} espectadores Copypasta diferentes
-      no chat, a c\xF3pia \xE9 pra sempre, at\xE9 a de um Trof\xE9u."
+      no chat, a c\xF3pia \xE9 permanente, at\xE9 a de um Trof\xE9u."
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205121
-    m_Localized: "Agora: o pr\xF3ximo Copiar e colar \xE9 pra sempre."
+    m_Localized: "Agora: o pr\xF3ximo Copiar e colar \xE9 permanente."
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205122
@@ -1830,11 +1834,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205123
-    m_Localized: Vire outro espectador do chat nesta live.
+    m_Localized: Vire outro espectador do chat {duration}.
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205124
-    m_Localized: Pra sempre
+    m_Localized: Permanente
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205125
@@ -1846,7 +1850,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205127
-    m_Localized: 'COPIADO PRA SEMPRE: {viewer}'
+    m_Localized: 'COPIADO PERMANENTEMENTE: {viewer}'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205128
@@ -1854,7 +1858,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205129
-    m_Localized: '{viewer} copia e cola {other} pra sempre.'
+    m_Localized: '{viewer} copia e cola {other} permanentemente.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205130
@@ -1862,7 +1866,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761560675205131
-    m_Localized: 'Copiado pra sempre: esta carta era {viewer}.'
+    m_Localized: 'Copiado permanentemente: esta carta era {viewer}.'
     m_Metadata:
       m_Items: []
   - m_Id: 13108560545398784
@@ -1935,17 +1939,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13722197270151171
-    m_Localized: '{viewer} saiu de vez. Os Boomers mantiveram o lugar: uma vaga vazia
-      fica no lugar.'
+    m_Localized: '{viewer} saiu permanentemente. Os Boomers mantiveram o lugar: uma
+      vaga vazia fica no lugar.'
     m_Metadata:
       m_Items: []
   - m_Id: 13722197299511296
     m_Localized: "{player} bagun\xE7ou seu quarto: {count} {count:plural:espectador
       removido voltou|espectadores removidos voltaram} para esta live."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 17948202994589696
-    m_Localized: '{icon} {action}: {text}'
     m_Metadata:
       m_Items: []
   - m_Id: 17948203032338432
@@ -1970,6 +1970,14 @@ MonoBehaviour:
   - m_Id: 17948203032338436
     m_Localized: "Turn\xEA mundial IRL: {count} {count:plural:espectador da loja
       entrou|espectadores da loja entraram} na fila nesta live."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874292879360
+    m_Localized: nesta live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18732874376765440
+    m_Localized: permanentemente
     m_Metadata:
       m_Items: []
   references:

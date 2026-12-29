@@ -11,7 +11,7 @@ player in a team, Endless 20 streams) and the **community updates** (every Boome
 Boomers and Millennials score up to 2 points, Core Fanbase up to 5, Boomers with an action of their own left the
 Boomers, and a new Boomer, the **Legacy Media Mogul**), and the later small changes (removed and retired
 viewers are out of the game and don't go back to the shop, and Staff also pays +1 Cash per point). On 19 November every Boomer got 4 Cash dearer and Clippo The
-Clanker became a Boomer; a retiring Boomer now takes its seat with it (Sub Cap -1 for good), and so does every copy of
+Clanker became a Boomer; a retiring Boomer now takes its seat with it (Sub Cap -1 permanently), and so does every copy of
 the same card in chat; MrShark's active costs 5, 10, 15, 20... On 26 November: the **Power User** (4 per player in the match since
 29 November; it grows with every copy bought, one per player each shop; in Clickbait Roulette and Brand Deal Wishlist since 27
 November), the two **special event cards** won at the multiplayer
@@ -34,7 +34,7 @@ random spot in the queue, so they can join again in the same stream, and so does
 Influence; and the tutorial is won with **3** Trophy viewers. On **9 December** (the puzzle rework): the **Loyal Fan
 and Fish swapped** (Fish +1 Cash, Loyal Fan +1 Influence; you start with 4 Fish and 2 Loyal Fans), the **Whale** scores
 +4 Cash, the **Billionaire Benefactor** is Core Fanbase again (no Early Retirement), the **Burner Account** banks a flat
-+10 Influence, a **Copy Pasta copy of a Trophy viewer is for good** too, and the **character sets are the nine Puzzles
++10 Influence, a **Copy Pasta copy of a Trophy viewer is permanent** too, and the **character sets are the nine Puzzles
 levels** (section 5): Going Live, Hype Train, Birds of a Feather, Revolving Door, Generational Trauma, Ghost Town,
 Exchange Programme, Copy That and Random Mix. Clickbait Roulette, Brand Deal Wishlist, Monetization Meeting and
 Algorithm Magic are gone. Later on **9 December**: the **Producer is a Hype Man** too (its fetched viewer scores on
@@ -111,7 +111,7 @@ When you hand the file back, I compare it with this version to see exactly what 
   - **Unlimited:** Trophy viewers never run out. The **Power User** has 4 per player in the match (since 29 November).
   - In single player the stack is simply how many you can buy (4 of a regular viewer, 5 of the group cards, 4 more
     Loyal Fans and Fish), as before.
-- **Gone for good.** A card that leaves your Audience for good (Remove a Viewer, a retired Boomer, the This Is Fine
+- **Gone permanently.** A card that leaves your Audience permanently (Remove a Viewer, a retired Boomer, the This Is Fine
   Dog) is out of the game for the rest of the season: its copy doesn't go back to the shop's stock (since the
   small changes; it used to). Solo seasons too.
 - **Remove a Viewer** (shop): **5** Influence, then **5** more each use (5, 10, 15, 20...), with no maximum (since the
@@ -384,7 +384,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 13 (9 until 19 November) · **Scores** +3 Cash, +2 Influence · **Risk** 1
 - **Effect:** lots of Cash, but trouble follows. (New on 16 November.)
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience permanently and takes its seat: Sub Cap -1 each).
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
   8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Troll Army, Boomers
@@ -428,7 +428,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 13 (pricing model since 8 December; was 10) · **Scores** +1 Cash
 - **Effect · You Shall Not Watch!:** +1 Cash for every empty seat in chat when scored. (New on 16 November.)
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience permanently and takes its seat: Sub Cap -1 each).
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
   8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Boomers, Lurkers (left the Core Fanbase on 8 December)
@@ -442,7 +442,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 #### Junior PR Manager · `JuniorPrManager`
 - **Cost** 5 · **Scores** +2 Cash, −1 Influence
 - **Action · Situation Defusal:** send 1 random viewer in chat back to the queue (they can join again). Each copy
-  sends one more every time it's used, for good: 1, then 2, then 3... Actions already used stay used.
+  sends one more every time it's used, permanently: 1, then 2, then 3... Actions already used stay used.
 - **Communities:** Staff, Gen-Z
 - **Sets:** Revolving Door, Corporate Synergy
 
@@ -541,9 +541,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
 #### Distraught Cat · `DistraughtCat`
-- **Cost** 5 (pricing model since 8 December; was 7) · **Scores** nothing printed
-- **Effect · Everyone Leaves Me:** gains +1 Cash or +1 Influence (at random) for this stream whenever another viewer
-  leaves chat or is removed.
+- **Cost** 15 (pricing model; 5 while the gain lasted one stream, 7 before 8 December) · **Scores** nothing printed
+- **Effect · Everyone Leaves Me:** permanently gains +1 Cash or +1 Influence (at random) whenever another viewer
+  leaves chat or is removed, until its printed Cash and Influence add up to 9 (`GameRules.DistraughtCatCap`). Until
+  22 December the gain lasted only that stream.
 - **Communities:** Gatekeepers (adds to the PR Manager's send-back, and profits from it)
 - **Sets:** Revolving Door
 
@@ -634,7 +635,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 13 (pricing model since 8 December; was 15) · **Scores** +1 Cash, −1 Influence
 - **Effect · No Bad Press:** +2 Cash for every viewer in chat who carries Risk (cancelled Risk still counts).
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience permanently and takes its seat: Sub Cap -1 each).
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
   8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Staff, Boomers
@@ -652,7 +653,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Effect:** bought a channel to stay relevant. No extra effect: its numbers are the point, and its Early Retirement
   cashes them out twice.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience permanently and takes its seat: Sub Cap -1 each).
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
   8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Boomers
@@ -661,7 +662,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 #### Burner Account · `BurnerAccount` (NEW 5 December)
 - **Cost** 10 (9 December; was 3) · **Scores** +1 Cash · **Risk** 1
 - **Action · Burn It:** you bank **+10 Influence** straight away (9 December: a fixed amount,
-  GameRules.BurnerAccountInfluence; before, its price), then the card leaves your Audience **for good** (it doesn't go
+  GameRules.BurnerAccountInfluence; before, its price), then the card leaves your Audience **permanently** (it doesn't go
   back to the shop). Used from chat during a stream: it leaves chat at once (its Risk goes with it and it doesn't
   score). Asks first. Can't take your Audience below 5 viewers (like Remove a Viewer).
 - **Communities:** Troll Army, Lurkers
@@ -670,7 +671,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 #### Clip Reuploader · `ClipReuploader` (NEW 6 December)
 - **Cost** 13 (9 December; was 8) · **Scores** +2 Cash · **Risk** 1
 - **Action · Copy Paste** (every Copy Pasta viewer has it, from the community): see Copy Pasta in section 4. It turns
-  into another viewer in chat for this stream, or for good while Copy Pasta has its point (a Trophy viewer too, since
+  into another viewer in chat for this stream, or permanently while Copy Pasta has its point (a Trophy viewer too, since
   9 December).
 - **Communities:** Copy Pasta
 - **Sets:** Copy That
@@ -691,7 +692,7 @@ them.
 - **Cost** 32 (pricing model since 8 December; was 29) · **Scores** +1 Influence · **Risk** 1
 - **Effect · Opinion Express:** adds 1 Risk.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience permanently and takes its seat: Sub Cap -1 each).
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
   8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Boomers
@@ -701,7 +702,7 @@ them.
 - **Cost** 28 (pricing model since 8 December; was 25) · **Scores** −2 Cash, −1 Influence
 - **Effect · Market Collapse:** costs 1 Influence and 2 Cash when scored.
 - **Action · Early Retirement** (a Boomer since 19 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience permanently and takes its seat: Sub Cap -1 each).
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
   8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Staff, Boomers (Boomers since 19 November)
@@ -766,7 +767,7 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 - **Cost** 7 (pricing model since 8 December; also 7 before) · **Scores** +1 Cash · **Risk** 1
 - **Effect · You Shall Not Watch!:** +1 Cash for every empty seat in chat when scored.
 - **Action · Early Retirement** (every Boomer has it, since 18 November): the whole chat scores right now and the
-  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience for good and takes its seat: Sub Cap -1 each).
+  stream goes on; then this Boomer and every copy of it in chat retire (each leaves your Audience permanently and takes its seat: Sub Cap -1 each).
   With the Boomers' point (2 different Boomers in chat) the seats stay: an empty seat takes each one's place (since
   8 December; before, a Boomer could stay in chat 50% / 25% of the time).
 - **Communities:** Boomers, Lurkers (left the Core Fanbase on 8 December)
@@ -871,10 +872,10 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   community rolls (Core Fanbase scoring twice), then Staff, Troll Army and Lurkers. It's banked at once (fees too) and
   plays the scoring animation; **the stream goes on** and scores again when it ends. Trophies, the stream's pot,
   investments, Double or Nothing and Checkout Codes wait for the real end.
-- **Retirement (8 December):** then the Boomer **always retires: it leaves your Audience for good**. (From 18 November
+- **Retirement (8 December):** then the Boomer **always retires: it leaves your Audience permanently**. (From 18 November
   to 8 December the points gave it a 50% / 25% chance to stay.) The game asks first, with the numbers.
 - **Its seat (19 November, changed 8 December):** without the Boomers' point, a Boomer that retires takes its seat with
-  it: its owner's Sub Cap drops by 1 for good (never below 1). **With the point** (2 different Boomers in chat when the
+  it: its owner's Sub Cap drops by 1 permanently (never below 1). **With the point** (2 different Boomers in chat when the
   action is used), the seat stays: the Boomer and its seat leave the chat, the chat closes up, and a new empty seat
   pops in at the end. The confirm dialog, toast, log, stream summary and Community Beats chip ("Seat stays" /
   "-1 seat") say which. Buying a lost seat back is a normal Sub Cap upgrade at the next price.
@@ -983,17 +984,17 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
   **turns into that viewer** for this stream. It scores, acts (its new action is ready to use straight away) and counts
   for communities as that viewer, carries that viewer's Risk, and **stops being Copy Pasta**. It turns back when it
   leaves chat or the stream ends.
-- **With its point (2 different Copy Pasta viewers in chat):** the copy is **for good**: the card stays that viewer in
+- **With its point (2 different Copy Pasta viewers in chat):** the copy is **permanent**: the card stays that viewer in
   every later stream (the game asks first). Because the copier stops counting for Copy Pasta, the community drops back
-  to 0 points at once, so **only one of the two** can copy for good; the other copies for this stream only (unless a
+  to 0 points at once, so **only one of the two** can copy permanently; the other copies for this stream only (unless a
   third different Copy Pasta viewer keeps the point). Decided while the copier still counts.
-- **Trophy viewers (9 December):** can be copied, and with the point the copy is **for good** like any other
+- **Trophy viewers (9 December):** can be copied, and with the point the copy is **permanent** like any other
   (`Communities.CopyPastaKeepsTrophies = true`): two Copy Pasta cards can mint a permanent Trophy viewer. From 6 to 8
   December a Trophy copy always lasted one stream. The Copy Pasta cards' prices went up to match.
 - **Can't copy:** another Copy Pasta viewer, a viewer it already is, a viewer wider than one seat, or a temporary token.
-  A temporary card (a token) never copies for good.
-- **Under the hood:** a copy for good is `GuestInstance.Mimic` (the card's bought `Type` stays, so the shop's stock and
-  "gone for good" are right); a copy for this stream is the same `Disguise` the Rickroll uses. A permanent copy's card
+  A temporary card (a token) never copies permanently.
+- **Under the hood:** a copy permanently is `GuestInstance.Mimic` (the card's bought `Type` stays, so the shop's stock and
+  "gone permanently" are right); a copy for this stream is the same `Disguise` the Rickroll uses. A permanent copy's card
   shows a small **copy badge** (UI Skin > Copy Pasta copy badge, `IconCopied`), and its hover pop-up names what it was
   bought as. Collab Symphony (+1 member per community present) gives a lone Copy Pasta viewer the point too.
 - **Cap:** 1 point.
@@ -1233,7 +1234,7 @@ These are how the game behaves today. They look unintended or unfinished:
 14. **Nine viewers are in no set** since Corporate Synergy (9 December, second batch; section 5): Ban Speedrunner, Paid
     Sponsorship, Power User, Master of Currency... They only come up in Open Lobby, Random Mix and the custom set.
 15. **Trophy Boomers** (Big Boomer, Mainstream Celebrity) have Early Retirement too, so using it can cost a Trophy
-    viewer for good. The rule only took Boomers with an action of their own out of the Boomers.
+    viewer permanently. The rule only took Boomers with an action of their own out of the Boomers.
 16. **Exchange Programme** still gives Influence through the two starting Loyal Fans, the Troll Army (its Influence per
     Risk) and the Burner Account; only the shop's Loyal Fans are gone.
 17. **The Power User** left the sets with Clickbait Roulette and Brand Deal Wishlist (9 December). It gets strong in a
@@ -1241,7 +1242,7 @@ These are how the game behaves today. They look unintended or unfinished:
 18. **Hidden auction: a bid of 0 is a pass**, so if nobody bids the reward goes to nobody (the rule said only that the
     highest bid wins). Say if you'd rather a 0-0 tie went to a coin toss for free.
 19. **The special event cards have no community.** Give them one in Game Database > Special Event if you like.
-20. **Copy Pasta and Trophy viewers (9 December):** with the point a Trophy copy is for good, so two Copy Pasta cards
+20. **Copy Pasta and Trophy viewers (9 December):** with the point a Trophy copy is permanent, so two Copy Pasta cards
     can mint a permanent Trophy viewer (Copy That's star asks for 3 permanent copies in one stream).
     `Communities.CopyPastaKeepsTrophies` switches it back.
 21. **Copy Pasta's new action is ready straight away:** a Copy Pasta card that copies a viewer with an action (a Chat
@@ -1279,7 +1280,7 @@ then joins section 3. Some of their communities are retired; those are marked.
 #### This Is Fine Dog · `ThisIsFineDog`
 - **Cost** 12 · **Scores** +1 Cash
 - **Effect · Denial:** the first time Risk would reach 3, the deplatforming is called off and all Risk is cleared. This
-  copy then leaves your Audience for good.
+  copy then leaves your Audience permanently.
 - **Communities:** Content (retired), Millennials
 
 #### Wojak · `Wojak`

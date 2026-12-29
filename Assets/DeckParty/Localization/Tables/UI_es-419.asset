@@ -1322,8 +1322,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416593483087877
-    m_Localized: '{actor}: elige un espectador que gane +1 {icon:influence} para
-      siempre (hasta {cap} {icon:influence}).'
+    m_Localized: '{actor}: elige un espectador que gane +1 {icon:influence} permanentemente
+      (hasta {cap} {icon:influence}).'
     m_Metadata:
       m_Items: []
   - m_Id: 416593483087878
@@ -1594,7 +1594,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960064
-    m_Localized: '{viewer} crece para siempre: {values}'
+    m_Localized: '{viewer} crece permanentemente: {values}'
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960065
@@ -1606,15 +1606,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960067
-    m_Localized: "{viewer} se desconect\xF3 para siempre y dej\xF3 tu audiencia."
+    m_Localized: "{viewer} se desconect\xF3 permanentemente y dej\xF3 tu audiencia."
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960068
-    m_Localized: '{viewer} hereda {amount} para siempre.'
+    m_Localized: '{viewer} hereda {amount} permanentemente.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960069
-    m_Localized: '{viewer} se fue para siempre'
+    m_Localized: '{viewer} se fue permanentemente'
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960070
@@ -1666,8 +1666,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408013
-    m_Localized: Saca para siempre una carta de espectador de tu Audiencia y de la
-      partida.
+    m_Localized: Saca permanentemente una carta de espectador de tu Audiencia y de
+      la partida.
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408014
@@ -1675,16 +1675,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408015
-    m_Localized: "Elige la carta de espectador que quitar\xE1s para siempre. Tu audiencia
-      conserva al menos {min} espectadores."
+    m_Localized: "Elige la carta de espectador que quitar\xE1s permanentemente. Tu
+      audiencia conserva al menos {min} espectadores."
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408016
-    m_Localized: "\xBFQuitar para siempre?"
+    m_Localized: "\xBFQuitar permanentemente?"
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408017
-    m_Localized: '{viewer} deja tu audiencia y la partida para siempre. Cuesta {cost}.'
+    m_Localized: '{viewer} deja tu audiencia y la partida permanentemente. Cuesta
+      {cost}.'
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408018
@@ -1692,7 +1693,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431125307351040
-    m_Localized: "{viewer} dej\xF3 tu audiencia para siempre."
+    m_Localized: "{viewer} dej\xF3 tu audiencia permanentemente."
     m_Metadata:
       m_Items: []
   - m_Id: 2431125307351041
@@ -2689,8 +2690,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526837347409922
     m_Localized: "Todo el chat punt\xFAa en el acto (unos {values}) y el stream sigue.
-      Luego {viewer} se jubila y deja tu audiencia para siempre, llev\xE1ndose su
-      lugar (cupo -1 para siempre)."
+      Luego {viewer} se jubila y deja tu audiencia permanentemente, llev\xE1ndose
+      su lugar (cupo -1 permanentemente)."
     m_Metadata:
       m_Items: []
   - m_Id: 6526837347409923
@@ -2698,19 +2699,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6901322449772544
-    m_Localized: "{viewer} se desconect\xF3 para siempre y se llev\xF3 su lugar:
+    m_Localized: "{viewer} se desconect\xF3 permanentemente y se llev\xF3 su lugar:
       cupo -1."
     m_Metadata:
       m_Items: []
   - m_Id: 6901322604961792
-    m_Localized: '{viewer} se fue para siempre (cupo -1)'
+    m_Localized: '{viewer} se fue permanentemente (cupo -1)'
     m_Metadata:
       m_Items: []
   - m_Id: 6908314027384832
     m_Localized: "Todo el chat punt\xFAa en el acto (unos {values}) y el stream sigue.
       Luego {viewer} y todas sus copias en el chat ({count} en total) se jubilan
-      y dejan tu audiencia para siempre, cada una con su lugar (cupo -{count} para
-      siempre)."
+      y dejan tu audiencia permanentemente, cada una con su lugar (cupo -{count}
+      permanentemente)."
     m_Metadata:
       m_Items: []
   - m_Id: 7550884088733696
@@ -2942,7 +2943,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9439572032839690
     m_Localized: 'Una carta especial que solo se gana en una subasta secreta. Se
-      une a tu audiencia para siempre. Al puntuar: {stats}'
+      une a tu audiencia permanentemente. Al puntuar: {stats}'
     m_Metadata:
       m_Items: []
   - m_Id: 9439572032839691
@@ -3325,8 +3326,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935616
     m_Localized: "Entre streams vas de compras. Los espectadores cuestan {icon:cash}
-      plata y se unen a tu audiencia para siempre, as\xED que pueden aparecer en
-      cualquier stream posterior."
+      plata y se unen a tu audiencia permanentemente, as\xED que pueden aparecer
+      en cualquier stream posterior."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935620
@@ -3405,8 +3406,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677268955136
-    m_Localized: '{viewer} suma {influence} ahora y luego deja tu audiencia para
-      siempre.'
+    m_Localized: '{viewer} suma {influence} ahora y luego deja tu audiencia permanentemente.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315264
@@ -3567,17 +3567,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761562260652033
-    m_Localized: '{actor}: elige un espectador del chat para copiarlo para siempre.'
+    m_Localized: '{actor}: elige un espectador del chat para copiarlo permanentemente.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761562260652034
-    m_Localized: "{viewer} se convierte en {into} para siempre, en este stream y
-      en todos los siguientes. Deja de ser Copypasta, as\xED que ya no cuenta para
+    m_Localized: "{viewer} se convierte en {into} permanentemente, en este stream
+      y en todos los siguientes. Deja de ser Copypasta, as\xED que ya no cuenta para
       la comunidad."
     m_Metadata:
       m_Items: []
   - m_Id: 12761562260652035
-    m_Localized: Copiar para siempre
+    m_Localized: Copiar permanentemente
     m_Metadata:
       m_Items: []
   - m_Id: 13108562005016576
@@ -3832,15 +3832,15 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13722198759129088
     m_Localized: "Todo el chat punt\xFAa en el acto (unos {values}) y el stream sigue.
-      Luego {viewer} se jubila y deja tu audiencia para siempre. Los Boomers conservan
+      Luego {viewer} se jubila y deja tu audiencia permanentemente. Los Boomers conservan
       el lugar: queda un lugar vac\xEDo en su sitio."
     m_Metadata:
       m_Items: []
   - m_Id: 13722198817849344
     m_Localized: "Todo el chat punt\xFAa en el acto (unos {values}) y el stream sigue.
       Luego {viewer} y todas sus copias en el chat ({count} en total) se jubilan
-      y dejan tu audiencia para siempre. Los Boomers conservan los lugares: un lugar
-      vac\xEDo ocupa el de cada uno."
+      y dejan tu audiencia permanentemente. Los Boomers conservan los lugares: un
+      lugar vac\xEDo ocupa el de cada uno."
     m_Metadata:
       m_Items: []
   - m_Id: 13722198817849345
@@ -3852,12 +3852,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13722198855598080
-    m_Localized: "{viewer} se desconect\xF3 para siempre. Los Boomers conservaron
+    m_Localized: "{viewer} se desconect\xF3 permanentemente. Los Boomers conservaron
       el lugar: queda uno vac\xEDo en su sitio."
     m_Metadata:
       m_Items: []
   - m_Id: 13722198855598081
-    m_Localized: '{viewer} se fue para siempre (el lugar queda)'
+    m_Localized: '{viewer} se fue permanentemente (el lugar queda)'
     m_Metadata:
       m_Items: []
   - m_Id: 13722198855598082
@@ -3959,13 +3959,13 @@ MonoBehaviour:
     m_Localized: "Tu {icon:CoreFanbase} N\xFAcleo de fans respondi\xF3 en el \xFAltimo
       stream: todos puntuaron dos veces, as\xED que tienes {influence}. Esta es otra
       forma de bajar tu riesgo: \xABQuitar un espectador\xBB saca una carta de tu
-      Audiencia para siempre, as\xED que no vuelve a aparecer. Ahora cuesta {cost},
+      Audiencia permanentemente, as\xED que no vuelve a aparecer. Ahora cuesta {cost},
       y cada vez {step} {icon:influence} m\xE1s; tu Audiencia siempre conserva al
       menos {min} espectadores."
     m_Metadata:
       m_Items: []
   - m_Id: 13762020836065294
-    m_Localized: Fuera para siempre
+    m_Localized: Fuera permanentemente
     m_Metadata:
       m_Items: []
   - m_Id: 13762020836065295
@@ -4041,7 +4041,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237321
-    m_Localized: Copia a {count} espectadores para siempre en un stream
+    m_Localized: Copia a {count} espectadores permanentemente en un stream
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237322
@@ -4118,7 +4118,7 @@ MonoBehaviour:
   - m_Id: 13772975972237347
     m_Localized: "{viewer} puede tomar la Jubilaci\xF3n anticipada: todo el chat
       punt\xFAa ya y el stream sigue. Luego el {icon:Boomer} Boomer deja tu audiencia
-      para siempre y un {icon:Millennial} Millennial tuyo hereda."
+      permanentemente y un {icon:Millennial} Millennial tuyo hereda."
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237348
@@ -4137,7 +4137,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772975972237351
     m_Localized: 'Puedes quemar a {viewer}: recibes +10 {icon:influence} al instante
-      y luego la carta deja tu audiencia para siempre.'
+      y luego la carta deja tu audiencia permanentemente.'
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237352
@@ -4147,7 +4147,7 @@ MonoBehaviour:
   - m_Id: 13772975972237353
     m_Localized: '{viewer} puede Copiar y pegar: se convierte en otro espectador
       del chat durante este stream. Con dos espectadores {icon:CopyPasta} Copypasta
-      distintos en el chat, la copia es para siempre, incluso de un Trofeo.'
+      distintos en el chat, la copia es permanente, incluso de un Trofeo.'
     m_Metadata:
       m_Items: []
   - m_Id: 13865566365499392
@@ -4204,7 +4204,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13865566428413962
     m_Localized: "Los {icon:Boomer} Boomers pueden cobrar a mitad del stream y jubilarse
-      para siempre. Todo ese dinero tiene que ir a alg\xFAn lado, y los {icon:Millennial}
+      permanentemente. Todo ese dinero tiene que ir a alg\xFAn lado, y los {icon:Millennial}
       Millennials est\xE1n muy disponibles."
     m_Metadata:
       m_Items: []
@@ -4628,7 +4628,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315543
-    m_Localized: Copia un espectador para siempre con {icon:CopyPasta} Copypasta.
+    m_Localized: Copia un espectador permanentemente con {icon:CopyPasta} Copypasta.
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315544

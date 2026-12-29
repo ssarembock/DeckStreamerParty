@@ -124,6 +124,7 @@ The Game scene root has **GameController**, which links every part below.
 | Hover lift, tilt, breathing | **GuestCardView** on the prefab | Tilt and breathing have switches N7 / N8 |
 | Status looks (Infected, Immune, Zeroed...) | `Runtime/Fx/CardFx.cs`, `SetStatus` (see section 9) | – |
 | Family colours (placeholder discs) | `Runtime/Visuals/GuestVisuals.cs` | – |
+| Viewer hover pop-ups: action and effect names (titles over the explanation, 2026-12-22) | UI Skin > **Viewer pop-ups (action and effect names)**: action colour and icon, effect colour, the colour of a changed number in brackets. Words: strings CSV `char.<Viewer>.action` / `.effect` / `.desc`; the layout is `GuestVisuals.Behaviour` | See ViewerPopUps_Guide.md. A number in brackets comes from a placeholder (`{sendback}`, `{times}`, `{seats}`, `{duration}`) filled in by `GuestVisuals.BracketArgs` |
 
 Keep any new card content inside the prefab's `Visual/Anim` object so it moves with hover and arrival animations.
 

@@ -12,7 +12,61 @@ namespace DeckParty
     {
         public static string DisplayName(GuestType type) => Loc.RawOr($"char.{type}.name", GuestCatalog.Get(type).Name);
 
-        public static string Description(GuestType type) => Loc.RawOr($"char.{type}.desc", GuestCatalog.Get(type).Description);
+        /// <summary>
+        /// What the viewer does, without its action's or effect's name (2026-12-22: the name is a title above it, see
+        /// <see cref="EffectName"/> / <see cref="ActionName"/>), with its numbers in brackets at their normal value.
+        /// </summary>
+        public static string Description(GuestType type) => Description(type, null, null);
+
+        /// <summary>
+        /// What the viewer does (char.&lt;type&gt;.desc), without its action's or effect's name. Numbers that can change are in
+        /// brackets, Hearthstone style (2026-12-22, user request): the PR Manager's send-back (Gatekeepers), the Junior PR
+        /// Manager's (grows permanently with each use), the Generous Donator's arrival scorings (Hype Men). For a viewer in chat
+        /// (<paramref name="instance"/> in <paramref name="state"/>'s chat during a stream) they show the value right now.
+        /// </summary>
+        public static string Description(GuestType type, GuestInstance instance, PlayerState state)
+        {
+            var info = GuestCatalog.Get(type);
+            string text = Loc.RawOr($"char.{type}.desc", info.Description);
+            text = WithoutLead(text, info.HasAbility && !info.HasCommunityAbility ? null : EffectName(type));
+            return Loc.Format(text, BracketArgs(info, instance, state));
+        }
+
+        /// <summary>
+        /// The name of the viewer's effect, a power that works on its own (Safe-House, Viral Moment, You Shall Not Watch!...),
+        /// or null when it has none (an action viewer, a plain card, Promo Code User). From char.&lt;type&gt;.effect (2026-12-22);
+        /// without that row, the "Name:" its description starts with (English catalogue text).
+        /// </summary>
+        public static string EffectName(GuestType type)
+        {
+            string key = $"char.{type}.effect";
+            if (Loc.Has(key))
+            {
+                string name = Loc.Raw(key);
+                return string.IsNullOrWhiteSpace(name) ? null : name.Trim();
+            }
+            var info = GuestCatalog.Get(type);
+            if (info.HasAbility && !info.HasCommunityAbility) return null;
+            string lead = LeadOf(Loc.RawOr($"char.{type}.desc", info.Description));
+            return lead == null || IsActionWord(lead) ? null : lead;
+        }
+
+        /// <summary>
+        /// What the viewer does, for a card face or a list row (the shop card's Description part, How to Play's viewer rows):
+        /// each name in bold in its colour on a line, the explanation under it.
+        /// </summary>
+        /// <param name="actionTitle">False when the card shows the action's name itself (the shop card's Action part).</param>
+        public static string CardDescription(GuestType type, bool actionTitle = true)
+        {
+            var sb = new StringBuilder();
+            foreach (var (title, body, isAction) in Behaviour(type, null, null))
+            {
+                if (sb.Length > 0) sb.Append('\n');
+                if (title != null && (actionTitle || !isAction)) sb.Append(title).Append('\n');
+                sb.Append(body);
+            }
+            return sb.ToString().TrimEnd('\n');
+        }
 
         /// <summary>The viewer's action name: its own (char.&lt;type&gt;.action), or its community's (ability.&lt;kind&gt;.name: a Boomer's Early Retirement).</summary>
         public static string ActionName(GuestType type)
@@ -25,15 +79,84 @@ namespace DeckParty
 
         /// <summary>
         /// What a community's action does (viewer pop-ups), or null for a card's own action (its description says it).
-        /// Only the basic effect since 2026-12-22 (user request): Copy Paste lasts this stream, a retiring Boomer takes its
-        /// seat. What more members change (a copy for good, the seat kept) is in the community's own pop-up.
+        /// Only the basic effect since 2026-12-22 (user request): how more members change it is in the community's own pop-up.
+        /// The part the community changes is in brackets (2026-12-22): how long a Copy Paste lasts (permanently with Copy
+        /// Pasta's point), the Sub Cap a retiring Boomer takes (0 with the Boomers' point); for a viewer in chat, right now.
         /// </summary>
-        public static string CommunityActionText(GuestInfo info)
+        public static string CommunityActionText(GuestInfo info, GuestInstance instance = null, PlayerState state = null)
         {
             if (info == null || !info.HasCommunityAbility) return null;
-            if (info.Ability == AbilityKind.CopyPaste) return Loc.Get("ability.CopyPaste.desc");
-            if (info.Ability == AbilityKind.EarlyRetirement) return Loc.Get("ability.EarlyRetirement.desc");
+            if (info.Ability == AbilityKind.CopyPaste) return Loc.Get("ability.CopyPaste.desc", BracketArgs(info, instance, state));
+            if (info.Ability == AbilityKind.EarlyRetirement) return Loc.Get("ability.EarlyRetirement.desc", BracketArgs(info, instance, state));
             return null;
+        }
+
+        /// <summary>
+        /// The bracketed numbers of a viewer's text (2026-12-22): {sendback}, {times}, {seats}, {duration} as "(3)", with {n} the
+        /// same number for plurals. The normal value outside a stream; for a viewer in chat the value right now, in the UI Skin's
+        /// changed colour when it differs.
+        /// </summary>
+        static (string name, object value)[] BracketArgs(GuestInfo info, GuestInstance g, PlayerState s)
+        {
+            var args = new System.Collections.Generic.List<(string, object)>(3);
+            if (info == null) return args.ToArray();
+            var type = info.Type;
+            bool live = g != null && s != null && s.Phase == GamePhase.Party && s.House.Contains(g.Id);
+
+            if (info.Ability == AbilityKind.SendBack)
+            {
+                bool gatekeeper = GuestCatalog.InCommunity(type, Community.Gatekeepers);
+                int normal = gatekeeper ? Communities.GatekeeperSendBack(0) : type == GuestType.PrManager ? GameRules.PrManagerSendBack : 1;
+                int now = normal;
+                // The Junior PR Manager's count grows for good with its uses, so an owned card shows it anywhere.
+                if (live) now = PartyEngine.SendBackCount(s, g);
+                else if (g != null && !GuestCatalog.InCommunity(g.Kind, Community.Gatekeepers)) now = PartyEngine.SendBackCount(null, g);
+                // "Everyone else" (the Gatekeepers' top level): how many that is right now.
+                if (now == int.MaxValue) now = live ? OthersToSendBack(s, g) : normal;
+                args.Add(("sendback", Bracket(now.ToString(), now != normal)));
+                args.Add(("n", now));
+            }
+            else if (info.Ability == AbilityKind.EarlyRetirement)
+            {
+                // A temporary Boomer takes no seat; with the Boomers' point none does.
+                int now = live && (g.Temporary || PartyEngine.EarlyRetirementKeepsSeat(s)) ? 0 : 1;
+                args.Add(("seats", Bracket(now.ToString(), now != 1)));
+                args.Add(("n", now));
+            }
+            else if (info.Ability == AbilityKind.CopyPaste)
+            {
+                bool permanent = live && !g.Temporary && Communities.CopiesForGood(PartyEngine.CommunityScore(s, Community.CopyPasta));
+                args.Add(("duration", Bracket(Loc.Get(permanent ? "card.duration_permanent" : "card.duration_stream"), permanent)));
+            }
+
+            if (GuestCatalog.BehavesAs(type) == GuestType.GenerousDonator)
+            {
+                // The guest it brings scores once, or once more per Hype Men point while it is a Hype Man.
+                int now = live && PartyEngine.IsHypeMan(g) ? PartyEngine.HypeArrivalScorings(s) : 1;
+                args.Add(("times", Bracket(now.ToString(), now != 1)));
+                args.Add(("n", now));
+            }
+            return args.ToArray();
+        }
+
+        /// <summary>Viewers a send-back can reach right now: everyone else in chat who can be removed.</summary>
+        static int OthersToSendBack(PlayerState s, GuestInstance actor)
+        {
+            int count = 0;
+            for (int i = 0; i < s.House.Count; i++)
+            {
+                if (s.House[i] == actor.Id) continue;
+                if (!PartyEngine.IsUnremovable(s.Find(s.House[i]))) count++;
+            }
+            return count;
+        }
+
+        /// <summary>A changing number in brackets: "(3)", in the UI Skin's changed colour when it isn't the normal value.</summary>
+        static string Bracket(string value, bool changed)
+        {
+            string text = "(" + value + ")";
+            var look = ViewerPopUpLook.OrDefault;
+            return changed && look.colourChanged ? Colored(text, look.changedColour) : text;
         }
 
         /// <summary>The localized labels of an action's choices (Pepe's moods, Stonks' investments...), or null.</summary>
@@ -281,59 +404,116 @@ namespace DeckParty
         }
 
         /// <summary>
-        /// What the viewer does, at the top of its pop-up. One explanation per viewer (2026-12-22, user request: the action's
-        /// explanation was shown twice on some cards):
+        /// What the viewer does, at the top of its pop-up. One explanation per viewer (2026-12-22), and since the same day each
+        /// name is a title with its explanation underneath (no colon):
         /// <list type="bullet">
-        /// <item>Its own action: only the action line (icon, name, what it does). Nothing from the description is shown above
-        /// it; a description without the "Action:" word becomes the action's text.</item>
-        /// <item>A community's action (a Boomer's Early Retirement, Copy Pasta's Copy Paste): the action line with the basic
-        /// effect. How more members of the community change it is in the community's own pop-up, not on each viewer. A card
-        /// that also has its own, different power (Executive PR's No Bad Press, the Billionaires' Cash per empty seat) shows
-        /// it under the action line; a description that only restates the action (it names it) is left out.</item>
-        /// <item>No action: just the description.</item>
+        /// <item>An action (its own, or its community's: a Boomer's Early Retirement, Copy Pasta's Copy Paste): the action icon
+        /// and its name in the action colour, then what it does. A card with a community's action that also has its own,
+        /// different power (Executive PR's No Bad Press, the Billionaires' You Shall Not Watch!) shows that power as an effect
+        /// under it.</item>
+        /// <item>An effect (a power that works on its own): its name in the effect colour, no icon, then what it does.</item>
+        /// <item>A card with an unnamed power (Promo Code User, Hate-Watcher) or flavour text: just the text.</item>
         /// </list>
+        /// Colours and the icon: UI Skin > Viewer pop-ups.
         /// </summary>
-        static void AddBehaviour(TipText tip, GuestType type, GuestInfo info)
+        static void AddBehaviour(TipText tip, GuestType type, GuestInstance instance, PlayerState state)
         {
-            string description = Description(type);
-            if (!info.HasAbility)
+            bool first = true;
+            foreach (var (title, body, _) in Behaviour(type, instance, state))
             {
-                tip.Line(description);
-                return;
+                if (!first) tip.Section();
+                first = false;
+                tip.Line(title);
+                tip.Line(body);
             }
+        }
 
-            string action = ActionName(type);
-            string ActionLine(string text) => Loc.Get("card.action_line", ("icon", GameIcons.ActiveTag),
-                ("action", Colored("<b>" + action + "</b>", UIPalette.Purple)), ("text", text ?? string.Empty)).TrimEnd(' ', ':', '：');
-
-            string communityAction = CommunityActionText(info);
-            if (communityAction != null)
+        /// <summary>The viewer's powers as (title, explanation, is it an action), in the order they're shown.</summary>
+        static System.Collections.Generic.List<(string title, string body, bool action)> Behaviour(GuestType type, GuestInstance instance, PlayerState state)
+        {
+            var info = GuestCatalog.Get(type);
+            var result = new System.Collections.Generic.List<(string, string, bool)>(2);
+            string body = Description(type, instance, state);
+            if (info.HasAbility)
             {
-                tip.Line(ActionLine(communityAction));
-                if (!string.IsNullOrEmpty(description) && !string.IsNullOrEmpty(action)
-                    && description.IndexOf(action, System.StringComparison.OrdinalIgnoreCase) < 0)
-                    tip.Line(description);
-                return;
+                string action = ActionName(type);
+                string communityAction = CommunityActionText(info, instance, state);
+                if (communityAction == null)
+                {
+                    result.Add((ActionTitle(action), body, true));
+                    return result;
+                }
+                result.Add((ActionTitle(action), communityAction, true));
+                // The card's own power, unless its description only restates the action (it names it).
+                if (!string.IsNullOrEmpty(body) && (string.IsNullOrEmpty(action) || body.IndexOf(action, System.StringComparison.OrdinalIgnoreCase) < 0))
+                    result.Add((EffectTitle(EffectName(type)), body, false));
+                return result;
             }
+            if (!string.IsNullOrEmpty(body)) result.Add((EffectTitle(EffectName(type)), body, false));
+            return result;
+        }
 
-            tip.Line(ActionLine(OwnActionText(description)));
+        /// <summary>An action's name as a title: the action icon, then the name in bold in the action colour.</summary>
+        static string ActionTitle(string action)
+        {
+            if (string.IsNullOrEmpty(action)) return null;
+            var look = ViewerPopUpLook.OrDefault;
+            string name = Colored("<b>" + action + "</b>", look.actionColour);
+            return look.actionIcon ? GameIcons.ActiveTag + " " + name : name;
+        }
+
+        /// <summary>An effect's name as a title: bold in the effect colour, no icon (null without a name).</summary>
+        static string EffectTitle(string effect) =>
+            string.IsNullOrEmpty(effect) ? null : Colored("<b>" + effect + "</b>", ViewerPopUpLook.OrDefault.effectColour);
+
+        /// <summary>
+        /// The description without a leading name: the action word ("Action:", "技能："...) or the effect's name followed by a
+        /// colon. The strings CSV has had no names in descriptions since 2026-12-22, but Unity's string tables keep the old text
+        /// until the next Build Everything, and the English catalogue fallbacks still start with one.
+        /// </summary>
+        static string WithoutLead(string text, string effect)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            string lead = LeadOf(text);
+            if (lead == null) return text.Trim();
+            bool strip = IsActionWord(lead) || (!string.IsNullOrEmpty(effect) && string.Equals(lead, effect.Trim(), System.StringComparison.OrdinalIgnoreCase));
+            if (!strip) return text.Trim();
+            int colon = text.IndexOf(lead, System.StringComparison.Ordinal) + lead.Length;
+            while (colon < text.Length && (text[colon] == ':' || text[colon] == '：' || char.IsWhiteSpace(text[colon]))) colon++;
+            string body = text.Substring(colon).Trim();
+            return body.Length > 0 && char.IsLower(body[0]) ? char.ToUpperInvariant(body[0]) + body.Substring(1) : body;
         }
 
         /// <summary>
-        /// What a card's own action does: its description after the action word (the current language's, else English, for
-        /// a description that isn't translated yet), or the whole description when it has no action word.
+        /// The "Name" of a text that starts "Name: ..." (a colon outside {placeholders}, before the first full stop), or null.
         /// </summary>
-        static string OwnActionText(string description)
+        static string LeadOf(string text)
         {
-            if (string.IsNullOrEmpty(description)) return null;
-            string word = ActionWord();
-            int at = description.IndexOf(word, System.StringComparison.Ordinal);
-            if (at < 0 && word != "Action:")
+            if (string.IsNullOrEmpty(text)) return null;
+            int depth = 0;
+            for (int i = 0; i < text.Length && i <= 48; i++)
             {
-                word = "Action:";
-                at = description.IndexOf(word, System.StringComparison.Ordinal);
+                char c = text[i];
+                if (c == '{') depth++;
+                else if (c == '}') depth--;
+                else if (depth > 0) continue;
+                else if (c == '.' || c == '。' || c == '।') return null;
+                else if (c == ':' || c == '：')
+                {
+                    string lead = text.Substring(0, i).Trim();
+                    if (lead.Length == 0 || lead[0] == '+' || lead[0] == '-' || lead[0] == '{' || char.IsDigit(lead[0])) return null;
+                    return lead;
+                }
             }
-            return at < 0 ? description.Trim() : description.Substring(at + word.Length).Trim();
+            return null;
+        }
+
+        /// <summary>Whether a lead is the action word ("Action", "技能", "Действие"... in this language or English).</summary>
+        static bool IsActionWord(string lead)
+        {
+            string Clean(string word) => word.Trim().TrimEnd(':', '：').Trim();
+            string word = Clean(lead);
+            return word == Clean(ActionWord()) || word == "Action";
         }
 
         /// <summary>What a viewer in chat scores right now, as the shop's row of resource icons (Cash, Influence, Risk).</summary>
@@ -363,7 +543,7 @@ namespace DeckParty
             var info = GuestCatalog.Get(type);
             // The price only where the card is for sale (shop, catalogue), not on a viewer you already have.
             var tip = TipText.Titled(DisplayName(type), info.Purchasable && instance == null ? GameIcons.Amount(ResourceIcon.Cash, info.Cost) : null);
-            AddBehaviour(tip, type, info);
+            AddBehaviour(tip, type, instance, state);
 
             // At a glance: Trophy and its communities (Risk, what it cancels and what it brings are in the scoring icons and
             // the effect line since 2026-12-21).

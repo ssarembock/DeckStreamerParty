@@ -1964,10 +1964,21 @@ namespace DeckParty.Core
                 for (int i = 0; i < s.House.Count; i++)
                 {
                     var cat = s.Find(s.House[i]);
-                    // Everyone Leaves Me: +1 Cash or +1 Influence, at random.
+                    // Everyone Leaves Me: +1 Cash or +1 Influence at random, permanently since 2026-12-22 (user request; it was
+                    // this stream's only), until its printed Cash and Influence add up to GameRules.DistraughtCatCap. It
+                    // counts in this stream's score too, and stays even if the stream fails.
                     if (cat == null || cat.Kind != GuestType.DistraughtCat) continue;
-                    if (DeterministicRandom.Range(ref s.RngState, 2) == 0) Gain(s, cat, 1, 0, ev);
-                    else Gain(s, cat, 0, 1, ev);
+                    if (PrintedCash(cat) + PrintedInfluence(cat) >= GameRules.DistraughtCatCap) continue;
+                    if (DeterministicRandom.Range(ref s.RngState, 2) == 0)
+                    {
+                        cat.BonusCash++;
+                        Emit(ev, GameEventType.PermanentChange, cat, 1, cat.BonusCash);
+                    }
+                    else
+                    {
+                        cat.BonusInfluence++;
+                        Emit(ev, GameEventType.InfluenceBoosted, cat, 1, cat.BonusInfluence);
+                    }
                 }
             }
 

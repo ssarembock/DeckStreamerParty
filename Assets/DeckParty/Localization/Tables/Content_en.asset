@@ -296,7 +296,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772972918784004
     m_Localized: '{icon:Gatekeepers} Gatekeepers send viewers back to the queue,
-      and every time Gen Z with Job or Binge Bunny walks back in, they grow for good.'
+      and every time Gen Z with Job or Binge Bunny walks back in, they grow permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784005
@@ -309,8 +309,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772972918784007
     m_Localized: '{icon:Boomer} Boomers cash out the whole chat with Early Retirement,
-      then leave for good, and a {icon:Millennial} Millennial you own inherits every
-      time. Who gets the family fortune?'
+      then leave permanently, and a {icon:Millennial} Millennial you own inherits
+      every time. Who gets the family fortune?'
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784008
@@ -351,7 +351,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772972922978309
     m_Localized: '{icon:CopyPasta} Copy Pasta viewers turn into someone else in chat.
-      With two different ones in chat the copy is for good, even of a {icon:plays}
+      With two different ones in chat the copy is permanent, even of a {icon:plays}
       Trophy viewer.'
     m_Metadata:
       m_Items: []

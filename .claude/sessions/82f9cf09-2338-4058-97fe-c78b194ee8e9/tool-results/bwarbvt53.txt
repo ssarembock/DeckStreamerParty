@@ -1,0 +1,291 @@
+58
+target.style
+  en {actor}: choose a viewer to earn +1 {icon:influence} permanently (up to {cap} {icon:influence}).
+  es {actor}: elige un espectador que gane +1 {icon:influence} permanentemente (hasta {cap} {icon:influence}).
+  pt {actor}: escolha um espectador pra ganhar +1 {icon:influence} permanentemente (até {cap} {icon:influence}).
+  hi {actor}: स्थायी रूप से +1 {icon:influence} पाने वाला दर्शक चुनें ({cap} {icon:influence} तक)।
+community.Boomer.desc
+  en Old money, old opinions. Every Boomer has the action <b>Early Retirement</b>: the whole chat scores right now and the stream goes on, then the Boomer logs off permanently, and so does every copy of the same card in chat. On its own, each takes its seat wi
+  es Plata vieja, opiniones viejas. Cada Boomer tiene la acción <b>Jubilación anticipada</b>: todo el chat puntúa en el acto y el stream sigue; luego el Boomer se desconecta permanentemente, igual que todas las copias de la misma carta en el chat. Normalmen
+  pt Dinheiro velho, opiniões velhas. Cada Boomer tem a ação <b>Aposentadoria antecipada</b>: o chat inteiro pontua na hora e a live continua; depois o Boomer sai permanentemente, junto com todas as cópias da mesma carta no chat. Normalmente cada um leva o
+  hi पुराना पैसा, पुरानी सोच। हर बूमर के पास <b>जल्दी रिटायरमेंट</b> एक्शन है: पूरी चैट अभी स्कोर करती है और
+community.Millennial.desc
+  en Very online, waiting on the inheritance. Whenever a Boomer retires, a random Millennial you own gains +{base} {icon:cash} permanently. With {first} different Millennials in chat it also gains +{per} {icon:cash} and +{inf} {icon:influence}, and as much aga
+  es Siempre en línea, esperando la herencia. Cada vez que un Boomer se jubila, un Millennial tuyo al azar gana +{base} {icon:cash} permanentemente. Con {first} Millennials distintos en el chat también gana +{per} {icon:cash} y +{inf} {icon:influence}, y lo 
+  pt Sempre online, esperando a herança. Sempre que um Boomer se aposenta, um Millennial seu aleatório ganha +{base} {icon:cash} permanentemente. Com {first} Millennials diferentes no chat ele também ganha +{per} {icon:cash} e +{inf} {icon:influence}, e o m
+  hi हमेशा ऑनलाइन, विरासत का इंतज़ार। जब भी कोई बूमर रिटायर होता है, आपका एक रैंडम मिलेनियल स्थायी रूप �
+log.gone_you
+  en {viewer} leaves your Audience permanently.
+  es {viewer} deja tu Audiencia permanentemente.
+  pt {viewer} sai da sua Audiência permanentemente.
+  hi {viewer} स्थायी रूप से आपकी ऑडियंस छोड़ गया।
+log.gone_other
+  en {viewer} leaves {player}'s Audience permanently.
+  es {viewer} deja la Audiencia de {player} permanentemente.
+  pt {viewer} sai da Audiência de {player} permanentemente.
+  hi {viewer} स्थायी रूप से {player} की ऑडियंस छोड़ गया।
+log.influence_boosted
+  en {viewer} now earns {total} more permanently.
+  es {viewer} ahora gana {total} más permanentemente.
+  pt {viewer} agora ganha {total} a mais permanentemente.
+  hi {viewer} अब स्थायी रूप से {total} ज़्यादा कमाता है।
+rules.money.body
+  en Raising your Sub Cap costs 2 {icon:influence}, then 1 more each time (no maximum price; up to 40 spaces, 50 a player in a team). Some viewers charge fees (negative {icon:influence}). Fees are paid from your {icon:influence}; any unpaid amount costs <b>7 {
+  es Subir el cupo cuesta 2 {icon:influence}, y 1 más cada vez (sin precio máximo, hasta 40; 50 por jugador en equipo). Algunos espectadores cobran cuotas ({icon:influence} negativa). Las cuotas se pagan con tu {icon:influence}; lo que no puedas pagar cuesta
+  pt Aumentar o limite custa 2 {icon:influence}, e 1 a mais a cada vez (sem preço máximo, até 40; 50 por jogador em equipe). Alguns espectadores cobram taxas ({icon:influence} negativa). As taxas são pagas com a sua {icon:influence}; o que faltar custa <b>
+  hi दर्शक सीमा बढ़ाने में 2 {icon:influence} लगते हैं, फिर हर बार 1 और (कोई अधिकतम कीमत नहीं; 40 जगहों तक, टीम में हर खि�
+rules.communities.body
+  en Every viewer belongs to none, one or several <b>communities</b> (the small icons on their card). A community scores once <b>two different</b> viewers from it are in chat: two score 1 point, three score 2, and so on. Two copies of the same card count once,
+  es Cada espectador pertenece a ninguna, una o varias <b>comunidades</b> (los íconos pequeños de su carta). Una comunidad empieza a puntuar con <b>dos espectadores distintos</b> suyos en el chat: dos dan 1 punto, tres dan 2, y así. Dos copias de la misma c
+  pt Cada espectador pertence a nenhuma, uma ou várias <b>comunidades</b> (os íconos pequenos na carta). Uma comunidade começa a pontuar com <b>dois espectadores diferentes</b> dela no chat: dois dão 1 ponto, três dão 2, e assim por diante. Duas cópias 
+  hi हर दर्शक किसी भी <b>समुदाय</b> में नहीं, एक में या कई में होता है (कार्ड पर छोटे आइकन)। जब उसी समुदाय के <b>�
+community.GenZ.desc
+  en Start weak, grow fast. When the stream is scored, each Gen-Z viewer in chat first gains +1 {icon:cash} or +1 {icon:influence} permanently (at random), so it scores with it: once for each different Gen-Z viewer in chat after the first (up to {max} times).
+  es Empiezan flojos, crecen rápido. Cuando el stream puntúa, cada espectador Gen Z del chat primero gana +1 {icon:cash} o +1 {icon:influence} permanentemente (al azar) y ya puntúa con eso: una vez por cada espectador Gen Z distinto en el chat después del 
+  pt Começam fracos, crescem rápido. Quando a live pontua, cada espectador da Geração Z no chat primeiro ganha +1 {icon:cash} ou +1 {icon:influence} permanentemente (aleatório) e já pontua com isso: uma vez por cada espectador diferente da Geração Z no
+  hi कमज़ोर शुरुआत, तेज़ बढ़त। स्ट्रीम स्कोर होने पर चैट का हर जेन-Z दर्शक पहले स्थायी रूप से +1 {icon:cash} या +1 {ic
+game.genz_growth
+  en {viewer} grows permanently: {values}
+  es {viewer} crece permanentemente: {values}
+  pt {viewer} cresce permanentemente: {values}
+  hi {viewer} स्थायी रूप से बढ़ा: {values}
+game.boomer_retired
+  en {viewer} logged off permanently and left your Audience.
+  es {viewer} se desconectó permanentemente y dejó tu audiencia.
+  pt {viewer} saiu permanentemente e deixou sua audiência.
+  hi {viewer} स्थायी रूप से लॉग ऑफ होकर आपकी ऑडियंस छोड़ गया।
+game.boomer_retired_seat
+  en {viewer} logged off permanently and took their seat with them: Sub Cap -1.
+  es {viewer} se desconectó permanentemente y se llevó su lugar: cupo -1.
+  pt {viewer} saiu permanentemente e levou o lugar junto: limite -1.
+  hi {viewer} स्थायी रूप से लॉग ऑफ हुआ और अपनी सीट भी ले गया: दर्शक सीमा -1।
+game.inheritance
+  en {viewer} inherits {amount} permanently.
+  es {viewer} hereda {amount} permanentemente.
+  pt {viewer} herda {amount} permanentemente.
+  hi {viewer} को स्थायी रूप से {amount} विरासत में मिलता है।
+log.genz_growth
+  en {viewer} grows permanently: {values}.
+  es {viewer} crece permanentemente: {values}.
+  pt {viewer} cresce permanentemente: {values}.
+  hi {viewer} स्थायी रूप से बढ़ा: {values}।
+log.boomer_retired
+  en {viewer} logged off permanently and left your Audience.
+  es {viewer} se desconectó permanentemente y dejó tu audiencia.
+  pt {viewer} saiu permanentemente e deixou sua audiência.
+  hi {viewer} स्थायी रूप से लॉग ऑफ होकर आपकी ऑडियंस छोड़ गया।
+log.boomer_retired_seat
+  en {viewer} logged off permanently and took their seat with them: Sub Cap -1.
+  es {viewer} se desconectó permanentemente y se llevó su lugar: cupo -1.
+  pt {viewer} saiu permanentemente e levou o lugar junto: limite -1.
+  hi {viewer} स्थायी रूप से लॉग ऑफ हुआ और अपनी सीट भी ले गया: दर्शक सीमा -1।
+log.inheritance
+  en {viewer} inherits {amount} permanently.
+  es {viewer} hereda {amount} permanentemente.
+  pt {viewer} herda {amount} permanentemente.
+  hi {viewer} को स्थायी रूप से {amount} विरासत में मिलता है।
+recap.boomer_retired
+  en {viewer} left permanently
+  es {viewer} se fue permanentemente
+  pt {viewer} saiu permanentemente
+  hi {viewer} स्थायी रूप से गया
+recap.boomer_retired_seat
+  en {viewer} left permanently (Sub Cap -1)
+  es {viewer} se fue permanentemente (cupo -1)
+  pt {viewer} saiu permanentemente (limite -1)
+  hi {viewer} स्थायी रूप से गया (दर्शक सीमा -1)
+shop.remove_viewer_tip
+  en Take one viewer card out of your Audience and the game permanently.
+  es Saca permanentemente una carta de espectador de tu Audiencia y de la partida.
+  pt Tire permanentemente uma carta de espectador da sua Audiência e da partida.
+  hi अपनी ऑडियंस से एक दर्शक कार्ड निकालकर स्थायी रूप से गेम से हटाएँ।
+pick.remove_hint
+  en Choose the viewer card to remove permanently. Your Audience keeps at least {min} viewers.
+  es Elige la carta de espectador que quitarás permanentemente. Tu audiencia conserva al menos {min} espectadores.
+  pt Escolha a carta de espectador pra remover permanentemente. Sua audiência fica com pelo menos {min} espectadores.
+  hi स्थायी रूप से हटाने वाला दर्शक कार्ड चुनें। आपकी ऑडियंस में कम से कम {min} दर्शक रहेंगे।
+pick.remove_confirm_title
+  en Remove permanently?
+  es ¿Quitar permanentemente?
+  pt Remover permanentemente?
+  hi स्थायी रूप से हटाएँ?
+pick.remove_confirm_body
+  en {viewer} leaves your Audience and the game permanently. This costs {cost}.
+  es {viewer} deja tu audiencia y la partida permanentemente. Cuesta {cost}.
+  pt {viewer} sai da sua audiência e da partida permanentemente. Custa {cost}.
+  hi {viewer} आपकी ऑडियंस और गेम को स्थायी रूप से छोड़ देगा। इसकी कीमत {cost} है।
+log.removed_you
+  en You removed {viewer} from your Audience permanently (-{influence} {icon:influence}).
+  es Quitaste a {viewer} de tu audiencia permanentemente (-{influence} {icon:influence}).
+  pt Você removeu {viewer} da sua audiência permanentemente (-{influence} {icon:influence}).
+  hi आपने {viewer} को अपनी ऑडियंस से स्थायी रूप से हटाया (-{influence} {icon:influence})।
+log.removed_other
+  en {player} removed {viewer} from their Audience permanently (-{influence} {icon:influence}).
+  es {player} quitó a {viewer} de su audiencia permanentemente (-{influence} {icon:influence}).
+  pt {player} removeu {viewer} da audiência permanentemente (-{influence} {icon:influence}).
+  hi {player} ने {viewer} को अपनी ऑडियंस से स्थायी रूप से हटाया (-{influence} {icon:influence})।
+game.removed_you
+  en {viewer} left your Audience permanently.
+  es {viewer} dejó tu audiencia permanentemente.
+  pt {viewer} saiu da sua audiência permanentemente.
+  hi {viewer} आपकी ऑडियंस को स्थायी रूप से छोड़ गया।
+ability.EarlyRetirement.desc
+  en The whole chat scores right now and the stream goes on. Then this Boomer and every copy of it in chat retire: they leave your Audience permanently and each takes its seat (Sub Cap -1 each).
+  es Todo el chat puntúa en el acto y el stream sigue. Luego este Boomer y todas sus copias en el chat se jubilan: dejan tu audiencia permanentemente y cada uno se lleva su lugar (cupo -1 por cada uno).
+  pt O chat inteiro pontua na hora e a live continua. Depois este Boomer e todas as cópias dele no chat se aposentam: deixam sua audiência permanentemente e cada um leva o lugar junto (limite -1 por cópia).
+  hi पूरी चैट अभी स्कोर करती है और स्ट्रीम चलती रहती है। फिर यह बूमर और चैट में इसकी हर कॉपी रिटायर होते
+confirm.early_retirement_body
+  en The whole chat scores right now (about {values}) and the stream goes on. Then {viewer} retires and leaves your Audience permanently, taking their seat with them (Sub Cap -1 permanently).
+  es Todo el chat puntúa en el acto (unos {values}) y el stream sigue. Luego {viewer} se jubila y deja tu audiencia permanentemente, llevándose su lugar (cupo -1 permanentemente).
+  pt O chat inteiro pontua na hora (cerca de {values}) e a live continua. Depois {viewer} se aposenta e deixa sua audiência permanentemente, levando o lugar junto (limite -1 permanentemente).
+  hi पूरी चैट अभी स्कोर करती है (लगभग {values}) और स्ट्रीम चलती रहती है। फिर {viewer} रिटायर होकर स्थायी रूप से आपक�
+confirm.early_retirement_body_many
+  en The whole chat scores right now (about {values}) and the stream goes on. Then {viewer} and every copy in chat ({count} in all) retire and leave your Audience permanently, each taking their seat (Sub Cap -{count} permanently).
+  es Todo el chat puntúa en el acto (unos {values}) y el stream sigue. Luego {viewer} y todas sus copias en el chat ({count} en total) se jubilan y dejan tu audiencia permanentemente, cada una con su lugar (cupo -{count} permanentemente).
+  pt O chat inteiro pontua na hora (cerca de {values}) e a live continua. Depois {viewer} e todas as cópias no chat ({count} no total) se aposentam e deixam sua audiência permanentemente, cada uma levando o lugar (limite -{count} permanentemente).
+  hi पूरी चैट अभी स्कोर करती है (लगभग {values}) और स्ट्रीम चलती रहती है। फिर {viewer} और चैट में उसकी हर कॉपी (कुल {count}
+auction.reward.card_desc
+  en A special card, only won at a hidden auction. It joins your Audience permanently. When scored: {stats}
+  es Una carta especial que solo se gana en una subasta secreta. Se une a tu audiencia permanentemente. Al puntuar: {stats}
+  pt Uma carta especial que só se ganha num leilão secreto. Entra na sua audiência permanentemente. Ao pontuar: {stats}
+  hi एक खास कार्ड, जो सिर्फ गुप्त नीलामी में मिलता है। यह स्थायी रूप से आपकी ऑडियंस में आता है। स्कोर हो
+puzzles.goal_permanent_copies
+  en Copy {count} viewers permanently in one stream
+  es Copia a {count} espectadores permanentemente en un stream
+  pt Copie {count} espectadores permanentemente em uma live
+  hi एक स्ट्रीम में {count} दर्शकों की स्थायी कॉपी बनाएँ
+puzzles.blurb.generational_trauma
+  en {icon:Boomer} Boomers can cash out mid-stream and retire permanently. All that money has to go somewhere, and the {icon:Millennial} Millennials are very available.
+  es Los {icon:Boomer} Boomers pueden cobrar a mitad del stream y jubilarse permanentemente. Todo ese dinero tiene que ir a algún lado, y los {icon:Millennial} Millennials están muy disponibles.
+  pt Os {icon:Boomer} Boomers podem faturar no meio da live e se aposentar permanentemente. Esse dinheiro todo tem que ir pra algum lugar, e os {icon:Millennial} Millennials estão bem disponíveis.
+  hi {icon:Boomer} बूमर स्ट्रीम के बीच में भुनाकर स्थायी रूप से रिटायर हो सकते हैं। वह सारा पैसा कहीं तो जाएगा, �
+tip.early_retirement.body
+  en {viewer} can take Early Retirement: the whole chat scores right now and the stream goes on. Then the {icon:Boomer} Boomer leaves your Audience permanently, and a {icon:Millennial} Millennial you own inherits.
+  es {viewer} puede tomar la Jubilación anticipada: todo el chat puntúa ya y el stream sigue. Luego el {icon:Boomer} Boomer deja tu audiencia permanentemente y un {icon:Millennial} Millennial tuyo hereda.
+  pt {viewer} pode tirar a Aposentadoria antecipada: o chat inteiro pontua na hora e a live continua. Depois o {icon:Boomer} Boomer sai da sua audiência permanentemente e um {icon:Millennial} Millennial seu herda.
+  hi {viewer} जल्दी रिटायरमेंट ले सकता है: पूरी चैट अभी स्कोर करती है और स्ट्रीम चलती रहती है। फिर {icon:Boomer} बूमर 
+tip.burner.body
+  en {viewer} can Burn It: you bank +10 {icon:influence} at once, then the card leaves your Audience permanently.
+  es Puedes quemar a {viewer}: recibes +10 {icon:influence} al instante y luego la carta deja tu audiencia permanentemente.
+  pt Você pode queimar {viewer}: ganha +10 {icon:influence} na hora e depois a carta sai da sua audiência permanentemente.
+  hi {viewer} 'जला दो' कर सकता है: आपको तुरंत +10 {icon:influence} मिलता है, फिर कार्ड स्थायी रूप से आपकी ऑडियंस छोड़ देता ह�
+tip.copy_pasta.body
+  en {viewer} can Copy Paste: it turns into another viewer in chat for this stream. With two different {icon:CopyPasta} Copy Pasta viewers in chat, the copy is permanent, Trophy viewers included.
+  es {viewer} puede Copiar y pegar: se convierte en otro espectador del chat durante este stream. Con dos espectadores {icon:CopyPasta} Copypasta distintos en el chat, la copia es permanente, incluso de un Trofeo.
+  pt {viewer} pode Copiar e colar: vira outro espectador do chat nesta live. Com dois espectadores {icon:CopyPasta} Copypasta diferentes no chat, a cópia é permanente, até de um Troféu.
+  hi {viewer} कॉपी पेस्ट कर सकता है: इस स्ट्रीम के लिए वह चैट का कोई दूसरा दर्शक बन जाता है। चैट में दो अलग {icon:Copy
+tutorial.shop.body
+  en Between streams you shop. Viewers cost {icon:cash} Cash and join your Audience permanently, so they can turn up in any later stream.
+  es Entre streams vas de compras. Los espectadores cuestan {icon:cash} plata y se unen a tu audiencia permanentemente, así que pueden aparecer en cualquier stream posterior.
+  pt Entre as lives você faz compras. Espectadores custam {icon:cash} grana e entram na sua audiência permanentemente, então podem aparecer em qualquer live seguinte.
+  hi स्ट्रीम के बीच आप खरीदारी करते हैं। दर्शकों की कीमत {icon:cash} कैश है और वे स्थायी रूप से आपकी ऑडियंस मे�
+scenario.11.desc
+  en {icon:Gatekeepers} Gatekeepers send viewers back to the queue, and every time Gen Z with Job or Binge Bunny walks back in, they grow permanently.
+  es Los {icon:Gatekeepers} Guardianes mandan espectadores de vuelta a la fila, y cada vez que Centennial con trabajo o Conejo maratonero vuelven a entrar, crecen permanentemente.
+  pt Os {icon:Gatekeepers} Porteiros mandam espectadores de volta pra fila, e toda vez que Geração Z empregado ou Coelho maratonista entram de novo, crescem permanentemente.
+  hi {icon:Gatekeepers} द्वारपाल दर्शकों को कतार में वापस भेजते हैं, और नौकरी वाला जेन-Z या बिंज बनी हर बार लौटने पर �
+scenario.12.desc
+  en {icon:Boomer} Boomers cash out the whole chat with Early Retirement, then leave permanently, and a {icon:Millennial} Millennial you own inherits every time. Who gets the family fortune?
+  es Los {icon:Boomer} Boomers cobran todo el chat con la Jubilación anticipada y se van permanentemente, y un {icon:Millennial} Millennial tuyo hereda cada vez. ¿Quién se queda con la fortuna familiar?
+  pt Os {icon:Boomer} Boomers faturam o chat inteiro com a Aposentadoria antecipada e vão embora permanentemente, e um {icon:Millennial} Millennial seu herda toda vez. Quem fica com a fortuna da família?
+  hi {icon:Boomer} बूमर जल्दी रिटायरमेंट से पूरी चैट भुनाते हैं, फिर स्थायी रूप से चले जाते हैं, और हर बार आपका ए�
+scenario.15.desc
+  en {icon:CopyPasta} Copy Pasta viewers turn into someone else in chat. With two different ones in chat the copy is permanent, even of a {icon:plays} Trophy viewer.
+  es Los espectadores {icon:CopyPasta} Copypasta se convierten en otro del chat. Con dos distintos en el chat, la copia es permanente, incluso de un espectador {icon:plays} Trofeo.
+  pt Os espectadores {icon:CopyPasta} Copypasta viram outro do chat. Com dois diferentes no chat, a cópia é permanente, até de um espectador {icon:plays} Troféu.
+  hi {icon:CopyPasta} कॉपी-पेस्ट दर्शक चैट में किसी और में बदल जाते हैं। चैट में दो अलग हों तो कॉपी स्थायी रूप से ह�
+confirm.burn_account_body
+  en {viewer} scores {influence} now, then leaves your Audience permanently.
+  es {viewer} suma {influence} ahora y luego deja tu audiencia permanentemente.
+  pt {viewer} rende {influence} agora e depois deixa sua audiência permanentemente.
+  hi {viewer} अभी {influence} स्कोर करता है, फिर स्थायी रूप से आपकी ऑडियंस छोड़ देता है।
+log.account_burned
+  en {viewer} burns the account and leaves your Audience permanently: {influence}.
+  es {viewer} quema la cuenta y deja tu audiencia permanentemente: {influence}.
+  pt {viewer} queima a conta e deixa sua audiência permanentemente: {influence}.
+  hi {viewer} अकाउंट जलाकर स्थायी रूप से आपकी ऑडियंस छोड़ता है: {influence}।
+community.CopyPasta.desc
+  en Copycats. Every Copy Pasta viewer has the action <b>Copy Paste</b>: it turns into another viewer in chat for this stream, scoring and acting as that viewer, and stops counting as Copy Pasta. With {first} different Copy Pasta viewers in chat the copy is pe
+  es Imitadores. Cada espectador Copypasta tiene la acción <b>Copiar y pegar</b>: se convierte en otro espectador del chat durante este stream, puntúa y actúa como él, y deja de contar como Copypasta. Con {first} espectadores Copypasta distintos en el chat
+  pt Imitadores. Cada espectador Copypasta tem a ação <b>Copiar e colar</b>: vira outro espectador do chat nesta live, pontua e age como ele, e deixa de contar como Copypasta. Com {first} espectadores Copypasta diferentes no chat, a cópia é permanente, at�
+  hi नकलची। हर कॉपी-पेस्ट दर्शक के पास <b>कॉपी पेस्ट</b> एक्शन है: वह इस स्ट्रीम के लिए चैट के किसी दूसरे दर�
+community.CopyPasta.now
+  en Now: the next Copy Paste is permanent.
+  es Ahora: el próximo Copiar y pegar es permanente.
+  pt Agora: o próximo Copiar e colar é permanente.
+  hi अभी: अगला कॉपी पेस्ट स्थायी रूप से है।
+beats.copy_good
+  en Permanent
+  es Permanente
+  pt Permanente
+  hi स्थायी
+target.copy_paste_good
+  en {actor}: choose a viewer in chat to copy permanently.
+  es {actor}: elige un espectador del chat para copiarlo permanentemente.
+  pt {actor}: escolha um espectador do chat pra copiar permanentemente.
+  hi {actor}: स्थायी रूप से कॉपी करने को चैट का एक दर्शक चुनें।
+confirm.copy_paste_body
+  en {viewer} becomes {into} permanently, in this stream and every one after. It stops being Copy Pasta, so it no longer counts for the community.
+  es {viewer} se convierte en {into} permanentemente, en este stream y en todos los siguientes. Deja de ser Copypasta, así que ya no cuenta para la comunidad.
+  pt {viewer} vira {into} permanentemente, nesta live e em todas as seguintes. Deixa de ser Copypasta, então não conta mais pra comunidade.
+  hi {viewer} स्थायी रूप से {into} बन जाता है, इस स्ट्रीम में और उसके बाद हर स्ट्रीम में। वह कॉपी-पेस्ट नहीं रहता, �
+confirm.copy_paste
+  en Copy Permanently
+  es Copiar permanentemente
+  pt Copiar permanentemente
+  hi स्थायी रूप से कॉपी करें
+game.copy_pasted_good
+  en COPIED PERMANENTLY: {viewer}
+  es COPIADO PERMANENTEMENTE: {viewer}
+  pt COPIADO PERMANENTEMENTE: {viewer}
+  hi स्थायी रूप से कॉपी: {viewer}
+log.copy_pasted_good
+  en {viewer} copy-pastes {other} permanently.
+  es {viewer} copia y pega a {other} permanentemente.
+  pt {viewer} copia e cola {other} permanentemente.
+  hi {viewer} स्थायी रूप से {other} को कॉपी-पेस्ट करता है।
+card.copied_for_good
+  en Copied permanently: this card was {viewer}.
+  es Copiado permanentemente: esta carta era {viewer}.
+  pt Copiado permanentemente: esta carta era {viewer}.
+  hi स्थायी रूप से कॉपी: यह कार्ड पहले {viewer} था।
+tutorial.remove_intro.body
+  en Your {icon:CoreFanbase} Core Fanbase came through last stream: every one of them scored twice, so you have {influence}. Here's another way to cut your Risk: Remove a Viewer takes a card out of your Audience permanently, so it never turns up again. It cost
+  es Tu {icon:CoreFanbase} Núcleo de fans respondió en el último stream: todos puntuaron dos veces, así que tienes {influence}. Esta es otra forma de bajar tu riesgo: «Quitar un espectador» saca una carta de tu Audiencia permanentemente, así que no vuel
+  pt Sua {icon:CoreFanbase} Base de fãs mandou bem na última live: todos pontuaram duas vezes, então você tem {influence}. Aqui vai outro jeito de baixar seu risco: «Remover um espectador» tira uma carta da sua Audiência permanentemente, então ela nunc
+  hi पिछली स्ट्रीम में आपके {icon:CoreFanbase} पक्के फैन काम आए: हर एक ने दो बार स्कोर किया, तो आपके पास {influence} है। खतर�
+tutorial.remove_for_good.title
+  en Out permanently
+  es Fuera permanentemente
+  pt Fora permanentemente
+  hi स्थायी रूप से बाहर
+confirm.early_retirement_body_kept
+  en The whole chat scores right now (about {values}) and the stream goes on. Then {viewer} retires and leaves your Audience permanently. The Boomers keep the seat: an empty seat takes their place.
+  es Todo el chat puntúa en el acto (unos {values}) y el stream sigue. Luego {viewer} se jubila y deja tu audiencia permanentemente. Los Boomers conservan el lugar: queda un lugar vacío en su sitio.
+  pt O chat inteiro pontua na hora (cerca de {values}) e a live continua. Depois {viewer} se aposenta e deixa sua audiência permanentemente. Os Boomers mantêm o lugar: uma vaga vazia fica no lugar dele.
+  hi पूरी चैट अभी स्कोर करती है (लगभग {values}) और स्ट्रीम चलती रहती है। फिर {viewer} रिटायर होकर स्थायी रूप से आपक�
+confirm.early_retirement_body_many_kept
+  en The whole chat scores right now (about {values}) and the stream goes on. Then {viewer} and every copy in chat ({count} in all) retire and leave your Audience permanently. The Boomers keep the seats: an empty seat takes each one's place.
+  es Todo el chat puntúa en el acto (unos {values}) y el stream sigue. Luego {viewer} y todas sus copias en el chat ({count} en total) se jubilan y dejan tu audiencia permanentemente. Los Boomers conservan los lugares: un lugar vacío ocupa el de cada uno.
+  pt O chat inteiro pontua na hora (cerca de {values}) e a live continua. Depois {viewer} e todas as cópias no chat ({count} no total) se aposentam e deixam sua audiência permanentemente. Os Boomers mantêm os lugares: uma vaga vazia entra no lugar de cada u
+  hi पूरी चैट अभी स्कोर करती है (लगभग {values}) और स्ट्रीम चलती रहती है। फिर {viewer} और चैट में उसकी हर कॉपी (कुल {count}
+game.boomer_retired_kept
+  en {viewer} logged off permanently. The Boomers kept the seat: an empty one takes its place.
+  es {viewer} se desconectó permanentemente. Los Boomers conservaron el lugar: queda uno vacío en su sitio.
+  pt {viewer} saiu permanentemente. Os Boomers mantiveram o lugar: uma vaga vazia fica no lugar.
+  hi {viewer} स्थायी रूप से लॉग ऑफ हो गया। बूमरों ने सीट बचा ली: उसकी जगह एक खाली सीट है।
+log.boomer_retired_kept
+  en {viewer} logged off permanently. The Boomers kept the seat: an empty one takes its place.
+  es {viewer} se desconectó permanentemente. Los Boomers conservaron el lugar: queda uno vacío en su sitio.
+  pt {viewer} saiu permanentemente. Os Boomers mantiveram o lugar: uma vaga vazia fica no lugar.
+  hi {viewer} स्थायी रूप से लॉग ऑफ हो गया। बूमरों ने सीट बचा ली: उसकी जगह एक खाली सीट है।
+recap.boomer_retired_kept
+  en {viewer} left permanently (seat kept)
+  es {viewer} se fue permanentemente (el lugar queda)
+  pt {viewer} saiu permanentemente (a vaga fica)
+  hi {viewer} स्थायी रूप से गया (सीट बची)
+achievement.copy_forever.desc
+  en Copy a viewer permanently with {icon:CopyPasta} Copy Pasta.
+  es Copia un espectador permanentemente con {icon:CopyPasta} Copypasta.
+  pt Copie um espectador permanentemente com {icon:CopyPasta} Copypasta.
+  hi {icon:CopyPasta} कॉपी-पेस्ट से एक दर्शक की स्थायी कॉपी बनाएँ।

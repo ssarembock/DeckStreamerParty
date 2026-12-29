@@ -71,7 +71,8 @@ namespace DeckParty.UI
             string icons = CommunityVisuals.Icons(type);
             nameLabel.text = icons.Length > 0 ? GuestVisuals.DisplayName(type) + "  " + icons : GuestVisuals.DisplayName(type);
             if (tagsLabel != null) tagsLabel.text = GuestVisuals.Tags(info);
-            descriptionLabel.text = GuestVisuals.Description(type);
+            // Each action or effect name over its explanation (2026-12-22).
+            descriptionLabel.text = GuestVisuals.CardDescription(type);
             statsLabel.text = GuestVisuals.BaseStats(info);
             costLabel.enableAutoSizing = true;
             costLabel.fontSizeMin = 14;

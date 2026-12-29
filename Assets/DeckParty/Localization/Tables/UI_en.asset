@@ -1311,8 +1311,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416593483087877
-    m_Localized: '{actor}: choose a viewer to earn +1 {icon:influence} for good (up
-      to {cap} {icon:influence}).'
+    m_Localized: '{actor}: choose a viewer to earn +1 {icon:influence} permanently
+      (up to {cap} {icon:influence}).'
     m_Metadata:
       m_Items: []
   - m_Id: 416593483087878
@@ -1575,7 +1575,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960064
-    m_Localized: '{viewer} grows for good: {values}'
+    m_Localized: '{viewer} grows permanently: {values}'
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960065
@@ -1587,15 +1587,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960067
-    m_Localized: '{viewer} logged off for good and left your Audience.'
+    m_Localized: '{viewer} logged off permanently and left your Audience.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960068
-    m_Localized: '{viewer} inherits {amount} for good.'
+    m_Localized: '{viewer} inherits {amount} permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960069
-    m_Localized: '{viewer} left for good'
+    m_Localized: '{viewer} left permanently'
     m_Metadata:
       m_Items: []
   - m_Id: 1670124655960070
@@ -1647,7 +1647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408013
-    m_Localized: Take one viewer card out of your Audience and the game for good.
+    m_Localized: Take one viewer card out of your Audience and the game permanently.
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408014
@@ -1655,16 +1655,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408015
-    m_Localized: Choose the viewer card to remove for good. Your Audience keeps at
-      least {min} viewers.
+    m_Localized: Choose the viewer card to remove permanently. Your Audience keeps
+      at least {min} viewers.
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408016
-    m_Localized: Remove for good?
+    m_Localized: Remove permanently?
     m_Metadata:
       m_Items: []
   - m_Id: 2431125265408017
-    m_Localized: '{viewer} leaves your Audience and the game for good. This costs
+    m_Localized: '{viewer} leaves your Audience and the game permanently. This costs
       {cost}.'
     m_Metadata:
       m_Items: []
@@ -1673,7 +1673,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2431125307351040
-    m_Localized: '{viewer} left your Audience for good.'
+    m_Localized: '{viewer} left your Audience permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 2431125307351041
@@ -2661,8 +2661,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6526837347409922
     m_Localized: The whole chat scores right now (about {values}) and the stream
-      goes on. Then {viewer} retires and leaves your Audience for good, taking their
-      seat with them (Sub Cap -1 for good).
+      goes on. Then {viewer} retires and leaves your Audience permanently, taking
+      their seat with them (Sub Cap -1 permanently).
     m_Metadata:
       m_Items: []
   - m_Id: 6526837347409923
@@ -2670,18 +2670,18 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6901322449772544
-    m_Localized: '{viewer} logged off for good and took their seat with them: Sub
-      Cap -1.'
+    m_Localized: '{viewer} logged off permanently and took their seat with them:
+      Sub Cap -1.'
     m_Metadata:
       m_Items: []
   - m_Id: 6901322604961792
-    m_Localized: '{viewer} left for good (Sub Cap -1)'
+    m_Localized: '{viewer} left permanently (Sub Cap -1)'
     m_Metadata:
       m_Items: []
   - m_Id: 6908314027384832
     m_Localized: The whole chat scores right now (about {values}) and the stream
       goes on. Then {viewer} and every copy in chat ({count} in all) retire and leave
-      your Audience for good, each taking their seat (Sub Cap -{count} for good).
+      your Audience permanently, each taking their seat (Sub Cap -{count} permanently).
     m_Metadata:
       m_Items: []
   - m_Id: 7550884088733696
@@ -2913,7 +2913,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9439572032839690
     m_Localized: 'A special card, only won at a hidden auction. It joins your Audience
-      for good. When scored: {stats}'
+      permanently. When scored: {stats}'
     m_Metadata:
       m_Items: []
   - m_Id: 9439572032839691
@@ -3291,7 +3291,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12587537462935616
     m_Localized: Between streams you shop. Viewers cost {icon:cash} Cash and join
-      your Audience for good, so they can turn up in any later stream.
+      your Audience permanently, so they can turn up in any later stream.
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935620
@@ -3370,8 +3370,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677268955136
-    m_Localized: '{viewer} scores {influence} now, then leaves your Audience for
-      good.'
+    m_Localized: '{viewer} scores {influence} now, then leaves your Audience permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315264
@@ -3530,16 +3529,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12761562260652033
-    m_Localized: '{actor}: choose a viewer in chat to copy for good.'
+    m_Localized: '{actor}: choose a viewer in chat to copy permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761562260652034
-    m_Localized: '{viewer} becomes {into} for good, in this stream and every one
+    m_Localized: '{viewer} becomes {into} permanently, in this stream and every one
       after. It stops being Copy Pasta, so it no longer counts for the community.'
     m_Metadata:
       m_Items: []
   - m_Id: 12761562260652035
-    m_Localized: Copy for Good
+    m_Localized: Copy Permanently
     m_Metadata:
       m_Items: []
   - m_Id: 13108562005016576
@@ -3785,15 +3784,15 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13722198759129088
     m_Localized: 'The whole chat scores right now (about {values}) and the stream
-      goes on. Then {viewer} retires and leaves your Audience for good. The Boomers
+      goes on. Then {viewer} retires and leaves your Audience permanently. The Boomers
       keep the seat: an empty seat takes their place.'
     m_Metadata:
       m_Items: []
   - m_Id: 13722198817849344
     m_Localized: 'The whole chat scores right now (about {values}) and the stream
       goes on. Then {viewer} and every copy in chat ({count} in all) retire and leave
-      your Audience for good. The Boomers keep the seats: an empty seat takes each
-      one''s place.'
+      your Audience permanently. The Boomers keep the seats: an empty seat takes
+      each one''s place.'
     m_Metadata:
       m_Items: []
   - m_Id: 13722198817849345
@@ -3805,12 +3804,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13722198855598080
-    m_Localized: '{viewer} logged off for good. The Boomers kept the seat: an empty
-      one takes its place.'
+    m_Localized: '{viewer} logged off permanently. The Boomers kept the seat: an
+      empty one takes its place.'
     m_Metadata:
       m_Items: []
   - m_Id: 13722198855598081
-    m_Localized: '{viewer} left for good (seat kept)'
+    m_Localized: '{viewer} left permanently (seat kept)'
     m_Metadata:
       m_Items: []
   - m_Id: 13722198855598082
@@ -3911,13 +3910,13 @@ MonoBehaviour:
   - m_Id: 13762020836065293
     m_Localized: 'Your {icon:CoreFanbase} Core Fanbase came through last stream:
       every one of them scored twice, so you have {influence}. Here''s another way
-      to cut your Risk: Remove a Viewer takes a card out of your Audience for good,
+      to cut your Risk: Remove a Viewer takes a card out of your Audience permanently,
       so it never turns up again. It costs {cost} now and {step} {icon:influence}
       more each time, and your Audience always keeps at least {min} viewers.'
     m_Metadata:
       m_Items: []
   - m_Id: 13762020836065294
-    m_Localized: Out for good
+    m_Localized: Out permanently
     m_Metadata:
       m_Items: []
   - m_Id: 13762020836065295
@@ -3992,7 +3991,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237321
-    m_Localized: Copy {count} viewers for good in one stream
+    m_Localized: Copy {count} viewers permanently in one stream
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237322
@@ -4068,7 +4067,7 @@ MonoBehaviour:
   - m_Id: 13772975972237347
     m_Localized: '{viewer} can take Early Retirement: the whole chat scores right
       now and the stream goes on. Then the {icon:Boomer} Boomer leaves your Audience
-      for good, and a {icon:Millennial} Millennial you own inherits.'
+      permanently, and a {icon:Millennial} Millennial you own inherits.'
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237348
@@ -4087,7 +4086,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13772975972237351
     m_Localized: '{viewer} can Burn It: you bank +10 {icon:influence} at once, then
-      the card leaves your Audience for good.'
+      the card leaves your Audience permanently.'
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237352
@@ -4097,7 +4096,7 @@ MonoBehaviour:
   - m_Id: 13772975972237353
     m_Localized: '{viewer} can Copy Paste: it turns into another viewer in chat for
       this stream. With two different {icon:CopyPasta} Copy Pasta viewers in chat,
-      the copy is for good, Trophy viewers included.'
+      the copy is permanent, Trophy viewers included.'
     m_Metadata:
       m_Items: []
   - m_Id: 13865566365499392
@@ -4152,7 +4151,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13865566428413962
-    m_Localized: '{icon:Boomer} Boomers can cash out mid-stream and retire for good.
+    m_Localized: '{icon:Boomer} Boomers can cash out mid-stream and retire permanently.
       All that money has to go somewhere, and the {icon:Millennial} Millennials are
       very available.'
     m_Metadata:
@@ -4575,7 +4574,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315543
-    m_Localized: Copy a viewer for good with {icon:CopyPasta} Copy Pasta.
+    m_Localized: Copy a viewer permanently with {icon:CopyPasta} Copy Pasta.
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315544

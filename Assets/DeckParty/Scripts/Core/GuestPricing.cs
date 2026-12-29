@@ -268,8 +268,9 @@ namespace DeckParty.Core
                     lines.Add(new Line("Risk every other entrance", -HalfRisk));
                     break;
                 case GuestType.DistraughtCat:
-                    // +1 Cash or +1 Influence (at random) per viewer who leaves: priced as PerUnitCount leavers at the average.
-                    lines.Add(new Line("+1 Cash or Influence per viewer who leaves", PerUnitCount * (PerCash + PerInfluence) / 2.0));
+                    // +1 Cash or +1 Influence (at random) permanently per viewer who leaves (2026-12-22; it lasted one stream):
+                    // PerUnitCount leavers at the average, kept like every growth (GrowthCount).
+                    lines.Add(new Line("+1 Cash or Influence permanently per viewer who leaves", PerUnitCount * GrowthCount * (PerCash + PerInfluence) / 2.0));
                     break;
                 case GuestType.BanSpeedrunner:
                     lines.Add(new Line("viral ban clip", ViralClip));

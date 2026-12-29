@@ -438,7 +438,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.MildlyRiskyCollaborator, "Mildly Risky Collaborator", 9, Tbd,
                     "", cash: 3, influence: 2, trouble: true),
                 new GuestInfo(GuestType.JuniorPrManager, "Junior PR Manager", 5, Tbd,
-                    "Action: send 1 random viewer in chat back to the queue. Each use sends 1 more, for good.",
+                    "Action: send 1 random viewer in chat back to the queue. Each use permanently adds 1 more.",
                     cash: 2, influence: -1, ability: AbilityKind.SendBack, abilityName: "Situation Defusal"),
                 new GuestInfo(GuestType.DieHardFan, "Die Hard Fan", 7, Tbd,
                     "Safe-House: cancels 1 Deplatform Risk while in chat.", cash: 2, influence: 1, cancels: true),
@@ -548,7 +548,7 @@ namespace DeckParty.Core
                     "Action: a guest becomes immune to further action effects tonight, good or bad. What they already have stays.",
                     cash: 2, ability: AbilityKind.Immunity, abilityName: "Can't Lose If You Don't Play"),
                 new GuestInfo(GuestType.DistraughtCat, "Distraught Cat", 7, Animal,
-                    "Everyone Leaves Me: +1 Cash or +1 Influence (at random) each time another viewer leaves chat."),
+                    "Everyone Leaves Me: permanently gains +1 Cash or +1 Influence (at random) each time another viewer leaves chat (up to 9 in all)."),
                 new GuestInfo(GuestType.DancingBaby, "Dancing Baby", 10, Reaction,
                     "Looping Animation: whenever two actions in a row are the same type, gains +3 Cash (max +9 per party).", cash: 1),
 
@@ -583,7 +583,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.PromoCodeUser, "Promo Code User", 5, Tbd,
                     "+3 Influence, but only if chat is full when scored.", cash: 1),
                 new GuestInfo(GuestType.AccountManager, "Account Manager", 5, Tbd,
-                    "Action: a viewer in chat earns +1 Influence for good (up to 9).",
+                    "Action: a viewer in chat permanently earns +1 Influence (up to 9).",
                     cash: 3, influence: -1, ability: AbilityKind.Style, abilityName: "Upsell"),
                 new GuestInfo(GuestType.CryptoEnthusiast, "Crypto Bro", 6, Tbd,
                     "To the Moon: all Crypto Bros in chat share X Influence. X grows with every Bro.",
@@ -619,17 +619,17 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.InfluentialIsolationist, "Influential Isolationist", 7, Tbd,
                     "You Shall Not Watch!: +1 Influence per empty seat.", influence: 1),
                 new GuestInfo(GuestType.BingeBunny, "Binge Bunny", 5, Tbd,
-                    "Algorithmic Rabbit Hole: +1 Influence for good each time they join chat (up to 9).", cash: 1),
+                    "Algorithmic Rabbit Hole: permanently gains +1 Influence each time they join chat (up to 9).", cash: 1),
                 new GuestInfo(GuestType.HateWatcher, "Hate-Watcher", 5, Tbd,
                     "+1 Risk on every other entrance to chat, starting with the first.", cash: 4),
                 new GuestInfo(GuestType.Affiliate, "Affiliate", 8, Tbd,
-                    "Checkout Code: when the stream is scored, a random viewer in chat earns +1 Influence for good (up to 9).", cash: 1),
+                    "Checkout Code: when the stream is scored, a random viewer in chat permanently earns +1 Influence (up to 9).", cash: 1),
                 new GuestInfo(GuestType.MasterOfCurrency, "Master of Currency", 12, Tbd,
                     "Chaos Ladder: +2 Influence per viewer in chat with Risk (cancelled Risk counts).", influence: 1),
                 new GuestInfo(GuestType.ExecutivePr, "Executive PR", 15, Tbd,
                     "No Bad Press: +2 Cash per viewer in chat with Risk (cancelled Risk counts).", cash: 1, influence: -1),
                 new GuestInfo(GuestType.GenZWithJob, "Gen Z with Job", 12, Tbd,
-                    "Secure The Bag: +1 Cash for good each time they join chat (up to 9)."),
+                    "Secure The Bag: permanently gains +1 Cash each time they join chat (up to 9)."),
 
                 // --- V4.2: the Bots community's token (never bought, never kept) ---
                 new GuestInfo(GuestType.Bot, "Bot", 0, Tbd,
@@ -675,7 +675,7 @@ namespace DeckParty.Core
                 // out, each player can buy one per shop, and every copy anyone buys makes the next one +1 Cash +1 Influence (for
                 // good, on that copy).
                 new GuestInfo(GuestType.PowerUser, "Power User", 6, Tbd,
-                    "Levels Up: every Power User bought makes the next one +1 Cash and +1 Influence.",
+                    "Levels Up: each Power User bought permanently gives the next one +1 Cash and +1 Influence.",
                     cash: 3, influence: 3, onePerShop: true, growthPerPurchase: 1, stockPerPlayer: GameRules.PowerUserStockPerPlayer),
                 // Special event cards: only the hidden auction gives them out (SpecialEvents); no shop or set sells them.
                 new GuestInfo(GuestType.AngelInvestor, "Angel Investor", 0, Tbd,
@@ -690,9 +690,9 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.BanSpeedrunner, "Ban Speedrunner", 4, Tbd,
                     "Viral Ban Clip: remove it with Remove a Viewer and get twice the price back as Cash.",
                     influence: 1, trouble: true),
-                // Action: leaves the Audience for good and banks its printed cost as Influence (PartyEngine.BurnAccount).
+                // Action: leaves the Audience permanently and banks its printed cost as Influence (PartyEngine.BurnAccount).
                 new GuestInfo(GuestType.BurnerAccount, "Burner Account", 10, Tbd,
-                    "Action: bank +10 Influence at once, then it leaves your Audience for good.",
+                    "Action: bank +10 Influence at once, then it permanently leaves your Audience.",
                     cash: 1, trouble: true, ability: AbilityKind.BurnAccount, abilityName: "Burn It"),
 
                 // --- 2026-12-06: the Copy Pasta community. No action of their own: Copy Paste comes from the community

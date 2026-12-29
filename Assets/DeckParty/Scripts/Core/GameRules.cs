@@ -101,6 +101,12 @@ namespace DeckParty.Core
         /// <summary>Highest printed Influence permanent bonuses can raise a viewer to (Affiliate's Checkout Code, Gen Z with Job).</summary>
         public const int PermanentInfluenceCap = 9;
 
+        /// <summary>
+        /// Distraught Cat's Everyone Leaves Me (permanent since 2026-12-22, user request; it lasted one stream): it stops growing once
+        /// its printed Cash and Influence add up to this.
+        /// </summary>
+        public const int DistraughtCatCap = 9;
+
         /// <summary>Cash lost for every Influence a party cannot pay.</summary>
         public const int InfluenceShortfallCashPenalty = 7;
 

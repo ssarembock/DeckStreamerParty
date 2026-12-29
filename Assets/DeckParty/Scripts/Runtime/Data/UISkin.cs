@@ -282,6 +282,10 @@ namespace DeckParty
                  "in the main menu. Unticked colours follow a Site Colours panel (Pop-ups by default).")]
         public AchievementLook achievements = new AchievementLook();
 
+        [Tooltip("Viewer pop-ups (2026-12-22): the colours of an action's and an effect's name (bold titles above their " +
+                 "explanation) and of a number in brackets that isn't the card's normal value right now.")]
+        public ViewerPopUpLook viewerPopUps = new ViewerPopUpLook();
+
         [NonSerialized] Dictionary<SkinSlot, SkinEntry> m_Lookup;
         [NonSerialized] Dictionary<string, TextColourEntry> m_TextLookup;
 
