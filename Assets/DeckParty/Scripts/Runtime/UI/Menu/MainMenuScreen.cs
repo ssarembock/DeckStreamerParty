@@ -65,7 +65,7 @@ namespace DeckParty.UI
             }
             if (titleGroup != null) titleGroup.SetActive(logo == null);
             if (titleLabel != null) titleLabel.text = Loc.Get("menu.title");
-            if (taglineLabel != null) taglineLabel.text = Loc.Get("menu.tagline", "count", GameRules.DiamondsToWin);
+            if (taglineLabel != null) taglineLabel.text = Loc.Get("menu.tagline", "count", GameRules.PuzzleTrophiesToWin);
 
             // The sets cleared / streak line is gone (2026-12-05; the Puzzles map shows the progress now).
             if (continueButton != null) continueButton.gameObject.SetActive(false);

@@ -754,9 +754,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 483606632
-    m_Localized: "Logra un stream con <b>4 espectadores Trofeo en el chat al mismo
-      tiempo</b> y term\xEDnalo con \xE9xito antes de tu \xFAltima noche (25 por
-      defecto). Reclutar cuatro Trofeos no alcanza: tienen que aparecer juntos."
+    m_Localized: "Logra un stream con <b>3 espectadores Trofeo en el chat al mismo
+      tiempo</b> y term\xEDnalo con \xE9xito antes de tu \xFAltimo stream (el 20;
+      contra la IA: 4 Trofeos antes del 25). Reclutar tres Trofeos no alcanza: tienen
+      que aparecer juntos."
     m_Metadata:
       m_Items: []
   - m_Id: 483606633
@@ -1988,6 +1989,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 18732874376765440
     m_Localized: permanentemente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21621471806963712
+    m_Localized: "Cada espectador que trae punt\xFAa {times} {n:plural:vez|veces}
+      de inmediato."
     m_Metadata:
       m_Items: []
   references:

@@ -66,8 +66,8 @@ namespace DeckParty
         public OptionalColour checkBadge = new OptionalColour(SitePalette.Go);
         [Tooltip("The size of the tick badge on a picked card's corner.")]
         [Range(20f, 90f)] public float checkSize = 42f;
-        [Tooltip("Tick for the tint over cards that aren't picked (unticked: a soft grey that lets them fade back). The alpha " +
-                 "sets how faded they are.")]
+        [Tooltip("Tick for the tint over cards that aren't picked (unticked: a soft grey that lets them sink back). The alpha " +
+                 "sets how much darker they get (2026-12-30: never see-through, so the icons on top stay solid).")]
         public OptionalColour unpickedTint = new OptionalColour(new Color(0.5f, 0.5f, 0.55f, 0.55f));
         [Tooltip("Tick for the colour of the \"Always in\" tag on Loyal Fan and Fish (unticked: the panel's soft fill).")]
         public OptionalColour lockedTagFill = new OptionalColour(SitePalette.SurfaceAlt);

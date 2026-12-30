@@ -7,7 +7,36 @@ namespace DeckParty.Core
     /// </summary>
     public static class GameRules
     {
+        /// <summary>
+        /// The old season length (25): seasons that set nothing else, and the length old saves are recognised by. Every mode
+        /// sets its own now: Campaign levels <see cref="PuzzleStreams"/>, Versus the AI <see cref="VersusAiStreams"/>,
+        /// competitive multiplayer and couch play <see cref="CompetitiveStreams"/>, Endless <see cref="EndlessStartingStreams"/>.
+        /// </summary>
         public const int DefaultNights = 25;
+
+        /// <summary>
+        /// Streams in a Versus the AI season (2026-12-31, user request: 20, like the Campaign and competitive multiplayer; it was
+        /// 25). The AI's season copies the player's length.
+        /// </summary>
+        public const int VersusAiStreams = 20;
+
+        /// <summary>
+        /// Trophies in one scored stream that win Versus the AI (2026-12-31, user request: 3, like the Campaign and competitive
+        /// multiplayer; it was 4). The AI's season copies the player's goal.
+        /// </summary>
+        public const int VersusAiTrophiesToWin = 3;
+
+        /// <summary>
+        /// Streams in a Puzzles level (2026-12-30, user request: 20, like competitive multiplayer; it was 25). Every level of
+        /// the map, the tutorial, Random Mix and the Custom Game too.
+        /// </summary>
+        public const int PuzzleStreams = 20;
+
+        /// <summary>
+        /// Trophies in one scored stream that win a Puzzles level (2026-12-30, user request: 3, like competitive multiplayer;
+        /// it was 4). The tutorial already had 3 (<see cref="TutorialTrophiesToWin"/>).
+        /// </summary>
+        public const int PuzzleTrophiesToWin = 3;
         /// <summary>Sub Cap every season starts with (6 since 2026-11-10, to speed the game up a little; it was 5).</summary>
         public const int StartingCapacity = 6;
         /// <summary>
@@ -37,12 +66,15 @@ namespace DeckParty.Core
         /// <summary>The most Risk pips any season shows (the team limit).</summary>
         public const int MaxRiskLimit = TeamRiskLimit;
 
-        /// <summary>Trophies that must be in one scored stream to win: single player (Puzzles, Versus the AI). Each season
-        /// keeps its own goal (<see cref="PlayerState.TrophiesToWin"/>, read through <see cref="PartyEngine.TrophiesToWin"/>).</summary>
+        /// <summary>The old goal (4 Trophies in one scored stream): seasons saved before the per-season goal, and the goal old
+        /// saves are recognised by. Every mode sets its own now (3 since 2026-12-31 for the Campaign
+        /// (<see cref="PuzzleTrophiesToWin"/>), Versus the AI (<see cref="VersusAiTrophiesToWin"/>) and competitive multiplayer).
+        /// Each season keeps its own goal (<see cref="PlayerState.TrophiesToWin"/>, read through
+        /// <see cref="PartyEngine.TrophiesToWin"/>).</summary>
         public const int DiamondsToWin = 4;
 
-        /// <summary>The tutorial level wins with this many Trophies in one stream (2026-12-07; other single player seasons keep 4).</summary>
-        public const int TutorialTrophiesToWin = 3;
+        /// <summary>The tutorial level wins with this many Trophies in one stream (2026-12-07; every Puzzles level since 2026-12-30).</summary>
+        public const int TutorialTrophiesToWin = PuzzleTrophiesToWin;
 
         /// <summary>
         /// The tutorial's first streams with no community luck (2026-12-07, fourth batch): stream 1, the Deplatform stream and
@@ -76,25 +108,21 @@ namespace DeckParty.Core
         public const int MaxCopiesPerGuest = 4;
 
         /// <summary>
-        /// The smallest stack of each non-Diamond viewer the shop holds for the whole match, shared by every player: a copy
-        /// one player buys is gone for everyone, and nobody has a limit of their own (2026-11-26). Starting viewers don't come
-        /// from the shop.
+        /// Bigger matches get bigger stacks (2026-12-30, user request): every stack is its single-player size plus this many
+        /// copies for each other player in the match, the AI of Versus the AI included. So a 4-copy stack holds 6 with two
+        /// players, 8 with three and 10 with four; Dancing Jen and the Crypto Bro (5 alone, enough for their table's top step)
+        /// 7, 9 and 11. The stack is shared by every player: a copy one player buys is gone for everyone (2026-11-26).
+        /// The number of different viewers in the shop doesn't change.
         /// </summary>
-        public const int SharedStockPerGuest = 4;
+        public const int StockPerExtraPlayer = 2;
+
+        /// <summary>The copies a stack gains in a match of this many players (0 in single player).</summary>
+        public static int ExtraStock(int players) => StockPerExtraPlayer * Math.Max(0, players - 1);
 
         /// <summary>
-        /// Bigger matches get bigger stacks (2026-11-10): <see cref="StockPerPlayer"/> copies per player, so 6 for three
-        /// players, 8 for four and so on (never below <see cref="SharedStockPerGuest"/>). The number of different viewers in
-        /// the shop doesn't change.
-        /// </summary>
-        public const int StockPerPlayer = 2;
-
-        /// <summary>Copies in each shared stack for a match of this many players.</summary>
-        public static int SharedStock(int players) => Math.Max(SharedStockPerGuest, StockPerPlayer * Math.Max(1, players));
-
-        /// <summary>
-        /// The Power User's stack (2026-11-29; it was unlimited): this many copies per player in the match, so 8 in a 2-player
-        /// match, 16 in 2v2 and 4 in single player. Removed and retired copies stay out of it, as for every card.
+        /// The Power User's single-player stack (2026-11-29; it was unlimited). Like every stack it gains
+        /// <see cref="StockPerExtraPlayer"/> for each other player (2026-12-30; it was 4 per player): 4, 6, 8, 10.
+        /// Removed and retired copies stay out of it, as for every card.
         /// </summary>
         public const int PowerUserStockPerPlayer = 4;
 
@@ -179,7 +207,10 @@ namespace DeckParty.Core
         static readonly int[] s_DancingJenInfluence = { 1, 4, 9, 16, 25 };
         static readonly int[] s_CryptoBroCash = { 0, 1, 4, 9, 16 };
 
-        /// <summary>Copy limit (and shared shop stock) of the group-scoring cards, so the table's last step can be reached.</summary>
+        /// <summary>
+        /// The copies a group-scoring card needs for its table's top step (one step per copy), and so its single-player shop
+        /// stack: enough to max out the card alone. Each other player in the match adds <see cref="StockPerExtraPlayer"/>.
+        /// </summary>
         public const int GroupCardMaxCopies = 5;
 
         /// <summary>Dancing Jen: the Influence the whole group scores with this many Jens in chat (25 at most).</summary>

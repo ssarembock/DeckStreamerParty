@@ -752,9 +752,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 483606632
-    m_Localized: "Fa\xE7a uma live com <b>4 espectadores Trof\xE9u no chat ao mesmo
-      tempo</b> e encerre com sucesso antes da sua \xFAltima noite (25 por padr\xE3o).
-      Recrutar quatro Trof\xE9us n\xE3o basta: eles precisam aparecer juntos."
+    m_Localized: "Fa\xE7a uma live com <b>3 espectadores Trof\xE9u no chat ao mesmo
+      tempo</b> e encerre com sucesso antes da sua \xFAltima live (a 20\xAA; contra
+      a IA: 4 Trof\xE9us at\xE9 a 25\xAA). Recrutar tr\xEAs Trof\xE9us n\xE3o basta:
+      eles precisam aparecer juntos."
     m_Metadata:
       m_Items: []
   - m_Id: 483606633
@@ -1978,6 +1979,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 18732874376765440
     m_Localized: permanentemente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21621471806963712
+    m_Localized: Cada espectador trazido pontua {times} {n:plural:vez|vezes} imediatamente.
     m_Metadata:
       m_Items: []
   references:

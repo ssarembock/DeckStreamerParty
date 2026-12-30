@@ -24,6 +24,9 @@ namespace DeckParty.UI
     {
         [SerializeField] internal SkinSlot normalSlot = SkinSlot.AddViewerButton;
         [SerializeField] internal SkinSlot pressedSlot = SkinSlot.AddViewerPressed;
+        [Tooltip("While the button can't be used, show the UI Skin's \"Inactive button: Add Viewer (stream)\" art (when it has " +
+                 "some) instead of fading (2026-12-30: Add Viewer, for a full chat). Set at runtime.")]
+        [SerializeField] internal bool useInactiveArt;
         [Header("Built-in look (set when the button is built)")]
         [SerializeField] internal Sprite defaultSprite;
         [SerializeField] internal Color defaultColour = Color.white;
@@ -77,15 +80,39 @@ namespace DeckParty.UI
         /// The skin on <paramref name="button"/>'s background, added if it has none (older scenes; it keeps the background's
         /// current sprite as the built-in one).
         /// </summary>
-        public static MainButtonSkin Attach(Button button, SkinSlot normal, SkinSlot pressed, Color colour)
+        public static MainButtonSkin Attach(Button button, SkinSlot normal, SkinSlot pressed, Color colour, bool inactiveArt = false)
         {
             if (button == null || !button.TryGetComponent<Image>(out _)) return null;
             if (!button.TryGetComponent<MainButtonSkin>(out var skin)) skin = button.gameObject.AddComponent<MainButtonSkin>();
             skin.normalSlot = normal;
             skin.pressedSlot = pressed;
             skin.defaultColour = colour;
+            skin.useInactiveArt = inactiveArt;
             skin.Apply();
             return skin;
+        }
+
+        /// <summary>
+        /// The UI Skin's stream Inactive button entry (2026-12-30; its own entry since 2026-12-31,
+        /// <see cref="SkinSlot.InactiveStreamButton"/>, separate from the shop's) when this button uses it, can't be pressed
+        /// right now and the entry has art; null otherwise (and in the editor).
+        /// </summary>
+        SkinEntry InactiveEntry(UISkin skin)
+        {
+            if (!useInactiveArt || !Application.isPlaying || m_Button == null || m_Button.IsInteractable() || skin == null) return null;
+            var entry = skin.Get(SkinSlot.InactiveStreamButton);
+            return entry != null && entry.sprite != null ? entry : null;
+        }
+
+        /// <summary>Whether the inactive art was showing when the button was last drawn.</summary>
+        bool m_ShownInactive;
+
+        /// <summary>The stream turns the button on and off without telling it: it redraws when that changes (2026-12-30).</summary>
+        void LateUpdate()
+        {
+            if (!useInactiveArt || !Application.isPlaying) return;
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            if ((InactiveEntry(skin) != null) != m_ShownInactive) Apply();
         }
 
         void OnEnable()
@@ -172,11 +199,23 @@ namespace DeckParty.UI
                 colour = down.overrideColor ? down.color : downArt ? Color.white : colour;
             }
 
+            // Can't be pressed (2026-12-30; Add Viewer with a full chat): the stream's Inactive button art, fully solid, in its own colours.
+            var inactive = InactiveEntry(skin);
+            m_ShownInactive = inactive != null;
+            if (inactive != null)
+            {
+                sprite = inactive.sprite;
+                type = inactive.imageType;
+                ppu = inactive.pixelsPerUnitMultiplier;
+                colour = inactive.overrideColor ? inactive.color : Color.white;
+                ShowingPressed = false;
+            }
+
             if (m_Image.sprite != sprite) m_Image.sprite = sprite;
             m_Image.type = type == Image.Type.Sliced && (sprite == null || sprite.border == Vector4.zero) ? Image.Type.Simple : type;
             m_Image.pixelsPerUnitMultiplier = Mathf.Max(0.01f, ppu);
             m_Image.color = colour;
-            ApplyTint(hasPressedLook, normalArt ? normal.UnavailableOpacity : 1f);
+            ApplyTint(hasPressedLook, normalArt ? normal.UnavailableOpacity : 1f, inactive != null);
         }
 
         /// <summary>
@@ -185,7 +224,7 @@ namespace DeckParty.UI
         /// and selection leave its colours alone, and while the button can't be used it only fades to
         /// <paramref name="artOpacity"/>.
         /// </summary>
-        void ApplyTint(bool hasPressedLook, float artOpacity)
+        void ApplyTint(bool hasPressedLook, float artOpacity, bool inactiveArt = false)
         {
             // Only while playing: the scene keeps the button's own tint.
             if (!Application.isPlaying || m_Button == null || m_Button.transition != Selectable.Transition.ColorTint) return;
@@ -202,6 +241,12 @@ namespace DeckParty.UI
                 colours.pressedColor = Color.white;
                 colours.selectedColor = Color.white;
                 colours.disabledColor = new Color(1f, 1f, 1f, artOpacity);
+                colours.colorMultiplier = 1f;
+            }
+            // The inactive art is the "can't press it" look: shown at full strength, never faded or darkened on top.
+            if (inactiveArt)
+            {
+                colours.disabledColor = Color.white;
                 colours.colorMultiplier = 1f;
             }
             if (hasPressedLook) colours.pressedColor = colours.normalColor;

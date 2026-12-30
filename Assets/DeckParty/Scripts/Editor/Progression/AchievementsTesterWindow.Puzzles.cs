@@ -164,7 +164,7 @@ namespace DeckParty.EditorTools
         {
             using (new EditorGUILayout.HorizontalScope())
             {
-                m_SimulateStream = EditorGUILayout.IntSlider(new GUIContent("Simulated win on stream", "Simulate win reports a season won on this stream."), m_SimulateStream, 1, 25);
+                m_SimulateStream = EditorGUILayout.IntSlider(new GUIContent("Simulated win on stream", "Simulate win reports a season won on this stream."), m_SimulateStream, 1, GameRules.PuzzleStreams);
                 m_SimulateClean = EditorGUILayout.ToggleLeft(new GUIContent("never Deplatformed / Server Down", "Simulate win with a clean run."), m_SimulateClean, GUILayout.Width(220));
                 m_SimulateFeats = EditorGUILayout.ToggleLeft(new GUIContent("level's feats done",
                     "Simulate win also meets the level's themed star goals (copies in a stream, kicks, inheritances...)."), m_SimulateFeats, GUILayout.Width(140));
@@ -241,7 +241,7 @@ namespace DeckParty.EditorTools
         /// <summary>A won season on the level's set, through PuzzleProgress.RecordSeason like the game's own end of season.</summary>
         void SimulateWin(PuzzleLevel level)
         {
-            var state = PartyEngine.CreateGame(level.scenarioId, 12345u, GameRules.DefaultNights, StreamerType.Fate);
+            var state = PartyEngine.CreateGame(level.scenarioId, 12345u, GameRules.PuzzleStreams, StreamerType.Fate, trophiesToWin: GameRules.PuzzleTrophiesToWin);
             state.Phase = GamePhase.Victory;
             state.Night = m_SimulateStream;
             state.WinNight = m_SimulateStream;

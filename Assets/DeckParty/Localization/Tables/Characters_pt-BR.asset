@@ -522,6 +522,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262466
     m_Localized: Traz pro chat qualquer espectador da fila (precisa de uma vaga livre).
+      {hype}
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262467
@@ -579,8 +580,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262481
-    m_Localized: "Ao entrar traz 1 espectador aleat\xF3rio da fila. Pode fazer o
-      chat passar do limite."
+    m_Localized: "Ao entrar traz 1 espectador aleat\xF3rio da fila. {hype} Pode fazer
+      o chat passar do limite."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262482
@@ -596,8 +597,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262487
-    m_Localized: "Ao entrar traz 1 espectador aleat\xF3rio da fila. Pode fazer o
-      chat passar do limite."
+    m_Localized: "Ao entrar traz 1 espectador aleat\xF3rio da fila. {hype} Pode fazer
+      o chat passar do limite."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262488
@@ -668,8 +669,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262517
-    m_Localized: "Ao entrar traz o pr\xF3ximo espectador da fila. Ele pontua {times}
-      {n:plural:vez|vezes} na hora. Pode fazer o chat passar do limite."
+    m_Localized: "Ao entrar traz o pr\xF3ximo espectador da fila. {hype} Pode fazer
+      o chat passar do limite."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262518
@@ -812,6 +813,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 736681969008644
     m_Localized: Traz pro chat qualquer espectador da fila (precisa de uma vaga livre).
+      {hype}
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008645
@@ -831,8 +833,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008649
-    m_Localized: Todos os Criptobros do chat dividem X {icon:influence}. X cresce
-      a cada Criptobro.
+    m_Localized: Todos os Criptobros do chat dividem X {icon:cash}. X cresce a cada
+      Criptobro.
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008651
@@ -853,8 +855,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2838162012987393
-    m_Localized: "Todas as Jen Dan\xE7arina do chat dividem X {icon:cash}. X cresce
-      a cada Jen."
+    m_Localized: "Todas as Jen Dan\xE7arina do chat dividem X {icon:influence}. X
+      cresce a cada Jen."
     m_Metadata:
       m_Items: []
   - m_Id: 3526868587864064
@@ -866,8 +868,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441921
-    m_Localized: "Ao entrar traz 2 espectadores aleat\xF3rios da fila. Pode fazer
-      o chat passar do limite."
+    m_Localized: "Ao entrar traz 2 espectadores aleat\xF3rios da fila. {hype} Pode
+      fazer o chat passar do limite."
     m_Metadata:
       m_Items: []
   - m_Id: 5740693806473216
@@ -938,8 +940,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943306
-    m_Localized: "Ao entrar traz 2 espectadores aleat\xF3rios da fila. Pode fazer
-      o chat passar do limite."
+    m_Localized: "Ao entrar traz 2 espectadores aleat\xF3rios da fila. {hype} Pode
+      fazer o chat passar do limite."
     m_Metadata:
       m_Items: []
   - m_Id: 6526835229286400
@@ -979,8 +981,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220224
-    m_Localized: "Tire-o com \xABRemover um espectador\xBB e receba o dobro do pre\xE7o
-      em {icon:cash}."
+    m_Localized: "Tire-o da sua Audi\xEAncia com \xABRemover um espectador\xBB e
+      receba em {icon:cash} o dobro da {icon:influence} que voc\xEA gastou."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220225
@@ -1073,7 +1075,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993293
-    m_Localized: "Toca do coelho algor\xEDtmica"
+    m_Localized: "Sequ\xEAncia de login"
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993294
@@ -1081,7 +1083,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993295
-    m_Localized: Escada do caos
+    m_Localized: "N\xE3o existe publicidade ruim"
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993296
@@ -1089,7 +1091,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993297
-    m_Localized: Garantir o dele
+    m_Localized: "Sequ\xEAncia de login"
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993298

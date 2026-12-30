@@ -82,4 +82,13 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   `GroupCardsNamesAndHypeMen_Guide.md` (30 December: Dancing Jen scores Influence and the Crypto Bro Cash with the same
   tables (prices 12 and 5), the "+0" under a viewer in chat shows its own resource, No Bad Press and Login Streak as shared
   effect names, every Hype Man's description says its guests score immediately with a bracket (card.hype_scores, the
-  {hype} placeholder), PartyEngine.BringIn, "immediately" instead of "right away", protocol deckparty-48).
+  {hype} placeholder), PartyEngine.BringIn, "immediately" instead of "right away", protocol deckparty-48) and
+  `ReadyStockPuzzlesAndButtons_Guide.md` (30 December, second batch: Ban Speedrunner's pop-up says 2x the Influence spent
+  as Cash, the shop's Ready toggles online (CancelNextNightRpc) and never shows in single player / Versus / Take Turns, the
+  Go Live Ready look's own background / hover / pressed art, shop stacks = single-player stack + 2 per other player,
+  Puzzles levels 20 streams and 3 Trophies (win-by stars x0.8, Puzzle Library revision 6), solid grey-out, UI Skin entries
+  "Deplatform Risk pip: empty" and "Inactive button" (shop toolbar + Add Viewer), area icons go to the next level,
+  protocol deckparty-49) and `CampaignAndStreamButtons_Guide.md` (31 December: the stream's own "Inactive button: Add
+  Viewer (stream)" UI Skin entry (SkinSlot.InactiveStreamButton 83, seeded from the shop's), "Puzzles" shown as
+  "Campaign" in all 8 languages (code and editor names unchanged), Add Viewer / End the Stream widen with the chat window
+  in single player (MainButtonsFit, ContentFrame.SideSpace), Versus the AI 20 streams and 3 Trophies).

@@ -688,7 +688,7 @@ namespace DeckParty.Core
                 // --- 2026-12-05 (second batch): two advanced cards for the later sets ---
                 // Removing it with the shop's Remove a Viewer pays the removal's price back as Cash (PartyEngine.Dismiss).
                 new GuestInfo(GuestType.BanSpeedrunner, "Ban Speedrunner", 4, Tbd,
-                    "Viral Ban Clip: remove it with Remove a Viewer and get twice the price back as Cash.",
+                    "Viral Ban Clip: when you remove it from your Audience with Remove a Viewer, you get 2x the Influence you spent on it as Cash.",
                     influence: 1, trouble: true),
                 // Action: leaves the Audience permanently and banks its printed cost as Influence (PartyEngine.BurnAccount).
                 new GuestInfo(GuestType.BurnerAccount, "Burner Account", 10, Tbd,

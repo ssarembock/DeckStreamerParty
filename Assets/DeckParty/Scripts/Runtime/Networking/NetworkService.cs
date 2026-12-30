@@ -153,7 +153,9 @@ namespace DeckParty.Networking
         /// deckparty-47: Random Mix sales (PlayerState.Discounted, state format v23; prices through PartyEngine.ShopPrice; 2026-12-29).
         /// deckparty-48: Dancing Jen scores Influence and the Crypto Bro Cash (same tables; their prices follow), and every guest
         /// a Hype Man brings in scores on arrival, whichever way it came in (PartyEngine.BringIn; 2026-12-30).
-        public const string ProtocolVersion = "deckparty-48";
+        /// deckparty-49: shop stacks = the single-player stack + 2 per other player (GuestInfo.ShopStockFor,
+        /// GameRules.ExtraStock), and Ready in the shop can be taken back (DeckPartyNetSession.CancelNextNightRpc; 2026-12-30).
+        public const string ProtocolVersion = "deckparty-49";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

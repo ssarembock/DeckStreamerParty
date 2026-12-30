@@ -143,6 +143,16 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Group Cards, Names and Hype Men Guide", priority = 83)]
         public static void OpenGroupCardsGuide() => OpenDoc("GroupCardsNamesAndHypeMen_Guide.md");
 
+        // 2026-12-30 (second batch): Ready toggles, shop stacks +2 per player, 20-stream 3-Trophy puzzles, solid grey-out,
+        // empty Risk pip and Inactive button art, area icons to the next level.
+        [MenuItem("Deck Party/Open Ready, Shop Stacks, Puzzles and Buttons Guide", priority = 84)]
+        public static void OpenReadyStockGuide() => OpenDoc("ReadyStockPuzzlesAndButtons_Guide.md");
+
+        // 2026-12-31: the stream's own inactive Add Viewer art, Puzzles shown as Campaign, the main buttons in proportion in
+        // single player, Versus the AI at 20 streams and 3 Trophies.
+        [MenuItem("Deck Party/Open Campaign, Stream Buttons and Versus Guide", priority = 85)]
+        public static void OpenCampaignButtonsGuide() => OpenDoc("CampaignAndStreamButtons_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

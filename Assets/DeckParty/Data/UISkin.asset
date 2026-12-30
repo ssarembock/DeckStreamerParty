@@ -744,6 +744,24 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 1}
     iconOffset: 0
     unavailableOpacity: 0
+  - name: RiskPipEmpty
+    slot: 81
+    sprite: {fileID: 0}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
+  - name: InactiveButton
+    slot: 82
+    sprite: {fileID: 21300000, guid: b16daa70a2e0e09428a87052b73b596e, type: 3}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
   siteColours:
     page: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
     panelFill: {r: 0.09019608, g: 0.09019608, b: 0.101960786, a: 1}
@@ -2215,6 +2233,9 @@ MonoBehaviour:
         use: 1
         colour: {r: 1, g: 1, b: 1, a: 1}
       textSize: 0
+      readyShape: {fileID: 0}
+      readyHoverShape: {fileID: 0}
+      readyPressedShape: {fileID: 0}
       pressedIcon: {fileID: 0}
       pressedIconColour:
         use: 0
@@ -2258,6 +2279,9 @@ MonoBehaviour:
         use: 1
         colour: {r: 1, g: 1, b: 1, a: 1}
       textSize: 36
+      readyShape: {fileID: 0}
+      readyHoverShape: {fileID: 0}
+      readyPressedShape: {fileID: 0}
       pressedIcon: {fileID: 0}
       pressedIconColour:
         use: 0
@@ -2294,13 +2318,16 @@ MonoBehaviour:
       hoverShapeFill:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
-      hoverIconOffset: 1
+      hoverIconOffset: 0
       text: 0
       customText: 
       textColour:
         use: 1
         colour: {r: 1, g: 1, b: 1, a: 1}
       textSize: 36
+      readyShape: {fileID: 0}
+      readyHoverShape: {fileID: 0}
+      readyPressedShape: {fileID: 0}
       pressedIcon: {fileID: 0}
       pressedIconColour:
         use: 0
@@ -2344,6 +2371,9 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
+      readyShape: {fileID: 0}
+      readyHoverShape: {fileID: 0}
+      readyPressedShape: {fileID: 0}
       pressedIcon: {fileID: 0}
       pressedIconColour:
         use: 0
@@ -2371,7 +2401,7 @@ MonoBehaviour:
       borderWidth: -1
       size: {x: 0, y: 0}
       unavailableOpacity: 0
-      pressedShape: {fileID: 6459732615962003827, guid: 720837cc5155cac4183acff310aae5df, type: 3}
+      pressedShape: {fileID: 0}
       pressedShapeFill:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
@@ -2387,6 +2417,9 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
+      readyShape: {fileID: 6459732615962003827, guid: 720837cc5155cac4183acff310aae5df, type: 3}
+      readyHoverShape: {fileID: 0}
+      readyPressedShape: {fileID: 0}
       pressedIcon: {fileID: 102205073636348463, guid: e470b0568a7de874f95c59432021b0d0, type: 3}
       pressedIconColour:
         use: 0
@@ -2430,6 +2463,9 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
+      readyShape: {fileID: 0}
+      readyHoverShape: {fileID: 0}
+      readyPressedShape: {fileID: 0}
       pressedIcon: {fileID: 0}
       pressedIconColour:
         use: 0
@@ -2473,6 +2509,9 @@ MonoBehaviour:
         use: 0
         colour: {r: 0, g: 0, b: 0, a: 1}
       textSize: 0
+      readyShape: {fileID: 0}
+      readyHoverShape: {fileID: 0}
+      readyPressedShape: {fileID: 0}
       pressedIcon: {fileID: 0}
       pressedIconColour:
         use: 0
@@ -2481,7 +2520,7 @@ MonoBehaviour:
         use: 0
         colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
       pressedOpacity: 1
-    revision: 5
+    revision: 6
     sameButtonSize: 1
     buttonSize: {x: 0, y: 0}
     costSize: 0

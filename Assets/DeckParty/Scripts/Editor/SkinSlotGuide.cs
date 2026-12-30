@@ -83,7 +83,11 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.IconInfluence, Area.Resources, "Influence icon", Kind.Icon,
                 "The Influence counter in the menu bar, and the small Influence icon inside text (card descriptions, tooltips, recaps and scores)."),
             new Info(SkinSlot.IconTrouble, Area.Resources, "Deplatform Risk icon", Kind.Icon,
-                "The three risk pips in the title band at the top of the Stream Chat window, the risk badge on chat avatars and viewer cards, and the small Risk icon inside text."),
+                "The lit risk pips in the title band at the top of the Stream Chat window, the risk badge on chat avatars and viewer cards, and the small Risk icon inside text. " +
+                "The pips not lit yet use the \"Deplatform Risk pip: empty\" entry when it has art (else this icon, faded)."),
+            new Info(SkinSlot.RiskPipEmpty, Area.Stream, "Deplatform Risk pip: empty", Kind.Icon,
+                "The Deplatform Risk pips in the title band at the top of the Stream Chat window that aren't lit yet (since 2026-12-30): one per point of Risk you can still take before you're deplatformed. " +
+                "Your art shows in its own colours (tick Override Colour to tint it) at the pips' size. Empty: the Deplatform Risk icon, faded (the old look). The lit pips are the Deplatform Risk icon."),
             new Info(SkinSlot.IconStar, Area.Resources, "Trophy icon", Kind.Icon,
                 "The Trophies count in the middle of the menu bar (the icon and \"in chat / needed to win\"; in Endless, the Trophies banked), the Trophy badge on chat avatars, viewer cards, viewer rows and shop tiles, the Trophies in the Players panel, the Trophy prices of the Endless shop buttons, and the small Trophy icon inside text."),
             new Info(SkinSlot.IconCancel, Area.Resources, "Cancels Risk badge", Kind.Icon,
@@ -126,7 +130,18 @@ namespace DeckParty.EditorTools
                 "The icon on the End the Stream button at the bottom of the Stream Chat window. The button's background is the \"End the Stream button\" entry (and its pressed look the \"End the Stream button: pressed\" entry); the icon never changes when it's pressed."),
             new Info(SkinSlot.AddViewerButton, Area.Stream, "Add Viewer button", Kind.Frame,
                 "The background of the Add Viewer button at the bottom of the Stream Chat window: the shape behind its icon (since 2026-12-09). Empty: the built-in green rounded rectangle. " +
-                "Your art shows in its own colours (tick Override Colour to tint it). A 9-slice sprite keeps its corners; other art is stretched to the 480 x 88 button. It fades while the button can't be pressed."),
+                "Your art shows in its own colours (tick Override Colour to tint it). A 9-slice sprite keeps its corners; other art is stretched to the button. While it can't be pressed (a full chat) it shows the \"Inactive button: Add Viewer (stream)\" entry (in the Shop section, under the shop's) when that has art, else it fades."),
+            new Info(SkinSlot.InactiveButton, Area.Shop, "Inactive button: shop", Kind.Frame,
+                "The background of every shop toolbar button you can't use right now (since 2026-12-30): the streamer active, Sub Cap +1, Remove a Viewer, Go Live and the two Endless buttons " +
+                "when you can't afford them, it isn't your turn or you're watching. " +
+                "It replaces the button's background at full strength, in its own colours (tick Override Colour to tint it); the button's icon and text stay on top, unchanged. " +
+                "Empty: those buttons fade instead (their Unavailable opacity), the old look. Built when the game runs, so Find shows the buttons that use it. " +
+                "The stream's Add Viewer has its own entry just below (since 2026-12-31)."),
+            new Info(SkinSlot.InactiveStreamButton, Area.Shop, "Inactive button: Add Viewer (stream)", Kind.Frame,
+                "The background of Add Viewer in the Stream Chat window while it can't be pressed (since 2026-12-31; before that it shared the shop's entry above): the chat is full, the queue is empty, " +
+                "you're watching someone else or it isn't your turn. It replaces the button's background at full strength, in its own colours (tick Override Colour to tint it); the icon stays on top. " +
+                "Empty: Add Viewer fades instead (the \"Add Viewer button\" entry's Unavailable opacity). It started as a copy of the shop's inactive art, so put your stream art here. " +
+                "End the Stream never uses it. Built when the game runs, so Find shows nothing in the scene."),
             new Info(SkinSlot.AddViewerPressed, Area.Stream, "Add Viewer button: pressed", Kind.Frame,
                 "The Add Viewer button's background while it's held down (and for a moment after Space or a controller press). Only the background swaps: the icon stays. " +
                 "Empty: the button keeps its background and darkens a little, as before. Override Colour with no art: the normal background in that colour while pressed."),
@@ -182,9 +197,9 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.TeamDivider, Area.Stream, "Team divider (2v2 and co-op)", Kind.Frame,
                 "Team modes only: the vertical line between the two players' sides of the Stream Chat window. Override Colour sets its colour; art is stretched to the line."),
             new Info(SkinSlot.ModeButton, Area.Menus, "Mode buttons (single player and multiplayer)", Kind.Frame,
-                "The background of the three big buttons on the single-player mode screen (Puzzles, Endless, Versus the AI) and on the multiplayer mode screen (Online Competitive, Online Co-Op Endless, Couch Competitive)."),
-            new Info(SkinSlot.IconModePuzzles, Area.Menus, "Puzzles button icon", Kind.Icon,
-                "The icon on the Puzzles (character sets) button of the single-player mode screen."),
+                "The background of the three big buttons on the single-player mode screen (Campaign, Endless, Versus the AI) and on the multiplayer mode screen (Online Competitive, Online Co-Op Endless, Couch Competitive)."),
+            new Info(SkinSlot.IconModePuzzles, Area.Menus, "Campaign button icon", Kind.Icon,
+                "The icon on the Campaign button of the single-player mode screen (it opens the map of levels; called Puzzles until 2026-12-31)."),
             new Info(SkinSlot.IconModeEndless, Area.Menus, "Endless button icon", Kind.Icon,
                 "The icon on the Endless button of the single-player mode screen."),
             new Info(SkinSlot.IconModeVersusAi, Area.Menus, "Versus the AI button icon", Kind.Icon,

@@ -107,9 +107,10 @@ namespace DeckParty
         // The pressed state (2026-12-09): while the button is held down (or flashed by a key or pad press) its background swaps
         // to this. The icon and text keep their art; only their height can change (pressedIconOffset).
         [Header("Pressed state (while held down)")]
-        [Tooltip("The button's background while it's held down (9-slice like Background art), in its own colours. Go Live also " +
-                 "shows it while you're Ready. Empty: the background stays (the built-in one darkens a little, as before), unless " +
-                 "Pressed inside colour is ticked.")]
+        [Tooltip("The button's background while it's held down (9-slice like Background art), in its own colours. Empty: the " +
+                 "background stays (the built-in one darkens a little, as before), unless Pressed inside colour is ticked. Go Live " +
+                 "shows it only online in Free For All, 2v2 and co-op (in single player, Versus the AI and Take Turns pressing it " +
+                 "just goes live or ends your turn); its Ready look has its own art below.")]
         public Sprite pressedShape;
         [Tooltip("The inside colour while held down. Unticked: the usual inside colour (white shows your pressed art in its own colours).")]
         public OptionalColour pressedShapeFill = new OptionalColour(Color.white);
@@ -161,18 +162,33 @@ namespace DeckParty
         [Tooltip("Font size. 0: the built-in size.")]
         public float textSize;
 
-        // The pressed (Ready) state (2026-11-26). Only the Go Live button has one: in Free For All, 2v2 and co-op, once you
-        // press Ready for the next stream the button switches to this look and stays locked (Ready can't be taken back).
-        [Header("Ready (locked) look: Go Live only")]
+        // The pressed (Ready) state (2026-11-26). Only the Go Live button has one: in online Free For All, 2v2 and co-op, once
+        // you press Ready for the next stream the button switches to this look. Since 2026-12-30 pressing it again takes Ready
+        // back (it was locked before), so the look has its own hover and pressed backgrounds. Single player, Versus the AI and
+        // Take Turns never show it.
+        [Header("Ready look: Go Live only (online Free For All, 2v2, co-op)")]
+        [Tooltip("The button's background while you're ready, in its own colours (a Cancel button: pressing it takes Ready back). " +
+                 "Empty: the Pressed state art (how skins before 30 December showed Ready).")]
+        public Sprite readyShape;
+        [Tooltip("The background while you're ready and the pointer (or the controller's selector) is over the button. Empty: " +
+                 "the Ready background stays.")]
+        public Sprite readyHoverShape;
+        [Tooltip("The background while you're ready and the button is held down. Empty: the Ready hover art, else the Ready " +
+                 "background.")]
+        public Sprite readyPressedShape;
+
+        /// <summary>The background while you're ready: <see cref="readyShape"/>, or (older skins) the pressed state art.</summary>
+        public Sprite ReadyShape => readyShape != null ? readyShape : pressedShape;
+
         [Tooltip("The icon while you're ready. Empty: the UI Skin's 'Go Live button: Ready (pressed) icon' entry " +
                  "(IconGoLiveReady), and with that empty too, the built-in tick.")]
         public Sprite pressedIcon;
         [Tooltip("The icon's colour while you're ready. Unticked: white (or your art's own colours).")]
         public OptionalColour pressedIconColour = new OptionalColour(Color.white);
         [Tooltip("The button's fill while you're ready. Unticked: the site's green (SitePalette.Go) on the built-in shape; your " +
-                 "own art keeps its colours (the Pressed background art if you set one, else the Background art).")]
+                 "own art keeps its colours (the Ready background if you set one, else the Background art).")]
         public OptionalColour pressedFill = new OptionalColour(new Color(0.118f, 0.62f, 0.31f));
-        [Tooltip("The pressed button is locked: how see-through it gets (1 = fully solid, the default).")]
+        [Tooltip("How see-through the button is while you're ready (1 = fully solid, the default).")]
         [Range(0.2f, 1f)] public float pressedOpacity = 1f;
     }
 
@@ -190,9 +206,10 @@ namespace DeckParty
         /// <summary>
         /// 1: the Use button no longer says "Use" by default (2026-11-15). 2: the owned-card tilt settings get their defaults
         /// (2026-11-27). 3: the buttons' pressed-state colour starts at white (2026-12-09). 4: every toolbar button is the same
-        /// size (2026-12-29). 5: the buttons' hover-state colour starts at white (2026-12-29).
+        /// size (2026-12-29). 5: the buttons' hover-state colour starts at white (2026-12-29). 6: Go Live's Ready look gets its
+        /// own background (2026-12-30): the Pressed state art, which showed Ready before, moves there.
         /// </summary>
-        public const int Revision = 5;
+        public const int Revision = 6;
 
         public int SavedRevision => revision;
 
@@ -295,7 +312,7 @@ namespace DeckParty
                  "the border grey out too, nothing outside the card does). Veil: the card's Can't Buy Veil part is laid over it " +
                  "(the old look; a rectangle unless you give the veil the card's shape).")]
         public CantBuyLook cantBuyLook = CantBuyLook.GreyOut;
-        [Tooltip("Grey Out: the colour every part of the card is multiplied by (lower alpha fades it too). Unticked: a soft grey.")]
+        [Tooltip("Grey Out: the colour every part of the card is multiplied by (lower alpha darkens it; parts never turn see-through). Unticked: a soft grey.")]
         public OptionalColour cantBuyTint = new OptionalColour(new Color(0.58f, 0.58f, 0.62f, 0.9f));
         [Tooltip("Veil: the veil over a card you can't buy right now.")]
         public OptionalColour cantBuyVeil = new OptionalColour(new Color(1f, 1f, 1f, 0.62f));
@@ -364,6 +381,17 @@ namespace DeckParty
                 foreach (var look in buttons)
                     if (look != null && !look.hoverShapeFill.use && look.hoverShapeFill.colour.a <= 0f)
                         look.hoverShapeFill = new OptionalColour(Color.white);
+            }
+            if (revision < 6)
+            {
+                // Go Live's Pressed state art was also its Ready look (2026-12-10), so it showed while you pressed Go Live in
+                // single player too. It becomes the Ready background (2026-12-30); Pressed state is then only the press.
+                var goLive = Get(ShopButton.GoLive);
+                if (goLive != null && goLive.readyShape == null && goLive.pressedShape != null)
+                {
+                    goLive.readyShape = goLive.pressedShape;
+                    goLive.pressedShape = null;
+                }
             }
             revision = Revision;
         }

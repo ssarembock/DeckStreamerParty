@@ -133,7 +133,20 @@ namespace DeckParty
             venueChoice = AppSettings.VenueAuto;
             if (string.IsNullOrEmpty(slot)) return false;
             Migrate();
-            return TryRead(PathOf(slot), out state, out venueChoice);
+            if (!TryRead(PathOf(slot), out state, out venueChoice)) return false;
+            if (SaveSlots.IsPuzzle(slot)) UpdatePuzzleRules(state);
+            return true;
+        }
+
+        /// <summary>
+        /// A Puzzles level saved before 2026-12-30 carries on with the new rules: 3 Trophies to win and 20 streams (or the
+        /// stream it's on, if that's later, so it isn't over at once). Saved again with them at the next save.
+        /// </summary>
+        static void UpdatePuzzleRules(PlayerState state)
+        {
+            if (state == null || state.IsEndless) return;
+            if (state.TrophiesToWin == GameRules.DiamondsToWin) state.TrophiesToWin = GameRules.PuzzleTrophiesToWin;
+            if (state.TotalNights == GameRules.DefaultNights) state.TotalNights = Math.Max(GameRules.PuzzleStreams, state.Night);
         }
 
         static bool TryRead(string path, out PlayerState state, out string venueChoice)

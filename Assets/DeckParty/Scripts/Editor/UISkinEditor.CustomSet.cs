@@ -57,7 +57,7 @@ namespace DeckParty.EditorTools
             Field(look, "checkIcon", "Picked: badge picture", "Optional picture on a picked card's corner (empty = a white tick on a round badge).");
             Field(look, "checkBadge", "Picked: badge colour", "Tick for the round badge's colour (unticked: the outline colour).");
             Field(look, "checkSize", "Picked: badge size", "The badge's size.");
-            Field(look, "unpickedTint", "Not picked: tint", "Tick for the tint over cards that aren't picked (its alpha sets how faded they are).");
+            Field(look, "unpickedTint", "Not picked: tint", "Tick for the tint over cards that aren't picked (its alpha sets how much darker they get; they never turn see-through).");
             Field(look, "lockedTagFill", "\"Always in\" tag", "Tick for the tag's colour on Loyal Fan and Fish (unticked: the panel's soft fill).");
             Field(look, "lockedTagText", "\"Always in\" text", "Tick for the tag's text colour.");
 

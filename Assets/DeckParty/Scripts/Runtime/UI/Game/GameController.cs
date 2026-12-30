@@ -190,10 +190,16 @@ namespace DeckParty.UI
                     : StreamerCatalog.Resolve(pick, new System.Random((int)seed), Unlocks.StreamerMask(!couchLaunch));
                 var mode = launch != null ? launch.Mode : GameMode.Classic;
                 // Couch play is competitive multiplayer: 20 streams and 3 Trophies to win, like an online match (2026-11-18).
+                // Campaign (Puzzles) levels too since 2026-12-30, and Versus the AI since 2026-12-31 (user requests; they
+                // were 25 and 4): every classic season is 20 streams and 3 Trophies now.
                 bool couchMatch = launch != null && launch.Couch;
+                bool versusAi = launch != null && launch.VersusAi;
+                bool puzzle = mode == GameMode.Classic && !couchMatch && !versusAi;
                 int streams = mode == GameMode.Endless ? GameRules.EndlessStartingStreams
-                    : couchMatch ? GameRules.CompetitiveStreams : GameRules.DefaultNights;
-                int goal = couchMatch ? GameRules.CompetitiveTrophiesToWin : GameRules.DiamondsToWin;
+                    : couchMatch ? GameRules.CompetitiveStreams : versusAi ? GameRules.VersusAiStreams
+                    : puzzle ? GameRules.PuzzleStreams : GameRules.DefaultNights;
+                int goal = couchMatch ? GameRules.CompetitiveTrophiesToWin : versusAi ? GameRules.VersusAiTrophiesToWin
+                    : puzzle ? GameRules.PuzzleTrophiesToWin : GameRules.DiamondsToWin;
                 // The custom set: the viewers picked on the character set screen (or, for Play Again and a quick start, the saved set).
                 var custom = scenarioId == ScenarioCatalog.CustomScenarioId ? launch?.CustomSet ?? CustomSetStore.Load() : null;
                 state = PartyEngine.CreateGame(scenarioId, seed, streams, streamer, mode, trophiesToWin: goal, customSet: custom);
@@ -1069,9 +1075,11 @@ namespace DeckParty.UI
 
             if (m_Net != null && MatchModes.UsesRounds(m_Net.Settings.Mode))
             {
-                // Ready can't be taken back (2026-11-26): once pressed, the button shows its Ready look and stays locked.
+                // Ready toggles (2026-12-30, user request; it was final from 2026-11-26): pressed again, it's taken back and
+                // you can keep shopping. The next stream starts when everyone is ready at the same time.
                 m_Net.TryGetLocalPlayer(out var me);
-                if (!me.ReadyNextNight) Submit(GameCommand.StartNextNight());
+                if (me.ReadyNextNight) m_Net.CancelNextNightReady();
+                else Submit(GameCommand.StartNextNight());
                 return;
             }
             // Take Turns: this ends your turn.

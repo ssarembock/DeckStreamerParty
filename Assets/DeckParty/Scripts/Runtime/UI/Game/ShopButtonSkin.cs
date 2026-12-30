@@ -75,10 +75,31 @@ namespace DeckParty.UI
         }
 
         /// <summary>
-        /// True while the button is held down and has a pressed state of its own (UI Skin > Shop > Pressed state). Not while
-        /// it's locked in its Ready look.
+        /// Go Live only (2026-12-30): whether this match has a Ready look at all (online Free For All, 2v2 and co-op, where Ready
+        /// means waiting for the others). Elsewhere pressing Go Live just goes live (or ends your turn), so its pressed art,
+        /// which looks like the Ready (Cancel) button, never shows. Set by the shop every time it's drawn.
         /// </summary>
-        bool Held(ShopButtonLook look) => !m_Pressed && look != null && look.HasPressedState && m_Press != null && m_Press.IsPressed;
+        public bool UsesReadyLook
+        {
+            get => m_UsesReadyLook;
+            set
+            {
+                if (m_UsesReadyLook == value) return;
+                m_UsesReadyLook = value;
+                Apply();
+            }
+        }
+
+        bool m_UsesReadyLook = true;
+
+        /// <summary>Whether this button's pressed art may show (always, but Go Live only in matches with a Ready look).</summary>
+        bool PressArtAllowed => button != ShopButton.GoLive || m_UsesReadyLook;
+
+        /// <summary>
+        /// True while the button is held down and has a pressed state of its own (UI Skin > Shop > Pressed state). Not in the
+        /// Ready look (that has its own pressed art), and not on Go Live where there's no Ready (2026-12-30).
+        /// </summary>
+        bool Held(ShopButtonLook look) => !m_Pressed && PressArtAllowed && look != null && look.HasPressedState && m_Press != null && m_Press.IsPressed;
 
         /// <summary>
         /// True while the pointer (or the controller's selector) is over the usable button and it has a hover state of its own
@@ -90,10 +111,50 @@ namespace DeckParty.UI
         bool PointerOver => !m_Pressed && m_Press != null && m_Press.IsHovered;
 
         /// <summary>
-        /// Go Live locked in its Ready look with your own art and a pressed background (2026-12-10): it shows that pressed art,
-        /// in its own colours, instead of the background tinted green.
+        /// Go Live in its Ready look with art of your own (2026-12-10): the Ready background (2026-12-30: UI Skin > Shop > Go
+        /// Live > Ready look; older skins: the Pressed state art) in its own colours, instead of the background tinted green.
         /// </summary>
-        bool ReadyShowsPressedArt(ShopButtonLook look) => m_Pressed && look != null && look.HasArt && look.pressedShape != null;
+        bool ReadyShowsArt(ShopButtonLook look) =>
+            m_Pressed && look != null && (look.readyShape != null || (look.HasArt && look.pressedShape != null));
+
+        /// <summary>
+        /// The Ready background right now (2026-12-30: Ready can be taken back, so it reacts like a button): the Ready pressed art
+        /// while held, the Ready hover art while the pointer or selector is over it, else the Ready background.
+        /// </summary>
+        Sprite ReadySprite(ShopButtonLook look)
+        {
+            if (!ReadyShowsArt(look)) return null;
+            bool down = m_Press != null && m_Press.IsPressed;
+            bool over = m_Press != null && m_Press.IsHovered;
+            if (down && look.readyPressedShape != null) return look.readyPressedShape;
+            if ((down || over) && look.readyHoverShape != null) return look.readyHoverShape;
+            return look.ReadyShape;
+        }
+
+        /// <summary>
+        /// The UI Skin's "Inactive button: shop" entry (2026-12-30), when the button can't be used right now and that entry has
+        /// art: the button's background swaps to it at full strength instead of fading. Null otherwise (and in the editor). The
+        /// stream's Add Viewer has its own entry since 2026-12-31 (<see cref="SkinSlot.InactiveStreamButton"/>).
+        /// </summary>
+        SkinEntry InactiveArt()
+        {
+            if (!Application.isPlaying || m_Pressed) return null;
+            var selectable = GetComponent<Button>();
+            if (selectable == null || selectable.IsInteractable()) return null;
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            var entry = skin != null ? skin.Get(SkinSlot.InactiveButton) : null;
+            return entry != null && entry.sprite != null ? entry : null;
+        }
+
+        /// <summary>Whether the inactive background was showing when the button was last drawn.</summary>
+        bool m_ShownInactive;
+
+        /// <summary>The shop turns buttons on and off without telling them: they redraw when that changes (2026-12-30).</summary>
+        void LateUpdate()
+        {
+            if (!Application.isPlaying) return;
+            if ((InactiveArt() != null) != m_ShownInactive) Apply();
+        }
 
         /// <summary>
         /// How far the button's contents (icon, plus the text and streamer picture beside it) sit above (+) or below (-) the
@@ -104,7 +165,7 @@ namespace DeckParty.UI
         float IconOffset(ShopButtonLook look)
         {
             if (look == null) return 0f;
-            bool held = (!m_Pressed && m_Press != null && m_Press.IsPressed) || ReadyShowsPressedArt(look);
+            bool held = (!m_Pressed && PressArtAllowed && m_Press != null && m_Press.IsPressed) || ReadyShowsArt(look);
             return look.IconOffset(held, PointerOver);
         }
 
@@ -120,17 +181,16 @@ namespace DeckParty.UI
         public bool Pressed => m_Pressed;
 
         /// <summary>
-        /// The Go Live button's pressed (Ready) state (2026-11-26): the icon swaps to the Ready icon, the fill takes the Ready
-        /// colour, and the button is locked (Ready can't be taken back) without the faded disabled look. Off restores
-        /// everything. <paramref name="readyIcon"/> hands older scenes' Ready icon over (rebuilt scenes have it already).
+        /// The Go Live button's pressed (Ready) state (2026-11-26): the icon swaps to the Ready icon and the background to the
+        /// Ready look. Since 2026-12-30 the button stays usable (pressing it again takes Ready back), so the shop decides
+        /// whether it can be pressed. Off restores everything. <paramref name="readyIcon"/> hands older scenes' Ready icon over
+        /// (rebuilt scenes have it already).
         /// </summary>
         public void SetPressed(bool pressed, Image readyIcon = null)
         {
             if (pressedIcon == null && readyIcon != null) pressedIcon = readyIcon;
             if (m_Pressed == pressed && Application.isPlaying) return;
             m_Pressed = pressed;
-            var button = GetComponent<Button>();
-            if (button != null && pressed) button.interactable = false;
             Apply();
         }
 
@@ -152,7 +212,7 @@ namespace DeckParty.UI
                 m_HasNormalColours = true;
             }
             var colours = m_NormalColours;
-            if (look != null && look.HasArt)
+            if (look != null && (look.HasArt || ReadyShowsArt(look)))
             {
                 colours.normalColor = Color.white;
                 colours.highlightedColor = Color.white;
@@ -162,7 +222,9 @@ namespace DeckParty.UI
                 colours.colorMultiplier = 1f;
             }
             if (m_Pressed) colours.disabledColor = Color.white;
-            if (look != null && look.HasPressedState) colours.pressedColor = colours.normalColor;
+            // The Inactive button art (2026-12-30) is the "can't use it" look: it shows at full strength, never faded on top.
+            if (m_ShownInactive) colours.disabledColor = Color.white;
+            if (look != null && look.HasPressedState && PressArtAllowed) colours.pressedColor = colours.normalColor;
             // Your hover look is the hover (2026-12-29): no extra tint on top of it (and none held down, where it stays).
             if (look != null && look.HasHoverState)
             {
@@ -209,9 +271,9 @@ namespace DeckParty.UI
             if (fill != null)
             {
                 if (fill.TryGetComponent<SiteAccent>(out var fillAccent)) fillAccent.enabled = false;
-                // Your own art keeps its colours (2026-12-10; the pressed art is shown by ApplyShape); the built-in shape turns green.
+                // Your own art keeps its colours (2026-12-10; the Ready art is shown by ApplyShape); the built-in shape turns green.
                 var colour = look != null && look.pressedFill.use ? look.pressedFill.colour
-                    : look != null && look.HasArt ? Color.white
+                    : look != null && (look.HasArt || look.readyShape != null) ? Color.white
                     : DefaultPressedFill;
                 float opacity = look != null && look.pressedOpacity > 0f ? look.pressedOpacity : 1f;
                 colour.a *= opacity;
@@ -283,15 +345,22 @@ namespace DeckParty.UI
             // Held down (2026-12-09): the pressed background (and inside colour) instead; the icon and text stay as they are.
             // Go Live locked in its Ready look shows the pressed art too (2026-12-10). Hovered (2026-12-29): the hover
             // background and inside colour, the same way.
-            bool held = Held(look);
-            bool hovered = Hovered(look);
-            bool heldArt = (held && look.pressedShape != null) || ReadyShowsPressedArt(look);
-            bool hoverArt = !heldArt && hovered && look.hoverShape != null;
+            // Can't be used right now (2026-12-30): UI Skin > "Inactive button: shop", the same art for every toolbar button, instead of fading.
+            var inactive = InactiveArt();
+            m_ShownInactive = inactive != null;
+            bool held = inactive == null && Held(look);
+            bool hovered = inactive == null && Hovered(look);
+            var ready = inactive == null ? ReadySprite(look) : null;
+            bool heldArt = ready == null && held && look.pressedShape != null;
+            bool hoverArt = ready == null && !heldArt && hovered && look.hoverShape != null;
             bool restingArt = look != null && look.HasArt;
-            bool showsArt = heldArt || hoverArt || restingArt;
-            var sprite = heldArt ? look.pressedShape : hoverArt ? look.hoverShape : restingArt ? look.shape : defaultShape;
-            float scale = showsArt ? Mathf.Max(0.01f, look.shapeScale) : 1f;
-            float width = look != null && look.borderWidth >= 0f ? look.borderWidth : showsArt ? 0f : defaultBorderWidth;
+            bool showsArt = inactive != null || ready != null || heldArt || hoverArt || restingArt;
+            var sprite = inactive != null ? inactive.sprite : ready != null ? ready : heldArt ? look.pressedShape
+                : hoverArt ? look.hoverShape : restingArt ? look.shape : defaultShape;
+            float scale = inactive != null ? Mathf.Max(0.01f, inactive.pixelsPerUnitMultiplier)
+                : showsArt ? Mathf.Max(0.01f, look.shapeScale) : 1f;
+            // The inactive art has no border of its own (the built-in border would draw a black copy of it).
+            float width = inactive != null ? 0f : look != null && look.borderWidth >= 0f ? look.borderWidth : showsArt ? 0f : defaultBorderWidth;
 
             if (border != null)
             {
@@ -312,9 +381,11 @@ namespace DeckParty.UI
                 }
                 bool heldColour = held && look.pressedShapeFill.use;
                 bool hoverColour = !heldColour && hovered && look.hoverShapeFill.use;
-                bool own = heldColour || hoverColour || (look != null && look.fill.use);
-                // Your art in its own colours: white multiplies by nothing.
-                var ownColour = heldColour ? look.pressedShapeFill.colour : hoverColour ? look.hoverShapeFill.colour
+                bool inactiveColour = inactive != null;
+                bool own = inactiveColour || heldColour || hoverColour || (look != null && look.fill.use);
+                // Your art in its own colours: white multiplies by nothing. The inactive art takes only its entry's Override Colour.
+                var ownColour = inactiveColour ? (inactive.overrideColor ? inactive.color : Color.white)
+                    : heldColour ? look.pressedShapeFill.colour : hoverColour ? look.hoverShapeFill.colour
                     : own ? look.fill.colour : showsArt ? Color.white : defaultFill;
                 // The accent buttons (Use, Go Live) take the site accent unless you give them your own colour or your own art.
                 if (fill.TryGetComponent<SiteAccent>(out var accent))

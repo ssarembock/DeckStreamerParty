@@ -12,13 +12,26 @@ namespace DeckParty.UI
     /// scripts or the UI Skin set on the graphics are left alone and come back exactly when the card is available again.
     /// Parts that must keep their colour (the red price, the sold-out stamp) are skipped, and so is anything under a
     /// <see cref="GreyOutIgnore"/> marker.</para>
+    /// <para>Every part stays fully solid (2026-12-30, user request): the tint's alpha darkens the colours instead of making
+    /// them see-through, because a see-through icon on top of the card showed the card's art through it (each part fades
+    /// on its own, so whatever lies under it shows). On the game's dark pages that looks the same as the faded tint did.</para>
     /// Added to shop cards at runtime by <see cref="ShopItemView"/>; you don't need to add it to your card prefab.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CardGreyOut : MonoBehaviour
     {
-        /// <summary>The built-in grey: a soft cool grey, slightly faded.</summary>
+        /// <summary>The built-in grey: a soft cool grey, a little darker for its alpha (see <see cref="Solid"/>).</summary>
         public static readonly Color DefaultTint = new Color(0.58f, 0.58f, 0.62f, 0.9f);
+
+        /// <summary>
+        /// The tint as it's applied: fully opaque, its alpha turned into darkness (alpha 0.9 = 10% darker), so no part of the
+        /// card turns see-through and the icons on top hide what's under them.
+        /// </summary>
+        public static Color Solid(Color tint)
+        {
+            float a = Mathf.Clamp01(tint.a);
+            return new Color(tint.r * a, tint.g * a, tint.b * a, 1f);
+        }
 
         [Tooltip("Seconds the tint takes to come and go.")]
         public float fadeSeconds = 0.12f;
@@ -50,7 +63,7 @@ namespace DeckParty.UI
             // Nothing to undo on a card that was never greyed out.
             if (!on && !m_Applied) return;
             Collect();
-            var target = on ? tint : Color.white;
+            var target = on ? Solid(tint) : Color.white;
             bool instant = !changed || !isActiveAndEnabled || fadeSeconds <= 0f;
             foreach (var graphic in m_Graphics)
                 if (graphic != null) graphic.CrossFadeColor(target, instant ? 0f : fadeSeconds, true, true);

@@ -581,10 +581,11 @@ namespace DeckParty.UI
             }
             else if (ctx.Multiplayer && ctx.SyncNights)
             {
-                // Ready can't be taken back (2026-11-26): once pressed the button shows its pressed look and stays locked.
+                // Ready toggles (2026-12-30, user request; it was final from 2026-11-26): the button shows its Ready look while
+                // you're ready, and pressing it again takes that back so you can keep shopping.
                 ready = ctx.LocalReady;
-                if (ready) nextInteractable = false;
-                words = ctx.LocalReady ? Loc.Get("shop.ready_locked") : Loc.Get("shop.ready_for", "night", s.Night + 1);
+                words = ctx.LocalReady ? Loc.Get("shop.ready_cancel") + "  <size=70%>[Space]</size>"
+                    : Loc.Get("shop.ready_for", "night", s.Night + 1) + "  <size=70%>[Space]</size>";
                 waiting = ctx.LocalReady
                     ? (string.IsNullOrEmpty(ctx.WaitingFor) ? Loc.Get("shop.starting") : Loc.Get("shop.waiting_for", "players", ctx.WaitingFor))
                     : Loc.Get("shop.everyone_ready_hint");
@@ -605,8 +606,15 @@ namespace DeckParty.UI
             // In single player the waiting line has nothing to say; in multiplayer it names who you're waiting for.
             if (waitingLabel != null) waitingLabel.text = nextNightTooltip != null && !ctx.Multiplayer ? string.Empty : waiting;
             nextNightButton.interactable = nextInteractable;
-            // The pressed (Ready) look from UI Skin > Shop > Go Live (the Ready icon, fill and icon colours), locked but solid.
-            if (skinned) goLiveSkin.SetPressed(ready, nextReadyIcon != null ? nextReadyIcon.GetComponent<Image>() : null);
+            // The Ready look from UI Skin > Shop > Go Live (the Ready icon, art, fill and icon colours). Only where Ready means
+            // waiting for other players (online Free For All, 2v2, co-op): in single player and Versus the AI Go Live just goes
+            // live, and in Take Turns (online or couch) it ends your turn, so its pressed art never shows there, not even while
+            // held down (2026-12-30, user request).
+            if (skinned)
+            {
+                goLiveSkin.UsesReadyLook = ctx.Multiplayer && ctx.SyncNights;
+                goLiveSkin.SetPressed(ready, nextReadyIcon != null ? nextReadyIcon.GetComponent<Image>() : null);
+            }
         }
 
         /// <summary>As many columns as fit, tiles between the minimum and maximum width.</summary>

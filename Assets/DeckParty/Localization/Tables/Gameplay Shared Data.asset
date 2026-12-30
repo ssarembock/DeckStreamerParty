@@ -1771,6 +1771,10 @@ MonoBehaviour:
     m_Key: card.duration_permanent
     m_Metadata:
       m_Items: []
+  - m_Id: 21621471806963712
+    m_Key: card.hype_scores
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

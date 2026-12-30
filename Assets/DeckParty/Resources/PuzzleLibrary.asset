@@ -65,7 +65,7 @@ MonoBehaviour:
     mapPosition: {x: 0.36, y: 0.64}
     secondStar:
       kind: 1
-      target: 20
+      target: 16
       viewer: 0
       community: 1
     thirdStar:
@@ -89,7 +89,7 @@ MonoBehaviour:
     mapPosition: {x: 0.62, y: 0.3}
     secondStar:
       kind: 1
-      target: 18
+      target: 14
       viewer: 0
       community: 1
     thirdStar:
@@ -209,7 +209,7 @@ MonoBehaviour:
     mapPosition: {x: 0.14, y: 0.64}
     secondStar:
       kind: 1
-      target: 18
+      target: 14
       viewer: 0
       community: 1
     thirdStar:
@@ -262,7 +262,7 @@ MonoBehaviour:
       community: 1
     thirdStar:
       kind: 1
-      target: 14
+      target: 11
       viewer: 0
       community: 1
     focus: 18
@@ -281,7 +281,7 @@ MonoBehaviour:
     mapPosition: {x: 0.3, y: 0.42}
     secondStar:
       kind: 1
-      target: 16
+      target: 13
       viewer: 0
       community: 1
     thirdStar:
@@ -315,4 +315,4 @@ MonoBehaviour:
       community: 1
     focus: 
     keyViewers: 
-  revision: 5
+  revision: 6

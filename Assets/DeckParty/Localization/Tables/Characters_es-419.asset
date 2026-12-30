@@ -520,7 +520,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 416591587262466
     m_Localized: Trae al chat a cualquier espectador de la fila (necesita un lugar
-      libre).
+      libre). {hype}
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262467
@@ -578,8 +578,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262481
-    m_Localized: Al entrar trae a 1 espectador al azar de la fila. Puede hacer que
-      el chat pase el cupo.
+    m_Localized: Al entrar trae a 1 espectador al azar de la fila. {hype} Puede hacer
+      que el chat pase el cupo.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262482
@@ -595,8 +595,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262487
-    m_Localized: Al entrar trae a 1 espectador al azar de la fila. Puede hacer que
-      el chat pase el cupo.
+    m_Localized: Al entrar trae a 1 espectador al azar de la fila. {hype} Puede hacer
+      que el chat pase el cupo.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262488
@@ -667,8 +667,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262517
-    m_Localized: "Al entrar trae al pr\xF3ximo espectador de la fila. Punt\xFAa {times}
-      {n:plural:vez|veces} al instante. Puede hacer que el chat pase el cupo."
+    m_Localized: "Al entrar trae al pr\xF3ximo espectador de la fila. {hype} Puede
+      hacer que el chat pase el cupo."
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262518
@@ -812,7 +812,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 736681969008644
     m_Localized: Trae al chat a cualquier espectador de la fila (necesita un lugar
-      libre).
+      libre). {hype}
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008645
@@ -832,8 +832,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008649
-    m_Localized: Todos los Criptobros del chat se reparten X {icon:influence}. X
-      crece con cada Criptobro.
+    m_Localized: Todos los Criptobros del chat se reparten X {icon:cash}. X crece
+      con cada Criptobro.
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008651
@@ -854,8 +854,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2838162012987393
-    m_Localized: Todas las Jen la Bailarina del chat se reparten X {icon:cash}. X
-      crece con cada Jen.
+    m_Localized: Todas las Jen la Bailarina del chat se reparten X {icon:influence}.
+      X crece con cada Jen.
     m_Metadata:
       m_Items: []
   - m_Id: 3526868587864064
@@ -867,8 +867,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441921
-    m_Localized: Al entrar trae a 2 espectadores al azar de la fila. Puede hacer
-      que el chat pase el cupo.
+    m_Localized: Al entrar trae a 2 espectadores al azar de la fila. {hype} Puede
+      hacer que el chat pase el cupo.
     m_Metadata:
       m_Items: []
   - m_Id: 5740693806473216
@@ -939,8 +939,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943306
-    m_Localized: Al entrar trae a 2 espectadores al azar de la fila. Puede hacer
-      que el chat pase el cupo.
+    m_Localized: Al entrar trae a 2 espectadores al azar de la fila. {hype} Puede
+      hacer que el chat pase el cupo.
     m_Metadata:
       m_Items: []
   - m_Id: 6526835229286400
@@ -980,8 +980,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220224
-    m_Localized: "Qu\xEDtalo con \xABQuitar un espectador\xBB y recupera el doble
-      del precio en {icon:cash}."
+    m_Localized: "Qu\xEDtalo de tu Audiencia con \xABQuitar un espectador\xBB y recibes
+      en {icon:cash} el doble de la {icon:influence} que gastaste."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220225
@@ -1074,7 +1074,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993293
-    m_Localized: "Madriguera algor\xEDtmica"
+    m_Localized: "Racha de conexi\xF3n"
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993294
@@ -1082,7 +1082,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993295
-    m_Localized: Escalera del caos
+    m_Localized: No hay mala prensa
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993296
@@ -1090,7 +1090,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993297
-    m_Localized: Asegurar la plata
+    m_Localized: "Racha de conexi\xF3n"
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993298

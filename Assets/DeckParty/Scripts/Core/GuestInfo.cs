@@ -98,8 +98,9 @@ namespace DeckParty.Core
         public readonly bool UnlimitedStock;
 
         /// <summary>
-        /// A stack sized by the match: this many copies per player (the Power User since 2026-11-29: 4, so 8 in a 2-player
-        /// match; it used to be unlimited). 0 = the standard stack.
+        /// The card's own single-player stack (the Power User since 2026-11-29: 4; it used to be unlimited). Like every stack
+        /// it gains <see cref="GameRules.StockPerExtraPlayer"/> per other player (2026-12-30; it was this many per player).
+        /// 0 = the standard stack.
         /// </summary>
         public readonly int StockPerPlayer;
 
@@ -121,17 +122,17 @@ namespace DeckParty.Core
         public int MaxCopies => IsDiamond || UnlimitedStock ? int.MaxValue : StockPerPlayer > 0 ? StockPerPlayer : m_MaxCopies > 0 ? m_MaxCopies : GameRules.MaxCopiesPerGuest;
 
         /// <summary>
-        /// Copies of this card in the shop for the whole match, shared by every player: <see cref="GameRules.SharedStock"/> for
-        /// the match's players, or a single player's stack when that is bigger (<paramref name="startingCopies"/> are the
-        /// copies each player starts with, which don't come out of the shop). Whoever buys first gets them: a stack that runs
-        /// out for one player has run out for everyone (2026-11-26).
+        /// Copies of this card in the shop for the whole match, shared by every player (2026-12-30, user request): the
+        /// single-player stack (<see cref="MaxCopies"/> minus the <paramref name="startingCopies"/> each player starts with,
+        /// which don't come out of the shop: 4 for most cards, 5 for Dancing Jen and the Crypto Bro) plus
+        /// <see cref="GameRules.StockPerExtraPlayer"/> for each other player, the AI of Versus the AI included. Whoever buys
+        /// first gets them: a stack that runs out for one player has run out for everyone (2026-11-26).
         /// </summary>
         public int ShopStockFor(int players, int startingCopies = 0)
         {
             if (IsDiamond || UnlimitedStock) return int.MaxValue;
-            // Sized by the match (the Power User): so many copies for every player in it.
-            if (StockPerPlayer > 0) return StockPerPlayer * System.Math.Max(1, players);
-            return System.Math.Max(GameRules.SharedStock(players), System.Math.Max(0, MaxCopies - startingCopies));
+            int alone = StockPerPlayer > 0 ? StockPerPlayer : System.Math.Max(0, MaxCopies - startingCopies);
+            return alone + GameRules.ExtraStock(players);
         }
 
         public TargetMode Target => TargetFor(Ability);

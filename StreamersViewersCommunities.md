@@ -1,6 +1,6 @@
 # Audience Capture: Streamers, Viewers and Communities
 
-**Current rules (30 December 2026: Dancing Jen and the Crypto Bro swapped resources, see the end of this paragraph; 20 December: section 2 has the four new streamers).** Everything below is what the game does today, including the card edits of 16
+**Current rules (30 December 2026: Dancing Jen and the Crypto Bro swapped resources, see the end of this paragraph; later that day, Puzzles levels became 20 streams won with 3 Trophies and shop stacks +2 per other player, section 1; 20 December: section 2 has the four new streamers).** Everything below is what the game does today, including the card edits of 16
 November (Mods and the new Gatekeepers, Hype Men spare seats, Boomer levels, the Boomer Troll and the two
 Isolationists, and Loyal Fan and Fish in every shop) and of 18 November (the **Lurkers** community and five **risky
 variants**, section 3.4), two new streamers that start **locked** (Kai Sonnet and Train Wrex, section 2), and the
@@ -92,10 +92,11 @@ When you hand the file back, I compare it with this version to see exactly what 
 - **Fees.**
   - Negative Influence (a viewer's "−1 Influence") is paid from your bank.
   - Every Influence you can't pay costs 7 Cash.
-- **Winning.** 4 Trophy viewers in one stream that gets scored wins in single player (**3** in the Puzzles tutorial,
-  since 7 December). **Competitive multiplayer**
-  (online Take Turns, Free For All and 2v2, and Couch Competitive) wins with **3** (since 18 November). A single-player
-  season lasts 25 streams; competitive multiplayer defaults to **20** (online lobbies offer 10, 15, 20, 25 or 30).
+- **Winning.** **3** Trophy viewers in one stream that gets scored win. Every **Campaign level** (called Puzzles until
+  31 December; tutorial, Random Mix and the Custom Game included) lasts **20** streams and needs 3 (since 30 December; it
+  was 25 streams and 4). So does **Versus the AI** (since 31 December; it was 25 and 4) and **competitive multiplayer**
+  (online Take Turns, Free For All and 2v2, and Couch Competitive; since 18 November; online lobbies offer 10, 15, 20,
+  25 or 30 streams, 20 by default).
 
 ### Your Audience and the shop
 
@@ -108,12 +109,12 @@ When you hand the file back, I compare it with this version to see exactly what 
   everyone. **Nobody has a copy limit of their own** any more (there used to be one, so a player could hit their limit
   while the others could still buy). This applies online, in **Couch Competitive** and **Versus the AI** (couch play and
   the AI never shared the shop before).
-  - **Stack size:** 4 copies of each regular viewer for one or two players, then 2 per player (6 for three, 8 for four,
-    12 for six). Dancing Jen and Crypto Bro always have at least 5; Loyal Fan and Fish at least 4 on top of the
-    starting copies.
-  - **Unlimited:** Trophy viewers never run out. The **Power User** has 4 per player in the match (since 29 November).
-  - In single player the stack is simply how many you can buy (4 of a regular viewer, 5 of the group cards, 4 more
-    Loyal Fans and Fish), as before.
+  - **Stack size (since 30 December):** the single-player stack + **2 for every other player** in the match (the AI and
+    teammates count). Single-player stacks: 4 of a regular viewer, **5** of Dancing Jen and the Crypto Bro (the copies
+    that max out their table), 4 more Loyal Fans and Fish than you start with, 4 Power Users. So a regular viewer has
+    4 / 6 / 8 / 10 for one to four players, the group cards 5 / 7 / 9 / 11. (Before: 4 for one or two players, then 2
+    per player; the Power User had 4 per player.)
+  - **Unlimited:** Trophy viewers never run out.
 - **Gone permanently.** A card that leaves your Audience permanently (Remove a Viewer, a retired Boomer, the This Is Fine
   Dog) is out of the game for the rest of the season: its copy doesn't go back to the shop's stock (since the
   small changes; it used to). Solo seasons too.
@@ -372,9 +373,9 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Ban Speedrunner · `BanSpeedrunner` (NEW 5 December)
 - **Cost** 1 (pricing model since 8 December; was 4) · **Scores** +1 Influence · **Risk** 1
-- **Effect · Any% Ban:** when you remove it with the shop's **Remove a Viewer**, the clip goes viral: you get **twice** what the
-  removal cost back as **Cash** (since 8 December; spend 10 Influence removing it, get 20 Cash). Only Remove a Viewer pays; other ways
-  out (Gatekeepers sending it back, a Temporary Ban) don't.
+- **Effect · Viral Ban Clip:** when you remove it from your Audience with the shop's **Remove a Viewer**, you get **2x** the
+  Influence you spent as **Cash** (since 8 December; spend 10 Influence removing it, get 20 Cash; the pop-up says it this way
+  since 30 December). Only Remove a Viewer pays; other ways out (Gatekeepers sending it back, a Temporary Ban) don't.
 - **Communities:** Troll Army
 - **Sets:** none (Random Mix, Open Lobby and the custom set only)
 

@@ -37,6 +37,16 @@ namespace DeckParty.UI
         Vector2 m_LastParentSize;
         bool m_LastSideUsed;
 
+        /// <summary>
+        /// The width the side panel takes from the main area while it shows (its width and one gap), as last laid out. With
+        /// no side panel the main area is this much wider (2026-12-31: <see cref="MainButtonsFit"/> keeps the stream's main
+        /// buttons in proportion with it).
+        /// </summary>
+        public float SideSpace { get; private set; }
+
+        /// <summary>Whether the side panel was showing (and the main area narrower by <see cref="SideSpace"/>) when last laid out.</summary>
+        public bool SideShown => m_LastSideUsed;
+
         void OnEnable()
         {
             m_Rect = (RectTransform)transform;
@@ -111,6 +121,7 @@ namespace DeckParty.UI
                 }
             }
             float side = Mathf.Lerp(minSideWidth, maxSideWidth, Mathf.InverseLerp(1700f, 2520f, width));
+            SideSpace = side + gap;
             m_LastSideUsed = SideUsed();
             if (sideOnLeft)
             {

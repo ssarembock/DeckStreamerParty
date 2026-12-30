@@ -189,7 +189,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1574125623
-    m_Localized: "Ya marcaste que est\xE1s listo."
+    m_Localized: "Ya est\xE1s listo. Pulsa Listo otra vez para seguir comprando."
     m_Metadata:
       m_Items: []
   - m_Id: 1574125624
@@ -2794,11 +2794,6 @@ MonoBehaviour:
     m_Localized: De la fila
     m_Metadata:
       m_Items: []
-  - m_Id: 9439571923787776
-    m_Localized: "\xA1Listo! No se puede deshacer: el pr\xF3ximo stream empieza cuando
-      todos est\xE9n listos."
-    m_Metadata:
-      m_Items: []
   - m_Id: 9439572028645376
     m_Localized: 'Comprados hasta ahora: {count}.'
     m_Metadata:
@@ -4855,6 +4850,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21310798875017216
     m_Localized: 'En oferta toda la partida: {percent}% de descuento.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21621473140752384
+    m_Localized: "\xA1Listo! Pulsa otra vez para cancelar y seguir comprando."
     m_Metadata:
       m_Items: []
   references:

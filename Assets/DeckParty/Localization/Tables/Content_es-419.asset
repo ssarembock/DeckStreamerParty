@@ -288,9 +288,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784001
-    m_Localized: "Las Jen la Bailarina bailan por {icon:cash} y los Criptobros inflan
-      {icon:influence}: cuantas m\xE1s copias en el chat, m\xE1s gana cada una. Esp\xEDa
-      la fila para juntar a la bandada."
+    m_Localized: "Las Jen la Bailarina bailan por {icon:influence} y los Criptobros
+      inflan {icon:cash}: cuantas m\xE1s copias en el chat, m\xE1s gana cada una.
+      Esp\xEDa la fila para juntar a la bandada."
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784002

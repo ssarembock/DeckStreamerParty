@@ -258,8 +258,9 @@ namespace DeckParty.Core
         public readonly int[] GoneForGood = new int[GuestCatalog.Count];
 
         /// <summary>
-        /// Players in the match (1 in single player). Sets the size of the shared shop's stacks (<see cref="GameRules.SharedStock"/>);
-        /// the host sets it when the match starts.
+        /// Players in the match (1 in single player, 2 in Versus the AI and couch play). Sets the size of the shared shop's
+        /// stacks (<see cref="GuestInfo.ShopStockFor"/>: +<see cref="GameRules.StockPerExtraPlayer"/> per other player); the
+        /// host sets it when the match starts.
         /// </summary>
         public int MatchPlayers = 1;
 

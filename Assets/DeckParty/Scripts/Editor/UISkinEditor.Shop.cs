@@ -189,7 +189,10 @@ namespace DeckParty.EditorTools
                 if (hasArt)
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("unavailableOpacity"), new GUIContent("Unavailable opacity",
                         "Your art while the button can't be used (not enough Influence, not your turn...): how solid it stays. Its colours " +
-                        "never change, it only gets see-through. 0: built-in (half see-through); 1: stays fully solid."));
+                        "never change, it only gets see-through. 0: built-in (half see-through); 1: stays fully solid. Not used while the " +
+                        "UI Skin's \"Inactive button: shop\" entry has art (that shows instead, fully solid)."));
+                EditorGUILayout.LabelField($"Can't be used right now: the \"{SkinSlotGuide.Get(SkinSlot.InactiveButton).Name}\" entry's art " +
+                                           "(further down the UI Skin) replaces the background, fully solid, when it has art; else the button fades.", s_Faint);
 
                 // The hover state (2026-12-29): every button, while the pointer or the controller's selector is over it.
                 EditorGUILayout.LabelField("Hover state (pointer over the button)", EditorStyles.boldLabel);
@@ -223,25 +226,35 @@ namespace DeckParty.EditorTools
                 EditorGUILayout.LabelField("Pressed icon offset is measured from the middle like Icon offset, not added to it (same place " +
                                            "when held = the same number).", s_Faint);
 
-                // The Ready state (2026-11-26): Free For All, 2v2 and co-op. Ready can't be taken back, so the button keeps
-                // this look, locked, until the next stream starts.
+                if (button == ShopButton.GoLive)
+                    EditorGUILayout.LabelField("Go Live shows its pressed art only online in Free For All, 2v2 and co-op. In single player, " +
+                                               "Versus the AI and Take Turns pressing it just goes live (or ends your turn), so it never looks Ready.", s_Faint);
+
+                // The Ready state (2026-11-26): online Free For All, 2v2 and co-op. Since 2026-12-30 pressing the button again
+                // takes Ready back, so the look has its own hover and pressed art.
                 if (button == ShopButton.GoLive)
                 {
-                    EditorGUILayout.LabelField("Ready (locked) look", EditorStyles.boldLabel);
-                    EditorGUILayout.LabelField("Free For All, 2v2 and co-op: once a player presses Ready for the next stream the button switches to this " +
-                                               "look and locks (Ready can't be undone) until the stream starts.", s_Faint);
+                    EditorGUILayout.LabelField("Ready look", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField("Online Free For All, 2v2 and co-op: once a player presses Ready for the next stream the button switches to this " +
+                                               "look. Pressing it again takes Ready back (a Cancel button), so it has its own hover and pressed art. The next " +
+                                               "stream starts when everyone is ready at once.", s_Faint);
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("readyShape"), new GUIContent("Ready background art",
+                        "The background while you're ready, in its own colours. Empty: the Pressed background art (how skins before 30 December showed Ready)."));
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("readyHoverShape"), new GUIContent("Ready hover art",
+                        "The background while you're ready and the pointer (or the controller's selector) is over it. Empty: the Ready background stays."));
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("readyPressedShape"), new GUIContent("Ready pressed art",
+                        "The background while you're ready and it's held down. Empty: the Ready hover art, else the Ready background."));
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedIcon"), new GUIContent("Ready icon art",
                         $"Empty: the \"{SkinSlotGuide.Get(SkinSlot.IconGoLiveReady).Name}\" entry further down the UI Skin (with that empty too, the built-in tick)."));
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedIconColour"), new GUIContent("Ready icon colour",
                         "Unticked: white on the built-in tick, your art's own colours otherwise."));
-                    if (hasArt)
-                        EditorGUILayout.LabelField("With your Background art, Ready shows your Pressed background art (or the Background " +
-                                                   "art) in its own colours, with the icon at the Pressed icon offset.", s_Faint);
+                    EditorGUILayout.LabelField("With art of your own, Ready shows the Ready background (or the Pressed background art) in its own " +
+                                               "colours, with the icon at the Pressed icon offset.", s_Faint);
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedFill"), new GUIContent("Ready inside colour",
                         hasArt ? "Ticked: multiplies your art by this colour while Ready. Unticked: your art's own colours."
                                : "Unticked: the site's green."));
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("pressedOpacity"), new GUIContent("Ready opacity",
-                        "1: fully solid (the button is locked but doesn't fade)."));
+                        "1: fully solid (the default)."));
                 }
             }
         }
@@ -329,7 +342,8 @@ namespace DeckParty.EditorTools
                 if (cantBuy.intValue == (int)CantBuyLook.GreyOut)
                 {
                     EditorGUILayout.PropertyField(shop.FindPropertyRelative("cantBuyTint"), new GUIContent("Grey-out tint",
-                        "Every part of the card is multiplied by this (lower alpha fades it too). Unticked: a soft grey. Parts with a " +
+                        "Every part of the card is multiplied by this. Lower alpha makes it darker, never see-through (2026-12-30: the " +
+                        "icons on top stay solid, so the card doesn't show through them). Unticked: a soft grey. Parts with a " +
                         "Grey Out Ignore component keep their colours; the price, copies left and sold-out stamp always do."));
                 }
                 else

@@ -149,6 +149,29 @@ namespace DeckParty
         EndStreamPressed = 79,
         /// <summary>The icon left of "Streamers", the Players panel's title in multiplayer. Empty: no icon.</summary>
         IconPlayersTitle = 80,
+
+        // --- 2026-12-30: Risk pips and inactive buttons ---
+        /// <summary>
+        /// A Deplatform Risk pip that isn't lit yet (the Risk meter in the Stream Chat window's title): your art for an empty
+        /// point, in its own colours unless Override Colour is ticked. Empty: the Risk icon, faded (the old look).
+        /// </summary>
+        RiskPipEmpty = 81,
+        /// <summary>
+        /// The background of any shop toolbar button you can't use right now (not enough Influence, not your turn...), instead
+        /// of fading the button. Fully solid, in its own colours unless Override Colour is ticked; the button's icon stays on
+        /// top. Empty: the buttons fade (the old look). Since 2026-12-31 the stream's Add Viewer has its own entry,
+        /// <see cref="InactiveStreamButton"/>.
+        /// </summary>
+        InactiveButton = 82,
+
+        // --- 2026-12-31: the stream's own inactive button ---
+        /// <summary>
+        /// The background of Add Viewer (in the Stream Chat window) while it can't be pressed: the chat is full, the queue is
+        /// empty, or it isn't your turn. Fully solid, in its own colours unless Override Colour is ticked; the icon stays on top.
+        /// Empty: the button fades (its Unavailable opacity). Created from the shop's <see cref="InactiveButton"/> art, so the
+        /// look doesn't change until you give it art of its own.
+        /// </summary>
+        InactiveStreamButton = 83,
     }
 
     [Serializable]
@@ -339,7 +362,11 @@ namespace DeckParty
             foreach (SkinSlot slot in Enum.GetValues(typeof(SkinSlot)))
             {
                 var existing = entries.Find(e => e != null && e.slot == slot);
-                if (existing == null) entries.Add(existing = new SkinEntry { slot = slot });
+                if (existing == null)
+                {
+                    entries.Add(existing = new SkinEntry { slot = slot });
+                    SeedNewEntry(existing);
+                }
                 existing.name = slot.ToString();
             }
             entries.Sort((a, b) => a.slot.CompareTo(b.slot));
@@ -361,6 +388,27 @@ namespace DeckParty
             if (achievements == null) achievements = new AchievementLook();
             m_Lookup = null;
             m_TextLookup = null;
+        }
+
+        /// <summary>
+        /// A new entry that splits off an older one starts as a copy of it, so the game looks the same until you change it
+        /// (2026-12-31: the stream's Inactive button entry starts with the shop's Inactive button art).
+        /// </summary>
+        void SeedNewEntry(SkinEntry entry)
+        {
+            SkinSlot from;
+            switch (entry.slot)
+            {
+                case SkinSlot.InactiveStreamButton: from = SkinSlot.InactiveButton; break;
+                default: return;
+            }
+            var source = entries.Find(e => e != null && e.slot == from);
+            if (source == null) return;
+            entry.sprite = source.sprite;
+            entry.imageType = source.imageType;
+            entry.pixelsPerUnitMultiplier = source.pixelsPerUnitMultiplier;
+            entry.overrideColor = source.overrideColor;
+            entry.color = source.color;
         }
 
         /// <summary>Tells every skinned graphic to re-apply (after a change made from code rather than the inspector).</summary>

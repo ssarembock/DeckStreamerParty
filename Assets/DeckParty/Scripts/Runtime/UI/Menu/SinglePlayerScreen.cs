@@ -193,8 +193,12 @@ namespace DeckParty.UI
             else if (scenario.IsPreset || scenario.IsRandom) progress.Append(ProgressStore.IsCleared(scenario.Id) ? $"<color=#6BE38B>{Loc.Get("single.cleared")}</color>" : $"<color=#B9AED6>{Loc.Get("single.not_cleared")}</color>");
             else if (scenario.IsCustom) progress.Append($"<color=#B9AED6>{Loc.Get("single.custom_progress")}</color>");
             else progress.Append($"<color=#B9AED6>{Loc.Get("single.sandbox")}</color>");
+            // The streams the season starts with (2026-12-30: Endless said 25, but a run starts with 20).
             progress.Append("    ").Append(Loc.Get(Mode == SinglePlayerMode.Endless ? "single.endless_streams" : "single.nights", "count",
-                Mode == SinglePlayerMode.Couch ? GameRules.CompetitiveStreams : GameRules.DefaultNights));
+                Mode == SinglePlayerMode.Couch ? GameRules.CompetitiveStreams
+                : Mode == SinglePlayerMode.Endless ? GameRules.EndlessStartingStreams
+                : Mode == SinglePlayerMode.VersusAi ? GameRules.VersusAiStreams
+                : Mode == SinglePlayerMode.Puzzles ? GameRules.PuzzleStreams : GameRules.DefaultNights));
             // The streamer is picked last, after Start (like a fighting game), so it isn't shown here.
             // A season in progress for this choice (its own save, 2026-12-05): Start says Continue, and Restart shows.
             string saved = locked ? null : SaveSystem.Describe(SlotFor(scenario.Id));

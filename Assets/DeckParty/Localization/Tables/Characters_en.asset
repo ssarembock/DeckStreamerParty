@@ -518,7 +518,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262466
-    m_Localized: Bring any viewer from the queue into chat (needs a free seat).
+    m_Localized: Bring any viewer from the queue into chat (needs a free seat). {hype}
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262467
@@ -576,8 +576,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262481
-    m_Localized: Brings 1 random viewer from the queue when joining. Can push chat
-      over the Sub Cap.
+    m_Localized: Brings 1 random viewer from the queue when joining. {hype} Can push
+      chat over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262482
@@ -593,8 +593,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262487
-    m_Localized: Brings 1 random viewer from the queue when joining. Can push chat
-      over the Sub Cap.
+    m_Localized: Brings 1 random viewer from the queue when joining. {hype} Can push
+      chat over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262488
@@ -664,8 +664,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262517
-    m_Localized: Brings the next viewer in the queue when joining. They score {times}
-      {n:plural:time|times} right away. Can push chat over the Sub Cap.
+    m_Localized: Brings the next viewer in the queue when joining. {hype} Can push
+      chat over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 416591587262518
@@ -808,7 +808,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008644
-    m_Localized: Bring any viewer from the queue into chat (needs a free seat).
+    m_Localized: Bring any viewer from the queue into chat (needs a free seat). {hype}
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008645
@@ -828,7 +828,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 736681969008649
-    m_Localized: All Crypto Bros in chat share X {icon:influence}. X grows with every
+    m_Localized: All Crypto Bros in chat share X {icon:cash}. X grows with every
       Bro.
     m_Metadata:
       m_Items: []
@@ -850,8 +850,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2838162012987393
-    m_Localized: All Dancing Jens in chat share X {icon:cash}. X grows with every
-      Jen.
+    m_Localized: All Dancing Jens in chat share X {icon:influence}. X grows with
+      every Jen.
     m_Metadata:
       m_Items: []
   - m_Id: 3526868587864064
@@ -863,8 +863,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3526868751441921
-    m_Localized: Brings 2 random viewers from the queue when joining. Can push chat
-      over the Sub Cap.
+    m_Localized: Brings 2 random viewers from the queue when joining. {hype} Can
+      push chat over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 5740693806473216
@@ -935,8 +935,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6380295365943306
-    m_Localized: Brings 2 random viewers from the queue when joining. Can push chat
-      over the Sub Cap.
+    m_Localized: Brings 2 random viewers from the queue when joining. {hype} Can
+      push chat over the Sub Cap.
     m_Metadata:
       m_Items: []
   - m_Id: 6526835229286400
@@ -975,7 +975,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220224
-    m_Localized: Remove it with Remove a Viewer and get twice the price back as {icon:cash}.
+    m_Localized: Remove it from your Audience with Remove a Viewer and you get 2x
+      the {icon:influence} you spent as {icon:cash}.
     m_Metadata:
       m_Items: []
   - m_Id: 12690675159220225
@@ -1068,7 +1069,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993293
-    m_Localized: Algorithmic Rabbit Hole
+    m_Localized: Login Streak
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993294
@@ -1076,7 +1077,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993295
-    m_Localized: Chaos Ladder
+    m_Localized: No Bad Press
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993296
@@ -1084,7 +1085,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993297
-    m_Localized: Secure The Bag
+    m_Localized: Login Streak
     m_Metadata:
       m_Items: []
   - m_Id: 18732874208993298

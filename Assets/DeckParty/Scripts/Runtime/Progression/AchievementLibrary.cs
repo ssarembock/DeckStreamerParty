@@ -98,16 +98,16 @@ namespace DeckParty
             Make(AchievementCategory.GettingStarted, "streams_100", AchievementStat.StreamsScored, 100, "Hundred Stream Club", "End 100 streams with a score."),
             Make(AchievementCategory.GettingStarted, "streams_500", AchievementStat.StreamsScored, 500, "No Days Off", "End 500 streams with a score."),
 
-            // ---------------- Puzzles
-            Make(AchievementCategory.Puzzles, TutorialComplete, AchievementStat.TutorialsCompleted, 1, "Stream School", "Finish the Puzzles tutorial."),
-            Make(AchievementCategory.Puzzles, ThreePuzzles, AchievementStat.PuzzleLevelsCleared, 3, "Hat Trick", "Clear three Puzzles levels."),
+            // ---------------- Puzzles (shown as "Campaign" since 2026-12-31)
+            Make(AchievementCategory.Puzzles, TutorialComplete, AchievementStat.TutorialsCompleted, 1, "Stream School", "Finish the Campaign tutorial."),
+            Make(AchievementCategory.Puzzles, ThreePuzzles, AchievementStat.PuzzleLevelsCleared, 3, "Hat Trick", "Clear three Campaign levels."),
             Make(AchievementCategory.Puzzles, "area_basement", AchievementStat.PuzzleAreaCleared, 1, "Moving Out", "Clear every level in The Basement.", PuzzleLibrary.BasementId),
             Make(AchievementCategory.Puzzles, "area_studio_apartment", AchievementStat.PuzzleAreaCleared, 1, "Paid the Rent", "Clear every level in The Studio Apartment.", PuzzleLibrary.StudioId),
             Make(AchievementCategory.Puzzles, "area_big_leagues", AchievementStat.PuzzleAreaCleared, 1, "Made It", "Clear every level in The Big Leagues.", PuzzleLibrary.BigLeaguesId),
-            Make(AchievementCategory.Puzzles, AllPuzzles, AchievementStat.PuzzleLevelsCleared, 10, "Content Machine", "Clear every Puzzles level."),
-            Make(AchievementCategory.Puzzles, "stars_15", AchievementStat.PuzzleStars, 15, "Rising Star", "Earn 15 stars in Puzzles."),
-            Make(AchievementCategory.Puzzles, "stars_all", AchievementStat.AllPuzzleStars, 1, "Platinum Plaque", "Earn every star in Puzzles."),
-            Make(AchievementCategory.Puzzles, "perfect_level", AchievementStat.PerfectPuzzleLevels, 1, "Flawless", "Earn all three stars on a Puzzles level."),
+            Make(AchievementCategory.Puzzles, AllPuzzles, AchievementStat.PuzzleLevelsCleared, 10, "Content Machine", "Clear every Campaign level."),
+            Make(AchievementCategory.Puzzles, "stars_15", AchievementStat.PuzzleStars, 15, "Rising Star", "Earn 15 stars in the Campaign."),
+            Make(AchievementCategory.Puzzles, "stars_all", AchievementStat.AllPuzzleStars, 1, "Platinum Plaque", "Earn every star in the Campaign."),
+            Make(AchievementCategory.Puzzles, "perfect_level", AchievementStat.PerfectPuzzleLevels, 1, "Flawless", "Earn all three stars on a Campaign level."),
 
             // ---------------- Big streams
             Make(AchievementCategory.BigStreams, "stream_cash_40", AchievementStat.BestStreamCash, 40, "Big Payday", "Earn 40 Cash in one stream."),

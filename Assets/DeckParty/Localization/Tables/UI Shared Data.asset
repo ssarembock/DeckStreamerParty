@@ -2687,10 +2687,6 @@ MonoBehaviour:
     m_Key: server_down.from_queue
     m_Metadata:
       m_Items: []
-  - m_Id: 9439571923787776
-    m_Key: shop.ready_locked
-    m_Metadata:
-      m_Items: []
   - m_Id: 9439572028645376
     m_Key: shop.tip_growth
     m_Metadata:
@@ -4589,6 +4585,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21310798875017216
     m_Key: shop.tip_sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21621473140752384
+    m_Key: shop.ready_cancel
     m_Metadata:
       m_Items: []
   m_Metadata:

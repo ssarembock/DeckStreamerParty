@@ -8,11 +8,14 @@ namespace DeckParty.UI
     /// <summary>What a single-player season is (picked on <see cref="SinglePlayerModeScreen"/>).</summary>
     public enum SinglePlayerMode
     {
-        /// <summary>The character sets ("puzzles"): win with 4 Trophies in one stream.</summary>
+        /// <summary>
+        /// The Campaign (the map of character-set levels; called "Puzzles" in code, shown as "Campaign" since 2026-12-31): win
+        /// with 3 Trophies in one stream within 20 streams (2026-12-30; 4 in 25 before).
+        /// </summary>
         Puzzles = 0,
         /// <summary>Last as many streams as you can; Trophies buy more streams and more shop viewers.</summary>
         Endless = 1,
-        /// <summary>A season against a simple AI streamer: the first to win wins.</summary>
+        /// <summary>A season against a simple AI streamer: the first to win (3 Trophies within 20 streams since 2026-12-31) wins.</summary>
         VersusAi = 2,
         /// <summary>
         /// Couch Competitive (2026-11-17, picked on the multiplayer mode screen): two players on this computer, 1v1, taking

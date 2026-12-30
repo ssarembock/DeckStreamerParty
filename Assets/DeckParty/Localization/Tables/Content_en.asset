@@ -281,7 +281,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772972918784001
-    m_Localized: 'Dancing Jens dance for {icon:cash} and Crypto Bros pump {icon:influence}:
+    m_Localized: 'Dancing Jens dance for {icon:influence} and Crypto Bros pump {icon:cash}:
       the more copies in chat, the more each one earns. Peek at the queue to bring
       the flock together.'
     m_Metadata:

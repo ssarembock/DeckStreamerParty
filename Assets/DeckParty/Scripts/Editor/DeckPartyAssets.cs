@@ -134,8 +134,8 @@ namespace DeckParty.EditorTools
             }
             else if (library.revision >= 3 && library.revision < PuzzleLibrary.CurrentRevision)
             {
-                // 2026-12-09 third batch (key viewers) and 2026-12-18 (the four areas, fixed streamers, the Custom Game): your
-                // other edits stay.
+                // 2026-12-09 third batch (key viewers), 2026-12-18 (the four areas, fixed streamers, the Custom Game) and
+                // 2026-12-30 (earlier "win by stream" stars for 20-stream levels): your other edits stay.
                 string note = library.Upgrade();
                 EditorUtility.SetDirty(library);
                 PuzzleLibrary.ClearCache();

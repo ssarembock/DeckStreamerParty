@@ -338,18 +338,42 @@ namespace DeckParty.UI
         /// </summary>
         void LateUpdate() => ApplyRiskPips();
 
-        /// <summary>Lights the Deplatform Risk pips for the risk last rendered (red for the one that would get you deplatformed).</summary>
+        /// <summary>
+        /// Lights the Deplatform Risk pips for the risk last rendered (red for the one that would get you deplatformed). Pips not
+        /// lit yet show UI Skin > Deplatform Risk pip: empty when it has art (2026-12-30, in its own colours unless Override
+        /// Colour is ticked), else the Risk icon faded (the old look).
+        /// </summary>
         void ApplyRiskPips()
         {
             if (troublePips == null) return;
+            var skin = GameDatabase.Instance != null ? GameDatabase.Instance.skin : null;
+            var empty = skin != null ? skin.Get(SkinSlot.RiskPipEmpty) : null;
+            var emptySprite = empty != null ? empty.sprite : null;
+            // The lit pip's picture: the Risk icon's art, or the pips' built-in shape (kept from before any swap).
+            if (m_BuiltPipSprite == null)
+                foreach (var pip in troublePips)
+                    if (pip != null && pip.sprite != null && pip.sprite != emptySprite) { m_BuiltPipSprite = pip.sprite; break; }
+            var riskArt = skin != null ? skin.GetSprite(SkinSlot.IconTrouble) : null;
+            var litSprite = riskArt != null ? riskArt : m_BuiltPipSprite;
             for (int i = 0; i < troublePips.Length && i < m_RiskLimit; i++)
             {
-                if (troublePips[i] == null) continue;
+                var pip = troublePips[i];
+                if (pip == null) continue;
                 bool lit = i < m_PipTrouble;
+                if (!lit && emptySprite != null)
+                {
+                    if (pip.sprite != emptySprite) pip.sprite = emptySprite;
+                    pip.color = empty.overrideColor ? empty.color : Color.white;
+                    continue;
+                }
+                if (litSprite != null && pip.sprite != litSprite) pip.sprite = litSprite;
                 var hot = i >= m_RiskLimit - 1 ? SitePalette.Danger : SitePalette.Warning;
-                troublePips[i].color = GameIcons.PipColor(ResourceIcon.Risk, lit, hot, SitePalette.Off);
+                pip.color = GameIcons.PipColor(ResourceIcon.Risk, lit, hot, SitePalette.Off);
             }
         }
+
+        /// <summary>The Risk pips' own picture from the scene (shown lit when the Risk icon has no art of its own).</summary>
+        Sprite m_BuiltPipSprite;
 
         /// <summary>
         /// One pip per point of the season's Risk limit (3, or 4 for a team). Scenes built with 3 pips get a copy of the last

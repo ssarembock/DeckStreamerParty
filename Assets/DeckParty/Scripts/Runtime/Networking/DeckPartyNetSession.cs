@@ -462,6 +462,11 @@ namespace DeckParty.Networking
         public void RequestState() => RequestStateRpc();
         /// <summary>Free For All: after your stream, say you're ready for the shop (or take it back while others still stream).</summary>
         public void SetReadyForShop(bool ready) => ReadyForShopRpc(ready);
+        /// <summary>
+        /// Free For All, 2v2 and co-op shops (2026-12-30, user request): take back your Ready for the next stream and keep
+        /// shopping. The host ignores it once the next stream has started (everyone was ready by then).
+        /// </summary>
+        public void CancelNextNightReady() => CancelNextNightRpc();
         /// <summary>2v2 lobby: move to the other team (if it has room).</summary>
         public void SwitchTeam() => SwitchTeamRpc();
         /// <summary>The streamer pick before a match: lock in your streamer (a StreamerType, or the Random pick).</summary>
@@ -677,7 +682,8 @@ namespace DeckParty.Networking
                     ServerUpdateSummary(p.ClientId);
                 }
             }
-            // The shared shop's stacks grow with the match: 2 copies per player (6 for three players, 8 for four...).
+            // The shared shop's stacks grow with the match (2026-12-30): the single-player stack + 2 per other player (every
+            // player counts, teammates too: a 4-copy stack holds 6 for two players, 10 for four).
             foreach (var game in m_Games.Values) game.MatchPlayers = m_Games.Count;
 
             m_Phase.Value = MatchPhase.InGame;
@@ -993,6 +999,20 @@ namespace DeckParty.Networking
             if (!changed) return;
             ServerUpdateSummary(sender);
             ServerEvaluateProgress();
+        }
+
+        /// <summary>
+        /// A player takes back their Ready in the shop (2026-12-30; Ready was final from 2026-11-26). Only in the rounds modes'
+        /// shop, before the next stream starts: the last player to be ready starts it at once, so a late cancel finds nothing
+        /// to take back.
+        /// </summary>
+        [Rpc(SendTo.Server)]
+        void CancelNextNightRpc(RpcParams rpcParams = default)
+        {
+            ulong sender = rpcParams.Receive.SenderClientId;
+            if (Phase != MatchPhase.InGame || !MatchModes.UsesRounds(Settings.Mode)) return;
+            if (FreeForAll && Stage != RoundStage.Shopping) return;
+            if (m_ReadyNextNight.Remove(sender)) ServerUpdateSummary(sender);
         }
 
         [Rpc(SendTo.Server)]

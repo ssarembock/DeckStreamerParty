@@ -62,7 +62,10 @@ namespace DeckParty.EditorTools
         /// the window used to be).
         /// </summary>
         const float ButtonsBand = 128f;
-        /// <summary>The two main buttons: 480 = the old 320 + 50%.</summary>
+        /// <summary>
+        /// The two main buttons: 480 = the old 320 + 50%. That's their width next to multiplayer's side panel; in single player
+        /// they're drawn wider in proportion with the wider chat window (MainButtonsFit, 2026-12-31).
+        /// </summary>
         const float MainButtonWidth = 480f;
         internal const float MainButtonHeight = 88f;
         /// <summary>The shop toolbar buttons' height (Go Live is 8 px taller). The UI Skin's offset hints quote it.</summary>
@@ -556,7 +559,9 @@ namespace DeckParty.EditorTools
             input.raycastTarget = false;
 
             // The two main buttons, wide and fanned out from the centre (a 40 px gap between them). Add Viewer is always green and
-            // End the Stream always red, whatever the platform.
+            // End the Stream always red, whatever the platform. These sizes are for the chat window next to multiplayer's side
+            // panel; in single player (no panel, a wider window) MainButtonsFit widens them and their spacing by the same factor
+            // at runtime (2026-12-31).
             const float buttonGap = 40f;
             const float buttonX = MainButtonWidth * 0.5f + buttonGap * 0.5f;
             var size = new Vector2(MainButtonWidth, MainButtonHeight);

@@ -185,7 +185,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1574125623
-    m_Localized: You're marked ready.
+    m_Localized: You're ready. Press Ready again to keep shopping.
     m_Metadata:
       m_Items: []
   - m_Id: 1574125624
@@ -2764,11 +2764,6 @@ MonoBehaviour:
     m_Localized: From the queue
     m_Metadata:
       m_Items: []
-  - m_Id: 9439571923787776
-    m_Localized: 'Ready! It can''t be taken back: the next stream starts once everyone
-      is ready.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 9439572028645376
     m_Localized: '{count} bought so far.'
     m_Metadata:
@@ -4007,8 +4002,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13772975972237335
-    m_Localized: '{viewer} came in with a {icon:HypeMen} Hype Man and scored right
-      away. More different Hype Men in chat make their guests score more times. Guests
+    m_Localized: '{viewer} came in with a {icon:HypeMen} Hype Man and scored immediately.
+      More different Hype Men in chat make their guests score more times. Guests
       take seats too, so watch your Sub Cap.'
     m_Metadata:
       m_Items: []
@@ -4800,6 +4795,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21310798875017216
     m_Localized: 'On sale all game: {percent}% off.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21621473140752384
+    m_Localized: Ready! Press again to cancel and keep shopping.
     m_Metadata:
       m_Items: []
   references:

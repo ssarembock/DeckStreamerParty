@@ -634,6 +634,9 @@ namespace DeckParty.EditorTools
                 "colours never change, it only gets see-through. 0: built-in (half see-through); 1: stays fully solid."));
             EditorGUILayout.LabelField("Your art always shows in its own colours (no hover, press or WIN tint). While the button " +
                                        "can't be used it only fades: 0 = built-in (0.5), 1 = never fades.", s_Faint);
+            if (entry.FindPropertyRelative("slot").intValue == (int)SkinSlot.AddViewerButton)
+                EditorGUILayout.LabelField($"While Add Viewer can't be used (a full chat) the \"{SkinSlotGuide.Get(SkinSlot.InactiveStreamButton).Name}\" " +
+                                           "entry's art shows instead (Shop section), fully solid, when it has art.", s_Faint);
         }
 
         SerializedProperty FindEntry(SkinSlot slot)

@@ -188,7 +188,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1574125623
-    m_Localized: "Voc\xEA j\xE1 marcou que est\xE1 pronto."
+    m_Localized: "Voc\xEA est\xE1 pronto. Aperte Pronto de novo para continuar comprando."
     m_Metadata:
       m_Items: []
   - m_Id: 1574125624
@@ -2786,11 +2786,6 @@ MonoBehaviour:
     m_Localized: Da fila
     m_Metadata:
       m_Items: []
-  - m_Id: 9439571923787776
-    m_Localized: "Pronto! N\xE3o d\xE1 para desfazer: a pr\xF3xima live come\xE7a
-      quando todos estiverem prontos."
-    m_Metadata:
-      m_Items: []
   - m_Id: 9439572028645376
     m_Localized: "Comprados at\xE9 agora: {count}."
     m_Metadata:
@@ -4850,6 +4845,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21310798875017216
     m_Localized: "Em promo\xE7\xE3o a partida toda: {percent}% de desconto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21621473140752384
+    m_Localized: Pronto! Aperte de novo para cancelar e continuar comprando.
     m_Metadata:
       m_Items: []
   references:

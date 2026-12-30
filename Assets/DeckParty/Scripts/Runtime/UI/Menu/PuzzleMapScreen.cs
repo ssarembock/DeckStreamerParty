@@ -133,8 +133,6 @@ namespace DeckParty.UI
         Image m_BannerBand;
         TMP_Text m_BannerKicker, m_BannerName, m_BannerTagline;
         Coroutine m_BannerRoutine;
-        /// <summary>The last level picked in each area (going back to an area lands there).</summary>
-        readonly Dictionary<int, int> m_LastInSection = new Dictionary<int, int>();
         TMP_Text m_Kicker;
 
         // The card's streamer row (2026-12-18): who plays the level, and what beating it unlocks.
@@ -1122,7 +1120,7 @@ namespace DeckParty.UI
             if (announce && look.areaBanner && SectionCount > 1) ShowBanner(section, newlyOpened, look);
         }
 
-        /// <summary>An area icon: to that area's last-picked level, else its furthest open one (your streamer walks there).</summary>
+        /// <summary>An area icon: to the level just past it (your streamer walks there).</summary>
         void GoToSection(int section)
         {
             if (m_Celebration != null)
@@ -1139,13 +1137,21 @@ namespace DeckParty.UI
                 AudioService.Play(Sfx.Error);
                 return;
             }
+            // The level just past the icon (2026-12-30, user request; it used to be the area's last-picked or furthest open
+            // level): going on, the new area's first level; going back, the previous area's last open one (the level next
+            // to the icon on that side of the road).
             Library.SectionRange(section, out int first, out int count);
             int target = -1;
-            if (m_LastInSection.TryGetValue(section, out int last) && SectionOf(last) == section && ShownUnlocked(last)) target = last;
-            // No level remembered there: the area's furthest open one.
-            if (target < 0)
-                for (int i = first; i < first + count; i++)
+            if (section > m_Section)
+            {
+                for (int i = first; i < first + count && target < 0; i++)
                     if (ShownUnlocked(i)) target = i;
+            }
+            else
+            {
+                for (int i = first + count - 1; i >= first && target < 0; i--)
+                    if (ShownUnlocked(i)) target = i;
+            }
             if (target >= 0) Select(target, true);
         }
 
@@ -1387,8 +1393,6 @@ namespace DeckParty.UI
             m_Section = SectionOf(m_Selected);
             m_Scroll = m_Section;
             m_ScrollVelocity = 0f;
-            m_LastInSection.Clear();
-            m_LastInSection[m_Section] = m_Selected;
             SnapBackground(m_Section, PuzzleMapLook.OrDefault);
             RefreshAll();
             SnapMarker();
@@ -2111,8 +2115,8 @@ namespace DeckParty.UI
 
         string GoalText(int index, PuzzleLevel level, int goal)
         {
-            // The tutorial is won with 3 (2026-12-07), every other level with 4.
-            if (goal <= 0) return Loc.Get("puzzles.goal_clear", "trophies", level.tutorial ? GameRules.TutorialTrophiesToWin : GameRules.DiamondsToWin);
+            // Every level is won with 3 Trophies in one stream (2026-12-30; the others needed 4 before).
+            if (goal <= 0) return Loc.Get("puzzles.goal_clear", "trophies", level.tutorial ? GameRules.TutorialTrophiesToWin : GameRules.PuzzleTrophiesToWin);
             // 2026-12-09: each level's own star goals.
             var star = PuzzleProgress.GoalInSlot(index, goal);
             return star != null ? star.Describe() : string.Empty;
@@ -2942,7 +2946,6 @@ namespace DeckParty.UI
             }
             m_Selected = index;
             PuzzleProgress.LastSelected = index;
-            m_LastInSection[SectionOf(index)] = index;
             AudioService.Play(Sfx.Click);
             PaintCard(PuzzleMapLook.OrDefault);
             UITween.Punch(this, m_Card, 0.035f, 0.22f);
@@ -3191,7 +3194,6 @@ namespace DeckParty.UI
             {
                 m_Selected = lastRevealed;
                 PuzzleProgress.LastSelected = lastRevealed;
-                m_LastInSection[SectionOf(lastRevealed)] = lastRevealed;
                 SetSection(SectionOf(lastRevealed), false);
                 PaintCard(look);
                 PaintMarkerPortrait(look, true);
@@ -3297,7 +3299,6 @@ namespace DeckParty.UI
             // Your streamer hops over to it (into a new area: the map slides there with NEW AREA across it).
             m_Selected = to;
             PuzzleProgress.LastSelected = to;
-            m_LastInSection[SectionOf(to)] = to;
             PaintCard(look);
             PaintMarkerPortrait(look, true);
             if (SectionOf(to) != m_Section) SetSection(SectionOf(to), !m_SkipCelebration, true);

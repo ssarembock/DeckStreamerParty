@@ -254,7 +254,7 @@ namespace DeckParty
         [Tooltip("Where the level's node sits on the map, from (0, 0) bottom left to (1, 1) top right of the map area.")]
         public Vector2 mapPosition = new Vector2(0.5f, 0.5f);
         [Tooltip("The second star (the first is always: win the level). Checked when the level is won.")]
-        public PuzzleGoal secondStar = new PuzzleGoal(PuzzleGoalKind.WinBy, 18);
+        public PuzzleGoal secondStar = new PuzzleGoal(PuzzleGoalKind.WinBy, 14);
         [Tooltip("The third star. Checked when the level is won.")]
         public PuzzleGoal thirdStar = new PuzzleGoal(PuzzleGoalKind.NeverDeplatformed);
         [Tooltip("The communities the level is about, shown on its map card as the level's combo (one, or two joined by +). " +
@@ -310,11 +310,11 @@ namespace DeckParty
         /// The built-in levels' revision (2026-12-09: 2, the nine-level rework with themed stars; 3, the same day's second
         /// batch: Corporate Synergy before Copy That, the map spread wider, each level's combo and key viewers; 4, the third
         /// batch: 3, 6 or 9 key viewers per level; 5, 2026-12-18: the four areas, each level's fixed streamer and the Custom
-        /// Game). An asset from before 3 is replaced by the built-in levels; a revision-3 or -4 asset is brought up to date
-        /// without losing your edits (<see cref="Upgrade"/>). Build Everything does it; until then the game uses the
-        /// built-in list.
+        /// Game; 6, 2026-12-30: levels are 20 streams won with 3 Trophies, so the "win by stream" stars came forward). An asset
+        /// from before 3 is replaced by the built-in levels; a revision-3 to -5 asset is brought up to date without losing
+        /// your edits (<see cref="Upgrade"/>). Build Everything does it; until then the game uses the built-in list.
         /// </summary>
-        public const int CurrentRevision = 5;
+        public const int CurrentRevision = 6;
 
         [Tooltip("Levels unlock one at a time: each needs the one before it done. Untick to open every level (the stars still count).")]
         public bool lockProgression = true;
@@ -388,7 +388,8 @@ namespace DeckParty
 
         // ================================================================== areas (2026-12-18)
 
-        static readonly PuzzleSection s_WholeMap = new PuzzleSection { id = "puzzles", fallbackName = "Puzzles" };
+        // Shown as "Campaign" since 2026-12-31 (the id stays "puzzles", it names CSV keys).
+        static readonly PuzzleSection s_WholeMap = new PuzzleSection { id = "puzzles", fallbackName = "Campaign" };
 
         /// <summary>The number of areas (a library without any counts as one area holding every level).</summary>
         public int SectionCount => sections != null && sections.Count > 0 ? sections.Count : 1;
@@ -464,11 +465,11 @@ namespace DeckParty
                 Focus(Community.CoreFanbase), Viewers(GuestType.ChatAdmin, GuestType.Normie, GuestType.PrecociousYouth), StreamerType.TheStudent, tutorial: true),
             // 1 The starter: win quickly, and stay on the platform. Alcohol Arms' Uncancellable ignores two Risk.
             Level("going_live", BasementId, ScenarioCatalog.GoingLiveScenarioId, new Vector2(0.36f, 0.64f), new Color(0.42f, 0.89f, 0.55f),
-                new PuzzleGoal(PuzzleGoalKind.WinBy, 20), new PuzzleGoal(PuzzleGoalKind.NeverDeplatformed),
+                new PuzzleGoal(PuzzleGoalKind.WinBy, 16), new PuzzleGoal(PuzzleGoalKind.NeverDeplatformed),
                 Focus(Community.CoreFanbase), Viewers(GuestType.Whale, GuestType.DieHardFan, GuestType.InternetStarpower), StreamerType.AlcoholArms),
             // 2 Hype Men fill the chat: never go over the Sub Cap. Bro Jogan's Three-Hour Episode gives the room.
             Level("hype_train", BasementId, ScenarioCatalog.HypeTrainScenarioId, new Vector2(0.62f, 0.3f), new Color(1f, 0.31f, 0.55f),
-                new PuzzleGoal(PuzzleGoalKind.WinBy, 18), new PuzzleGoal(PuzzleGoalKind.NeverServerDown),
+                new PuzzleGoal(PuzzleGoalKind.WinBy, 14), new PuzzleGoal(PuzzleGoalKind.NeverServerDown),
                 Focus(Community.HypeMen), Viewers(GuestType.GenerousDonator, GuestType.OnlineJournalist, GuestType.Evangelist,
                     GuestType.TabloidReporter, GuestType.BiggerStar, GuestType.Normie), StreamerType.BroJogan),
             // 3 Group cards: the whole flock in one scored stream (5 is each card's copy limit). The Lipstick Emperor's OMG, Buy It!
@@ -501,7 +502,7 @@ namespace DeckParty
             // ----- The Big Leagues -----
             // 7 Influence from Cash: hold a pile of it. Train Wrex gambles, like the Degen Dog.
             Level("exchange_programme", BigLeaguesId, ScenarioCatalog.ExchangeProgrammeScenarioId, new Vector2(0.14f, 0.64f), new Color(0.73f, 0.55f, 1f),
-                new PuzzleGoal(PuzzleGoalKind.WinBy, 18), new PuzzleGoal(PuzzleGoalKind.InfluenceHeld, 20),
+                new PuzzleGoal(PuzzleGoalKind.WinBy, 14), new PuzzleGoal(PuzzleGoalKind.InfluenceHeld, 20),
                 Focus(Community.Trolls), Viewers(GuestType.BurnerAccount, GuestType.DegenDog, GuestType.Whale), StreamerType.TrainWrex),
             // 8 Staff: the whole department at once, and never miss payroll. MrShark's giveaway pays every viewer in a big chat.
             Level("corporate_synergy", BigLeaguesId, ScenarioCatalog.CorporateSynergyScenarioId, new Vector2(0.5f, 0.32f), new Color(0.72f, 0.88f, 0.3f),
@@ -511,14 +512,14 @@ namespace DeckParty
                     GuestType.JuniorPrManager, GuestType.SeniorMarketingManager, GuestType.InfluentialTroll), StreamerType.MrShark),
             // 9 Copy Pasta for good, and the Trophy shortcut it gives. AsmonPyrite, the reaction streamer.
             Level("copy_that", BigLeaguesId, ScenarioCatalog.CopyThatScenarioId, new Vector2(0.86f, 0.64f), new Color(0.98f, 0.86f, 0.36f),
-                new PuzzleGoal(PuzzleGoalKind.PermanentCopiesInStream, 3), new PuzzleGoal(PuzzleGoalKind.WinBy, 14),
+                new PuzzleGoal(PuzzleGoalKind.PermanentCopiesInStream, 3), new PuzzleGoal(PuzzleGoalKind.WinBy, 11),
                 Focus(Community.CopyPasta), Viewers(GuestType.ParodyAccount, GuestType.ClipReuploader, GuestType.BiggerStar,
                     GuestType.PrecociousYouth, GuestType.InternetStarpower, GuestType.Whale), StreamerType.AsmonPyrite),
 
             // ----- The Afterparty -----
             // 10 Bonus: a fresh set every time; win fast, and with a clean Audience. Manim Maketh Man's streak, like the win streak.
             Level("random_mix", AfterpartyId, ScenarioCatalog.RandomScenarioId, new Vector2(0.3f, 0.42f), new Color(1f, 0.79f, 0.29f),
-                new PuzzleGoal(PuzzleGoalKind.WinBy, 16), new PuzzleGoal(PuzzleGoalKind.NoRiskyAudience), null, null,
+                new PuzzleGoal(PuzzleGoalKind.WinBy, 13), new PuzzleGoal(PuzzleGoalKind.NoRiskyAudience), null, null,
                 StreamerType.ManimMakethMan, bonus: true),
             // The Custom Game: your own viewers, any streamer, no stars.
             Level(CustomGameId, AfterpartyId, ScenarioCatalog.CustomScenarioId, new Vector2(0.7f, 0.58f), new Color(0.55f, 0.82f, 1f),
@@ -554,15 +555,54 @@ namespace DeckParty
         /// Brings a revision-3 or -4 library up to date without resetting it. Revision 4 (2026-12-09, third batch): a level's
         /// key viewers grow to the built-in 3, 6 or 9 when they're still the built-in list. Revision 5 (2026-12-18): the areas
         /// go in, every built-in level gets its area, its page position and (when it has none) its fixed streamer, and the
-        /// Custom Game is added after Random Mix. Everything else you changed stays. Returns a short note for the console.
+        /// Custom Game is added after Random Mix. Revision 6 (2026-12-30): "win by stream" stars move forward for the
+        /// 20-stream, 3-Trophy levels (<see cref="UpgradeStreamGoals"/>). Everything else you changed stays. Returns a short
+        /// note for the console.
         /// </summary>
         public string Upgrade()
         {
             var notes = new List<string>();
             if (revision < 4) notes.Add($"{UpgradeKeyViewers()} level(s) now list 6 or 9 key viewers");
             if (revision < 5) notes.Add(UpgradeToAreas());
+            if (revision < 6) notes.Add($"{UpgradeStreamGoals()} \"win by stream\" star(s) moved forward for 20-stream levels");
             revision = CurrentRevision;
             return string.Join("; ", notes);
+        }
+
+        /// <summary>
+        /// Revision 6: levels went from 25 streams and 4 Trophies to 20 and 3 (2026-12-30). A "win by stream" star still on
+        /// its old built-in number takes the new one (20 -> 16, 18 -> 14, 16 -> 13, 14 -> 11: about 4/5); one you changed
+        /// yourself stays, unless it's past the last stream, when it comes down by the same 4/5.
+        /// </summary>
+        public int UpgradeStreamGoals()
+        {
+            int changed = 0;
+            foreach (var level in levels)
+            {
+                if (level == null) continue;
+                if (UpgradeStreamGoal(level.secondStar)) changed++;
+                if (UpgradeStreamGoal(level.thirdStar)) changed++;
+            }
+            return changed;
+        }
+
+        static bool UpgradeStreamGoal(PuzzleGoal goal)
+        {
+            if (goal == null || goal.kind != PuzzleGoalKind.WinBy) return false;
+            int next;
+            switch (goal.target)
+            {
+                case 20: next = 16; break;
+                case 18: next = 14; break;
+                case 16: next = 13; break;
+                case 14: next = 11; break;
+                default:
+                    if (goal.target <= GameRules.PuzzleStreams) return false;
+                    next = Mathf.Max(1, Mathf.RoundToInt(goal.target * 0.8f));
+                    break;
+            }
+            goal.target = Mathf.Min(next, GameRules.PuzzleStreams);
+            return true;
         }
 
         /// <summary>The key viewer lists that are still a start of the built-in ones grow to the built-in length.</summary>
