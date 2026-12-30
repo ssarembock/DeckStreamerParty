@@ -915,6 +915,14 @@ namespace DeckParty.EditorTools
             left.rectTransform.Box(new Vector2(0.6f, 0.02f), new Vector2(0.94f, 0.18f), Vector2.zero, Vector2.zero);
             left.fontSizeMin = 11;
 
+            // Random Mix sales (2026-12-29): a red "-30%" tag on the picture's bottom-right corner, only on cards on sale.
+            var sale = EditorUI.Image(anim, "DiscountBadge", SitePalette.Danger, EditorUI.RoundedSmall);
+            sale.raycastTarget = false;
+            sale.rectTransform.Place(new Vector2(0.93f, 0.19f), new Vector2(-5, 6), new Vector2(70, 30), new Vector2(1, 0));
+            var saleText = EditorUI.Text(sale.transform, "DiscountText", "-30%", 20, Color.white, TextAlignmentOptions.Center, true, false, false);
+            saleText.rectTransform.Stretch(4, 2, 4, 2);
+            sale.gameObject.SetActive(false);
+
             // Can't buy: a white veil (the light site's "disabled"); none left: a red X over the picture.
             var dim = EditorUI.Image(anim, "Dim", new Color(1f, 1f, 1f, 0.62f), null);
             dim.rectTransform.Stretch();
@@ -947,6 +955,8 @@ namespace DeckParty.EditorTools
             view.dim = dim;
             view.soldOutLabel = null;
             view.soldOutBadge = soldOut.gameObject;
+            view.discountBadge = sale.gameObject;
+            view.discountLabel = saleText;
             view.siteStyle = true;
             view.tooltip = tooltip;
             view.stack = stack;

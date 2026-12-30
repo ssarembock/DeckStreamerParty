@@ -110,7 +110,7 @@ namespace DeckParty.Core
         // --- V4.2: not a viewer card. Rival Bots communities send these into your next stream (takes a space, earns nothing). ---
         Bot = 82,
 
-        // --- Viewer card edits (2026-11-08): the original game's Dancer, scored as a group (see GameRules.DancingJenCash). ---
+        // --- Viewer card edits (2026-11-08): the original game's Dancer, scored as a group (see GameRules.DancingJenInfluence). ---
         DancingJen = 83,
 
         // --- Card edits (2026-11-10, StreamersViewersCommunities.md): the big Influence viewer (the old Whale is now Fish). ---

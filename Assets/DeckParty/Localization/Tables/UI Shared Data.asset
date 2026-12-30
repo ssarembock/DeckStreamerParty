@@ -4583,6 +4583,14 @@ MonoBehaviour:
     m_Key: select.choosing
     m_Metadata:
       m_Items: []
+  - m_Id: 21310798816296960
+    m_Key: shop.sale_tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21310798875017216
+    m_Key: shop.tip_sale
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

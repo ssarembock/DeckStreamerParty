@@ -5220,6 +5220,14 @@ MonoBehaviour:
     m_Localized: "\uACE0\uB974\uB294 \uC911..."
     m_Metadata:
       m_Items: []
+  - m_Id: 21310798816296960
+    m_Localized: -{percent}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21310798875017216
+    m_Localized: "\uC774\uBC88 \uAC8C\uC784 \uB0B4\uB0B4 {percent}% \uD560\uC778."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

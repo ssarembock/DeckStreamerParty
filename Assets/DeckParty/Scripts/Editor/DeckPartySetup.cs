@@ -135,6 +135,14 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Viewer Pop-ups Guide (titles, brackets, permanently)", priority = 81)]
         public static void OpenViewerPopUpsGuide() => OpenDoc("ViewerPopUps_Guide.md");
 
+        // 2026-12-29: Random Mix sales (cards on sale for the whole game) and one size for every shop toolbar button.
+        [MenuItem("Deck Party/Open Shop Sales and Button Size Guide", priority = 82)]
+        public static void OpenShopSalesGuide() => OpenDoc("ShopSalesAndButtons_Guide.md");
+
+        // 2026-12-30: Dancing Jen scores Influence and the Crypto Bro Cash, the chat's "+0" fix, shared effect names, Hype Men text.
+        [MenuItem("Deck Party/Open Group Cards, Names and Hype Men Guide", priority = 83)]
+        public static void OpenGroupCardsGuide() => OpenDoc("GroupCardsNamesAndHypeMen_Guide.md");
+
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()
         {

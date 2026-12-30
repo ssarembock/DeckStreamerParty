@@ -121,11 +121,37 @@ namespace DeckParty
         /// <summary>Whether this button has a pressed state of its own (art or a colour).</summary>
         public bool HasPressedState => pressedShape != null || pressedShapeFill.use;
 
+        // The hover state (2026-12-29): while the pointer (or the controller's selector) is over the button and it can be used,
+        // its background swaps to this. Held down, the pressed state wins when there is one.
+        [Header("Hover state (pointer over the button)")]
+        [Tooltip("The button's background while the pointer or the controller's selector is over it and it can be used (9-slice " +
+                 "like Background art), in its own colours. Empty: the background stays, unless Hover inside colour is ticked.")]
+        public Sprite hoverShape;
+        [Tooltip("The inside colour while hovered. Unticked: the usual inside colour (white shows your hover art in its own colours).")]
+        public OptionalColour hoverShapeFill = new OptionalColour(Color.white);
+        [Tooltip("Where the icon sits while hovered: up (+) or down (-) from the middle, in pixels of the game's 1920x1080 layout, " +
+                 "measured like Icon offset (not added to it). 0: the icon stays where it is at rest.")]
+        public float hoverIconOffset;
+
+        /// <summary>Whether this button has a hover state of its own (art or a colour).</summary>
+        public bool HasHoverState => hoverShape != null || hoverShapeFill.use;
+
         /// <summary>
         /// The icon's offset (pixels of the 1920x1080 layout, + = up) while the button is at rest or held down (2026-12-09).
         /// Held down it uses <see cref="pressedIconOffset"/> when the button has a pressed look, or when that offset is set.
         /// </summary>
-        public float IconOffset(bool held) => held && (HasPressedState || pressedIconOffset != 0f) ? pressedIconOffset : iconOffset;
+        public float IconOffset(bool held) => IconOffset(held, false);
+
+        /// <summary>
+        /// The icon's offset at rest, held down or hovered (2026-12-29): held down as <see cref="IconOffset(bool)"/>; hovered
+        /// (and not using the pressed offset) <see cref="hoverIconOffset"/> when it's set, else the resting offset.
+        /// </summary>
+        public float IconOffset(bool held, bool hovered)
+        {
+            if (held && (HasPressedState || pressedIconOffset != 0f)) return pressedIconOffset;
+            if (hovered && hoverIconOffset != 0f) return hoverIconOffset;
+            return iconOffset;
+        }
 
         [Header("Text")]
         public ShopButtonText text = ShopButtonText.BuiltIn;
@@ -163,11 +189,54 @@ namespace DeckParty
 
         /// <summary>
         /// 1: the Use button no longer says "Use" by default (2026-11-15). 2: the owned-card tilt settings get their defaults
-        /// (2026-11-27). 3: the buttons' pressed-state colour starts at white (2026-12-09).
+        /// (2026-11-27). 3: the buttons' pressed-state colour starts at white (2026-12-09). 4: every toolbar button is the same
+        /// size (2026-12-29). 5: the buttons' hover-state colour starts at white (2026-12-29).
         /// </summary>
-        public const int Revision = 3;
+        public const int Revision = 5;
 
         public int SavedRevision => revision;
+
+        // One size for the whole toolbar (2026-12-29). Before, each button took its own: Go Live was built taller (104 px) than
+        // the rest (96), so with art that isn't 9-sliced it also came out wider, and art a couple of pixels wider gave a wider button.
+        [Header("Toolbar buttons: size")]
+        [Tooltip("Every toolbar button (the streamer active, Sub Cap +1, Remove a Viewer, Go Live and the two Endless buttons) is " +
+                 "exactly the same width and height: Button size below. Unticked: each button uses its own Size (or its built-in size).")]
+        public bool sameButtonSize = true;
+        [Tooltip("The size of every toolbar button while Same size for every button is ticked, in pixels of the 1920x1080 layout. " +
+                 "Height 0: built-in (96). Width 0: your background art's shape at that height (the widest art, so none gets " +
+                 "squeezed), or built-in (210) without art.")]
+        public Vector2 buttonSize;
+
+        /// <summary>The toolbar buttons' height when <see cref="buttonSize"/> leaves it at 0 (the built Sub Cap +1 button's).</summary>
+        public const float BuiltInButtonHeight = 96f;
+        /// <summary>The toolbar buttons' width when <see cref="buttonSize"/> leaves it at 0 and no button has art of its own.</summary>
+        public const float BuiltInButtonWidth = 210f;
+
+        /// <summary>
+        /// The one size every toolbar button takes while <see cref="sameButtonSize"/> is on: <see cref="buttonSize"/>, with a 0
+        /// height = 96 and a 0 width = the widest proportions among the buttons' background art that isn't 9-sliced (that art
+        /// keeps its shape; slightly narrower art stretches by a pixel or two), else 210.
+        /// </summary>
+        public Vector2 SharedButtonSize()
+        {
+            float height = buttonSize.y > 0f ? buttonSize.y : BuiltInButtonHeight;
+            float width = buttonSize.x;
+            if (width <= 0f)
+            {
+                float aspect = 0f;
+                if (buttons != null)
+                    foreach (var look in buttons)
+                    {
+                        // The Audience button left the toolbar on 2026-11-15; its old art doesn't count.
+                        if (look == null || look.button == ShopButton.Audience) continue;
+                        var art = look.shape;
+                        if (art == null || art.border != Vector4.zero || art.rect.height <= 0f) continue;
+                        aspect = Mathf.Max(aspect, art.rect.width / art.rect.height);
+                    }
+                width = aspect > 0f ? Mathf.Round(height * aspect) : BuiltInButtonWidth;
+            }
+            return new Vector2(width, height);
+        }
 
         [Header("Prices above the buttons")]
         [Tooltip("Font size of the price above Use, Sub Cap +1 and Remove a Viewer. 0: the built-in size.")]
@@ -283,6 +352,18 @@ namespace DeckParty
                 foreach (var look in buttons)
                     if (look != null && !look.pressedShapeFill.use && look.pressedShapeFill.colour.a <= 0f)
                         look.pressedShapeFill = new OptionalColour(Color.white);
+            }
+            if (revision < 4)
+            {
+                // Skins saved before the shared button size (2026-12-29) load the switch as off: every button the same size.
+                sameButtonSize = true;
+            }
+            if (revision < 5)
+            {
+                // Skins saved before the hover state (2026-12-29) load its colour as see-through black: start it at white.
+                foreach (var look in buttons)
+                    if (look != null && !look.hoverShapeFill.use && look.hoverShapeFill.colour.a <= 0f)
+                        look.hoverShapeFill = new OptionalColour(Color.white);
             }
             revision = Revision;
         }

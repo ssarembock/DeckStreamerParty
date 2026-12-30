@@ -81,6 +81,15 @@ namespace DeckParty.UI
         bool Held(ShopButtonLook look) => !m_Pressed && look != null && look.HasPressedState && m_Press != null && m_Press.IsPressed;
 
         /// <summary>
+        /// True while the pointer (or the controller's selector) is over the usable button and it has a hover state of its own
+        /// (UI Skin > Shop > Hover state, 2026-12-29). Held down, the pressed state wins when the button has one.
+        /// </summary>
+        bool Hovered(ShopButtonLook look) => !m_Pressed && look != null && look.HasHoverState && m_Press != null && m_Press.IsHovered && !Held(look);
+
+        /// <summary>The pointer is over the usable button (whatever its look), for the hover icon offset.</summary>
+        bool PointerOver => !m_Pressed && m_Press != null && m_Press.IsHovered;
+
+        /// <summary>
         /// Go Live locked in its Ready look with your own art and a pressed background (2026-12-10): it shows that pressed art,
         /// in its own colours, instead of the background tinted green.
         /// </summary>
@@ -89,14 +98,14 @@ namespace DeckParty.UI
         /// <summary>
         /// How far the button's contents (icon, plus the text and streamer picture beside it) sit above (+) or below (-) the
         /// middle, in pixels of the 1920x1080 layout (2026-12-09): UI Skin > Shop > Icon offset at rest, Pressed icon offset
-        /// while held down. The Ready (locked) look keeps the resting offset, unless it shows your pressed art (then the
-        /// pressed offset, as that art is drawn for it).
+        /// while held down, Hover icon offset (when set) while hovered (2026-12-29). The Ready (locked) look keeps the resting
+        /// offset, unless it shows your pressed art (then the pressed offset, as that art is drawn for it).
         /// </summary>
         float IconOffset(ShopButtonLook look)
         {
             if (look == null) return 0f;
             bool held = (!m_Pressed && m_Press != null && m_Press.IsPressed) || ReadyShowsPressedArt(look);
-            return look.IconOffset(held);
+            return look.IconOffset(held, PointerOver);
         }
 
         /// <summary>The game's own caption for this button (shown when UI Skin > Shop sets its Text to Built-in).</summary>
@@ -154,6 +163,12 @@ namespace DeckParty.UI
             }
             if (m_Pressed) colours.disabledColor = Color.white;
             if (look != null && look.HasPressedState) colours.pressedColor = colours.normalColor;
+            // Your hover look is the hover (2026-12-29): no extra tint on top of it (and none held down, where it stays).
+            if (look != null && look.HasHoverState)
+            {
+                colours.highlightedColor = colours.normalColor;
+                if (!look.HasPressedState) colours.pressedColor = colours.normalColor;
+            }
             if (button.colors != colours) button.colors = colours;
         }
 
@@ -224,12 +239,15 @@ namespace DeckParty.UI
         }
 
         /// <summary>
-        /// The button's size: UI Skin > Shop's, or the built-in one. Background art that isn't 9-sliced keeps its own
-        /// proportions (2026-11-27): the button takes the art's shape at that height instead of stretching it (unless you set
-        /// a width yourself).
+        /// The button's size. Normally (2026-12-29) every toolbar button shares one: UI Skin > Shop > Button size
+        /// (<see cref="ShopLook.SharedButtonSize"/>). With Same size for every button unticked: the button's own Size, or the
+        /// built-in one; background art that isn't 9-sliced keeps its own proportions (2026-11-27): the button takes the art's
+        /// shape at that height instead of stretching it (unless you set a width yourself).
         /// </summary>
         Vector2 Size(ShopButtonLook look)
         {
+            var shop = ShopLook.Current;
+            if (shop != null && shop.sameButtonSize && button != ShopButton.Audience) return shop.SharedButtonSize();
             var size = defaultSize;
             if (look != null && look.size.x > 0f) size.x = look.size.x;
             if (look != null && look.size.y > 0f) size.y = look.size.y;
@@ -249,6 +267,10 @@ namespace DeckParty.UI
             {
                 layout.preferredWidth = size.x;
                 layout.preferredHeight = size.y;
+                // Never squeezed (2026-12-29): in a short row (Co-op Endless beside the Players panel) the toolbar used to narrow
+                // every button, stretching their art; the flexible space and the waiting text give way instead.
+                layout.minWidth = size.x;
+                layout.minHeight = size.y;
             }
         }
 
@@ -259,12 +281,15 @@ namespace DeckParty.UI
         void ApplyShape(ShopButtonLook look)
         {
             // Held down (2026-12-09): the pressed background (and inside colour) instead; the icon and text stay as they are.
-            // Go Live locked in its Ready look shows the pressed art too (2026-12-10).
+            // Go Live locked in its Ready look shows the pressed art too (2026-12-10). Hovered (2026-12-29): the hover
+            // background and inside colour, the same way.
             bool held = Held(look);
+            bool hovered = Hovered(look);
             bool heldArt = (held && look.pressedShape != null) || ReadyShowsPressedArt(look);
+            bool hoverArt = !heldArt && hovered && look.hoverShape != null;
             bool restingArt = look != null && look.HasArt;
-            bool showsArt = heldArt || restingArt;
-            var sprite = heldArt ? look.pressedShape : restingArt ? look.shape : defaultShape;
+            bool showsArt = heldArt || hoverArt || restingArt;
+            var sprite = heldArt ? look.pressedShape : hoverArt ? look.hoverShape : restingArt ? look.shape : defaultShape;
             float scale = showsArt ? Mathf.Max(0.01f, look.shapeScale) : 1f;
             float width = look != null && look.borderWidth >= 0f ? look.borderWidth : showsArt ? 0f : defaultBorderWidth;
 
@@ -286,9 +311,11 @@ namespace DeckParty.UI
                     rect.offsetMax = new Vector2(-inset, -inset);
                 }
                 bool heldColour = held && look.pressedShapeFill.use;
-                bool own = heldColour || (look != null && look.fill.use);
+                bool hoverColour = !heldColour && hovered && look.hoverShapeFill.use;
+                bool own = heldColour || hoverColour || (look != null && look.fill.use);
                 // Your art in its own colours: white multiplies by nothing.
-                var ownColour = heldColour ? look.pressedShapeFill.colour : own ? look.fill.colour : showsArt ? Color.white : defaultFill;
+                var ownColour = heldColour ? look.pressedShapeFill.colour : hoverColour ? look.hoverShapeFill.colour
+                    : own ? look.fill.colour : showsArt ? Color.white : defaultFill;
                 // The accent buttons (Use, Go Live) take the site accent unless you give them your own colour or your own art.
                 if (fill.TryGetComponent<SiteAccent>(out var accent))
                 {

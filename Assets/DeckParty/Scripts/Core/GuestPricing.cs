@@ -275,11 +275,12 @@ namespace DeckParty.Core
                 case GuestType.BanSpeedrunner:
                     lines.Add(new Line("viral ban clip", ViralClip));
                     break;
+                // 2026-12-30: Dancing Jen's group total is Influence, the Crypto Bro's Cash (swapped).
                 case GuestType.DancingJen:
-                    lines.Add(new Line($"group share at {GroupCopies} copies (Cash)", (double)GameRules.DancingJenCash(GroupCopies) / GroupCopies * PerCash));
+                    lines.Add(new Line($"group share at {GroupCopies} copies (Influence)", (double)GameRules.DancingJenInfluence(GroupCopies) / GroupCopies * PerInfluence));
                     break;
                 case GuestType.CryptoEnthusiast:
-                    lines.Add(new Line($"group share at {GroupCopies} copies (Influence)", (double)GameRules.CryptoEnthusiastInfluence(GroupCopies) / GroupCopies * PerInfluence));
+                    lines.Add(new Line($"group share at {GroupCopies} copies (Cash)", (double)GameRules.CryptoBroCash(GroupCopies) / GroupCopies * PerCash));
                     break;
             }
             if (GuestCatalog.CantBeRemoved(type)) lines.Add(new Line("can't be removed", -Unremovable));

@@ -174,22 +174,30 @@ namespace DeckParty.Core
         // --- Group-scoring cards (viewer card edits, 2026-11-08) ---
         // The copies in chat score one total together, read from a table by how many are in chat (1 to 5), instead of
         // each copy scoring on its own. The original game's Dancer scored D squared each; Dancing Jen scores D squared in all.
-        static readonly int[] s_DancingJenCash = { 1, 4, 9, 16, 25 };
-        static readonly int[] s_CryptoEnthusiastInfluence = { 0, 1, 4, 9, 16 };
+        // 2026-12-30 (user request): the two swapped resources with the same tables. Dancing Jen scores Influence (it scored
+        // Cash) and the Crypto Bro scores Cash (it scored Influence).
+        static readonly int[] s_DancingJenInfluence = { 1, 4, 9, 16, 25 };
+        static readonly int[] s_CryptoBroCash = { 0, 1, 4, 9, 16 };
 
         /// <summary>Copy limit (and shared shop stock) of the group-scoring cards, so the table's last step can be reached.</summary>
         public const int GroupCardMaxCopies = 5;
 
-        /// <summary>Dancing Jen: Cash (Cash) the whole group scores with this many Jens in chat (25 at most).</summary>
-        public static int DancingJenCash(int copies) => GroupStep(s_DancingJenCash, copies);
+        /// <summary>Dancing Jen: the Influence the whole group scores with this many Jens in chat (25 at most).</summary>
+        public static int DancingJenInfluence(int copies) => GroupStep(s_DancingJenInfluence, copies);
 
-        /// <summary>Crypto Enthusiast: Influence the whole group scores with this many in chat (nothing alone, 16 at most).</summary>
-        public static int CryptoEnthusiastInfluence(int copies) => GroupStep(s_CryptoEnthusiastInfluence, copies);
+        /// <summary>Crypto Bro (GuestType.CryptoEnthusiast): the Cash the whole group scores with this many in chat (nothing alone, 16 at most).</summary>
+        public static int CryptoBroCash(int copies) => GroupStep(s_CryptoBroCash, copies);
 
-        /// <summary>The table as compact text for card stat lines ("1/4/9/16/25").</summary>
-        public static string DancingJenSteps => string.Join("/", s_DancingJenCash);
+        /// <summary>The cards whose copies in chat score one total together, by how many there are (Dancing Jen, Crypto Bro).</summary>
+        public static bool IsGroupCard(GuestType type) => type == GuestType.DancingJen || type == GuestType.CryptoEnthusiast;
 
-        public static string CryptoEnthusiastSteps => string.Join("/", s_CryptoEnthusiastInfluence);
+        /// <summary>Whether a group card's total is Influence (Dancing Jen) rather than Cash (Crypto Bro).</summary>
+        public static bool GroupScoresInfluence(GuestType type) => type == GuestType.DancingJen;
+
+        /// <summary>What the whole group of a group card scores with this many copies in chat (0 for other cards).</summary>
+        public static int GroupTotal(GuestType type, int copies) =>
+            type == GuestType.DancingJen ? DancingJenInfluence(copies) :
+            type == GuestType.CryptoEnthusiast ? CryptoBroCash(copies) : 0;
 
         static int GroupStep(int[] table, int copies) => copies <= 0 ? 0 : table[Math.Min(copies, table.Length) - 1];
 

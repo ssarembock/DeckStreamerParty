@@ -4794,6 +4794,14 @@ MonoBehaviour:
     m_Localized: Choosing...
     m_Metadata:
       m_Items: []
+  - m_Id: 21310798816296960
+    m_Localized: -{percent}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21310798875017216
+    m_Localized: 'On sale all game: {percent}% off.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

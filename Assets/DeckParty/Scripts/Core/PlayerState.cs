@@ -189,6 +189,13 @@ namespace DeckParty.Core
         public int TrophiesToWin = GameRules.DiamondsToWin;
         public readonly List<GuestType> Shop = new List<GuestType>();
 
+        /// <summary>
+        /// Random Mix sales (2026-12-29; state format v23): the shop's cards that are on sale for the whole game, 30% off
+        /// (<see cref="ShopDiscounts"/>). Empty in every other set, and in half of the Random Mix shops. Read prices through
+        /// <see cref="PartyEngine.ShopPrice"/>.
+        /// </summary>
+        public readonly List<GuestType> Discounted = new List<GuestType>();
+
         // Economy
         public int Night;
         public int Cash;

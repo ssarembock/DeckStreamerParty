@@ -48,6 +48,25 @@ namespace DeckParty.EditorTools
             m_ShowShopButtons = EditorGUILayout.Foldout(m_ShowShopButtons, "Toolbar buttons", true);
             if (m_ShowShopButtons)
             {
+                // One size for the whole toolbar (2026-12-29).
+                using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+                {
+                    EditorGUILayout.LabelField("Button size", EditorStyles.boldLabel);
+                    var same = shop.FindPropertyRelative("sameButtonSize");
+                    EditorGUILayout.PropertyField(same, new GUIContent("Same size for every button",
+                        "Every toolbar button (the streamer active, Sub Cap +1, Remove a Viewer, Go Live and the Endless buttons) is " +
+                        "exactly the same width and height. Unticked: each button's own Size below."));
+                    if (same.boolValue)
+                    {
+                        EditorGUILayout.PropertyField(shop.FindPropertyRelative("buttonSize"), new GUIContent("Button size",
+                            "Width and height in pixels of the 1920x1080 layout. Height 0: built-in (96). Width 0: your background " +
+                            "art's shape at that height (the widest art, so none gets squeezed), or 210 without art."));
+                        var size = ((UISkin)target).shop != null ? ((UISkin)target).shop.SharedButtonSize() : Vector2.zero;
+                        EditorGUILayout.LabelField($"Every button is {size.x:0} x {size.y:0} px now. The buttons never get squeezed " +
+                                                   "in a short row: the space between them gives way instead.", s_Faint);
+                    }
+                }
+
                 var buttons = shop.FindPropertyRelative("buttons");
                 foreach (var (button, name, where, icon) in s_ShopButtons)
                     DrawShopButton(FindShopButton(buttons, button), button, name, where, icon);
@@ -78,9 +97,13 @@ namespace DeckParty.EditorTools
             }
         }
 
-        /// <summary>The button's built height in the 1920x1080 layout, for the offset hint ("96 px").</summary>
-        static string ShopButtonHeightText(ShopButton button) =>
-            $"{GameSceneBuilder.ShopButtonHeight + (button == ShopButton.GoLive ? 8f : 0f):0} px";
+        /// <summary>The button's height in the 1920x1080 layout, for the offset hint ("96 px"): the shared size, else the built one.</summary>
+        string ShopButtonHeightText(ShopButton button)
+        {
+            var shop = ((UISkin)target).shop;
+            if (shop != null && shop.sameButtonSize) return $"{shop.SharedButtonSize().y:0} px";
+            return $"{GameSceneBuilder.ShopButtonHeight + (button == ShopButton.GoLive ? 8f : 0f):0} px";
+        }
 
         static SerializedProperty FindShopButton(SerializedProperty buttons, ShopButton button)
         {
@@ -156,11 +179,32 @@ namespace DeckParty.EditorTools
                         hasArt ? "Pixels. -1 or 0: no border (your art draws its own). Above 0: a border in Border colour around it."
                                : "Pixels. -1: the built-in border (2.5); 0: no border (use this with art that has its own outline)."));
                 }
-                EditorGUILayout.PropertyField(look.FindPropertyRelative("size"), new GUIContent("Size", "Width and height in pixels. 0: the built-in size."));
+                // With one size for the whole toolbar (2026-12-29) the button's own Size isn't used.
+                bool sameSize = ((UISkin)target).shop != null && ((UISkin)target).shop.sameButtonSize;
+                using (new EditorGUI.DisabledScope(sameSize))
+                    EditorGUILayout.PropertyField(look.FindPropertyRelative("size"), new GUIContent("Size", sameSize
+                        ? "Not used while Toolbar buttons > Same size for every button is ticked (Button size sets every button)."
+                        : "Width and height in pixels. 0: the built-in size."));
+                if (sameSize) EditorGUILayout.LabelField("Size: every button uses Button size at the top of Toolbar buttons.", s_Faint);
                 if (hasArt)
                     EditorGUILayout.PropertyField(look.FindPropertyRelative("unavailableOpacity"), new GUIContent("Unavailable opacity",
                         "Your art while the button can't be used (not enough Influence, not your turn...): how solid it stays. Its colours " +
                         "never change, it only gets see-through. 0: built-in (half see-through); 1: stays fully solid."));
+
+                // The hover state (2026-12-29): every button, while the pointer or the controller's selector is over it.
+                EditorGUILayout.LabelField("Hover state (pointer over the button)", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("While the pointer (or the controller's selector) is over the button and it can be used, its " +
+                                           "background swaps to this. Held down, the Pressed state below wins when it has art or a colour; " +
+                                           "otherwise the hover look stays while held. Leave the art and colour empty for the old look " +
+                                           "(the button only grows a little).", s_Faint);
+                EditorGUILayout.PropertyField(look.FindPropertyRelative("hoverShape"), new GUIContent("Hover background art",
+                    "The background while hovered: a 9-slice sprite works best (it uses the Corner scale above). Draw it the same size " +
+                    "as the Background art. Empty: the usual background."));
+                EditorGUILayout.PropertyField(look.FindPropertyRelative("hoverShapeFill"), new GUIContent("Hover inside colour",
+                    "Tick to colour the inside while hovered. Unticked: the usual Inside colour (white shows your hover art in its own colours)."));
+                EditorGUILayout.PropertyField(look.FindPropertyRelative("hoverIconOffset"), new GUIContent("Hover icon offset",
+                    "Where the icon sits while hovered: pixels up (+) or down (-) from the button's middle, measured like Icon offset " +
+                    "(not added to it). 0: the icon stays where it is at rest."));
 
                 // The pressed state (2026-12-09): every button, while it's held down. Only the background changes.
                 EditorGUILayout.LabelField("Pressed state (while held down)", EditorStyles.boldLabel);
@@ -343,6 +387,17 @@ namespace DeckParty.EditorTools
                 : "Colour swipe: none. A band or wipe of colour across the card, on viewers with an action or on every card.", s_Wrap);
             if (GUILayout.Button(swipes > 0 ? "Add another colour swipe" : "Add a colour swipe"))
                 EditorApplication.delayCall += () => ShopCardTemplate.AddColourSwipe(card);
+            // Random Mix sales (2026-12-29): the price strikes itself through; the badge is the extra "on sale" tag.
+            if (parts[ShopCardPart.Part.DiscountBadge])
+                EditorGUILayout.LabelField("Discount badge: yes. It shows only on cards on sale (Random Mix); the price shows the old price " +
+                                           "struck through by itself.", s_Wrap);
+            else
+            {
+                EditorGUILayout.HelpBox("No discount badge: a tag (\"-30%\") that shows on cards on sale for the whole game in a Random Mix " +
+                                        "shop. Without it the price still shows the old price struck through.", MessageType.Info);
+                if (GUILayout.Button("Add the discount badge"))
+                    EditorApplication.delayCall += () => ShopCardTemplate.AddDiscountBadge(card);
+            }
             if (!parts[ShopCardPart.Part.Background])
                 EditorGUILayout.HelpBox("No Background (and no Image on the card's root): the card can't be clicked. Mark an Image as Background.", MessageType.Error);
             if (!parts[ShopCardPart.Part.Portrait])

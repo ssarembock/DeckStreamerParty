@@ -57,6 +57,8 @@ namespace DeckParty.Core
                 PartnerStreamer = members > 1 ? partnerStreamer : StreamerType.None,
             };
             s.Shop.AddRange(ScenarioCatalog.BuildShop(scenarioId, shopSeed != 0 ? shopSeed : seed, customSet));
+            // Random Mix sales (2026-12-29): rolled from the shop's seed, so every player sharing this shop gets the same sale.
+            if (ShopDiscounts.AppliesTo(scenarioId)) s.Discounted.AddRange(ShopDiscounts.Roll(s.Shop, shopSeed != 0 ? shopSeed : seed));
 
             for (int member = 0; member < members; member++)
                 foreach (var (type, count) in s_StartingAudience)
@@ -554,18 +556,19 @@ namespace DeckParty.Core
                     break;
 
                 // --- Group-scoring cards: the copies in chat share one total from the table ---
+                // 2026-12-30: Dancing Jen's total is Influence and the Crypto Bro's is Cash (they were the other way round).
                 case GuestType.DancingJen:
-                    cash += GroupShare(GameRules.DancingJenCash(ctx.Jens), ctx.Jens, index == ctx.JenLead);
+                    influence += GroupShare(GameRules.DancingJenInfluence(ctx.Jens), ctx.Jens, index == ctx.JenLead);
                     break;
                 case GuestType.CryptoEnthusiast:
-                    influence += GroupShare(GameRules.CryptoEnthusiastInfluence(ctx.Cryptos), ctx.Cryptos, index == ctx.CryptoLead);
+                    cash += GroupShare(GameRules.CryptoBroCash(ctx.Cryptos), ctx.Cryptos, index == ctx.CryptoLead);
                     break;
             }
         }
 
         /// <summary>
         /// One copy's part of a group total: the total split evenly (3 Jens score 3 each = 9), the remainder on the first
-        /// copy in chat (2 Crypto Enthusiasts: +1 and 0). The parts always add up to the table's total.
+        /// copy in chat (2 Crypto Bros: +1 and 0). The parts always add up to the table's total.
         /// </summary>
         static int GroupShare(int total, int copies, bool lead)
         {
@@ -720,9 +723,32 @@ namespace DeckParty.Core
         public static int RecruitCost(PlayerState s, GuestType type) =>
             s.FreeBuys > 0 ? 0 : FullRecruitCost(s, type);
 
-        /// <summary>What recruiting this viewer would cost without a Student Discount.</summary>
+        /// <summary>What recruiting this viewer would cost without a Student Discount (a Random Mix sale included).</summary>
         public static int FullRecruitCost(PlayerState s, GuestType type) =>
-            Math.Max(0, GuestCatalog.Get(type).Cost - s.RecruitDiscount + s.IncomingSabotage);
+            Math.Max(0, ShopPrice(s, type) - s.RecruitDiscount + s.IncomingSabotage);
+
+        /// <summary>Whether this card is on sale in this season's shop for the whole game (Random Mix, 2026-12-29).</summary>
+        public static bool IsDiscounted(PlayerState s, GuestType type) => s != null && s.Discounted.Contains(type);
+
+        /// <summary>The card's shop price in this season: its price, or its sale price (30% off, at least 1 off) while on sale.</summary>
+        public static int ShopPrice(PlayerState s, GuestType type)
+        {
+            int price = GuestCatalog.Get(type).Cost;
+            return IsDiscounted(s, type) ? ShopDiscounts.SalePrice(price) : price;
+        }
+
+        /// <summary>
+        /// Gives <paramref name="to"/> the same shop as <paramref name="from"/>, its sale included: a second season sharing
+        /// one shop (couch play, Versus the AI) is made with its own seed, and a Random Mix shop and sale depend on the seed.
+        /// </summary>
+        public static void CopyShop(PlayerState from, PlayerState to)
+        {
+            if (from == null || to == null || from == to) return;
+            to.Shop.Clear();
+            to.Shop.AddRange(from.Shop);
+            to.Discounted.Clear();
+            to.Discounted.AddRange(from.Discounted);
+        }
 
         /// <summary>Whether "chat is full" bonuses apply: full, or within Full Stream's slack of full.</summary>
         public static bool IsChatFull(PlayerState s) =>
@@ -1635,18 +1661,16 @@ namespace DeckParty.Core
             if (CheckRaid(s, ev)) return false;
 
             // Viewers who bring others take them from their own queue (teams: their member's queue, onto that side). A Hype
-            // Man's guests score right away as well (2026-12-06), banked, once plus once more per Hype Men point (2026-12-07),
+            // Man's guests score immediately as well (2026-12-06), banked, once plus once more per Hype Men point (2026-12-07),
             // and again when the stream is scored.
-            bool hypes = IsHypeMan(g);
             for (int i = 0; i < g.Info.Brings; i++)
             {
                 int next = s.NextInPool(g.Owner);
                 if (next < 0) break;
-                if (!Arrive(s, next, -1, id, true, ev)) return false;
-                if (hypes) ScoreBroughtIn(s, next, id, ev);
+                if (!BringIn(s, next, -1, id, true, ev)) return false;
             }
 
-            // Generous Donator: brings in the next viewer and scores them right away (once even outside the Hype Men).
+            // Generous Donator: brings in the next viewer and scores them immediately (once even outside the Hype Men).
             if (g.Kind == GuestType.GenerousDonator && s.NextInPool(g.Owner) >= 0)
             {
                 int greeted = s.NextInPool(g.Owner);
@@ -1657,7 +1681,20 @@ namespace DeckParty.Core
         }
 
         /// <summary>
-        /// A viewer brought in by a Hype Man (or the Generous Donator) scores right away, banked, if they're still in chat
+        /// A viewer another viewer brings into chat (Viral Moment, Unwanted Guests, Shoutout, and the put-aside cards that swap
+        /// viewers in). Every guest a Hype Man brings in scores on arrival (<see cref="ScoreBroughtIn"/>), whichever way it
+        /// came in (2026-12-30, user request: all of them, scaled by the Hype Men's points). Returns false when the stream was
+        /// shut down as a consequence.
+        /// </summary>
+        static bool BringIn(PlayerState s, int id, int slot, int bringerId, bool random, List<GameEvent> ev)
+        {
+            if (!Arrive(s, id, slot, bringerId, random, ev)) return false;
+            if (IsHypeMan(s.Find(bringerId))) ScoreBroughtIn(s, id, bringerId, ev);
+            return s.Phase == GamePhase.Party;
+        }
+
+        /// <summary>
+        /// A viewer brought in by a Hype Man (or the Generous Donator) scores immediately, banked, if they're still in chat
         /// after their own arrival (their own chained arrivals included): once, plus once more per Hype Men point when the
         /// bringer is a Hype Man (2026-12-07; up to 4 times at the community's 3 points). They score again at the end of the
         /// stream. Each scoring is its own ScoredNow event, in a row (the client counts the repeats), so each one plays.
@@ -1750,8 +1787,8 @@ namespace DeckParty.Core
                     break;
 
                 case GuestType.BingeBunny:
-                    // Binge Bunny (2026-12-08: the Gen Z with Job's old rule): +1 Influence for good on every entrance, up
-                    // to the cap, even if the stream fails later.
+                    // Binge Bunny's Login Streak (2026-12-08: the Gen Z with Job's old rule): +1 Influence for good on every
+                    // entrance, up to the cap, even if the stream fails later.
                     if (PrintedInfluence(g) < GameRules.PermanentInfluenceCap)
                     {
                         g.BonusInfluence++;
@@ -1760,8 +1797,9 @@ namespace DeckParty.Core
                     break;
 
                 case GuestType.GenZWithJob:
-                    // Secure The Bag (2026-12-08): +1 Cash for good on every entrance (it was Influence), up to the cap,
-                    // even if the stream fails later.
+                    // Login Streak (2026-12-08; named Secure The Bag until 2026-12-30, when it took the Binge Bunny's name
+                    // for the same rule): +1 Cash for good on every entrance (it was Influence), up to the cap, even if the
+                    // stream fails later.
                     if (PrintedCash(g) < GameRules.PermanentInfluenceCap)
                     {
                         g.BonusCash++;
@@ -1916,7 +1954,7 @@ namespace DeckParty.Core
             int slot = s.House.IndexOf(replacedId);
             if (RemoveFromParty(s, replacedId, LeaveReason.Replaced, actor, true, ev))
             {
-                if (s.Phase == GamePhase.Party) Arrive(s, chosenId, slot, actor, false, ev);
+                if (s.Phase == GamePhase.Party) BringIn(s, chosenId, slot, actor, false, ev);
             }
             else
             {
@@ -2170,9 +2208,9 @@ namespace DeckParty.Core
             switch (kind)
             {
                 case AbilityKind.Fetch:
-                    // A Hype Man's fetch (the Evangelist; the Producer since 2026-12-09, second batch) scores the viewer right
-                    // away too (2026-12-06), 1 + the Hype Men's points times.
-                    if (Arrive(s, a, -1, actorId, false, ev) && IsHypeMan(actor)) ScoreBroughtIn(s, a, actorId, ev);
+                    // A Hype Man's fetch (the Evangelist; the Producer since 2026-12-09, second batch) scores the viewer
+                    // immediately too (2026-12-06), 1 + the Hype Men's points times.
+                    BringIn(s, a, -1, actorId, false, ev);
                     break;
 
                 case AbilityKind.Boot:
@@ -2296,7 +2334,7 @@ namespace DeckParty.Core
                             if (others.Count > 0)
                             {
                                 int next = others[DeterministicRandom.Range(ref s.RngState, others.Count)];
-                                Arrive(s, next, slot, actorId, true, ev);
+                                BringIn(s, next, slot, actorId, true, ev);
                             }
                         }
                         CheckRaid(s, ev);
@@ -2362,7 +2400,7 @@ namespace DeckParty.Core
                         int slot = s.House.IndexOf(id);
                         if (!RemoveFromParty(s, id, LeaveReason.Replaced, actorId, true, ev) || s.Pool.Count == 0) continue;
                         int replacement = s.Pool[DeterministicRandom.Range(ref s.RngState, s.Pool.Count)];
-                        if (!Arrive(s, replacement, slot, actorId, true, ev)) break;
+                        if (!BringIn(s, replacement, slot, actorId, true, ev)) break;
                     }
                     CheckRaid(s, ev);
                     break;

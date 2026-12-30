@@ -57,6 +57,13 @@ namespace DeckParty.UI
             PileCard = 20,
             /// <summary>RectTransform: the part that bounces when you buy (default: the whole card).</summary>
             AnimRoot = 21,
+            /// <summary>
+            /// Any object: shown only while the card is on sale for the whole game (Random Mix, 2026-12-29). Objects named
+            /// "Discount", "Discounted", "Sale" or "SaleBadge" count too. The price shows the old price struck through by itself.
+            /// </summary>
+            DiscountBadge = 22,
+            /// <summary>Text (optional): how much is off, like "-30%" (put it inside the Discount Badge). Objects named "SaleText" or "DiscountLabel" count too.</summary>
+            DiscountText = 23,
         }
 
         [SerializeField] internal Part part;

@@ -21,7 +21,7 @@ namespace DeckParty
         /// <summary>
         /// What the viewer does (char.&lt;type&gt;.desc), without its action's or effect's name. Numbers that can change are in
         /// brackets, Hearthstone style (2026-12-22, user request): the PR Manager's send-back (Gatekeepers), the Junior PR
-        /// Manager's (grows permanently with each use), the Generous Donator's arrival scorings (Hype Men). For a viewer in chat
+        /// Manager's (grows permanently with each use), how many times a Hype Man's guests score on arrival. For a viewer in chat
         /// (<paramref name="instance"/> in <paramref name="state"/>'s chat during a stream) they show the value right now.
         /// </summary>
         public static string Description(GuestType type, GuestInstance instance, PlayerState state)
@@ -29,7 +29,27 @@ namespace DeckParty
             var info = GuestCatalog.Get(type);
             string text = Loc.RawOr($"char.{type}.desc", info.Description);
             text = WithoutLead(text, info.HasAbility && !info.HasCommunityAbility ? null : EffectName(type));
+            // {hype}: the Hype Men's "they score (1) time immediately" (card.hype_scores), only while the card is a Hype Man
+            // (your Game Database decides) or the Generous Donator, whose guest always scores.
+            if (!ScoresWhatItBrings(type)) text = WithoutToken(text, HypeToken);
             return Loc.Format(text, BracketArgs(info, instance, state));
+        }
+
+        /// <summary>Where a bringer's description says its guests score on arrival (2026-12-30): card.hype_scores.</summary>
+        const string HypeToken = "{hype}";
+
+        /// <summary>
+        /// Whether the viewers this card brings into chat score on arrival: every Hype Man's guest does (1 + the Hype Men's
+        /// points times), and the Generous Donator's even outside the Hype Men (once).
+        /// </summary>
+        public static bool ScoresWhatItBrings(GuestType type) =>
+            GuestCatalog.InCommunity(type, Community.HypeMen) || GuestCatalog.BehavesAs(type) == GuestType.GenerousDonator;
+
+        /// <summary>A text with a {placeholder} taken out, with the space beside it ("joining. {hype} Can" -> "joining. Can").</summary>
+        static string WithoutToken(string text, string token)
+        {
+            if (string.IsNullOrEmpty(text) || text.IndexOf(token, System.StringComparison.Ordinal) < 0) return text;
+            return text.Replace(" " + token, string.Empty).Replace(token + " ", string.Empty).Replace(token, string.Empty).Trim();
         }
 
         /// <summary>
@@ -129,12 +149,16 @@ namespace DeckParty
                 args.Add(("duration", Bracket(Loc.Get(permanent ? "card.duration_permanent" : "card.duration_stream"), permanent)));
             }
 
-            if (GuestCatalog.BehavesAs(type) == GuestType.GenerousDonator)
+            if (ScoresWhatItBrings(type))
             {
-                // The guest it brings scores once, or once more per Hype Men point while it is a Hype Man.
+                // Every Hype Man's guest (2026-12-30; only the Generous Donator's said so before) scores on arrival once, and
+                // once more per Hype Men point: (1) normally, the number right now for a Hype Man in chat. {hype} is the whole
+                // sentence (card.hype_scores); {times} and {n} stay for older rows that spell it out.
                 int now = live && PartyEngine.IsHypeMan(g) ? PartyEngine.HypeArrivalScorings(s) : 1;
-                args.Add(("times", Bracket(now.ToString(), now != 1)));
+                string times = Bracket(now.ToString(), now != 1);
+                args.Add(("times", times));
                 args.Add(("n", now));
+                args.Add(("hype", Loc.Get("card.hype_scores", ("times", times), ("n", now))));
             }
             return args.ToArray();
         }
@@ -223,6 +247,9 @@ namespace DeckParty
 
         public static string Colored(string text, Color color) => $"<color={UIPalette.Tag(color)}>{text}</color>";
 
+        /// <summary>An old price struck through and faded, then a space (the shop card's look for a price that changed).</summary>
+        public static string Struck(int oldPrice) => $"<alpha=#A6><s>{oldPrice}</s><alpha=#FF> ";
+
         public static string NameTag(GuestType type) => Colored(DisplayName(type), Tint(type));
 
         static string Signed(int value) => (value >= 0 ? "+" : "") + value;
@@ -251,32 +278,34 @@ namespace DeckParty
                 GameIcons.Tag(icon) + " " + Colored(value, zero ? UIPalette.TextDim : color);
 
             string risk = info.Trouble ? "+1" : info.CancelsTrouble ? "-1" : info.Type == GuestType.HateWatcher ? "0/+1" : "0";
-            // Group-scoring cards: +X (the hover pop-up has X's table, GroupSteps).
-            bool jen = info.Type == GuestType.DancingJen, crypto = info.Type == GuestType.CryptoEnthusiast;
-            string cash = jen ? GroupX : Signed(info.Cash + bonusCash);
-            string influence = crypto ? GroupX : Signed(info.Influence + bonusInfluence);
-            return Item(ResourceIcon.Cash, cash, info.Cash + bonusCash == 0 && !jen, UIPalette.Gold) + "     " +
-                   Item(ResourceIcon.Influence, influence, info.Influence + bonusInfluence == 0 && !crypto, UIPalette.Green) + "     " +
+            // Group-scoring cards: +X on their resource (the hover pop-up has X's table, GroupSteps). Since 2026-12-30 that's
+            // Influence for Dancing Jen and Cash for the Crypto Bro.
+            bool groupCash = IsGroupCard(info.Type) && !GameRules.GroupScoresInfluence(info.Type);
+            bool groupInfluence = IsGroupCard(info.Type) && GameRules.GroupScoresInfluence(info.Type);
+            string cash = groupCash ? GroupX : Signed(info.Cash + bonusCash);
+            string influence = groupInfluence ? GroupX : Signed(info.Influence + bonusInfluence);
+            return Item(ResourceIcon.Cash, cash, info.Cash + bonusCash == 0 && !groupCash, UIPalette.Gold) + "     " +
+                   Item(ResourceIcon.Influence, influence, info.Influence + bonusInfluence == 0 && !groupInfluence, UIPalette.Green) + "     " +
                    Item(ResourceIcon.Risk, risk, risk == "0", info.CancelsTrouble ? UIPalette.Teal : UIPalette.Red);
         }
 
         /// <summary>
-        /// The Cash a viewer scores, as a plain number for a card ("+2", "0"). Dancing Jen shows +X (2026-11-28: its steps by
+        /// The Cash a viewer scores, as a plain number for a card ("+2", "0"). The Crypto Bro shows +X (2026-11-28: its steps by
         /// how many are in chat are in the hover pop-up, not on the card).
         /// </summary>
         public static string CashValue(GuestInfo info, int bonus = 0) =>
-            info.Type == GuestType.DancingJen ? GroupX : PlainSigned(info.Cash + bonus);
+            IsGroupCard(info.Type) && !GameRules.GroupScoresInfluence(info.Type) ? GroupX : PlainSigned(info.Cash + bonus);
 
-        /// <summary>The Influence a viewer scores, as a plain number for a card. Crypto Bro shows +X (its steps are in the hover pop-up).</summary>
+        /// <summary>The Influence a viewer scores, as a plain number for a card. Dancing Jen shows +X (its steps are in the hover pop-up).</summary>
         public static string InfluenceValue(GuestInfo info, int bonus = 0) =>
-            info.Type == GuestType.CryptoEnthusiast ? GroupX : PlainSigned(info.Influence + bonus);
+            IsGroupCard(info.Type) && GameRules.GroupScoresInfluence(info.Type) ? GroupX : PlainSigned(info.Influence + bonus);
 
         static string PlainSigned(int value) => (value > 0 ? "+" : string.Empty) + value;
 
         // ------------------------------------------------------------------ group-scoring cards (Dancing Jen, Crypto Bro)
 
         /// <summary>The cards whose copies in chat score one total together, by how many there are (Dancing Jen, Crypto Bro).</summary>
-        public static bool IsGroupCard(GuestType type) => type == GuestType.DancingJen || type == GuestType.CryptoEnthusiast;
+        public static bool IsGroupCard(GuestType type) => GameRules.IsGroupCard(type);
 
         /// <summary>What a group card shows for its varying score: "+X" (2026-11-28; the steps used to be printed on the card).</summary>
         static string GroupX => Loc.Get("card.x_value");
@@ -288,17 +317,16 @@ namespace DeckParty
         public static string GroupSteps(GuestType type, int inChat = 0)
         {
             if (!IsGroupCard(type)) return null;
-            bool jen = type == GuestType.DancingJen;
-            var color = jen ? UIPalette.Gold : UIPalette.Green;
+            bool influence = GameRules.GroupScoresInfluence(type);
+            var color = influence ? UIPalette.Green : UIPalette.Gold;
             var steps = new StringBuilder();
             for (int n = 1; n <= GameRules.GroupCardMaxCopies; n++)
             {
-                int total = jen ? GameRules.DancingJenCash(n) : GameRules.CryptoEnthusiastInfluence(n);
-                string step = Loc.Get("card.group_step", "count", n, "value", PlainSigned(total));
+                string step = Loc.Get("card.group_step", "count", n, "value", PlainSigned(GameRules.GroupTotal(type, n)));
                 if (steps.Length > 0) steps.Append(TipText.Faint("  ·  "));
                 steps.Append(n == Mathf.Min(inChat, GameRules.GroupCardMaxCopies) ? Colored("<b>" + step + "</b>", color) : step);
             }
-            string title = Loc.Get("card.group_steps", "icon", GameIcons.Tag(jen ? ResourceIcon.Cash : ResourceIcon.Influence));
+            string title = Loc.Get("card.group_steps", "icon", GameIcons.Tag(influence ? ResourceIcon.Influence : ResourceIcon.Cash));
             return title + "\n" + steps;
         }
 
@@ -331,12 +359,13 @@ namespace DeckParty
                     if (info.Cash != 0) sb.Append(CashText(info.Cash)).Append("  ");
                     sb.Append(Colored(Loc.Get("card.grows_influence"), UIPalette.Green));
                     break;
-                // Group-scoring cards: +X (one total for all the copies in chat; X's steps are in the hover pop-up).
+                // Group-scoring cards: +X (one total for all the copies in chat; X's steps are in the hover pop-up). Dancing
+                // Jen's X is Influence and the Crypto Bro's Cash since 2026-12-30.
                 case GuestType.DancingJen:
-                    sb.Append(Colored(Loc.Get("fmt.cash", "value", GroupX, "n", 2), UIPalette.Gold));
-                    break;
                 case GuestType.CryptoEnthusiast:
-                    sb.Append(Colored(Loc.Get("fmt.influence", "value", GroupX, "n", 2), UIPalette.Green));
+                    sb.Append(GameRules.GroupScoresInfluence(info.Type)
+                        ? Colored(Loc.Get("fmt.influence", "value", GroupX, "n", 2), UIPalette.Green)
+                        : Colored(Loc.Get("fmt.cash", "value", GroupX, "n", 2), UIPalette.Gold));
                     break;
                 default:
                     if (info.Cash != 0) sb.Append(CashText(info.Cash));
@@ -353,18 +382,35 @@ namespace DeckParty
             return sb.ToString();
         }
 
-        /// <summary>What this exact viewer would score right now in this stream.</summary>
+        /// <summary>
+        /// What this exact viewer would score right now in this stream, under it in chat: the resources it scores, each with
+        /// its icon. A viewer scoring nothing shows "+0" on the resource it normally earns (2026-12-30 fix: it always showed
+        /// "+0 Cash", so a Crypto Bro alone, or the second of two, whose group's point goes to the first copy, read as a Cash
+        /// card while it scored Influence).
+        /// </summary>
         public static string LiveStats(PlayerState state, GuestInstance g)
         {
             PartyEngine.ScoreGuest(state, g, out int cash, out int influence);
+            if (cash == 0 && influence == 0) return EarnsInfluence(g) ? InfluenceText(0) : CashText(0);
             var sb = new StringBuilder();
-            if (cash != 0 || influence == 0) sb.Append(CashText(cash));
+            if (cash != 0) sb.Append(CashText(cash));
             if (influence != 0)
             {
                 if (sb.Length > 0) sb.Append("  ");
                 sb.Append(InfluenceText(influence));
             }
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// Whether Influence is what this viewer normally earns (for showing its "+0"): a group card's resource (Dancing Jen),
+        /// otherwise Influence printed with no Cash (Loyal Fan, Billionaire Benefactor...).
+        /// </summary>
+        static bool EarnsInfluence(GuestInstance g)
+        {
+            var kind = g.Kind;
+            if (IsGroupCard(kind)) return GameRules.GroupScoresInfluence(kind);
+            return PartyEngine.PrintedCash(g) == 0 && PartyEngine.PrintedInfluence(g) != 0;
         }
 
         /// <summary>The card's key facts as coloured tags (Trophy, Risk, cancels, brings, size, action), dot-separated.</summary>
@@ -541,8 +587,13 @@ namespace DeckParty
             int shopMember = 0, bool catalogue = false)
         {
             var info = GuestCatalog.Get(type);
-            // The price only where the card is for sale (shop, catalogue), not on a viewer you already have.
-            var tip = TipText.Titled(DisplayName(type), info.Purchasable && instance == null ? GameIcons.Amount(ResourceIcon.Cash, info.Cost) : null);
+            // The price only where the card is for sale (shop, catalogue), not on a viewer you already have. A card on sale in
+            // this game's shop (Random Mix, 2026-12-29) shows its price struck through before the sale price.
+            bool onSale = shopState != null && instance == null && PartyEngine.IsDiscounted(shopState, type);
+            string price = !info.Purchasable || instance != null ? null
+                : onSale ? GameIcons.Tag(ResourceIcon.Cash) + " " + Struck(info.Cost) + PartyEngine.ShopPrice(shopState, type)
+                : GameIcons.Amount(ResourceIcon.Cash, info.Cost);
+            var tip = TipText.Titled(DisplayName(type), price);
             AddBehaviour(tip, type, instance, state);
 
             // At a glance: Trophy and its communities (Risk, what it cancels and what it brings are in the scoring icons and
@@ -569,6 +620,7 @@ namespace DeckParty
                 if (info.GrowthPerPurchase > 0)
                     tip.Line(TipText.Small(Colored(Loc.Get("shop.tip_growth", "count", PartyEngine.BoughtInMatch(shopState, type), "step", info.GrowthPerPurchase), UIPalette.Green)));
                 if (info.OnePerShop) tip.Line(TipText.Small(Loc.Get("shop.tip_one_per_shop")));
+                if (onSale) tip.Line(TipText.Small(Colored(Loc.Get("shop.tip_sale", "percent", ShopDiscounts.Percent), UIPalette.Green)));
                 int left = PartyEngine.ShopLeft(shopState, type, shopMember);
                 tip.Detail(left == int.MaxValue ? Loc.Get("shop.left_unlimited") : Loc.Get("shop.tip_remaining", "count", left));
             }

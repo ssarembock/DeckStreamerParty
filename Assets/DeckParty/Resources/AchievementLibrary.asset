@@ -270,7 +270,7 @@ MonoBehaviour:
       googlePlayGames: 
   - id: all_streamers
     stat: 47
-    target: 16
+    target: 17
     category: 6
     key: 
     fallbackName: Full Roster
@@ -984,3 +984,4 @@ MonoBehaviour:
       appleGameCenter: 
       googlePlayGames: 
   categoryRevision: 1
+  targetRevision: 1

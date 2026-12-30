@@ -27,8 +27,9 @@ namespace DeckParty.Core
         /// buys and the React Content / Collab Symphony actives armed for this stream (2026-12-05). v20: the viewer each Copy
         /// Pasta card copied for good (2026-12-06). v21: the cards taken out with Remove a Viewer and Unclean The Room waiting
         /// for the next stream (AsmonPyrite, 2026-12-07). v22: the season's feats for the Puzzles levels' themed stars (2026-12-09).
+        /// v23: the Random Mix shop's cards on sale for the whole game (2026-12-29).
         /// </summary>
-        const byte FormatVersion = 22;
+        const byte FormatVersion = 23;
         const byte OldestReadableVersion = 2;
         const int MaxListLength = 4096;
 
@@ -213,6 +214,11 @@ namespace DeckParty.Core
                     w.Write(featKeys[i]);
                     w.Write(s.Feats[featKeys[i]]);
                 }
+
+                // v23: the Random Mix shop's cards on sale for the whole game (2026-12-29)
+                int saleCount = Math.Min(MaxListLength, s.Discounted.Count);
+                w.Write((ushort)saleCount);
+                for (int i = 0; i < saleCount; i++) w.Write((byte)s.Discounted[i]);
 
                 int eventCount = events != null ? events.Count : 0;
                 w.Write((ushort)eventCount);
@@ -490,6 +496,13 @@ namespace DeckParty.Core
                         int key = r.ReadInt32();
                         s.Feats[key] = r.ReadInt32();
                     }
+                }
+
+                // v22 and older: no sale (a Random Mix season carried on from an older save keeps its full prices).
+                if (version >= 23)
+                {
+                    int sales = ReadCount(r);
+                    for (int i = 0; i < sales; i++) s.Discounted.Add(ReadType(r));
                 }
 
                 int eventCount = ReadCount(r);

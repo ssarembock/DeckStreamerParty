@@ -1,0 +1,2409 @@
+From https://github.com/ssarembock/DeckStreamerParty
+   7e3322a..763a756  main       -> origin/main
+Updating files:  34% (435/1267)Updating files:  35% (444/1267)Updating files:  36% (457/1267)Updating files:  37% (469/1267)Updating files:  38% (482/1267)Updating files:  39% (495/1267)Updating files:  40% (507/1267)Updating files:  41% (520/1267)Updating files:  42% (533/1267)Updating files:  43% (545/1267)Updating files:  44% (558/1267)Updating files:  45% (571/1267)Updating files:  46% (583/1267)Updating files:  47% (596/1267)Updating files:  48% (609/1267)Updating files:  49% (621/1267)Updating files:  50% (634/1267)Updating files:  51% (647/1267)Updating files:  52% (659/1267)Updating files:  53% (672/1267)Updating files:  54% (685/1267)Updating files:  55% (697/1267)Updating files:  56% (710/1267)Updating files:  57% (723/1267)Updating files:  58% (735/1267)Updating files:  59% (748/1267)Updating files:  60% (761/1267)Updating files:  61% (773/1267)Updating files:  62% (786/1267)Updating files:  63% (799/1267)Updating files:  64% (811/1267)Updating files:  65% (824/1267)Updating files:  66% (837/1267)Updating files:  67% (849/1267)Updating files:  68% (862/1267)Updating files:  69% (875/1267)Updating files:  70% (887/1267)Updating files:  71% (900/1267)Updating files:  72% (913/1267)Updating files:  73% (925/1267)Updating files:  74% (938/1267)Updating files:  75% (951/1267)Updating files:  76% (963/1267)Updating files:  77% (976/1267)Updating files:  78% (989/1267)Updating files:  79% (1001/1267)Updating files:  80% (1014/1267)Updating files:  81% (1027/1267)Updating files:  82% (1039/1267)Updating files:  83% (1052/1267)Updating files:  84% (1065/1267)Updating files:  85% (1077/1267)Updating files:  86% (1090/1267)Updating files:  87% (1103/1267)Updating files:  88% (1115/1267)Updating files:  89% (1128/1267)Updating files:  90% (1141/1267)Updating files:  91% (1153/1267)Updating files:  92% (1166/1267)Updating files:  93% (1179/1267)Updating files:  94% (1191/1267)Updating files:  95% (1204/1267)Updating files:  96% (1217/1267)Updating files:  97% (1229/1267)Updating files:  98% (1242/1267)Updating files:  99% (1255/1267)Updating files: 100% (1267/1267)Updating files: 100% (1267/1267), done.
+Updating 7e3322a..763a756
+Fast-forward
+ .claude/memory/MEMORY.md                           |     4 +-
+ .claude/memory/deck-party-project.md               |    39 +
+ .claude/memory/github-repo.md                      |     2 +-
+ .../82f9cf09-2338-4058-97fe-c78b194ee8e9.jsonl.gz  |   Bin 27416115 -> 36499863 bytes
+ .../subagents/model-calls/calls.jsonl.record       |    30 +
+ .../tool-results/bhg8g62f1.txt                     |  4451 ++
+ .../tool-results/bn168of7q.txt                     |  4461 ++
+ .../tool-results/bwarbvt53.txt                     |   291 +
+ .../tool-results/by5y3wtyc.txt                     |  5729 ++
+ .../compile/EditorStubs/LocalizationEditorStubs.cs |     6 +-
+ .claude/tools/compile/Stubs/LocalizationStubs.cs   |     6 +
+ .claude/tools/pack-assets.sh                       |   119 +
+ .gitattributes                                     |     2 +
+ .gitignore                                         |     7 +
+ ActionNamesAndLanguages_Guide.md                   |   155 +
+ AnimatedEmojisAndAchievementIcons_Guide.md         |   126 +
+ Assets/90 Animated emojis 2D.meta                  |     8 +
+ Assets/90 Animated emojis 2D/Art.meta              |     8 +
+ Assets/90 Animated emojis 2D/Art/Animations.meta   |     8 +
+ .../Art/Animations/Emoji angel.anim                |  1842 +
+ .../Art/Animations/Emoji angel.anim.meta           |    15 +
+ .../Art/Animations/Emoji angel.controller          |    72 +
+ .../Art/Animations/Emoji angel.controller.meta     |    15 +
+ .../Art/Animations/Emoji angry 01.anim             | 30232 +++++++++
+ .../Art/Animations/Emoji angry 01.anim.meta        |    15 +
+ .../Art/Animations/Emoji angry 01.controller       |    72 +
+ .../Art/Animations/Emoji angry 01.controller.meta  |    15 +
+ .../Art/Animations/Emoji angry 02.anim             |  4344 ++
+ .../Art/Animations/Emoji angry 02.anim.meta        |    15 +
+ .../Art/Animations/Emoji angry 02.controller       |    72 +
+ .../Art/Animations/Emoji angry 02.controller.meta  |    15 +
+ .../Art/Animations/Emoji angry 03.anim             |  7490 +++
+ .../Art/Animations/Emoji angry 03.anim.meta        |    15 +
+ .../Art/Animations/Emoji angry 03.controller       |    72 +
+ .../Art/Animations/Emoji angry 03.controller.meta  |    15 +
+ .../Art/Animations/Emoji boom head.anim            | 14915 +++++
+ .../Art/Animations/Emoji boom head.anim.meta       |    15 +
+ .../Art/Animations/Emoji boom head.controller      |    72 +
+ .../Art/Animations/Emoji boom head.controller.meta |    15 +
+ .../Art/Animations/Emoji clown.anim                | 17971 +++++
+ .../Art/Animations/Emoji clown.anim.meta           |    15 +
+ .../Art/Animations/Emoji clown.controller          |    72 +
+ .../Art/Animations/Emoji clown.controller.meta     |    15 +
+ .../Art/Animations/Emoji cold.anim                 |  8313 +++
+ .../Art/Animations/Emoji cold.anim.meta            |    15 +
+ .../Art/Animations/Emoji cold.controller           |    72 +
+ .../Art/Animations/Emoji cold.controller.meta      |    15 +
+ .../Art/Animations/Emoji cry 03.anim               |  1979 +
+ .../Art/Animations/Emoji cry 03.anim.meta          |    15 +
+ .../Art/Animations/Emoji cry 03.controller         |    72 +
+ .../Art/Animations/Emoji cry 03.controller.meta    |    15 +
+ .../Art/Animations/Emoji devil smile.anim          |  4467 ++
+ .../Art/Animations/Emoji devil smile.anim.meta     |    15 +
+ .../Art/Animations/Emoji devil smile.controller    |    72 +
+ .../Animations/Emoji devil smile.controller.meta   |    15 +
+ .../Art/Animations/Emoji happy 06.anim             |  3429 +
+ .../Art/Animations/Emoji happy 06.anim.meta        |    15 +
+ .../Art/Animations/Emoji happy 06.controller       |    72 +
+ .../Art/Animations/Emoji happy 06.controller.meta  |    15 +
+ .../Art/Animations/Emoji happy 07.anim             |  4202 ++
+ .../Art/Animations/Emoji happy 07.anim.meta        |    15 +
+ .../Art/Animations/Emoji happy 07.controller       |    72 +
+ .../Art/Animations/Emoji happy 07.controller.meta  |    15 +
+ .../Art/Animations/Emoji hearts 01.anim            |  2987 +
+ .../Art/Animations/Emoji hearts 01.anim.meta       |    15 +
+ .../Art/Animations/Emoji hearts 01.controller      |    72 +
+ .../Art/Animations/Emoji hearts 01.controller.meta |    15 +
+ .../Art/Animations/Emoji hearts 02.anim            | 10242 +++
+ .../Art/Animations/Emoji hearts 02.anim.meta       |    15 +
+ .../Art/Animations/Emoji hearts 02.controller      |    72 +
+ .../Art/Animations/Emoji hearts 02.controller.meta |    15 +
+ .../Art/Animations/Emoji kiss 01.anim              |  2732 +
+ .../Art/Animations/Emoji kiss 01.anim.meta         |    15 +
+ .../Art/Animations/Emoji kiss 01.controller        |   101 +
+ .../Art/Animations/Emoji kiss 01.controller.meta   |    15 +
+ .../Art/Animations/Emoji kiss 02.anim              |  1839 +
+ .../Art/Animations/Emoji kiss 02.anim.meta         |    15 +
+ .../Art/Animations/Emoji kiss 02.controller        |    72 +
+ .../Art/Animations/Emoji kiss 02.controller.meta   |    15 +
+ .../Art/Animations/Emoji kiss 04.anim              |  2815 +
+ .../Art/Animations/Emoji kiss 04.anim.meta         |    15 +
+ .../Art/Animations/Emoji kiss 04.controller        |    72 +
+ .../Art/Animations/Emoji kiss 04.controller.meta   |    15 +
+ .../Art/Animations/Emoji party.anim                |  8785 +++
+ .../Art/Animations/Emoji party.anim.meta           |    15 +
+ .../Art/Animations/Emoji party.controller          |    72 +
+ .../Art/Animations/Emoji party.controller.meta     |    15 +
+ .../Art/Animations/Emoji roll eyes.anim            |  1007 +
+ .../Art/Animations/Emoji roll eyes.anim.meta       |    15 +
+ .../Art/Animations/Emoji roll eyes.controller      |    72 +
+ .../Art/Animations/Emoji roll eyes.controller.meta |    15 +
+ .../Art/Animations/Emoji sad 01.anim               |  2217 +
+ .../Art/Animations/Emoji sad 01.anim.meta          |    15 +
+ .../Art/Animations/Emoji sad 01.controller         |    72 +
+ .../Art/Animations/Emoji sad 01.controller.meta    |    15 +
+ .../Art/Animations/Emoji sad 02.anim               |  1826 +
+ .../Art/Animations/Emoji sad 02.anim.meta          |    15 +
+ .../Art/Animations/Emoji sad 02.controller         |    72 +
+ .../Art/Animations/Emoji sad 02.controller.meta    |    15 +
+ .../Art/Animations/Emoji sad 04.anim               |  1924 +
+ .../Art/Animations/Emoji sad 04.anim.meta          |    15 +
+ .../Art/Animations/Emoji sad 04.controller         |    72 +
+ .../Art/Animations/Emoji sad 04.controller.meta    |    15 +
+ .../Art/Animations/Emoji sad 05.anim               |  1647 +
+ .../Art/Animations/Emoji sad 05.anim.meta          |    15 +
+ .../Art/Animations/Emoji sad 05.controller         |    72 +
+ .../Art/Animations/Emoji sad 05.controller.meta    |    15 +
+ .../Art/Animations/Emoji sad 06.anim               |  1971 +
+ .../Art/Animations/Emoji sad 06.anim.meta          |    15 +
+ .../Art/Animations/Emoji sad 06.controller         |    72 +
+ .../Art/Animations/Emoji sad 06.controller.meta    |    15 +
+ .../Art/Animations/Emoji sad 07.anim               |  2352 +
+ .../Art/Animations/Emoji sad 07.anim.meta          |    15 +
+ .../Art/Animations/Emoji sad 07.controller         |    72 +
+ .../Art/Animations/Emoji sad 07.controller.meta    |    15 +
+ .../Art/Animations/Emoji sceptic 01.anim           |  4879 ++
+ .../Art/Animations/Emoji sceptic 01.anim.meta      |    15 +
+ .../Art/Animations/Emoji sceptic 01.controller     |    72 +
+ .../Animations/Emoji sceptic 01.controller.meta    |    15 +
+ .../Art/Animations/Emoji scream.anim               |  9864 +++
+ .../Art/Animations/Emoji scream.anim.meta          |    15 +
+ .../Art/Animations/Emoji scream.controller         |    72 +
+ .../Art/Animations/Emoji scream.controller.meta    |    15 +
+ .../Art/Animations/Emoji smile 03.anim             |  2214 +
+ .../Art/Animations/Emoji smile 03.anim.meta        |    15 +
+ .../Art/Animations/Emoji smile 03.controller       |    72 +
+ .../Art/Animations/Emoji smile 03.controller.meta  |    15 +
+ .../Art/Animations/Emoji smile 04.anim             |  2307 +
+ .../Art/Animations/Emoji smile 04.anim.meta        |    15 +
+ .../Art/Animations/Emoji smile 04.controller       |    72 +
+ .../Art/Animations/Emoji smile 04.controller.meta  |    15 +
+ .../Art/Animations/Emoji smile hands.anim          |  2136 +
+ .../Art/Animations/Emoji smile hands.anim.meta     |    15 +
+ .../Art/Animations/Emoji smile hands.controller    |    72 +
+ .../Animations/Emoji smile hands.controller.meta   |    15 +
+ .../Art/Animations/Emoji smile tongue 01.anim      |  7704 +++
+ .../Art/Animations/Emoji smile tongue 01.anim.meta |    15 +
+ .../Animations/Emoji smile tongue 01.controller    |    72 +
+ .../Emoji smile tongue 01.controller.meta          |    15 +
+ .../Art/Animations/Emoji surprise 01.anim          |  2428 +
+ .../Art/Animations/Emoji surprise 01.anim.meta     |    15 +
+ .../Art/Animations/Emoji surprise 01.controller    |    72 +
+ .../Animations/Emoji surprise 01.controller.meta   |    15 +
+ .../Art/Animations/Emoji surprise 02.anim          |  2478 +
+ .../Art/Animations/Emoji surprise 02.anim.meta     |    15 +
+ .../Art/Animations/Emoji surprise 02.controller    |    72 +
+ .../Animations/Emoji surprise 02.controller.meta   |    15 +
+ .../Art/Animations/Emoji surprise 07.anim          |  4762 ++
+ .../Art/Animations/Emoji surprise 07.anim.meta     |    15 +
+ .../Art/Animations/Emoji surprise 07.controller    |    72 +
+ .../Animations/Emoji surprise 07.controller.meta   |    15 +
+ .../Art/Animations/Emoji vomit.anim                | 10777 +++
+ .../Art/Animations/Emoji vomit.anim.meta           |    15 +
+ .../Art/Animations/Emoji vomit.controller          |    72 +
+ .../Art/Animations/Emoji vomit.controller.meta     |    15 +
+ .../Art/Animations/Emoji wink.anim                 |  2732 +
+ .../Art/Animations/Emoji wink.anim.meta            |    15 +
+ Assets/90 Animated emojis 2D/Art/Sprites.meta      |     8 +
+ .../90 Animated emojis 2D/Art/Sprites/Brows.meta   |     8 +
+ .../Art/Sprites/Brows/Eyebrow L 02.psd             |   Bin 0 -> 48216 bytes
+ .../Art/Sprites/Brows/Eyebrow L 02.psd.meta        |   142 +
+ .../Art/Sprites/Brows/Eyebrow L 04.psd             |   Bin 0 -> 50590 bytes
+ .../Art/Sprites/Brows/Eyebrow L 04.psd.meta        |   142 +
+ .../Art/Sprites/Brows/Eyebrow L kiss cheek.psd     |   Bin 0 -> 44981 bytes
+ .../Sprites/Brows/Eyebrow L kiss cheek.psd.meta    |   142 +
+ .../Art/Sprites/Brows/Eyebrow L kiss heart.psd     |   Bin 0 -> 48980 bytes
+ .../Sprites/Brows/Eyebrow L kiss heart.psd.meta    |   142 +
+ .../Art/Sprites/Brows/Eyebrow L smile cheek.psd    |   Bin 0 -> 44173 bytes
+ .../Sprites/Brows/Eyebrow L smile cheek.psd.meta   |   142 +
+ .../Art/Sprites/Brows/Eyebrow R 02.psd             |   Bin 0 -> 49150 bytes
+ .../Art/Sprites/Brows/Eyebrow R 02.psd.meta        |   142 +
+ .../Art/Sprites/Brows/Eyebrow R 04.psd             |   Bin 0 -> 49773 bytes
+ .../Art/Sprites/Brows/Eyebrow R 04.psd.meta        |   142 +
+ .../Art/Sprites/Brows/Eyebrow R kiss cheek.psd     |   Bin 0 -> 45864 bytes
+ .../Sprites/Brows/Eyebrow R kiss cheek.psd.meta    |   142 +
+ .../Art/Sprites/Brows/Eyebrow R kiss heart.psd     |   Bin 0 -> 45311 bytes
+ .../Sprites/Brows/Eyebrow R kiss heart.psd.meta    |   142 +
+ .../Art/Sprites/Brows/Eyebrow R smile cheek.psd    |   Bin 0 -> 45067 bytes
+ .../Sprites/Brows/Eyebrow R smile cheek.psd.meta   |   142 +
+ .../Art/Sprites/Brows/Eyebrow clown L.psd          |   Bin 0 -> 32876 bytes
+ .../Art/Sprites/Brows/Eyebrow clown L.psd.meta     |   142 +
+ .../Art/Sprites/Brows/Eyebrow clown R.psd          |   Bin 0 -> 38844 bytes
+ .../Art/Sprites/Brows/Eyebrow clown R.psd.meta     |   142 +
+ .../Art/Sprites/Brows/Eyebrow green L.psd          |   Bin 0 -> 54846 bytes
+ .../Art/Sprites/Brows/Eyebrow green L.psd.meta     |   142 +
+ .../Art/Sprites/Brows/Eyebrow green R.psd          |   Bin 0 -> 54359 bytes
+ .../Art/Sprites/Brows/Eyebrow green R.psd.meta     |   142 +
+ .../Art/Sprites/Brows/Eyebrow violet L.psd         |   Bin 0 -> 48976 bytes
+ .../Art/Sprites/Brows/Eyebrow violet L.psd.meta    |   142 +
+ .../Art/Sprites/Brows/Eyebrow violet R.psd         |   Bin 0 -> 48054 bytes
+ .../Art/Sprites/Brows/Eyebrow violet R.psd.meta    |   142 +
+ .../Art/Sprites/Brows/Eyebrow yellow L.psd         |   Bin 0 -> 52334 bytes
+ .../Art/Sprites/Brows/Eyebrow yellow L.psd.meta    |   142 +
+ .../Art/Sprites/Brows/Eyebrow yellow R.psd         |   Bin 0 -> 52289 bytes
+ .../Art/Sprites/Brows/Eyebrow yellow R.psd.meta    |   142 +
+ .../Art/Sprites/Brows/Eyebrows angry 01.meta       |     8 +
+ .../Art/Sprites/Brows/Eyebrows angry 01/L.meta     |     8 +
+ .../Brows/Eyebrows angry 01/L/Eyebrow L 01.psd     |   Bin 0 -> 46675 bytes
+ .../Eyebrows angry 01/L/Eyebrow L 01.psd.meta      |   143 +
+ .../Brows/Eyebrows angry 01/L/Eyebrow L 02.psd     |   Bin 0 -> 47403 bytes
+ .../Eyebrows angry 01/L/Eyebrow L 02.psd.meta      |   143 +
+ .../Brows/Eyebrows angry 01/L/Eyebrow L 03.psd     |   Bin 0 -> 47108 bytes
+ .../Eyebrows angry 01/L/Eyebrow L 03.psd.meta      |   143 +
+ .../Brows/Eyebrows angry 01/L/Eyebrow L 04.psd     |   Bin 0 -> 46929 bytes
+ .../Eyebrows angry 01/L/Eyebrow L 04.psd.meta      |   143 +
+ .../Brows/Eyebrows angry 01/L/Eyebrow L 05.psd     |   Bin 0 -> 47574 bytes
+ .../Eyebrows angry 01/L/Eyebrow L 05.psd.meta      |   143 +
+ .../Art/Sprites/Brows/Eyebrows angry 01/R.meta     |     8 +
+ .../Brows/Eyebrows angry 01/R/Eyebrow R 01.psd     |   Bin 0 -> 46321 bytes
+ .../Eyebrows angry 01/R/Eyebrow R 01.psd.meta      |   143 +
+ .../Brows/Eyebrows angry 01/R/Eyebrow R 02.psd     |   Bin 0 -> 47003 bytes
+ .../Eyebrows angry 01/R/Eyebrow R 02.psd.meta      |   143 +
+ .../Brows/Eyebrows angry 01/R/Eyebrow R 03.psd     |   Bin 0 -> 46752 bytes
+ .../Eyebrows angry 01/R/Eyebrow R 03.psd.meta      |   143 +
+ .../Brows/Eyebrows angry 01/R/Eyebrow R 04.psd     |   Bin 0 -> 46576 bytes
+ .../Eyebrows angry 01/R/Eyebrow R 04.psd.meta      |   143 +
+ .../Brows/Eyebrows angry 01/R/Eyebrow R 05.psd     |   Bin 0 -> 47210 bytes
+ .../Eyebrows angry 01/R/Eyebrow R 05.psd.meta      |   143 +
+ .../Art/Sprites/Brows/Eyebrows sceptical.meta      |     8 +
+ .../Eyebrow sceptical L down.psd                   |   Bin 0 -> 45824 bytes
+ .../Eyebrow sceptical L down.psd.meta              |   143 +
+ .../Eyebrows sceptical/Eyebrow sceptical L up.psd  |   Bin 0 -> 45923 bytes
+ .../Eyebrow sceptical L up.psd.meta                |   143 +
+ .../Eyebrow sceptical R down.psd                   |   Bin 0 -> 45698 bytes
+ .../Eyebrow sceptical R down.psd.meta              |   143 +
+ .../Eyebrows sceptical/Eyebrow sceptical R up.psd  |   Bin 0 -> 46330 bytes
+ .../Eyebrow sceptical R up.psd.meta                |   143 +
+ .../90 Animated emojis 2D/Art/Sprites/Circles.meta |     8 +
+ .../Art/Sprites/Circles/Circle 1_2.psd             |   Bin 0 -> 324831 bytes
+ .../Art/Sprites/Circles/Circle 1_2.psd.meta        |   142 +
+ .../Art/Sprites/Circles/Circle blue 01.psd         |   Bin 0 -> 251195 bytes
+ .../Art/Sprites/Circles/Circle blue 01.psd.meta    |   142 +
+ .../Art/Sprites/Circles/Circle blue 02.psd         |   Bin 0 -> 205965 bytes
+ .../Art/Sprites/Circles/Circle blue 02.psd.meta    |   142 +
+ .../Art/Sprites/Circles/Circle green.psd           |   Bin 0 -> 250684 bytes
+ .../Art/Sprites/Circles/Circle green.psd.meta      |   142 +
+ .../Art/Sprites/Circles/Circle red.psd             |   Bin 0 -> 249682 bytes
+ .../Art/Sprites/Circles/Circle red.psd.meta        |   142 +
+ .../Art/Sprites/Circles/Circle violet.psd          |   Bin 0 -> 344223 bytes
+ .../Art/Sprites/Circles/Circle violet.psd.meta     |   142 +
+ .../Art/Sprites/Circles/Circle white.psd           |   Bin 0 -> 357354 bytes
+ .../Art/Sprites/Circles/Circle white.psd.meta      |   142 +
+ .../Art/Sprites/Circles/Circle yellow.psd          |   Bin 0 -> 300607 bytes
+ .../Art/Sprites/Circles/Circle yellow.psd.meta     |   142 +
+ .../Art/Sprites/Circles/Scream.meta                |     8 +
+ .../Sprites/Circles/Scream/Scream circle 01.psd    |   Bin 0 -> 298427 bytes
+ .../Circles/Scream/Scream circle 01.psd.meta       |   143 +
+ .../Sprites/Circles/Scream/Scream circle 02.psd    |   Bin 0 -> 312523 bytes
+ .../Circles/Scream/Scream circle 02.psd.meta       |   143 +
+ .../Circles/Scream/Scream circle 03 blue.psd       |   Bin 0 -> 268284 bytes
+ .../Circles/Scream/Scream circle 03 blue.psd.meta  |   143 +
+ .../Sprites/Circles/Scream/Scream circle 03.psd    |   Bin 0 -> 322716 bytes
+ .../Circles/Scream/Scream circle 03.psd.meta       |   143 +
+ .../Circles/Scream/Scream circle 04 blue.psd       |   Bin 0 -> 254894 bytes
+ .../Circles/Scream/Scream circle 04 blue.psd.meta  |   143 +
+ .../Circles/Scream/Scream circle 05 blue.psd       |   Bin 0 -> 299938 bytes
+ .../Circles/Scream/Scream circle 05 blue.psd.meta  |   143 +
+ Assets/90 Animated emojis 2D/Art/Sprites/Eyes.meta |     8 +
+ .../Art/Sprites/Eyes/Circle black.psd              |   Bin 0 -> 30448 bytes
+ .../Art/Sprites/Eyes/Circle black.psd.meta         |   142 +
+ .../Art/Sprites/Eyes/Eye L 01.psd                  |   Bin 0 -> 55620 bytes
+ .../Art/Sprites/Eyes/Eye L 01.psd.meta             |   142 +
+ .../Art/Sprites/Eyes/Eye L 02.psd                  |   Bin 0 -> 53105 bytes
+ .../Art/Sprites/Eyes/Eye L 02.psd.meta             |   142 +
+ .../Art/Sprites/Eyes/Eye L kiss cheek.psd          |   Bin 0 -> 44118 bytes
+ .../Art/Sprites/Eyes/Eye L kiss cheek.psd.meta     |   142 +
+ .../Art/Sprites/Eyes/Eye L smile cheek.psd         |   Bin 0 -> 44919 bytes
+ .../Art/Sprites/Eyes/Eye L smile cheek.psd.meta    |   142 +
+ .../Art/Sprites/Eyes/Eye R 01.psd                  |   Bin 0 -> 54728 bytes
+ .../Art/Sprites/Eyes/Eye R 01.psd.meta             |   142 +
+ .../Art/Sprites/Eyes/Eye R 02.psd                  |   Bin 0 -> 53986 bytes
+ .../Art/Sprites/Eyes/Eye R 02.psd.meta             |   142 +
+ .../Art/Sprites/Eyes/Eye R kiss cheek.psd          |   Bin 0 -> 44993 bytes
+ .../Art/Sprites/Eyes/Eye R kiss cheek.psd.meta     |   142 +
+ .../Art/Sprites/Eyes/Eye R smile cheek.psd         |   Bin 0 -> 45840 bytes
+ .../Art/Sprites/Eyes/Eye R smile cheek.psd.meta    |   142 +
+ .../Art/Sprites/Eyes/Eye R wink kiss.psd           |   Bin 0 -> 45770 bytes
+ .../Art/Sprites/Eyes/Eye R wink kiss.psd.meta      |   142 +
+ .../Art/Sprites/Eyes/Eye V L.psd                   |   Bin 0 -> 63517 bytes
+ .../Art/Sprites/Eyes/Eye V L.psd.meta              |   142 +
+ .../Art/Sprites/Eyes/Eye V R.psd                   |   Bin 0 -> 63480 bytes
+ .../Art/Sprites/Eyes/Eye V R.psd.meta              |   142 +
+ .../Art/Sprites/Eyes/Eye clown back.psd            |   Bin 0 -> 60756 bytes
+ .../Art/Sprites/Eyes/Eye clown back.psd.meta       |   142 +
+ .../Art/Sprites/Eyes/Eye clown front.psd           |   Bin 0 -> 47467 bytes
+ .../Art/Sprites/Eyes/Eye clown front.psd.meta      |   142 +
+ .../Art/Sprites/Eyes/Eye ellipse 01.psd            |   Bin 0 -> 50683 bytes
+ .../Art/Sprites/Eyes/Eye ellipse 01.psd.meta       |   142 +
+ .../Art/Sprites/Eyes/Eye ellipse 02.psd            |   Bin 0 -> 47150 bytes
+ .../Art/Sprites/Eyes/Eye ellipse 02.psd.meta       |   142 +
+ .../Art/Sprites/Eyes/Eye green.meta                |     8 +
+ .../Art/Sprites/Eyes/Eye green/Eye green 01 L.psd  |   Bin 0 -> 54478 bytes
+ .../Sprites/Eyes/Eye green/Eye green 01 L.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eye green/Eye green 01 R.psd  |   Bin 0 -> 54491 bytes
+ .../Sprites/Eyes/Eye green/Eye green 01 R.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eye green/Eye green 02 L.psd  |   Bin 0 -> 56646 bytes
+ .../Sprites/Eyes/Eye green/Eye green 02 L.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eye green/Eye green 02 R.psd  |   Bin 0 -> 56650 bytes
+ .../Sprites/Eyes/Eye green/Eye green 02 R.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eye green/Eye green 03 L.psd  |   Bin 0 -> 67841 bytes
+ .../Sprites/Eyes/Eye green/Eye green 03 L.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eye green/Eye green 03 R.psd  |   Bin 0 -> 67905 bytes
+ .../Sprites/Eyes/Eye green/Eye green 03 R.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eye happy L.psd               |   Bin 0 -> 48615 bytes
+ .../Art/Sprites/Eyes/Eye happy L.psd.meta          |   142 +
+ .../Art/Sprites/Eyes/Eye happy R.psd               |   Bin 0 -> 47734 bytes
+ .../Art/Sprites/Eyes/Eye happy R.psd.meta          |   142 +
+ .../Art/Sprites/Eyes/Eye scream L.psd              |   Bin 0 -> 98198 bytes
+ .../Art/Sprites/Eyes/Eye scream L.psd.meta         |   142 +
+ .../Art/Sprites/Eyes/Eye scream R.psd              |   Bin 0 -> 96495 bytes
+ .../Art/Sprites/Eyes/Eye scream R.psd.meta         |   142 +
+ .../Art/Sprites/Eyes/Eye violet.psd                |   Bin 0 -> 50977 bytes
+ .../Art/Sprites/Eyes/Eye violet.psd.meta           |   142 +
+ .../Art/Sprites/Eyes/Eye yellow.meta               |     8 +
+ .../Sprites/Eyes/Eye yellow/Eye yellow 01 L.psd    |   Bin 0 -> 51090 bytes
+ .../Eyes/Eye yellow/Eye yellow 01 L.psd.meta       |   143 +
+ .../Sprites/Eyes/Eye yellow/Eye yellow 01 R.psd    |   Bin 0 -> 51063 bytes
+ .../Eyes/Eye yellow/Eye yellow 01 R.psd.meta       |   143 +
+ .../Sprites/Eyes/Eye yellow/Eye yellow 02 L.psd    |   Bin 0 -> 52707 bytes
+ .../Eyes/Eye yellow/Eye yellow 02 L.psd.meta       |   143 +
+ .../Sprites/Eyes/Eye yellow/Eye yellow 02 R.psd    |   Bin 0 -> 52712 bytes
+ .../Eyes/Eye yellow/Eye yellow 02 R.psd.meta       |   143 +
+ .../Sprites/Eyes/Eye yellow/Eye yellow 03 L.psd    |   Bin 0 -> 62725 bytes
+ .../Eyes/Eye yellow/Eye yellow 03 L.psd.meta       |   143 +
+ .../Sprites/Eyes/Eye yellow/Eye yellow 03 R.psd    |   Bin 0 -> 62797 bytes
+ .../Eyes/Eye yellow/Eye yellow 03 R.psd.meta       |   143 +
+ .../Sprites/Eyes/Eye yellow/Eye yellow 04 L.psd    |   Bin 0 -> 63643 bytes
+ .../Eyes/Eye yellow/Eye yellow 04 L.psd.meta       |   143 +
+ .../Sprites/Eyes/Eye yellow/Eye yellow 04 R.psd    |   Bin 0 -> 63726 bytes
+ .../Eyes/Eye yellow/Eye yellow 04 R.psd.meta       |   143 +
+ .../Art/Sprites/Eyes/Eye yellow/Eye yellow.psd     |   Bin 0 -> 49765 bytes
+ .../Sprites/Eyes/Eye yellow/Eye yellow.psd.meta    |   142 +
+ .../Art/Sprites/Eyes/Eyes angry 01.meta            |     8 +
+ .../Art/Sprites/Eyes/Eyes angry 01/L.meta          |     8 +
+ .../Art/Sprites/Eyes/Eyes angry 01/L/Eye L 01.psd  |   Bin 0 -> 52235 bytes
+ .../Sprites/Eyes/Eyes angry 01/L/Eye L 01.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/L/Eye L 02.psd  |   Bin 0 -> 52277 bytes
+ .../Sprites/Eyes/Eyes angry 01/L/Eye L 02.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/L/Eye L 03.psd  |   Bin 0 -> 49547 bytes
+ .../Sprites/Eyes/Eyes angry 01/L/Eye L 03.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/L/Eye L 04.psd  |   Bin 0 -> 49148 bytes
+ .../Sprites/Eyes/Eyes angry 01/L/Eye L 04.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/L/Eye L 05.psd  |   Bin 0 -> 50256 bytes
+ .../Sprites/Eyes/Eyes angry 01/L/Eye L 05.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/R.meta          |     8 +
+ .../Art/Sprites/Eyes/Eyes angry 01/R/Eye R 01.psd  |   Bin 0 -> 51838 bytes
+ .../Sprites/Eyes/Eyes angry 01/R/Eye R 01.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/R/Eye R 02.psd  |   Bin 0 -> 51847 bytes
+ .../Sprites/Eyes/Eyes angry 01/R/Eye R 02.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/R/Eye R 03.psd  |   Bin 0 -> 49121 bytes
+ .../Sprites/Eyes/Eyes angry 01/R/Eye R 03.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/R/Eye R 04.psd  |   Bin 0 -> 48756 bytes
+ .../Sprites/Eyes/Eyes angry 01/R/Eye R 04.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes angry 01/R/Eye R 05.psd  |   Bin 0 -> 49863 bytes
+ .../Sprites/Eyes/Eyes angry 01/R/Eye R 05.psd.meta |   143 +
+ .../Art/Sprites/Eyes/Eyes blue.meta                |     8 +
+ .../Art/Sprites/Eyes/Eyes blue/Eye 01.psd          |   Bin 0 -> 47714 bytes
+ .../Art/Sprites/Eyes/Eyes blue/Eye 01.psd.meta     |   142 +
+ .../Art/Sprites/Eyes/Eyes blue/Eye 02.psd          |   Bin 0 -> 46660 bytes
+ .../Art/Sprites/Eyes/Eyes blue/Eye 02.psd.meta     |   142 +
+ .../Art/Sprites/Eyes/Eyes blue/Eye 03.psd          |   Bin 0 -> 44427 bytes
+ .../Art/Sprites/Eyes/Eyes blue/Eye 03.psd.meta     |   142 +
+ .../Art/Sprites/Eyes/Eyes blue/Eye 04.psd          |   Bin 0 -> 42976 bytes
+ .../Art/Sprites/Eyes/Eyes blue/Eye 04.psd.meta     |   142 +
+ .../Art/Sprites/Eyes/Eyes blue/Eye 05.psd          |   Bin 0 -> 41445 bytes
+ .../Art/Sprites/Eyes/Eyes blue/Eye 05.psd.meta     |   142 +
+ .../Art/Sprites/Eyes/Eyes wink.meta                |     8 +
+ .../Art/Sprites/Eyes/Eyes wink/Wink 01.psd         |   Bin 0 -> 46822 bytes
+ .../Art/Sprites/Eyes/Eyes wink/Wink 01.psd.meta    |   116 +
+ .../Art/Sprites/Eyes/Eyes wink/Wink 02.psd         |   Bin 0 -> 47776 bytes
+ .../Art/Sprites/Eyes/Eyes wink/Wink 02.psd.meta    |   116 +
+ .../Art/Sprites/Eyes/Eyes wink/Wink 03.psd         |   Bin 0 -> 52173 bytes
+ .../Art/Sprites/Eyes/Eyes wink/Wink 03.psd.meta    |   116 +
+ .../Art/Sprites/Eyes/Heart L.psd                   |   Bin 0 -> 251139 bytes
+ .../Art/Sprites/Eyes/Heart L.psd.meta              |   142 +
+ .../Art/Sprites/Eyes/Heart R.psd                   |   Bin 0 -> 254593 bytes
+ .../Art/Sprites/Eyes/Heart R.psd.meta              |   142 +
+ .../Art/Sprites/Eyes/Heart.psd                     |   Bin 0 -> 253841 bytes
+ .../Art/Sprites/Eyes/Heart.psd.meta                |   142 +
+ .../Art/Sprites/Eyes/White eye back.psd            |   Bin 0 -> 103786 bytes
+ .../Art/Sprites/Eyes/White eye back.psd.meta       |   142 +
+ .../Art/Sprites/Eyes/White eye mask.psd            |   Bin 0 -> 39641 bytes
+ .../Art/Sprites/Eyes/White eye mask.psd.meta       |   142 +
+ .../Art/Sprites/Eyes/White line.psd                |   Bin 0 -> 36486 bytes
+ .../Art/Sprites/Eyes/White line.psd.meta           |   142 +
+ .../90 Animated emojis 2D/Art/Sprites/Masks.meta   |     8 +
+ .../Art/Sprites/Masks/Mask 01 Emoji tongue.psd     |   Bin 0 -> 103302 bytes
+ .../Sprites/Masks/Mask 01 Emoji tongue.psd.meta    |   142 +
+ .../Art/Sprites/Masks/Mask eye.meta                |     8 +
+ .../Art/Sprites/Masks/Mask eye/Mask eye L 01.psd   |   Bin 0 -> 138043 bytes
+ .../Sprites/Masks/Mask eye/Mask eye L 01.psd.meta  |   141 +
+ .../Art/Sprites/Masks/Mask eye/Mask eye L 02.psd   |   Bin 0 -> 139544 bytes
+ .../Sprites/Masks/Mask eye/Mask eye L 02.psd.meta  |   141 +
+ .../Art/Sprites/Masks/Mask eye/Mask eye L 03.psd   |   Bin 0 -> 144612 bytes
+ .../Sprites/Masks/Mask eye/Mask eye L 03.psd.meta  |   141 +
+ .../Art/Sprites/Masks/Mask eye/Mask eye L 04.psd   |   Bin 0 -> 129393 bytes
+ .../Sprites/Masks/Mask eye/Mask eye L 04.psd.meta  |   141 +
+ .../Art/Sprites/Masks/Mask vomit.psd               |   Bin 0 -> 210671 bytes
+ .../Art/Sprites/Masks/Mask vomit.psd.meta          |   142 +
+ .../90 Animated emojis 2D/Art/Sprites/Mouths.meta  |     8 +
+ .../Art/Sprites/Mouths/Mouht scream.psd            |   Bin 0 -> 70905 bytes
+ .../Art/Sprites/Mouths/Mouht scream.psd.meta       |   142 +
+ .../Art/Sprites/Mouths/Mouth 01.psd                |   Bin 0 -> 59174 bytes
+ .../Art/Sprites/Mouths/Mouth 01.psd.meta           |   142 +
+ .../Art/Sprites/Mouths/Mouth 02.meta               |     8 +
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 01.psd       |   Bin 0 -> 54289 bytes
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 01.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 02.psd       |   Bin 0 -> 53070 bytes
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 02.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 03.psd       |   Bin 0 -> 49790 bytes
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 03.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 04.psd       |   Bin 0 -> 48278 bytes
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 04.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 05.psd       |   Bin 0 -> 48572 bytes
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 05.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 06.psd       |   Bin 0 -> 48562 bytes
+ .../Art/Sprites/Mouths/Mouth 02/Mouth 06.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05.meta               |     8 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 01.psd   |   Bin 0 -> 54461 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 01.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 02.psd   |   Bin 0 -> 52687 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 02.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 03.psd   |   Bin 0 -> 51197 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 03.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 04.psd   |   Bin 0 -> 47927 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 04.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 05.psd   |   Bin 0 -> 45808 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 05.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 06.psd   |   Bin 0 -> 44203 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 06.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 07.psd   |   Bin 0 -> 42772 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 07.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 08.psd   |   Bin 0 -> 55148 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 08.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 09.psd   |   Bin 0 -> 56541 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 09.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 05/Mouth sad 10.psd   |   Bin 0 -> 57627 bytes
+ .../Sprites/Mouths/Mouth 05/Mouth sad 10.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06.meta               |     8 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 01.psd   |   Bin 0 -> 71782 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 01.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 02.psd   |   Bin 0 -> 68195 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 02.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 03.psd   |   Bin 0 -> 64951 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 03.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 04.psd   |   Bin 0 -> 60134 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 04.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 05.psd   |   Bin 0 -> 54249 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 05.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 06.psd   |   Bin 0 -> 49853 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 06.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 07.psd   |   Bin 0 -> 46201 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 07.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 08.psd   |   Bin 0 -> 45633 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 08.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 09.psd   |   Bin 0 -> 73254 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 09.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 06/Mouth sad 10.psd   |   Bin 0 -> 75769 bytes
+ .../Sprites/Mouths/Mouth 06/Mouth sad 10.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth 07.meta               |     8 +
+ .../Sprites/Mouths/Mouth 07/Mouth smile 04_1.psd   |   Bin 0 -> 55474 bytes
+ .../Mouths/Mouth 07/Mouth smile 04_1.psd.meta      |   143 +
+ .../Sprites/Mouths/Mouth 07/Mouth smile 04_2.psd   |   Bin 0 -> 52824 bytes
+ .../Mouths/Mouth 07/Mouth smile 04_2.psd.meta      |   143 +
+ .../Sprites/Mouths/Mouth 07/Mouth smile 04_3.psd   |   Bin 0 -> 47199 bytes
+ .../Mouths/Mouth 07/Mouth smile 04_3.psd.meta      |   143 +
+ .../Sprites/Mouths/Mouth 07/Mouth smile 04_4.psd   |   Bin 0 -> 41683 bytes
+ .../Mouths/Mouth 07/Mouth smile 04_4.psd.meta      |   143 +
+ .../Art/Sprites/Mouths/Mouth 08.meta               |     8 +
+ .../Sprites/Mouths/Mouth 08/Mouth smile 04_1.psd   |   Bin 0 -> 55942 bytes
+ .../Mouths/Mouth 08/Mouth smile 04_1.psd.meta      |   143 +
+ .../Sprites/Mouths/Mouth 08/Mouth smile 04_2.psd   |   Bin 0 -> 53375 bytes
+ .../Mouths/Mouth 08/Mouth smile 04_2.psd.meta      |   143 +
+ .../Sprites/Mouths/Mouth 08/Mouth smile 04_3.psd   |   Bin 0 -> 47802 bytes
+ .../Mouths/Mouth 08/Mouth smile 04_3.psd.meta      |   143 +
+ .../Sprites/Mouths/Mouth 08/Mouth smile 04_4.psd   |   Bin 0 -> 42362 bytes
+ .../Mouths/Mouth 08/Mouth smile 04_4.psd.meta      |   143 +
+ .../Art/Sprites/Mouths/Mouth 12.meta               |     8 +
+ .../Art/Sprites/Mouths/Mouth 12/Mouth back.psd     |   Bin 0 -> 42022 bytes
+ .../Sprites/Mouths/Mouth 12/Mouth back.psd.meta    |   142 +
+ .../Art/Sprites/Mouths/Mouth 12/Mouth mask.psd     |   Bin 0 -> 68769 bytes
+ .../Sprites/Mouths/Mouth 12/Mouth mask.psd.meta    |   142 +
+ .../Art/Sprites/Mouths/Mouth 12/Teeth down.psd     |   Bin 0 -> 69631 bytes
+ .../Sprites/Mouths/Mouth 12/Teeth down.psd.meta    |   142 +
+ .../Art/Sprites/Mouths/Mouth 12/Teeth up.psd       |   Bin 0 -> 70079 bytes
+ .../Art/Sprites/Mouths/Mouth 12/Teeth up.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth angry 01.meta         |     8 +
+ .../Art/Sprites/Mouths/Mouth angry 01/Mouth 01.psd |   Bin 0 -> 46695 bytes
+ .../Mouths/Mouth angry 01/Mouth 01.psd.meta        |   143 +
+ .../Art/Sprites/Mouths/Mouth angry 01/Mouth 02.psd |   Bin 0 -> 51783 bytes
+ .../Mouths/Mouth angry 01/Mouth 02.psd.meta        |   143 +
+ .../Art/Sprites/Mouths/Mouth angry 01/Mouth 03.psd |   Bin 0 -> 55839 bytes
+ .../Mouths/Mouth angry 01/Mouth 03.psd.meta        |   143 +
+ .../Art/Sprites/Mouths/Mouth angry 01/Mouth 04.psd |   Bin 0 -> 59122 bytes
+ .../Mouths/Mouth angry 01/Mouth 04.psd.meta        |   143 +
+ .../Art/Sprites/Mouths/Mouth angry 01/Mouth 05.psd |   Bin 0 -> 60485 bytes
+ .../Mouths/Mouth angry 01/Mouth 05.psd.meta        |   143 +
+ .../Art/Sprites/Mouths/Mouth angry.meta            |     8 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 01.psd    |   Bin 0 -> 45802 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 01.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 02.psd    |   Bin 0 -> 46115 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 02.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 03.psd    |   Bin 0 -> 46259 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 03.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 04.psd    |   Bin 0 -> 46265 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 04.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 05.psd    |   Bin 0 -> 48047 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 05.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 06.psd    |   Bin 0 -> 47490 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 06.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 07.psd    |   Bin 0 -> 45690 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 07.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 08.psd    |   Bin 0 -> 48038 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 08.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 09.psd    |   Bin 0 -> 49532 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 09.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 10.psd    |   Bin 0 -> 49532 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 10.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 11.psd    |   Bin 0 -> 50608 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 11.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 12.psd    |   Bin 0 -> 52226 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 12.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 13.psd    |   Bin 0 -> 51196 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 13.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 14.psd    |   Bin 0 -> 49547 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 14.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth angry/Mouht 15.psd    |   Bin 0 -> 48618 bytes
+ .../Sprites/Mouths/Mouth angry/Mouht 15.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth boom head.psd         |   Bin 0 -> 37628 bytes
+ .../Art/Sprites/Mouths/Mouth boom head.psd.meta    |   142 +
+ .../Art/Sprites/Mouths/Mouth clown.psd             |   Bin 0 -> 126028 bytes
+ .../Art/Sprites/Mouths/Mouth clown.psd.meta        |   142 +
+ .../Art/Sprites/Mouths/Mouth heart.psd             |   Bin 0 -> 73965 bytes
+ .../Art/Sprites/Mouths/Mouth heart.psd.meta        |   142 +
+ .../Art/Sprites/Mouths/Mouth kiss.psd              |   Bin 0 -> 59490 bytes
+ .../Art/Sprites/Mouths/Mouth kiss.psd.meta         |   142 +
+ .../Art/Sprites/Mouths/Mouth pocker face 02.psd    |   Bin 0 -> 45412 bytes
+ .../Sprites/Mouths/Mouth pocker face 02.psd.meta   |   142 +
+ .../Art/Sprites/Mouths/Mouth roll eyes.psd         |   Bin 0 -> 40556 bytes
+ .../Art/Sprites/Mouths/Mouth roll eyes.psd.meta    |   142 +
+ .../Art/Sprites/Mouths/Mouth sad 01.psd            |   Bin 0 -> 61776 bytes
+ .../Art/Sprites/Mouths/Mouth sad 01.psd.meta       |   142 +
+ .../Art/Sprites/Mouths/Mouth sceptical.psd         |   Bin 0 -> 41165 bytes
+ .../Art/Sprites/Mouths/Mouth sceptical.psd.meta    |   142 +
+ .../Art/Sprites/Mouths/Mouth slip circle.psd       |   Bin 0 -> 71142 bytes
+ .../Art/Sprites/Mouths/Mouth slip circle.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth smile 01.psd          |   Bin 0 -> 66135 bytes
+ .../Art/Sprites/Mouths/Mouth smile 01.psd.meta     |   142 +
+ .../Art/Sprites/Mouths/Mouth smile 03.meta         |     8 +
+ .../Mouths/Mouth smile 03/Mouth smile back.psd     |   Bin 0 -> 68832 bytes
+ .../Mouth smile 03/Mouth smile back.psd.meta       |   143 +
+ .../Mouths/Mouth smile 03/Mouth smile mask.psd     |   Bin 0 -> 123559 bytes
+ .../Mouth smile 03/Mouth smile mask.psd.meta       |   143 +
+ .../Mouths/Mouth smile 03/Mouth smile teeth.psd    |   Bin 0 -> 89406 bytes
+ .../Mouth smile 03/Mouth smile teeth.psd.meta      |   143 +
+ .../Art/Sprites/Mouths/Mouth smile cheek.psd       |   Bin 0 -> 52686 bytes
+ .../Art/Sprites/Mouths/Mouth smile cheek.psd.meta  |   142 +
+ .../Art/Sprites/Mouths/Mouth tongue 02.psd         |   Bin 0 -> 95018 bytes
+ .../Art/Sprites/Mouths/Mouth tongue 02.psd.meta    |   142 +
+ .../Art/Sprites/Mouths/Mouth violet.meta           |     8 +
+ .../Mouths/Mouth violet/Mouth violet smile.psd     |   Bin 0 -> 66461 bytes
+ .../Mouth violet/Mouth violet smile.psd.meta       |   143 +
+ .../Art/Sprites/Mouths/Mouth vomit.meta            |     8 +
+ .../Sprites/Mouths/Mouth vomit/Mouth green 01.psd  |   Bin 0 -> 76501 bytes
+ .../Mouths/Mouth vomit/Mouth green 01.psd.meta     |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth green 02.psd  |   Bin 0 -> 77109 bytes
+ .../Mouths/Mouth vomit/Mouth green 02.psd.meta     |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth green 03.psd  |   Bin 0 -> 232114 bytes
+ .../Mouths/Mouth vomit/Mouth green 03.psd.meta     |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth green 04.psd  |   Bin 0 -> 309864 bytes
+ .../Mouths/Mouth vomit/Mouth green 04.psd.meta     |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth yellow 01.psd |   Bin 0 -> 71699 bytes
+ .../Mouths/Mouth vomit/Mouth yellow 01.psd.meta    |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth yellow 02.psd |   Bin 0 -> 71619 bytes
+ .../Mouths/Mouth vomit/Mouth yellow 02.psd.meta    |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth yellow 03.psd |   Bin 0 -> 60499 bytes
+ .../Mouths/Mouth vomit/Mouth yellow 03.psd.meta    |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth yellow 04.psd |   Bin 0 -> 72878 bytes
+ .../Mouths/Mouth vomit/Mouth yellow 04.psd.meta    |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth yellow 05.psd |   Bin 0 -> 82051 bytes
+ .../Mouths/Mouth vomit/Mouth yellow 05.psd.meta    |   143 +
+ .../Sprites/Mouths/Mouth vomit/Mouth yellow 06.psd |   Bin 0 -> 88201 bytes
+ .../Mouths/Mouth vomit/Mouth yellow 06.psd.meta    |   143 +
+ .../90 Animated emojis 2D/Art/Sprites/Other.meta   |     8 +
+ .../Art/Sprites/Other/Cheek.psd                    |   Bin 0 -> 197438 bytes
+ .../Art/Sprites/Other/Cheek.psd.meta               |   142 +
+ .../Art/Sprites/Other/Cracks.meta                  |     8 +
+ .../Art/Sprites/Other/Cracks/Crack 01.psd          |   Bin 0 -> 47768 bytes
+ .../Art/Sprites/Other/Cracks/Crack 01.psd.meta     |   142 +
+ .../Art/Sprites/Other/Cracks/Crack 02.psd          |   Bin 0 -> 57442 bytes
+ .../Art/Sprites/Other/Cracks/Crack 02.psd.meta     |   142 +
+ .../Art/Sprites/Other/Cracks/Crack 03.psd          |   Bin 0 -> 63714 bytes
+ .../Art/Sprites/Other/Cracks/Crack 03.psd.meta     |   142 +
+ .../Art/Sprites/Other/Cracks/Crack 04.psd          |   Bin 0 -> 72864 bytes
+ .../Art/Sprites/Other/Cracks/Crack 04.psd.meta     |   142 +
+ .../Art/Sprites/Other/Drop 01.psd                  |   Bin 0 -> 92993 bytes
+ .../Art/Sprites/Other/Drop 01.psd.meta             |   142 +
+ .../Art/Sprites/Other/Drop 02.psd                  |   Bin 0 -> 162770 bytes
+ .../Art/Sprites/Other/Drop 02.psd.meta             |   142 +
+ .../Art/Sprites/Other/Hair clown L.psd             |   Bin 0 -> 236555 bytes
+ .../Art/Sprites/Other/Hair clown L.psd.meta        |   142 +
+ .../Art/Sprites/Other/Hair clown R.psd             |   Bin 0 -> 193602 bytes
+ .../Art/Sprites/Other/Hair clown R.psd.meta        |   142 +
+ .../Art/Sprites/Other/Hand hi L.psd                |   Bin 0 -> 177741 bytes
+ .../Art/Sprites/Other/Hand hi L.psd.meta           |   142 +
+ .../Art/Sprites/Other/Hand hi R.psd                |   Bin 0 -> 177292 bytes
+ .../Art/Sprites/Other/Hand hi R.psd.meta           |   142 +
+ .../Art/Sprites/Other/Hand scream L.psd            |   Bin 0 -> 119940 bytes
+ .../Art/Sprites/Other/Hand scream L.psd.meta       |   142 +
+ .../Art/Sprites/Other/Hand scream R.psd            |   Bin 0 -> 120703 bytes
+ .../Art/Sprites/Other/Hand scream R.psd.meta       |   142 +
+ .../Art/Sprites/Other/Hat.psd                      |   Bin 0 -> 196341 bytes
+ .../Art/Sprites/Other/Hat.psd.meta                 |   142 +
+ .../Art/Sprites/Other/Horn L.psd                   |   Bin 0 -> 99016 bytes
+ .../Art/Sprites/Other/Horn L.psd.meta              |   142 +
+ .../Art/Sprites/Other/Horn R.psd                   |   Bin 0 -> 96388 bytes
+ .../Art/Sprites/Other/Horn R.psd.meta              |   142 +
+ .../Art/Sprites/Other/Ice down.psd                 |   Bin 0 -> 163267 bytes
+ .../Art/Sprites/Other/Ice down.psd.meta            |   142 +
+ .../Art/Sprites/Other/Ice up.psd                   |   Bin 0 -> 134777 bytes
+ .../Art/Sprites/Other/Ice up.psd.meta              |   142 +
+ .../Art/Sprites/Other/Light.psd                    |   Bin 0 -> 242134 bytes
+ .../Art/Sprites/Other/Light.psd.meta               |   142 +
+ .../Art/Sprites/Other/Nimbus.psd                   |   Bin 0 -> 83145 bytes
+ .../Art/Sprites/Other/Nimbus.psd.meta              |   142 +
+ .../Art/Sprites/Other/Nose clown.psd               |   Bin 0 -> 68626 bytes
+ .../Art/Sprites/Other/Nose clown.psd.meta          |   142 +
+ .../Art/Sprites/Other/Pieces.meta                  |     8 +
+ .../Art/Sprites/Other/Pieces/Cracks many 01.psd    |   Bin 0 -> 186577 bytes
+ .../Sprites/Other/Pieces/Cracks many 01.psd.meta   |   142 +
+ .../Art/Sprites/Other/Pieces/Cracks many 02.psd    |   Bin 0 -> 260362 bytes
+ .../Sprites/Other/Pieces/Cracks many 02.psd.meta   |   142 +
+ .../Art/Sprites/Other/Pieces/Cracks many 03.psd    |   Bin 0 -> 257705 bytes
+ .../Sprites/Other/Pieces/Cracks many 03.psd.meta   |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 01.psd          |   Bin 0 -> 41019 bytes
+ .../Art/Sprites/Other/Pieces/Piece 01.psd.meta     |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 02.psd          |   Bin 0 -> 36552 bytes
+ .../Art/Sprites/Other/Pieces/Piece 02.psd.meta     |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 03.psd          |   Bin 0 -> 34720 bytes
+ .../Art/Sprites/Other/Pieces/Piece 03.psd.meta     |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 04.psd          |   Bin 0 -> 34967 bytes
+ .../Art/Sprites/Other/Pieces/Piece 04.psd.meta     |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 05.psd          |   Bin 0 -> 34670 bytes
+ .../Art/Sprites/Other/Pieces/Piece 05.psd.meta     |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 06.psd          |   Bin 0 -> 30325 bytes
+ .../Art/Sprites/Other/Pieces/Piece 06.psd.meta     |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 07.psd          |   Bin 0 -> 31622 bytes
+ .../Art/Sprites/Other/Pieces/Piece 07.psd.meta     |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 08.psd          |   Bin 0 -> 32213 bytes
+ .../Art/Sprites/Other/Pieces/Piece 08.psd.meta     |   142 +
+ .../Art/Sprites/Other/Pieces/Piece 09.psd          |   Bin 0 -> 34088 bytes
+ .../Art/Sprites/Other/Pieces/Piece 09.psd.meta     |   142 +
+ .../Art/Sprites/Other/Smoke circle.psd             |   Bin 0 -> 123358 bytes
+ .../Art/Sprites/Other/Smoke circle.psd.meta        |   142 +
+ .../Art/Sprites/Other/Smoke head.meta              |     8 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 01.psd |   Bin 0 -> 383767 bytes
+ .../Other/Smoke head/Smoke head 01.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 02.psd |   Bin 0 -> 385404 bytes
+ .../Other/Smoke head/Smoke head 02.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 03.psd |   Bin 0 -> 398771 bytes
+ .../Other/Smoke head/Smoke head 03.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 04.psd |   Bin 0 -> 430372 bytes
+ .../Other/Smoke head/Smoke head 04.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 05.psd |   Bin 0 -> 449516 bytes
+ .../Other/Smoke head/Smoke head 05.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 06.psd |   Bin 0 -> 446050 bytes
+ .../Other/Smoke head/Smoke head 06.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 07.psd |   Bin 0 -> 461100 bytes
+ .../Other/Smoke head/Smoke head 07.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 08.psd |   Bin 0 -> 477947 bytes
+ .../Other/Smoke head/Smoke head 08.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 09.psd |   Bin 0 -> 444224 bytes
+ .../Other/Smoke head/Smoke head 09.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 10.psd |   Bin 0 -> 426365 bytes
+ .../Other/Smoke head/Smoke head 10.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 11.psd |   Bin 0 -> 446934 bytes
+ .../Other/Smoke head/Smoke head 11.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 12.psd |   Bin 0 -> 432594 bytes
+ .../Other/Smoke head/Smoke head 12.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 13.psd |   Bin 0 -> 428652 bytes
+ .../Other/Smoke head/Smoke head 13.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 14.psd |   Bin 0 -> 418503 bytes
+ .../Other/Smoke head/Smoke head 14.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 15.psd |   Bin 0 -> 418627 bytes
+ .../Other/Smoke head/Smoke head 15.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 16.psd |   Bin 0 -> 422160 bytes
+ .../Other/Smoke head/Smoke head 16.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 17.psd |   Bin 0 -> 416439 bytes
+ .../Other/Smoke head/Smoke head 17.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 18.psd |   Bin 0 -> 477215 bytes
+ .../Other/Smoke head/Smoke head 18.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 19.psd |   Bin 0 -> 459597 bytes
+ .../Other/Smoke head/Smoke head 19.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 20.psd |   Bin 0 -> 454656 bytes
+ .../Other/Smoke head/Smoke head 20.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 21.psd |   Bin 0 -> 414326 bytes
+ .../Other/Smoke head/Smoke head 21.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 22.psd |   Bin 0 -> 437109 bytes
+ .../Other/Smoke head/Smoke head 22.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 23.psd |   Bin 0 -> 449860 bytes
+ .../Other/Smoke head/Smoke head 23.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 24.psd |   Bin 0 -> 452905 bytes
+ .../Other/Smoke head/Smoke head 24.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 25.psd |   Bin 0 -> 425191 bytes
+ .../Other/Smoke head/Smoke head 25.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 26.psd |   Bin 0 -> 398954 bytes
+ .../Other/Smoke head/Smoke head 26.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke head/Smoke head 27.psd |   Bin 0 -> 422166 bytes
+ .../Other/Smoke head/Smoke head 27.psd.meta        |   143 +
+ .../Art/Sprites/Other/Smoke line.psd               |   Bin 0 -> 181941 bytes
+ .../Art/Sprites/Other/Smoke line.psd.meta          |   142 +
+ .../Art/Sprites/Other/Smoke.meta                   |     8 +
+ .../Art/Sprites/Other/Smoke/Circles.meta           |     8 +
+ .../Sprites/Other/Smoke/Circles/Circle L 01.psd    |   Bin 0 -> 54390 bytes
+ .../Other/Smoke/Circles/Circle L 01.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle L 03.psd    |   Bin 0 -> 54522 bytes
+ .../Other/Smoke/Circles/Circle L 03.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle L 04.psd    |   Bin 0 -> 54443 bytes
+ .../Other/Smoke/Circles/Circle L 04.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle L 06.psd    |   Bin 0 -> 54457 bytes
+ .../Other/Smoke/Circles/Circle L 06.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle L 07.psd    |   Bin 0 -> 54357 bytes
+ .../Other/Smoke/Circles/Circle L 07.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle LR 05.psd   |   Bin 0 -> 54441 bytes
+ .../Other/Smoke/Circles/Circle LR 05.psd.meta      |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle R 01.psd    |   Bin 0 -> 54819 bytes
+ .../Other/Smoke/Circles/Circle R 01.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle R 02.psd    |   Bin 0 -> 54852 bytes
+ .../Other/Smoke/Circles/Circle R 02.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle R 03.psd    |   Bin 0 -> 54874 bytes
+ .../Other/Smoke/Circles/Circle R 03.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle R 04.psd    |   Bin 0 -> 54779 bytes
+ .../Other/Smoke/Circles/Circle R 04.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle R 06.psd    |   Bin 0 -> 54961 bytes
+ .../Other/Smoke/Circles/Circle R 06.psd.meta       |   143 +
+ .../Sprites/Other/Smoke/Circles/Circle R 07.psd    |   Bin 0 -> 54858 bytes
+ .../Other/Smoke/Circles/Circle R 07.psd.meta       |   143 +
+ .../Art/Sprites/Other/Smoke/Triangle L.psd         |   Bin 0 -> 111216 bytes
+ .../Art/Sprites/Other/Smoke/Triangle L.psd.meta    |   142 +
+ .../Art/Sprites/Other/Smoke/Triangle R.psd         |   Bin 0 -> 112374 bytes
+ .../Art/Sprites/Other/Smoke/Triangle R.psd.meta    |   142 +
+ .../Art/Sprites/Other/Smoke/White spot.psd         |   Bin 0 -> 71606 bytes
+ .../Art/Sprites/Other/Smoke/White spot.psd.meta    |   142 +
+ .../Art/Sprites/Other/Tongue down.psd              |   Bin 0 -> 79232 bytes
+ .../Art/Sprites/Other/Tongue down.psd.meta         |   142 +
+ .../Art/Sprites/Other/Tongue top.psd               |   Bin 0 -> 84256 bytes
+ .../Art/Sprites/Other/Tongue top.psd.meta          |   142 +
+ .../Art/Sprites/Other/Vomit.meta                   |     8 +
+ .../Art/Sprites/Other/Vomit/Vomit 01.psd           |   Bin 0 -> 499211 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 01.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 02.psd           |   Bin 0 -> 592436 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 02.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 03.psd           |   Bin 0 -> 672987 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 03.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 04.psd           |   Bin 0 -> 720189 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 04.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 05.psd           |   Bin 0 -> 829191 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 05.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 06.psd           |   Bin 0 -> 926736 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 06.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 07.psd           |   Bin 0 -> 977266 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 07.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 08.psd           |   Bin 0 -> 971416 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 08.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 09.psd           |   Bin 0 -> 1003970 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 09.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 10.psd           |   Bin 0 -> 1069819 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 10.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 11.psd           |   Bin 0 -> 1074339 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 11.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 12.psd           |   Bin 0 -> 1079503 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 12.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 13.psd           |   Bin 0 -> 1109502 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 13.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 14.psd           |   Bin 0 -> 1115949 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 14.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 15.psd           |   Bin 0 -> 1114166 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 15.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 16.psd           |   Bin 0 -> 1167732 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 16.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 17.psd           |   Bin 0 -> 1187276 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 17.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 18.psd           |   Bin 0 -> 1218084 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 18.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 19.psd           |   Bin 0 -> 1242617 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 19.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 20.psd           |   Bin 0 -> 1251341 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 20.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 21.psd           |   Bin 0 -> 1225633 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 21.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 22.psd           |   Bin 0 -> 1195962 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 22.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 23.psd           |   Bin 0 -> 1208131 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 23.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 24.psd           |   Bin 0 -> 1248686 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 24.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 25.psd           |   Bin 0 -> 1150406 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 25.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 26.psd           |   Bin 0 -> 1218633 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 26.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 27.psd           |   Bin 0 -> 1252115 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 27.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 28.psd           |   Bin 0 -> 1168316 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 28.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 29.psd           |   Bin 0 -> 1179762 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 29.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 30.psd           |   Bin 0 -> 1202914 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 30.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 31.psd           |   Bin 0 -> 1146310 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 31.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 32.psd           |   Bin 0 -> 1130001 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 32.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 33.psd           |   Bin 0 -> 1072847 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 33.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 34.psd           |   Bin 0 -> 1028358 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 34.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 35.psd           |   Bin 0 -> 973002 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 35.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 36.psd           |   Bin 0 -> 939517 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 36.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 37.psd           |   Bin 0 -> 838547 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 37.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 38.psd           |   Bin 0 -> 797291 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 38.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 39.psd           |   Bin 0 -> 732792 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 39.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 40.psd           |   Bin 0 -> 673025 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 40.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 41.psd           |   Bin 0 -> 575962 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 41.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 42.psd           |   Bin 0 -> 557206 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 42.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 43.psd           |   Bin 0 -> 502583 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 43.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 44.psd           |   Bin 0 -> 468028 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 44.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 45.psd           |   Bin 0 -> 434317 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 45.psd.meta      |   142 +
+ .../Art/Sprites/Other/Vomit/Vomit 46.psd           |   Bin 0 -> 352929 bytes
+ .../Art/Sprites/Other/Vomit/Vomit 46.psd.meta      |   142 +
+ .../Art/Sprites/Other/Whistle.meta                 |     8 +
+ .../Art/Sprites/Other/Whistle/Whistle 01.psd       |   Bin 0 -> 151482 bytes
+ .../Art/Sprites/Other/Whistle/Whistle 01.psd.meta  |   142 +
+ .../Art/Sprites/Other/Whistle/Whistle 02.psd       |   Bin 0 -> 168472 bytes
+ .../Art/Sprites/Other/Whistle/Whistle 02.psd.meta  |   142 +
+ .../Art/Sprites/Other/Whistle/Whistle 03.psd       |   Bin 0 -> 182019 bytes
+ .../Art/Sprites/Other/Whistle/Whistle 03.psd.meta  |   142 +
+ .../Art/Sprites/Other/Whistle/Whistle 04.psd       |   Bin 0 -> 174908 bytes
+ .../Art/Sprites/Other/Whistle/Whistle 04.psd.meta  |   142 +
+ .../Art/Sprites/Other/Whistle/Whistle 05.psd       |   Bin 0 -> 188520 bytes
+ .../Art/Sprites/Other/Whistle/Whistle 05.psd.meta  |   142 +
+ .../Art/Sprites/Other/Whistle/Whistle 06.psd       |   Bin 0 -> 186127 bytes
+ .../Art/Sprites/Other/Whistle/Whistle 06.psd.meta  |   142 +
+ Assets/90 Animated emojis 2D/Demo.meta             |     8 +
+ Assets/90 Animated emojis 2D/Demo/Scripts.meta     |     8 +
+ .../Demo/Scripts/ParentFitter.cs                   |    40 +
+ .../Demo/Scripts/ParentFitter.cs.meta              |    18 +
+ Assets/90 Animated emojis 2D/Prefabs.meta          |     8 +
+ Assets/90 Animated emojis 2D/Prefabs/Emojis.meta   |     8 +
+ .../Prefabs/Emojis/Emoji angel.prefab              |   568 +
+ .../Prefabs/Emojis/Emoji angel.prefab.meta         |    14 +
+ .../Prefabs/Emojis/Emoji angry 01.prefab           |  4897 ++
+ .../Prefabs/Emojis/Emoji angry 01.prefab.meta      |    14 +
+ .../Prefabs/Emojis/Emoji angry 02.prefab           |   723 +
+ .../Prefabs/Emojis/Emoji angry 02.prefab.meta      |    14 +
+ .../Prefabs/Emojis/Emoji angry 03.prefab           |   800 +
+ .../Prefabs/Emojis/Emoji angry 03.prefab.meta      |    14 +
+ .../Prefabs/Emojis/Emoji boom head.prefab          |  1657 +
+ .../Prefabs/Emojis/Emoji boom head.prefab.meta     |    14 +
+ .../Prefabs/Emojis/Emoji clown.prefab              |  1198 +
+ .../Prefabs/Emojis/Emoji clown.prefab.meta         |    14 +
+ .../Prefabs/Emojis/Emoji cold.prefab               |   927 +
+ .../Prefabs/Emojis/Emoji cold.prefab.meta          |    14 +
+ .../Prefabs/Emojis/Emoji cry 03.prefab             |   799 +
+ .../Prefabs/Emojis/Emoji cry 03.prefab.meta        |    14 +
+ .../Prefabs/Emojis/Emoji devil smile.prefab        |   876 +
+ .../Prefabs/Emojis/Emoji devil smile.prefab.meta   |    14 +
+ .../Prefabs/Emojis/Emoji happy 06.prefab           |   696 +
+ .../Prefabs/Emojis/Emoji happy 06.prefab.meta      |    14 +
+ .../Prefabs/Emojis/Emoji happy 07.prefab           |   773 +
+ .../Prefabs/Emojis/Emoji happy 07.prefab.meta      |    14 +
+ .../Prefabs/Emojis/Emoji hearts 01.prefab          |   491 +
+ .../Prefabs/Emojis/Emoji hearts 01.prefab.meta     |    14 +
+ .../Prefabs/Emojis/Emoji hearts 02.prefab          |  1121 +
+ .../Prefabs/Emojis/Emoji hearts 02.prefab.meta     |    14 +
+ .../Prefabs/Emojis/Emoji kiss 01.prefab            |   722 +
+ .../Prefabs/Emojis/Emoji kiss 01.prefab.meta       |    14 +
+ .../Prefabs/Emojis/Emoji kiss 02.prefab            |   491 +
+ .../Prefabs/Emojis/Emoji kiss 02.prefab.meta       |    14 +
+ .../Prefabs/Emojis/Emoji kiss 04.prefab            |   813 +
+ .../Prefabs/Emojis/Emoji kiss 04.prefab.meta       |    14 +
+ .../Prefabs/Emojis/Emoji party.prefab              |   967 +
+ .../Prefabs/Emojis/Emoji party.prefab.meta         |    14 +
+ .../Prefabs/Emojis/Emoji roll eyes.prefab          |   995 +
+ .../Prefabs/Emojis/Emoji roll eyes.prefab.meta     |    14 +
+ .../Prefabs/Emojis/Emoji sad 01.prefab             |   645 +
+ .../Prefabs/Emojis/Emoji sad 01.prefab.meta        |    14 +
+ .../Prefabs/Emojis/Emoji sad 02.prefab             |   722 +
+ .../Prefabs/Emojis/Emoji sad 02.prefab.meta        |    14 +
+ .../Prefabs/Emojis/Emoji sad 04.prefab             |   568 +
+ .../Prefabs/Emojis/Emoji sad 04.prefab.meta        |    14 +
+ .../Prefabs/Emojis/Emoji sad 05.prefab             |   491 +
+ .../Prefabs/Emojis/Emoji sad 05.prefab.meta        |    14 +
+ .../Prefabs/Emojis/Emoji sad 06.prefab             |   491 +
+ .../Prefabs/Emojis/Emoji sad 06.prefab.meta        |    14 +
+ .../Prefabs/Emojis/Emoji sad 07.prefab             |   491 +
+ .../Prefabs/Emojis/Emoji sad 07.prefab.meta        |    14 +
+ .../Prefabs/Emojis/Emoji sceptic.prefab            |   800 +
+ .../Prefabs/Emojis/Emoji sceptic.prefab.meta       |    14 +
+ .../Prefabs/Emojis/Emoji scream.prefab             |   799 +
+ .../Prefabs/Emojis/Emoji scream.prefab.meta        |    14 +
+ .../Prefabs/Emojis/Emoji smile 03.prefab           |   491 +
+ .../Prefabs/Emojis/Emoji smile 03.prefab.meta      |    14 +
+ .../Prefabs/Emojis/Emoji smile 04.prefab           |   645 +
+ .../Prefabs/Emojis/Emoji smile 04.prefab.meta      |    14 +
+ .../Prefabs/Emojis/Emoji smile hands.prefab        |   813 +
+ .../Prefabs/Emojis/Emoji smile hands.prefab.meta   |    14 +
+ .../Prefabs/Emojis/Emoji smile tongue 01.prefab    |   876 +
+ .../Emojis/Emoji smile tongue 01.prefab.meta       |    14 +
+ .../Prefabs/Emojis/Emoji surprise 01.prefab        |   491 +
+ .../Prefabs/Emojis/Emoji surprise 01.prefab.meta   |    14 +
+ .../Prefabs/Emojis/Emoji surprise 02.prefab        |   645 +
+ .../Prefabs/Emojis/Emoji surprise 02.prefab.meta   |    14 +
+ .../Prefabs/Emojis/Emoji surprise 07.prefab        |  1275 +
+ .../Prefabs/Emojis/Emoji surprise 07.prefab.meta   |    14 +
+ .../Prefabs/Emojis/Emoji vomit.prefab              |   876 +
+ .../Prefabs/Emojis/Emoji vomit.prefab.meta         |    14 +
+ .../AddressableAssetSettings.asset                 |     8 +-
+ .../AssetGroups/Localization-Locales.asset         |    18 +
+ ...\250\340\245\215\340\244\246\340\245\200.asset" |    59 +
+ ...340\245\215\340\244\246\340\245\200.asset.meta" |     8 +
+ ...\256\340\256\277\340\256\264\340\257\215.asset" |    59 +
+ ...340\256\277\340\256\264\340\257\215.asset.meta" |     8 +
+ ...les-\355\225\234\352\265\255\354\226\264.asset" |    59 +
+ ...355\225\234\352\265\255\354\226\264.asset.meta" |     8 +
+ ...\246\340\245\200_BundledAssetGroupSchema.asset" |    48 +
+ ...340\245\200_BundledAssetGroupSchema.asset.meta" |     8 +
+ ...246\340\245\200_ContentUpdateGroupSchema.asset" |    16 +
+ ...40\245\200_ContentUpdateGroupSchema.asset.meta" |     8 +
+ ...\264\340\257\215_BundledAssetGroupSchema.asset" |    48 +
+ ...340\257\215_BundledAssetGroupSchema.asset.meta" |     8 +
+ ...264\340\257\215_ContentUpdateGroupSchema.asset" |    16 +
+ ...40\257\215_ContentUpdateGroupSchema.asset.meta" |     8 +
+ ...\255\354\226\264_BundledAssetGroupSchema.asset" |    48 +
+ ...354\226\264_BundledAssetGroupSchema.asset.meta" |     8 +
+ ...255\354\226\264_ContentUpdateGroupSchema.asset" |    16 +
+ ...54\226\264_ContentUpdateGroupSchema.asset.meta" |     8 +
+ .../Blue-Toned Streamer Studio Apartment.png       |   Bin 0 -> 1418233 bytes
+ .../Blue-Toned Streamer Studio Apartment.png.meta  |   142 +
+ .../Backgrounds/Neon Purple Afterparty Lounge.png  |   Bin 0 -> 1575749 bytes
+ .../Neon Purple Afterparty Lounge.png.meta         |   142 +
+ .../Orange Basement Streaming Setup.png            |   Bin 0 -> 1260582 bytes
+ .../Orange Basement Streaming Setup.png.meta       |   142 +
+ .../Stylized Podcast Studio Silhouettes.png        |   Bin 0 -> 1490466 bytes
+ .../Stylized Podcast Studio Silhouettes.png.meta   |   142 +
+ Assets/DeckParty/Data/UISkin.asset                 |   182 +-
+ .../Data/Venues/Venue_stage_alcoholarms.asset      |    32 +
+ ...set.meta => Venue_stage_alcoholarms.asset.meta} |     0
+ .../Data/Venues/Venue_stage_blackknight.asset      |    32 +
+ ...set.meta => Venue_stage_blackknight.asset.meta} |     0
+ .../Data/Venues/Venue_stage_jinnytea.asset         |    32 +
+ .../Data/Venues/Venue_stage_jinnytea.asset.meta    |     8 +
+ .../Data/Venues/Venue_stage_lipstickemperor.asset  |    32 +
+ ...meta => Venue_stage_lipstickemperor.asset.meta} |     0
+ .../Data/Venues/Venue_stage_ruderadiologist.asset  |    31 -
+ .../Data/Venues/Venue_stage_shinobi.asset          |    31 -
+ .../Data/Venues/Venue_stage_softhardbodyman.asset  |    31 -
+ Assets/DeckParty/Fonts/NotoSans Bold SDF.asset     | 65176 ++++++++++---------
+ Assets/DeckParty/Fonts/NotoSans SDF.asset          |  2078 +-
+ .../DeckParty/Fonts/NotoSansDevanagari SDF.asset   |   256 +
+ .../Fonts/NotoSansDevanagari SDF.asset.meta        |     8 +
+ .../DeckParty/Fonts/NotoSansDevanagari-Regular.ttf |   Bin 0 -> 243520 bytes
+ .../Fonts/NotoSansDevanagari-Regular.ttf.meta      |    21 +
+ Assets/DeckParty/Fonts/NotoSansKR SDF.asset        |   256 +
+ Assets/DeckParty/Fonts/NotoSansKR SDF.asset.meta   |     8 +
+ Assets/DeckParty/Fonts/NotoSansKR-Regular.otf      |   Bin 0 -> 4644748 bytes
+ Assets/DeckParty/Fonts/NotoSansKR-Regular.otf.meta |    21 +
+ Assets/DeckParty/Fonts/NotoSansSC SDF.asset        |    45 +-
+ Assets/DeckParty/Fonts/NotoSansTamil SDF.asset     |   256 +
+ .../DeckParty/Fonts/NotoSansTamil SDF.asset.meta   |     8 +
+ Assets/DeckParty/Fonts/NotoSansTamil-Regular.ttf   |   Bin 0 -> 73992 bytes
+ .../DeckParty/Fonts/NotoSansTamil-Regular.ttf.meta |    21 +
+ Assets/DeckParty/Fonts/OFL_notosansdevanagari.txt  |    93 +
+ .../Fonts/OFL_notosansdevanagari.txt.meta          |     7 +
+ Assets/DeckParty/Fonts/OFL_notosanskr.txt          |    92 +
+ Assets/DeckParty/Fonts/OFL_notosanskr.txt.meta     |     7 +
+ Assets/DeckParty/Fonts/OFL_notosanstamil.txt       |    93 +
+ Assets/DeckParty/Fonts/OFL_notosanstamil.txt.meta  |     7 +
+ Assets/DeckParty/Fonts/Rubik SDF.asset             |  2087 +-
+ Assets/DeckParty/Fonts/ZCOOLKuaiLe SDF.asset       |     3 +
+ Assets/DeckParty/Localization/Locales/hi.asset     |    25 +
+ .../DeckParty/Localization/Locales/hi.asset.meta   |     8 +
+ Assets/DeckParty/Localization/Locales/ko.asset     |    25 +
+ .../DeckParty/Localization/Locales/ko.asset.meta   |     8 +
+ Assets/DeckParty/Localization/Locales/ta.asset     |    25 +
+ .../DeckParty/Localization/Locales/ta.asset.meta   |     8 +
+ .../Tables/Characters Shared Data.asset            |   392 +-
+ .../DeckParty/Localization/Tables/Characters.asset |     3 +
+ .../Localization/Tables/Characters_en.asset        |   574 +-
+ .../Localization/Tables/Characters_es-419.asset    |   587 +-
+ .../Localization/Tables/Characters_hi.asset        |   820 +
+ .../Localization/Tables/Characters_hi.asset.meta   |     8 +
+ .../Localization/Tables/Characters_ko.asset        |   737 +
+ .../Localization/Tables/Characters_ko.asset.meta   |     8 +
+ .../Localization/Tables/Characters_pt-BR.asset     |   580 +-
+ .../Localization/Tables/Characters_ru.asset        |   891 +-
+ .../Localization/Tables/Characters_ta.asset        |   857 +
+ .../Localization/Tables/Characters_ta.asset.meta   |     8 +
+ .../Localization/Tables/Characters_zh-Hans.asset   |   533 +-
+ .../Localization/Tables/Content Shared Data.asset  |   104 +-
+ Assets/DeckParty/Localization/Tables/Content.asset |     3 +
+ .../DeckParty/Localization/Tables/Content_en.asset |   127 +-
+ .../Localization/Tables/Content_es-419.asset       |   129 +-
+ .../DeckParty/Localization/Tables/Content_hi.asset |   559 +
+ .../Localization/Tables/Content_hi.asset.meta      |     8 +
+ .../DeckParty/Localization/Tables/Content_ko.asset |   456 +
+ .../Localization/Tables/Content_ko.asset.meta      |     8 +
+ .../Localization/Tables/Content_pt-BR.asset        |   128 +-
+ .../DeckParty/Localization/Tables/Content_ru.asset |   170 +-
+ .../DeckParty/Localization/Tables/Content_ta.asset |   585 +
+ .../Localization/Tables/Content_ta.asset.meta      |     8 +
+ .../Localization/Tables/Content_zh-Hans.asset      |   116 +-
+ .../Localization/Tables/Gameplay Shared Data.asset |   536 +-
+ .../DeckParty/Localization/Tables/Gameplay.asset   |     3 +
+ .../Localization/Tables/Gameplay_en.asset          |   662 +-
+ .../Localization/Tables/Gameplay_es-419.asset      |   676 +-
+ .../Localization/Tables/Gameplay_hi.asset          |  2619 +
+ .../Localization/Tables/Gameplay_hi.asset.meta     |     8 +
+ .../Localization/Tables/Gameplay_ko.asset          |  2139 +
+ .../Localization/Tables/Gameplay_ko.asset.meta     |     8 +
+ .../Localization/Tables/Gameplay_pt-BR.asset       |   683 +-
+ .../Localization/Tables/Gameplay_ru.asset          |   691 +-
+ .../Localization/Tables/Gameplay_ta.asset          |  2732 +
+ .../Localization/Tables/Gameplay_ta.asset.meta     |     8 +
+ .../Localization/Tables/Gameplay_zh-Hans.asset     |   576 +-
+ .../Tables/Multiplayer Shared Data.asset           |    20 -
+ .../Localization/Tables/Multiplayer.asset          |     3 +
+ .../Localization/Tables/Multiplayer_en.asset       |    20 -
+ .../Localization/Tables/Multiplayer_es-419.asset   |    20 -
+ .../Localization/Tables/Multiplayer_hi.asset       |   846 +
+ .../Localization/Tables/Multiplayer_hi.asset.meta  |     8 +
+ .../Localization/Tables/Multiplayer_ko.asset       |   693 +
+ .../Localization/Tables/Multiplayer_ko.asset.meta  |     8 +
+ .../Localization/Tables/Multiplayer_pt-BR.asset    |    20 -
+ .../Localization/Tables/Multiplayer_ru.asset       |    22 -
+ .../Localization/Tables/Multiplayer_ta.asset       |   852 +
+ .../Localization/Tables/Multiplayer_ta.asset.meta  |     8 +
+ .../Localization/Tables/Multiplayer_zh-Hans.asset  |    20 -
+ .../Tables/Streamers Shared Data.asset             |   164 +-
+ .../DeckParty/Localization/Tables/Streamers.asset  |     3 +
+ .../Localization/Tables/Streamers_en.asset         |   165 +-
+ .../Localization/Tables/Streamers_es-419.asset     |   169 +-
+ .../Localization/Tables/Streamers_hi.asset         |   836 +
+ .../Localization/Tables/Streamers_hi.asset.meta    |     8 +
+ .../Localization/Tables/Streamers_ko.asset         |   733 +
+ .../Localization/Tables/Streamers_ko.asset.meta    |     8 +
+ .../Localization/Tables/Streamers_pt-BR.asset      |   169 +-
+ .../Localization/Tables/Streamers_ru.asset         |   202 +-
+ .../Localization/Tables/Streamers_ta.asset         |   861 +
+ .../Localization/Tables/Streamers_ta.asset.meta    |     8 +
+ .../Localization/Tables/Streamers_zh-Hans.asset    |   169 +-
+ .../Localization/Tables/UI Shared Data.asset       |  1064 +-
+ Assets/DeckParty/Localization/Tables/UI.asset      |     3 +
+ Assets/DeckParty/Localization/Tables/UI_en.asset   |  1208 +-
+ .../DeckParty/Localization/Tables/UI_es-419.asset  |  1230 +-
+ Assets/DeckParty/Localization/Tables/UI_hi.asset   |  6117 ++
+ .../DeckParty/Localization/Tables/UI_hi.asset.meta |     8 +
+ Assets/DeckParty/Localization/Tables/UI_ko.asset   |  5225 ++
+ .../DeckParty/Localization/Tables/UI_ko.asset.meta |     8 +
+ .../DeckParty/Localization/Tables/UI_pt-BR.asset   |  1231 +-
+ Assets/DeckParty/Localization/Tables/UI_ru.asset   |  1501 +-
+ Assets/DeckParty/Localization/Tables/UI_ta.asset   |  6352 ++
+ .../DeckParty/Localization/Tables/UI_ta.asset.meta |     8 +
+ .../DeckParty/Localization/Tables/UI_zh-Hans.asset |  1100 +-
+ .../Backup/ChatAvatar_20261218_205326.prefab       |  2942 +
+ .../Backup/ChatAvatar_20261218_205326.prefab.meta  |     7 +
+ .../Backup/ChatAvatar_20261219_115943.prefab       |  2942 +
+ .../Backup/ChatAvatar_20261219_115943.prefab.meta  |     7 +
+ .../Backup/ChatAvatar_20261219_185018.prefab       |  2942 +
+ .../Backup/ChatAvatar_20261219_185018.prefab.meta  |     7 +
+ .../Backup/ChatAvatar_20261220_135314.prefab       |  2942 +
+ .../Backup/ChatAvatar_20261220_135314.prefab.meta  |     7 +
+ .../Backup/ChatAvatar_20261221_213805.prefab       |  2942 +
+ .../Backup/ChatAvatar_20261221_213805.prefab.meta  |     7 +
+ .../Backup/ChatAvatar_20261222_164456.prefab       |  2942 +
+ .../Backup/ChatAvatar_20261222_164456.prefab.meta  |     7 +
+ .../Backup/ChatAvatar_20261222_175115.prefab       |  2942 +
+ .../Backup/ChatAvatar_20261222_175115.prefab.meta  |     7 +
+ .../Backup/GuestCard_20261218_205326.prefab        |  2698 +
+ .../Backup/GuestCard_20261218_205326.prefab.meta   |     7 +
+ .../Backup/GuestCard_20261219_115943.prefab        |  2698 +
+ .../Backup/GuestCard_20261219_115943.prefab.meta   |     7 +
+ .../Backup/GuestCard_20261219_185017.prefab        |  2698 +
+ .../Backup/GuestCard_20261219_185017.prefab.meta   |     7 +
+ .../Backup/GuestCard_20261220_135313.prefab        |  2698 +
+ .../Backup/GuestCard_20261220_135313.prefab.meta   |     7 +
+ .../Backup/GuestCard_20261221_213804.prefab        |  2698 +
+ .../Backup/GuestCard_20261221_213804.prefab.meta   |     7 +
+ .../Backup/GuestCard_20261222_164455.prefab        |  2698 +
+ .../Backup/GuestCard_20261222_164455.prefab.meta   |     7 +
+ .../Backup/GuestCard_20261222_175114.prefab        |  2698 +
+ .../Backup/GuestCard_20261222_175114.prefab.meta   |     7 +
+ .../Prefabs/Backup/GuestRow_20261218_205327.prefab |  1791 +
+ .../Backup/GuestRow_20261218_205327.prefab.meta    |     7 +
+ .../Prefabs/Backup/GuestRow_20261219_115944.prefab |  1791 +
+ .../Backup/GuestRow_20261219_115944.prefab.meta    |     7 +
+ .../Prefabs/Backup/GuestRow_20261219_185018.prefab |  1791 +
+ .../Backup/GuestRow_20261219_185018.prefab.meta    |     7 +
+ .../Prefabs/Backup/GuestRow_20261220_135314.prefab |  1791 +
+ .../Backup/GuestRow_20261220_135314.prefab.meta    |     7 +
+ .../Prefabs/Backup/GuestRow_20261221_213805.prefab |  1791 +
+ .../Backup/GuestRow_20261221_213805.prefab.meta    |     7 +
+ .../Prefabs/Backup/GuestRow_20261222_164456.prefab |  1791 +
+ .../Backup/GuestRow_20261222_164456.prefab.meta    |     7 +
+ .../Prefabs/Backup/GuestRow_20261222_175115.prefab |  1791 +
+ .../Backup/GuestRow_20261222_175115.prefab.meta    |     7 +
+ .../Backup/PlayerRow_20261218_205327.prefab        |  1649 +
+ .../Backup/PlayerRow_20261218_205327.prefab.meta   |     7 +
+ .../Backup/PlayerRow_20261219_115944.prefab        |  1649 +
+ .../Backup/PlayerRow_20261219_115944.prefab.meta   |     7 +
+ .../Backup/PlayerRow_20261219_185018.prefab        |  1649 +
+ .../Backup/PlayerRow_20261219_185018.prefab.meta   |     7 +
+ .../Backup/PlayerRow_20261220_135314.prefab        |  1649 +
+ .../Backup/PlayerRow_20261220_135314.prefab.meta   |     7 +
+ .../Backup/PlayerRow_20261221_213806.prefab        |  1649 +
+ .../Backup/PlayerRow_20261221_213806.prefab.meta   |     7 +
+ .../Backup/PlayerRow_20261222_164456.prefab        |  1649 +
+ .../Backup/PlayerRow_20261222_164456.prefab.meta   |     7 +
+ .../Backup/PlayerRow_20261222_175116.prefab        |  1649 +
+ .../Backup/PlayerRow_20261222_175116.prefab.meta   |     7 +
+ .../Backup/ScenarioItem_20261218_205327.prefab     |   685 +
+ .../ScenarioItem_20261218_205327.prefab.meta       |     7 +
+ .../Backup/ScenarioItem_20261219_115944.prefab     |   685 +
+ .../ScenarioItem_20261219_115944.prefab.meta       |     7 +
+ .../Backup/ScenarioItem_20261219_185018.prefab     |   685 +
+ .../ScenarioItem_20261219_185018.prefab.meta       |     7 +
+ .../Backup/ScenarioItem_20261220_135314.prefab     |   685 +
+ .../ScenarioItem_20261220_135314.prefab.meta       |     7 +
+ .../Backup/ScenarioItem_20261221_213806.prefab     |   685 +
+ .../ScenarioItem_20261221_213806.prefab.meta       |     7 +
+ .../Backup/ScenarioItem_20261222_164456.prefab     |   685 +
+ .../ScenarioItem_20261222_164456.prefab.meta       |     7 +
+ .../Backup/ScenarioItem_20261222_175115.prefab     |   685 +
+ .../ScenarioItem_20261222_175115.prefab.meta       |     7 +
+ .../Prefabs/Backup/ShopItem_20261218_205327.prefab |  3099 +
+ .../Backup/ShopItem_20261218_205327.prefab.meta    |     7 +
+ .../Prefabs/Backup/ShopItem_20261219_115944.prefab |  3099 +
+ .../Backup/ShopItem_20261219_115944.prefab.meta    |     7 +
+ .../Prefabs/Backup/ShopItem_20261219_185018.prefab |  3099 +
+ .../Backup/ShopItem_20261219_185018.prefab.meta    |     7 +
+ .../Prefabs/Backup/ShopItem_20261220_135314.prefab |  3099 +
+ .../Backup/ShopItem_20261220_135314.prefab.meta    |     7 +
+ .../Prefabs/Backup/ShopItem_20261221_213806.prefab |  3099 +
+ .../Backup/ShopItem_20261221_213806.prefab.meta    |     7 +
+ .../Prefabs/Backup/ShopItem_20261222_164456.prefab |  3099 +
+ .../Backup/ShopItem_20261222_164456.prefab.meta    |     7 +
+ .../Prefabs/Backup/ShopItem_20261222_175115.prefab |  3099 +
+ .../Backup/ShopItem_20261222_175115.prefab.meta    |     7 +
+ .../Prefabs/Backup/TextLine_20261218_205328.prefab |   157 +
+ .../Backup/TextLine_20261218_205328.prefab.meta    |     7 +
+ .../Prefabs/Backup/TextLine_20261219_115944.prefab |   157 +
+ .../Backup/TextLine_20261219_115944.prefab.meta    |     7 +
+ .../Prefabs/Backup/TextLine_20261219_185019.prefab |   157 +
+ .../Backup/TextLine_20261219_185019.prefab.meta    |     7 +
+ .../Prefabs/Backup/TextLine_20261220_135314.prefab |   157 +
+ .../Backup/TextLine_20261220_135314.prefab.meta    |     7 +
+ .../Prefabs/Backup/TextLine_20261221_213807.prefab |   157 +
+ .../Backup/TextLine_20261221_213807.prefab.meta    |     7 +
+ .../Prefabs/Backup/TextLine_20261222_164457.prefab |   157 +
+ .../Backup/TextLine_20261222_164457.prefab.meta    |     7 +
+ .../Prefabs/Backup/TextLine_20261222_175116.prefab |   157 +
+ .../Backup/TextLine_20261222_175116.prefab.meta    |     7 +
+ Assets/DeckParty/Prefabs/UI/ChatAvatar.prefab      |   922 +-
+ Assets/DeckParty/Prefabs/UI/GuestCard.prefab       |   558 +-
+ Assets/DeckParty/Prefabs/UI/ShopItem.prefab        |   922 +-
+ .../DeckParty/Resources/AchievementLibrary.asset   |   851 +
+ Assets/DeckParty/Resources/DeckPartyDatabase.asset |    97 +-
+ .../Localization/AudienceCapture_Strings.csv       |  4346 +-
+ Assets/DeckParty/Resources/PuzzleLibrary.asset     |    94 +-
+ Assets/DeckParty/Scenes/Game.unity                 | 60044 ++++++++---------
+ Assets/DeckParty/Scenes/MainMenu.unity             | 60086 ++++++++---------
+ Assets/DeckParty/Scripts/Core/GameEvent.cs         |     3 +
+ Assets/DeckParty/Scripts/Core/GameRules.cs         |     6 +
+ Assets/DeckParty/Scripts/Core/GuestCatalog.cs      |   130 +-
+ Assets/DeckParty/Scripts/Core/GuestPricing.cs      |     5 +-
+ Assets/DeckParty/Scripts/Core/PartyEngine.cs       |    83 +-
+ Assets/DeckParty/Scripts/Core/SeasonFeats.cs       |    21 +
+ Assets/DeckParty/Scripts/Core/StreamerCatalog.cs   |    51 +-
+ .../Editor/Animation/GameDatabaseEditor.Emojis.cs  |   509 +
+ .../Animation/GameDatabaseEditor.Emojis.cs.meta    |     2 +
+ .../Scripts/Editor/Animation/GameDatabaseEditor.cs |    25 +-
+ Assets/DeckParty/Scripts/Editor/DeckPartyAssets.cs |    24 +-
+ Assets/DeckParty/Scripts/Editor/DeckPartySetup.cs  |    16 +
+ .../Editor/Localization/LocalizationSetup.cs       |    79 +-
+ .../Scripts/Editor/MainMenuSceneBuilder.cs         |     6 +-
+ .../Editor/Progression/AchievementsTesterWindow.cs |    32 +-
+ .../DeckParty/Scripts/Editor/SpriteAutoAssigner.cs |    10 +-
+ .../Scripts/Editor/StreamerSelectBuilder.cs        |     4 +-
+ .../Scripts/Editor/UISkinEditor.Achievements.cs    |   178 +
+ .../Editor/UISkinEditor.Achievements.cs.meta       |     2 +
+ .../Scripts/Editor/UISkinEditor.Puzzles.cs         |   118 +-
+ Assets/DeckParty/Scripts/Editor/UISkinEditor.cs    |     2 +
+ Assets/DeckParty/Scripts/Runtime/App/SceneFlow.cs  |     5 +
+ .../Scripts/Runtime/Data/AchievementLook.cs        |   175 +
+ .../Scripts/Runtime/Data/AchievementLook.cs.meta   |     2 +
+ .../DeckParty/Scripts/Runtime/Data/GameDatabase.cs |    87 +-
+ .../Scripts/Runtime/Data/PuzzleMapLook.cs          |   154 +-
+ Assets/DeckParty/Scripts/Runtime/Data/UISkin.cs    |     9 +
+ .../DeckParty/Scripts/Runtime/Data/VenuePresets.cs |    29 +-
+ .../Scripts/Runtime/Data/ViewerPopUpLook.cs        |    42 +
+ .../Scripts/Runtime/Data/ViewerPopUpLook.cs.meta   |    11 +
+ Assets/DeckParty/Scripts/Runtime/Fx/SignatureFx.cs |     3 +-
+ .../Runtime/Localization/ComplexScriptText.cs      |   151 +
+ .../Runtime/Localization/ComplexScriptText.cs.meta |    11 +
+ .../Scripts/Runtime/Localization/IndicText.cs      |   252 +
+ .../Scripts/Runtime/Localization/IndicText.cs.meta |    11 +
+ .../DeckParty/Scripts/Runtime/Localization/Loc.cs  |   118 +-
+ .../Runtime/Networking/DeckPartyNetSession.cs      |    22 +
+ .../Scripts/Runtime/Networking/NetworkService.cs   |     5 +-
+ .../Runtime/Progression/AchievementDefinition.cs   |   106 +-
+ .../Runtime/Progression/AchievementLibrary.cs      |   169 +-
+ .../Runtime/Progression/AchievementRunner.cs       |    28 +-
+ .../Runtime/Progression/AchievementTracker.cs      |   183 +
+ .../Runtime/Progression/AchievementTracker.cs.meta |     2 +
+ .../Scripts/Runtime/Progression/Achievements.cs    |   103 +-
+ .../Scripts/Runtime/Progression/PuzzleLibrary.cs   |   297 +-
+ .../Scripts/Runtime/Progression/PuzzleProgress.cs  |    63 +-
+ .../Scripts/Runtime/Progression/SetUnlocks.cs      |    21 +-
+ .../Scripts/Runtime/Progression/Unlocks.cs         |    63 +-
+ .../Scripts/Runtime/UI/Common/AchievementPopUp.cs  |   266 +
+ .../Runtime/UI/Common/AchievementPopUp.cs.meta     |     2 +
+ .../Runtime/UI/Common/DisplaySettingsView.cs       |     6 +-
+ .../Scripts/Runtime/UI/Common/GuestRowView.cs      |     3 +-
+ .../Scripts/Runtime/UI/Common/ShopItemView.cs      |     5 +-
+ .../Runtime/UI/Game/GameController.Juice.cs        |    14 +
+ .../Runtime/UI/Game/GameController.Modes.cs        |     2 +-
+ .../Runtime/UI/Game/GameController.Rounds.cs       |     2 +
+ .../Scripts/Runtime/UI/Game/GameController.cs      |    36 +-
+ .../Scripts/Runtime/UI/Game/PartyControlsView.cs   |     2 +-
+ .../Scripts/Runtime/UI/Game/ViewerEmojiView.cs     |   254 +-
+ .../Scripts/Runtime/UI/Menu/AchievementsScreen.cs  |   481 +
+ .../Runtime/UI/Menu/AchievementsScreen.cs.meta     |     2 +
+ .../Scripts/Runtime/UI/Menu/MainMenuController.cs  |    26 +-
+ .../Scripts/Runtime/UI/Menu/MainMenuScreen.cs      |    30 +
+ .../Scripts/Runtime/UI/Menu/PuzzleMapScreen.cs     |  1155 +-
+ .../Scripts/Runtime/UI/Menu/SelectLineup.cs        |   247 +
+ .../Scripts/Runtime/UI/Menu/SelectLineup.cs.meta   |     2 +
+ .../Scripts/Runtime/UI/Menu/SinglePlayerScreen.cs  |    21 +-
+ .../Runtime/UI/Menu/StreamerSelectScreen.cs        |   278 +-
+ .../Scripts/Runtime/Visuals/AchievementVisuals.cs  |    60 +
+ .../Runtime/Visuals/AchievementVisuals.cs.meta     |     2 +
+ .../DeckParty/Scripts/Runtime/Visuals/EventText.cs |     6 +
+ .../Scripts/Runtime/Visuals/GuestVisuals.cs        |   340 +-
+ .../Scripts/Runtime/Visuals/RuntimeSprites.cs      |    71 +
+ .../Scripts/Runtime/Visuals/StreamerVisuals.cs     |    19 +-
+ Assets/TextMesh Pro/Resources/TMP Settings.asset   |     5 +-
+ CLAUDE.md                                          |     2 +-
+ NewStreamersAndPopUps_Guide.md                     |   144 +
+ PricingModel.md                                    |     4 +-
+ PuzzleAreasAndAchievements_Guide.md                |   289 +
+ StreamersViewersCommunities.md                     |   162 +-
+ UIGuide.md                                         |    21 +-
+ ViewerPopUps_Guide.md                              |    98 +
+ viewers.csv                                        |    54 +-
+ 1264 files changed, 531219 insertions(+), 109670 deletions(-)
+ create mode 100644 .claude/sessions/82f9cf09-2338-4058-97fe-c78b194ee8e9/subagents/model-calls/calls.jsonl.record
+ create mode 100644 .claude/sessions/82f9cf09-2338-4058-97fe-c78b194ee8e9/tool-results/bhg8g62f1.txt
+ create mode 100644 .claude/sessions/82f9cf09-2338-4058-97fe-c78b194ee8e9/tool-results/bn168of7q.txt
+ create mode 100644 .claude/sessions/82f9cf09-2338-4058-97fe-c78b194ee8e9/tool-results/bwarbvt53.txt
+ create mode 100644 .claude/sessions/82f9cf09-2338-4058-97fe-c78b194ee8e9/tool-results/by5y3wtyc.txt
+ create mode 100644 .claude/tools/pack-assets.sh
+ create mode 100644 ActionNamesAndLanguages_Guide.md
+ create mode 100644 AnimatedEmojisAndAchievementIcons_Guide.md
+ create mode 100644 Assets/90 Animated emojis 2D.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angel.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angel.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angel.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angel.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 01.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 01.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 01.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 01.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 02.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 02.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 02.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 02.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 03.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 03.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 03.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji angry 03.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji boom head.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji boom head.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji boom head.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji boom head.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji clown.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji clown.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji clown.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji clown.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji cold.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji cold.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji cold.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji cold.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji cry 03.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji cry 03.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji cry 03.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji cry 03.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji devil smile.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji devil smile.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji devil smile.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji devil smile.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji happy 06.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji happy 06.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji happy 06.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji happy 06.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji happy 07.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji happy 07.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji happy 07.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji happy 07.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji hearts 01.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji hearts 01.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji hearts 01.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji hearts 01.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji hearts 02.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji hearts 02.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji hearts 02.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji hearts 02.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 01.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 01.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 01.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 01.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 02.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 02.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 02.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 02.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 04.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 04.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 04.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji kiss 04.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji party.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji party.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji party.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji party.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji roll eyes.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji roll eyes.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji roll eyes.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji roll eyes.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 01.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 01.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 01.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 01.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 02.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 02.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 02.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 02.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 04.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 04.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 04.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 04.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 05.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 05.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 05.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 05.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 06.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 06.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 06.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 06.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 07.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 07.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 07.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sad 07.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sceptic 01.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sceptic 01.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sceptic 01.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji sceptic 01.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji scream.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji scream.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji scream.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji scream.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile 03.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile 03.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile 03.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile 03.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile 04.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile 04.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile 04.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile 04.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile hands.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile hands.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile hands.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile hands.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile tongue 01.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile tongue 01.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile tongue 01.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji smile tongue 01.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 01.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 01.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 01.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 01.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 02.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 02.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 02.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 02.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 07.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 07.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 07.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji surprise 07.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji vomit.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji vomit.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji vomit.controller
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji vomit.controller.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji wink.anim
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Animations/Emoji wink.anim.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L kiss cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L kiss cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L kiss heart.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L kiss heart.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L smile cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow L smile cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R kiss cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R kiss cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R kiss heart.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R kiss heart.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R smile cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow R smile cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow clown L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow clown L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow clown R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow clown R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow green L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow green L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow green R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow green R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow violet L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow violet L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow violet R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow violet R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow yellow L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow yellow L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow yellow R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrow yellow R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/L/Eyebrow L 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows angry 01/R/Eyebrow R 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical/Eyebrow sceptical L down.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical/Eyebrow sceptical L down.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical/Eyebrow sceptical L up.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical/Eyebrow sceptical L up.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical/Eyebrow sceptical R down.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical/Eyebrow sceptical R down.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical/Eyebrow sceptical R up.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Brows/Eyebrows sceptical/Eyebrow sceptical R up.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle 1_2.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle 1_2.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle blue 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle blue 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle blue 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle blue 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle green.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle green.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle red.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle red.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle violet.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle violet.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle white.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle white.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle yellow.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Circle yellow.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 03 blue.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 03 blue.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 04 blue.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 04 blue.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 05 blue.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Circles/Scream/Scream circle 05 blue.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Circle black.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Circle black.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye L 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye L 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye L 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye L 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye L kiss cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye L kiss cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye L smile cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye L smile cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R kiss cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R kiss cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R smile cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R smile cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R wink kiss.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye R wink kiss.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye V L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye V L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye V R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye V R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye clown back.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye clown back.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye clown front.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye clown front.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye ellipse 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye ellipse 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye ellipse 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye ellipse 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 01 L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 01 L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 01 R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 01 R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 02 L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 02 L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 02 R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 02 R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 03 L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 03 L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 03 R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye green/Eye green 03 R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye happy L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye happy L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye happy R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye happy R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye scream L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye scream L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye scream R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye scream R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye violet.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye violet.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 01 L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 01 L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 01 R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 01 R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 02 L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 02 L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 02 R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 02 R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 03 L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 03 L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 03 R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 03 R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 04 L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 04 L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 04 R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow 04 R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eye yellow/Eye yellow.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/L/Eye L 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes angry 01/R/Eye R 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes blue/Eye 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes wink.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes wink/Wink 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes wink/Wink 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes wink/Wink 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes wink/Wink 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes wink/Wink 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Eyes wink/Wink 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Heart L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Heart L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Heart R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Heart R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Heart.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/Heart.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/White eye back.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/White eye back.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/White eye mask.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/White eye mask.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/White line.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Eyes/White line.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask 01 Emoji tongue.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask 01 Emoji tongue.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye/Mask eye L 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye/Mask eye L 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye/Mask eye L 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye/Mask eye L 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye/Mask eye L 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye/Mask eye L 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye/Mask eye L 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask eye/Mask eye L 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask vomit.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Masks/Mask vomit.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouht scream.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouht scream.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 02/Mouth 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 07.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 07.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 08.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 08.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 09.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 09.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 10.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 05/Mouth sad 10.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 07.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 07.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 08.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 08.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 09.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 09.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 10.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 06/Mouth sad 10.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07/Mouth smile 04_1.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07/Mouth smile 04_1.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07/Mouth smile 04_2.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07/Mouth smile 04_2.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07/Mouth smile 04_3.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07/Mouth smile 04_3.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07/Mouth smile 04_4.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 07/Mouth smile 04_4.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08/Mouth smile 04_1.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08/Mouth smile 04_1.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08/Mouth smile 04_2.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08/Mouth smile 04_2.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08/Mouth smile 04_3.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08/Mouth smile 04_3.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08/Mouth smile 04_4.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 08/Mouth smile 04_4.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12/Mouth back.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12/Mouth back.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12/Mouth mask.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12/Mouth mask.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12/Teeth down.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12/Teeth down.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12/Teeth up.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth 12/Teeth up.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry 01/Mouth 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 07.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 07.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 08.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 08.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 09.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 09.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 10.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 10.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 11.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 11.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 12.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 12.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 13.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 13.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 14.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 14.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 15.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth angry/Mouht 15.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth boom head.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth boom head.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth clown.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth clown.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth heart.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth heart.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth kiss.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth kiss.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth pocker face 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth pocker face 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth roll eyes.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth roll eyes.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth sad 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth sad 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth sceptical.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth sceptical.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth slip circle.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth slip circle.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 03.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 03/Mouth smile back.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 03/Mouth smile back.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 03/Mouth smile mask.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 03/Mouth smile mask.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 03/Mouth smile teeth.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile 03/Mouth smile teeth.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth smile cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth tongue 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth tongue 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth violet.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth violet/Mouth violet smile.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth violet/Mouth violet smile.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth green 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth green 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth green 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth green 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth green 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth green 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth green 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth green 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Mouths/Mouth vomit/Mouth yellow 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cheek.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cheek.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks/Crack 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks/Crack 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks/Crack 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks/Crack 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks/Crack 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks/Crack 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks/Crack 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Cracks/Crack 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Drop 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Drop 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Drop 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Drop 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hair clown L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hair clown L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hair clown R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hair clown R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hand hi L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hand hi L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hand hi R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hand hi R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hand scream L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hand scream L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hand scream R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hand scream R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hat.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Hat.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Horn L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Horn L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Horn R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Horn R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Ice down.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Ice down.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Ice up.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Ice up.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Light.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Light.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Nimbus.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Nimbus.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Nose clown.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Nose clown.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Cracks many 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Cracks many 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Cracks many 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Cracks many 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Cracks many 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Cracks many 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 07.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 07.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 08.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 08.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 09.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Pieces/Piece 09.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke circle.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke circle.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 07.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 07.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 08.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 08.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 09.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 09.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 10.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 10.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 11.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 11.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 12.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 12.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 13.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 13.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 14.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 14.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 15.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 15.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 16.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 16.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 17.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 17.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 18.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 18.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 19.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 19.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 20.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 20.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 21.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 21.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 22.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 22.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 23.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 23.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 24.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 24.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 25.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 25.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 26.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 26.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 27.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke head/Smoke head 27.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke line.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke line.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 07.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle L 07.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle LR 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle LR 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 07.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Circles/Circle R 07.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Triangle L.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Triangle L.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Triangle R.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/Triangle R.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/White spot.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Smoke/White spot.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Tongue down.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Tongue down.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Tongue top.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Tongue top.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 07.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 07.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 08.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 08.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 09.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 09.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 10.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 10.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 11.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 11.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 12.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 12.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 13.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 13.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 14.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 14.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 15.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 15.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 16.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 16.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 17.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 17.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 18.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 18.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 19.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 19.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 20.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 20.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 21.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 21.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 22.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 22.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 23.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 23.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 24.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 24.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 25.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 25.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 26.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 26.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 27.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 27.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 28.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 28.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 29.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 29.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 30.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 30.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 31.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 31.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 32.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 32.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 33.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 33.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 34.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 34.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 35.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 35.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 36.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 36.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 37.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 37.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 38.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 38.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 39.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 39.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 40.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 40.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 41.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 41.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 42.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 42.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 43.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 43.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 44.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 44.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 45.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 45.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 46.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Vomit/Vomit 46.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 01.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 01.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 02.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 02.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 03.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 03.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 04.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 04.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 05.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 05.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 06.psd
+ create mode 100644 Assets/90 Animated emojis 2D/Art/Sprites/Other/Whistle/Whistle 06.psd.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Demo.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Demo/Scripts.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Demo/Scripts/ParentFitter.cs
+ create mode 100644 Assets/90 Animated emojis 2D/Demo/Scripts/ParentFitter.cs.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji angel.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji angel.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji angry 01.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji angry 01.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji angry 02.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji angry 02.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji angry 03.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji angry 03.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji boom head.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji boom head.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji clown.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji clown.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji cold.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji cold.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji cry 03.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji cry 03.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji devil smile.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji devil smile.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji happy 06.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji happy 06.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji happy 07.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji happy 07.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji hearts 01.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji hearts 01.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji hearts 02.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji hearts 02.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji kiss 01.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji kiss 01.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji kiss 02.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji kiss 02.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji kiss 04.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji kiss 04.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji party.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji party.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji roll eyes.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji roll eyes.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 01.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 01.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 02.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 02.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 04.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 04.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 05.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 05.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 06.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 06.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 07.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sad 07.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sceptic.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji sceptic.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji scream.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji scream.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji smile 03.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji smile 03.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji smile 04.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji smile 04.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji smile hands.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji smile hands.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji smile tongue 01.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji smile tongue 01.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji surprise 01.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji surprise 01.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji surprise 02.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji surprise 02.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji surprise 07.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji surprise 07.prefab.meta
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji vomit.prefab
+ create mode 100644 Assets/90 Animated emojis 2D/Prefabs/Emojis/Emoji vomit.prefab.meta
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Localization-String-Tables-\340\244\271\340\244\277\340\244\250\340\245\215\340\244\246\340\245\200.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Localization-String-Tables-\340\244\271\340\244\277\340\244\250\340\245\215\340\244\246\340\245\200.asset.meta"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Localization-String-Tables-\340\256\244\340\256\256\340\256\277\340\256\264\340\257\215.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Localization-String-Tables-\340\256\244\340\256\256\340\256\277\340\256\264\340\257\215.asset.meta"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Localization-String-Tables-\355\225\234\352\265\255\354\226\264.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Localization-String-Tables-\355\225\234\352\265\255\354\226\264.asset.meta"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\340\244\271\340\244\277\340\244\250\340\245\215\340\244\246\340\245\200_BundledAssetGroupSchema.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\340\244\271\340\244\277\340\244\250\340\245\215\340\244\246\340\245\200_BundledAssetGroupSchema.asset.meta"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\340\244\271\340\244\277\340\244\250\340\245\215\340\244\246\340\245\200_ContentUpdateGroupSchema.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\340\244\271\340\244\277\340\244\250\340\245\215\340\244\246\340\245\200_ContentUpdateGroupSchema.asset.meta"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\340\256\244\340\256\256\340\256\277\340\256\264\340\257\215_BundledAssetGroupSchema.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\340\256\244\340\256\256\340\256\277\340\256\264\340\257\215_BundledAssetGroupSchema.asset.meta"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\340\256\244\340\256\256\340\256\277\340\256\264\340\257\215_ContentUpdateGroupSchema.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\340\256\244\340\256\256\340\256\277\340\256\264\340\257\215_ContentUpdateGroupSchema.asset.meta"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\355\225\234\352\265\255\354\226\264_BundledAssetGroupSchema.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\355\225\234\352\265\255\354\226\264_BundledAssetGroupSchema.asset.meta"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\355\225\234\352\265\255\354\226\264_ContentUpdateGroupSchema.asset"
+ create mode 100644 "Assets/AddressableAssetsData/AssetGroups/Schemas/Localization-String-Tables-\355\225\234\352\265\255\354\226\264_ContentUpdateGroupSchema.asset.meta"
+ create mode 100644 Assets/DeckParty/Art/Backgrounds/Blue-Toned Streamer Studio Apartment.png
+ create mode 100644 Assets/DeckParty/Art/Backgrounds/Blue-Toned Streamer Studio Apartment.png.meta
+ create mode 100644 Assets/DeckParty/Art/Backgrounds/Neon Purple Afterparty Lounge.png
+ create mode 100644 Assets/DeckParty/Art/Backgrounds/Neon Purple Afterparty Lounge.png.meta
+ create mode 100644 Assets/DeckParty/Art/Backgrounds/Orange Basement Streaming Setup.png
+ create mode 100644 Assets/DeckParty/Art/Backgrounds/Orange Basement Streaming Setup.png.meta
+ create mode 100644 Assets/DeckParty/Art/Backgrounds/Stylized Podcast Studio Silhouettes.png
+ create mode 100644 Assets/DeckParty/Art/Backgrounds/Stylized Podcast Studio Silhouettes.png.meta
+ create mode 100644 Assets/DeckParty/Data/Venues/Venue_stage_alcoholarms.asset
+ rename Assets/DeckParty/Data/Venues/{Venue_stage_shinobi.asset.meta => Venue_stage_alcoholarms.asset.meta} (100%)
+ create mode 100644 Assets/DeckParty/Data/Venues/Venue_stage_blackknight.asset
+ rename Assets/DeckParty/Data/Venues/{Venue_stage_softhardbodyman.asset.meta => Venue_stage_blackknight.asset.meta} (100%)
+ create mode 100644 Assets/DeckParty/Data/Venues/Venue_stage_jinnytea.asset
+ create mode 100644 Assets/DeckParty/Data/Venues/Venue_stage_jinnytea.asset.meta
+ create mode 100644 Assets/DeckParty/Data/Venues/Venue_stage_lipstickemperor.asset
+ rename Assets/DeckParty/Data/Venues/{Venue_stage_ruderadiologist.asset.meta => Venue_stage_lipstickemperor.asset.meta} (100%)
+ delete mode 100644 Assets/DeckParty/Data/Venues/Venue_stage_ruderadiologist.asset
+ delete mode 100644 Assets/DeckParty/Data/Venues/Venue_stage_shinobi.asset
+ delete mode 100644 Assets/DeckParty/Data/Venues/Venue_stage_softhardbodyman.asset
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansDevanagari SDF.asset
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansDevanagari SDF.asset.meta
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansDevanagari-Regular.ttf
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansDevanagari-Regular.ttf.meta
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansKR SDF.asset
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansKR SDF.asset.meta
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansKR-Regular.otf
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansKR-Regular.otf.meta
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansTamil SDF.asset
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansTamil SDF.asset.meta
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansTamil-Regular.ttf
+ create mode 100644 Assets/DeckParty/Fonts/NotoSansTamil-Regular.ttf.meta
+ create mode 100644 Assets/DeckParty/Fonts/OFL_notosansdevanagari.txt
+ create mode 100644 Assets/DeckParty/Fonts/OFL_notosansdevanagari.txt.meta
+ create mode 100644 Assets/DeckParty/Fonts/OFL_notosanskr.txt
+ create mode 100644 Assets/DeckParty/Fonts/OFL_notosanskr.txt.meta
+ create mode 100644 Assets/DeckParty/Fonts/OFL_notosanstamil.txt
+ create mode 100644 Assets/DeckParty/Fonts/OFL_notosanstamil.txt.meta
+ create mode 100644 Assets/DeckParty/Localization/Locales/hi.asset
+ create mode 100644 Assets/DeckParty/Localization/Locales/hi.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Locales/ko.asset
+ create mode 100644 Assets/DeckParty/Localization/Locales/ko.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Locales/ta.asset
+ create mode 100644 Assets/DeckParty/Localization/Locales/ta.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Characters_hi.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Characters_hi.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Characters_ko.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Characters_ko.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Characters_ta.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Characters_ta.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Content_hi.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Content_hi.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Content_ko.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Content_ko.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Content_ta.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Content_ta.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Gameplay_hi.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Gameplay_hi.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Gameplay_ko.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Gameplay_ko.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Gameplay_ta.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Gameplay_ta.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Multiplayer_hi.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Multiplayer_hi.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Multiplayer_ko.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Multiplayer_ko.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Multiplayer_ta.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Multiplayer_ta.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Streamers_hi.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Streamers_hi.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Streamers_ko.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Streamers_ko.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/Streamers_ta.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/Streamers_ta.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/UI_hi.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/UI_hi.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/UI_ko.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/UI_ko.asset.meta
+ create mode 100644 Assets/DeckParty/Localization/Tables/UI_ta.asset
+ create mode 100644 Assets/DeckParty/Localization/Tables/UI_ta.asset.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261218_205326.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261218_205326.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261219_115943.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261219_115943.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261219_185018.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261219_185018.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261220_135314.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261220_135314.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261221_213805.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261221_213805.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261222_164456.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261222_164456.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261222_175115.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ChatAvatar_20261222_175115.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261218_205326.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261218_205326.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261219_115943.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261219_115943.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261219_185017.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261219_185017.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261220_135313.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261220_135313.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261221_213804.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261221_213804.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261222_164455.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261222_164455.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261222_175114.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestCard_20261222_175114.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261218_205327.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261218_205327.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261219_115944.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261219_115944.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261219_185018.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261219_185018.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261220_135314.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261220_135314.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261221_213805.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261221_213805.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261222_164456.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261222_164456.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261222_175115.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/GuestRow_20261222_175115.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261218_205327.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261218_205327.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261219_115944.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261219_115944.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261219_185018.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261219_185018.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261220_135314.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261220_135314.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261221_213806.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261221_213806.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261222_164456.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261222_164456.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261222_175116.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/PlayerRow_20261222_175116.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261218_205327.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261218_205327.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261219_115944.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261219_115944.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261219_185018.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261219_185018.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261220_135314.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261220_135314.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261221_213806.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261221_213806.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261222_164456.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261222_164456.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261222_175115.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ScenarioItem_20261222_175115.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261218_205327.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261218_205327.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261219_115944.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261219_115944.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261219_185018.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261219_185018.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261220_135314.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261220_135314.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261221_213806.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261221_213806.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261222_164456.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261222_164456.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261222_175115.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/ShopItem_20261222_175115.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261218_205328.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261218_205328.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261219_115944.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261219_115944.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261219_185019.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261219_185019.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261220_135314.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261220_135314.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261221_213807.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261221_213807.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261222_164457.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261222_164457.prefab.meta
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261222_175116.prefab
+ create mode 100644 Assets/DeckParty/Prefabs/Backup/TextLine_20261222_175116.prefab.meta
+ create mode 100644 Assets/DeckParty/Scripts/Editor/Animation/GameDatabaseEditor.Emojis.cs
+ create mode 100644 Assets/DeckParty/Scripts/Editor/Animation/GameDatabaseEditor.Emojis.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Editor/UISkinEditor.Achievements.cs
+ create mode 100644 Assets/DeckParty/Scripts/Editor/UISkinEditor.Achievements.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Data/AchievementLook.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Data/AchievementLook.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Data/ViewerPopUpLook.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Data/ViewerPopUpLook.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Localization/ComplexScriptText.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Localization/ComplexScriptText.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Localization/IndicText.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Localization/IndicText.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Progression/AchievementTracker.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Progression/AchievementTracker.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/UI/Common/AchievementPopUp.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/UI/Common/AchievementPopUp.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/UI/Menu/AchievementsScreen.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/UI/Menu/AchievementsScreen.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/UI/Menu/SelectLineup.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/UI/Menu/SelectLineup.cs.meta
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Visuals/AchievementVisuals.cs
+ create mode 100644 Assets/DeckParty/Scripts/Runtime/Visuals/AchievementVisuals.cs.meta
+ create mode 100644 NewStreamersAndPopUps_Guide.md
+ create mode 100644 PuzzleAreasAndAchievements_Guide.md
+ create mode 100644 ViewerPopUps_Guide.md

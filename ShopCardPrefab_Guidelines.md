@@ -38,7 +38,8 @@ switched off in the scene. Switch it on to see the buttons while you work, and o
 | **Text > Colour / Font size** | The button's text. |
 | **Shape > Background art** | The button's shape. Use a 9-slice sprite (set its borders in the Sprite Editor) so the corners don't stretch. |
 | **Shape > Inside colour / Border colour / Border width** | The button's colours and outline. To show background art exactly as drawn, set Inside colour to white (ticked) and Border width to 0. |
-| **Shape > Size** | The button's width and height. The row makes room automatically. The Streamer active button holds the streamer's 76 px portrait as well as the icon, so keep it at least about 170 px wide. |
+| **Hover state** | Since 29 December: **Hover background art**, **Hover inside colour** and **Hover icon offset**, used while the pointer or the controller selector is over a button that can be used. See `ShopSalesAndButtons_Guide.md`, section 2. |
+| **Shape > Size** | The button's width and height. Since 29 December this is greyed out while **Button size > Same size for every button** (at the top of Toolbar buttons) is ticked, which it is by default: every button then takes that one size. Untick it to size buttons one by one again. The Streamer active button holds the streamer's 76 px portrait as well as the icon, so keep it at least about 170 px wide. |
 
 The Streamer active and Go Live buttons are filled with the site accent colour and have no border. Tick their Inside colour to change it. The portrait's ring is the **Avatar ring** entry in the UI Skin.
 
@@ -162,6 +163,8 @@ aren't parts (decorations, extra labels, backgrounds) are left as you made them.
 | **Action Badge** | Any object | Shown only on viewers with an action. | |
 | **Cant Buy Veil** | Image | Laid over the card while you can't buy it. Leave the Image switched off; the game switches it on. The colour can be set in the skin. | Veil, Dim |
 | **Sold Out** | Any object | Shown when none are left. Leave it switched off. | |
+| **Discount Badge** | Any object | Shown only on cards on sale for the whole game (Random Mix shops, since 29 December). The Price already strikes the old price through by itself; this is the extra "on sale" tag. Leave it switched off. See `ShopSalesAndButtons_Guide.md`. | Discount, Discounted, Sale, SaleBadge |
+| **Discount Text** | Text | How much is off ("-30%", from the CSV row `shop.sale_tag`). Put it inside the Discount Badge. Optional: leave it out if your badge art already says it. | SaleText, DiscountLabel |
 | **Pile Card** | Any object | One card back of the pile behind the card. Give each an **Order** (1 = nearest the card). The game shows one per copy left after the top card, so the pile shrinks as the shop runs out. Place them yourself, and put them before the card's body in the hierarchy so they draw behind it. | PileCard1, PileCard2... (by name) |
 | **Anim Root** | Any object | The part that bounces when you buy the card. Default: the whole card. If you have piles, use a "Body" object holding everything except the piles (as the template does). | |
 

@@ -54,9 +54,8 @@ namespace DeckParty.UI
             uint rivalSeed = state.Seed ^ 0x5A17u;
             var streamer = StreamerCatalog.Resolve(launch.OpponentStreamer, new System.Random((int)rivalSeed), Unlocks.StreamerMask(true));
             var rival = PartyEngine.CreateGame(state.ScenarioId, rivalSeed, state.TotalNights, streamer, trophiesToWin: state.TrophiesToWin);
-            // Same shop as yours (a Random Mix shop depends on the seed).
-            rival.Shop.Clear();
-            rival.Shop.AddRange(state.Shop);
+            // Same shop as yours (a Random Mix shop and its sale depend on the seed).
+            PartyEngine.CopyShop(state, rival);
             m_Local.AttachRival(rival, (int)(rivalSeed & 0x7FFFFFFF));
             m_Local.RivalChanged += OnRivalChanged;
 

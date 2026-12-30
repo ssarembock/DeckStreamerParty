@@ -485,7 +485,7 @@ MonoBehaviour:
     unavailableOpacity: 0
   - name: IconAddShopViewer
     slot: 52
-    sprite: {fileID: 21300000, guid: 928c56601d029eb4ea7260e9a41b092f, type: 3}
+    sprite: {fileID: 7418312964424609347, guid: fe84e0adce167ee4f860ffe5cbc51d0f, type: 3}
     imageType: 1
     pixelsPerUnitMultiplier: 1
     overrideColor: 0
@@ -713,7 +713,7 @@ MonoBehaviour:
     sprite: {fileID: 6590339191983977478, guid: ae7059fdac32ce34b83c10bb7b21de04, type: 3}
     imageType: 1
     pixelsPerUnitMultiplier: 1
-    overrideColor: 0
+    overrideColor: 1
     color: {r: 1, g: 1, b: 1, a: 1}
     iconOffset: 1
     unavailableOpacity: 0
@@ -722,7 +722,7 @@ MonoBehaviour:
     sprite: {fileID: 4748412104963035646, guid: e47da7a838902fc4984faa6ca9130e45, type: 3}
     imageType: 1
     pixelsPerUnitMultiplier: 1
-    overrideColor: 0
+    overrideColor: 1
     color: {r: 1, g: 1, b: 1, a: 1}
     iconOffset: 3
     unavailableOpacity: 0
@@ -731,7 +731,7 @@ MonoBehaviour:
     sprite: {fileID: -7675611262897574008, guid: d14bd8c9a0ce07648af8ef8f36e58871, type: 3}
     imageType: 1
     pixelsPerUnitMultiplier: 1
-    overrideColor: 0
+    overrideColor: 1
     color: {r: 1, g: 1, b: 1, a: 1}
     iconOffset: 1
     unavailableOpacity: 0
@@ -1041,6 +1041,14 @@ MonoBehaviour:
     missing: 0
     overrideColor: 0
     color: {r: 0.3254902, g: 0.3254902, b: 0.37254903, a: 1}
+  - id: ShopItem/Anim/DiscountBadge/DiscountText
+    label: Anim > Discount Badge > Discount Text
+    group: Shop tiles
+    sample: -30%
+    source: ShopItem prefab
+    missing: 0
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
   - id: PlayerRow/Rank
     label: Player Row > Rank
     group: Player rows
@@ -2196,6 +2204,11 @@ MonoBehaviour:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
       pressedIconOffset: 1
+      hoverShape: {fileID: -6072332749307981049, guid: b7cf677b03c3b4c4e93dc8e3ccea6dfd, type: 3}
+      hoverShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      hoverIconOffset: 0
       text: 0
       customText: 
       textColour:
@@ -2222,10 +2235,10 @@ MonoBehaviour:
       shapeScale: 1
       fill:
         use: 0
-        colour: {r: 0.3019608, g: 0.3372549, b: 1, a: 1}
+        colour: {r: 0.9765041, g: 0.9767381, b: 0.9811321, a: 1}
       border:
         use: 0
-        colour: {r: 0.3019608, g: 0.3372549, b: 1, a: 1}
+        colour: {r: 1, g: 1, b: 1, a: 1}
       borderWidth: 0
       size: {x: 0, y: 0}
       unavailableOpacity: 0
@@ -2234,6 +2247,11 @@ MonoBehaviour:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
       pressedIconOffset: 1
+      hoverShape: {fileID: 5216983781871958153, guid: 09ccad49e8cb51b48a2835c70ac6d932, type: 3}
+      hoverShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      hoverIconOffset: 0
       text: 0
       customText: 
       textColour:
@@ -2260,10 +2278,10 @@ MonoBehaviour:
       shapeScale: 1
       fill:
         use: 0
-        colour: {r: 0.91764706, g: 0, b: 0.09411765, a: 1}
+        colour: {r: 1, g: 1, b: 1, a: 1}
       border:
         use: 0
-        colour: {r: 0.91764706, g: 0, b: 0.09411765, a: 1}
+        colour: {r: 1, g: 1, b: 1, a: 1}
       borderWidth: 0
       size: {x: 0, y: 0}
       unavailableOpacity: 0
@@ -2272,6 +2290,11 @@ MonoBehaviour:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
       pressedIconOffset: 1
+      hoverShape: {fileID: 21300000, guid: 6eabacf22df529245929f7b0cb23dff5, type: 3}
+      hoverShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      hoverIconOffset: 1
       text: 0
       customText: 
       textColour:
@@ -2310,6 +2333,11 @@ MonoBehaviour:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
       pressedIconOffset: 0
+      hoverShape: {fileID: 0}
+      hoverShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      hoverIconOffset: 0
       text: 0
       customText: 
       textColour:
@@ -2348,6 +2376,11 @@ MonoBehaviour:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
       pressedIconOffset: 1
+      hoverShape: {fileID: 5267583079487548791, guid: e4b15cc9bce32c34db2421c94c8ed0d7, type: 3}
+      hoverShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      hoverIconOffset: 0
       text: 0
       customText: 
       textColour:
@@ -2386,6 +2419,11 @@ MonoBehaviour:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
       pressedIconOffset: 1
+      hoverShape: {fileID: 21300000, guid: 457fd93be24452a499e12018cc4d7cd1, type: 3}
+      hoverShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      hoverIconOffset: 0
       text: 0
       customText: 
       textColour:
@@ -2424,6 +2462,11 @@ MonoBehaviour:
         use: 0
         colour: {r: 1, g: 1, b: 1, a: 1}
       pressedIconOffset: 1
+      hoverShape: {fileID: 4156493710894540766, guid: cea9add1394db3141a8bf233eb3cd85b, type: 3}
+      hoverShapeFill:
+        use: 0
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      hoverIconOffset: 0
       text: 0
       customText: 
       textColour:
@@ -2438,7 +2481,9 @@ MonoBehaviour:
         use: 0
         colour: {r: 0.118, g: 0.62, b: 0.31, a: 1}
       pressedOpacity: 1
-    revision: 3
+    revision: 5
+    sameButtonSize: 1
+    buttonSize: {x: 0, y: 0}
     costSize: 0
     costGap: -2
     costColour:

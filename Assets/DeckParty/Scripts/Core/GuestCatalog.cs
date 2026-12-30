@@ -430,7 +430,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.IneffectiveTroll, "Ineffective Troll", 0, Tbd,
                     "", cash: 2, trouble: true, purchasable: false),
                 new GuestInfo(GuestType.Producer, "Producer", 3, Tbd,
-                    "Action: bring any viewer from the queue into chat (needs a free seat).", cash: 2, influence: -1, ability: AbilityKind.Fetch, abilityName: "Shoutout"),
+                    "Action: bring any viewer from the queue into chat (needs a free seat). {hype}", cash: 2, influence: -1, ability: AbilityKind.Fetch, abilityName: "Shoutout"),
                 new GuestInfo(GuestType.ChatAdmin, "Chat Admin", 4, Tbd,
                     "Action: send one viewer in chat (itself included) back to a random spot in the queue. They can join again this stream.", cash: 1, influence: -1, ability: AbilityKind.Boot, abilityName: "Kick"),
                 new GuestInfo(GuestType.Normie, "Normie", 4, Tbd,
@@ -443,7 +443,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.DieHardFan, "Die Hard Fan", 7, Tbd,
                     "Safe-House: cancels 1 Deplatform Risk while in chat.", cash: 2, influence: 1, cancels: true),
                 new GuestInfo(GuestType.MarketingManager, "Marketing Manager", 5, Tbd,
-                    "Viral Moment: brings 1 random viewer from the queue when joining. Can push chat over the Sub Cap.", cash: 4, influence: -1, brings: 1),
+                    "Viral Moment: brings 1 random viewer from the queue when joining. {hype} Can push chat over the Sub Cap.", cash: 4, influence: -1, brings: 1),
 
                 // --- Meme guests 1-10 ---
                 new GuestInfo(GuestType.DegenDog, "Degen Dog", 7, Animal,
@@ -558,7 +558,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.ClippoTheClanker, "Clippo The Clanker", 25, Tbd,
                     "", cash: -2, influence: -1, diamond: true),
                 new GuestInfo(GuestType.BiggerStar, "Bigger Star", 35, Tbd,
-                    "Viral Moment: brings 1 random viewer from the queue when joining. Can push chat over the Sub Cap.", diamond: true, brings: 1),
+                    "Viral Moment: brings 1 random viewer from the queue when joining. {hype} Can push chat over the Sub Cap.", diamond: true, brings: 1),
                 new GuestInfo(GuestType.PrecociousYouth, "Precocious Youth", 35, Tbd,
                     "", diamond: true),
                 new GuestInfo(GuestType.InternetStarpower, "Internet Starpower", 45, Tbd,
@@ -570,7 +570,7 @@ namespace DeckParty.Core
                 new GuestInfo(GuestType.SeniorMarketingManager, "Senior Marketing Manager", 50, Tbd,
                     "", cash: 5, influence: -1, diamond: true),
                 new GuestInfo(GuestType.Evangelist, "Evangelist", 55, Tbd,
-                    "Action: bring any viewer from the queue into chat (needs a free seat).", diamond: true, ability: AbilityKind.Fetch, abilityName: "Shoutout"),
+                    "Action: bring any viewer from the queue into chat (needs a free seat). {hype}", diamond: true, ability: AbilityKind.Fetch, abilityName: "Shoutout"),
 
                 // --- V3: the rest of the audience classics ---
                 new GuestInfo(GuestType.InfluentialTroll, "Influential Troll", 5, Tbd,
@@ -586,10 +586,10 @@ namespace DeckParty.Core
                     "Action: a viewer in chat permanently earns +1 Influence (up to 9).",
                     cash: 3, influence: -1, ability: AbilityKind.Style, abilityName: "Upsell"),
                 new GuestInfo(GuestType.CryptoEnthusiast, "Crypto Bro", 6, Tbd,
-                    "To the Moon: all Crypto Bros in chat share X Influence. X grows with every Bro.",
+                    "To the Moon: all Crypto Bros in chat share X Cash. X grows with every Bro.",
                     maxCopies: GameRules.GroupCardMaxCopies),
                 new GuestInfo(GuestType.GenerousDonator, "Generous Donator", 5, Tbd,
-                    "Give to the Rich!: brings the next viewer in the queue when joining. They score right away. Can push chat over the Sub Cap.", cash: 1, influence: 1),
+                    "Give to the Rich!: brings the next viewer in the queue when joining. {hype} Can push chat over the Sub Cap.", cash: 1, influence: 1),
                 new GuestInfo(GuestType.PrManager, "PR Manager", 6, Tbd,
                     "Action: send 3 other random viewers in chat back to the queue.",
                     cash: 3, influence: -1, ability: AbilityKind.SendBack, abilityName: "Damage Control"),
@@ -615,21 +615,21 @@ namespace DeckParty.Core
                     "Action: send one viewer in chat (itself included) back to a random spot in the queue. They can join again this stream.",
                     cash: 2, ability: AbilityKind.Boot, abilityName: "Kick"),
                 new GuestInfo(GuestType.OnlineJournalist, "Online Journalist", 11, Tbd,
-                    "Unwanted Guests: brings 2 random viewers from the queue when joining. Can push chat over the Sub Cap.", cash: 2, influence: 3, brings: 2),
+                    "Unwanted Guests: brings 2 random viewers from the queue when joining. {hype} Can push chat over the Sub Cap.", cash: 2, influence: 3, brings: 2),
                 new GuestInfo(GuestType.InfluentialIsolationist, "Influential Isolationist", 7, Tbd,
                     "You Shall Not Watch!: +1 Influence per empty seat.", influence: 1),
                 new GuestInfo(GuestType.BingeBunny, "Binge Bunny", 5, Tbd,
-                    "Algorithmic Rabbit Hole: permanently gains +1 Influence each time they join chat (up to 9).", cash: 1),
+                    "Login Streak: permanently gains +1 Influence each time they join chat (up to 9).", cash: 1),
                 new GuestInfo(GuestType.HateWatcher, "Hate-Watcher", 5, Tbd,
                     "+1 Risk on every other entrance to chat, starting with the first.", cash: 4),
                 new GuestInfo(GuestType.Affiliate, "Affiliate", 8, Tbd,
                     "Checkout Code: when the stream is scored, a random viewer in chat permanently earns +1 Influence (up to 9).", cash: 1),
                 new GuestInfo(GuestType.MasterOfCurrency, "Master of Currency", 12, Tbd,
-                    "Chaos Ladder: +2 Influence per viewer in chat with Risk (cancelled Risk counts).", influence: 1),
+                    "No Bad Press: +2 Influence per viewer in chat with Risk (cancelled Risk counts).", influence: 1),
                 new GuestInfo(GuestType.ExecutivePr, "Executive PR", 15, Tbd,
                     "No Bad Press: +2 Cash per viewer in chat with Risk (cancelled Risk counts).", cash: 1, influence: -1),
                 new GuestInfo(GuestType.GenZWithJob, "Gen Z with Job", 12, Tbd,
-                    "Secure The Bag: permanently gains +1 Cash each time they join chat (up to 9)."),
+                    "Login Streak: permanently gains +1 Cash each time they join chat (up to 9)."),
 
                 // --- V4.2: the Bots community's token (never bought, never kept) ---
                 new GuestInfo(GuestType.Bot, "Bot", 0, Tbd,
@@ -637,7 +637,7 @@ namespace DeckParty.Core
 
                 // --- Viewer card edits (2026-11-08): the original game's Dancer, scored as a group ---
                 new GuestInfo(GuestType.DancingJen, "Dancing Jen", 7, Tbd,
-                    "Dance Break: all Dancing Jens in chat share X Cash. X grows with every Jen.",
+                    "Dance Break: all Dancing Jens in chat share X Influence. X grows with every Jen.",
                     maxCopies: GameRules.GroupCardMaxCopies),
 
                 // --- Card edits (2026-11-10): the big Influence viewer (the starter that used to be called Whale is Fish) ---
@@ -664,7 +664,7 @@ namespace DeckParty.Core
                     "Action: look at the next viewer in the queue, then let them in or send them back to a random spot in the queue.",
                     cash: 3, trouble: true, ability: AbilityKind.Peek, abilityName: "Peek"), // 2026-12-07: 0 Influence (was -1, like the Social Media Manager)
                 new GuestInfo(GuestType.TabloidReporter, "Tabloid Reporter", 11 - VariantDiscount, Tbd,
-                    "Unwanted Guests: brings 2 random viewers from the queue when joining. Can push chat over the Sub Cap.", cash: 2, influence: 3, trouble: true, brings: 2),
+                    "Unwanted Guests: brings 2 random viewers from the queue when joining. {hype} Can push chat over the Sub Cap.", cash: 2, influence: 3, trouble: true, brings: 2),
 
                 // --- Community updates (2026-11-18): a strong Boomer (its action, Early Retirement, comes from the Boomers) ---
                 new GuestInfo(GuestType.LegacyMediaMogul, "Legacy Media Mogul", 16, Tbd,

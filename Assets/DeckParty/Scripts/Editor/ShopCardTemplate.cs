@@ -119,6 +119,9 @@ namespace DeckParty.EditorTools
             // An inner outline along the card's edge, lit only on viewers that have an action.
             MakeActionOutline(body, false);
 
+            // Random Mix sales (2026-12-29): a "-30%" tag on the picture's bottom-right corner, shown only while the card is on sale.
+            MakeDiscountBadge(body, false);
+
             // Over everything: the veil while you can't buy the card (off until then) and the sold-out cross.
             var veil = EditorUI.Image(body, "CantBuyVeil", new Color(1f, 1f, 1f, 0.62f), EditorUI.RoundedSmall);
             veil.rectTransform.Stretch();
@@ -147,7 +150,7 @@ namespace DeckParty.EditorTools
             {
                 var label = Text(group, name, placeholder, size, color, TextAlignmentOptions.Center, bold);
                 label.rectTransform.Box(new Vector2(from, 0f), new Vector2(from + 0.5f, 1f), Vector2.zero, Vector2.zero);
-                // Group cards print their steps (Dancing Jen's Cash "1/4/9/16/25"): let the number shrink to fit.
+                // Group cards print "+X" (they printed their steps, Dancing Jen's "1/4/9/16/25", until 2026-11-28): let the number shrink to fit.
                 label.overflowMode = TextOverflowModes.Overflow;
                 label.textWrappingMode = TextWrappingModes.NoWrap;
                 label.enableAutoSizing = true;
@@ -269,7 +272,12 @@ namespace DeckParty.EditorTools
                 rect.offsetMin = frame.offsetMin;
                 rect.offsetMax = frame.offsetMax;
             }
+            PutUnderVeil(root, parent, rect);
+        }
 
+        /// <summary>Orders a new part above the card's content and under the can't-buy veil and the sold-out cross.</summary>
+        static void PutUnderVeil(GameObject root, Transform parent, RectTransform rect)
+        {
             // Above the content, under the veil and the sold-out cross.
             Transform under = null;
             var veil = ShopItemView.FindPart<RectTransform>(root, ShopCardPart.Part.CantBuyVeil);
@@ -278,6 +286,70 @@ namespace DeckParty.EditorTools
             if (soldOut != null && soldOut.parent == parent && (under == null || soldOut.GetSiblingIndex() < under.GetSiblingIndex())) under = soldOut;
             if (under != null) rect.SetSiblingIndex(under.GetSiblingIndex());
             else rect.SetAsLastSibling();
+        }
+
+        // ------------------------------------------------------------------ the discount badge (Random Mix sales, 2026-12-29)
+
+        const string DiscountMenu = "Deck Party/Shop/Add Discount Badge";
+
+        /// <summary>
+        /// A "DiscountBadge" tag (red, rounded) holding a "DiscountText" ("-30%" in white), on the bottom-right corner of the
+        /// picture, switched off: the game shows it only while the card is on sale. Restyle or replace it freely; keep the
+        /// names (or the Shop Card Part markers).
+        /// </summary>
+        static RectTransform MakeDiscountBadge(Transform parent, bool undo)
+        {
+            var badge = EditorUI.Image(parent, "DiscountBadge", SitePalette.Danger, EditorUI.RoundedSmall);
+            if (undo) Undo.RegisterCreatedObjectUndo(badge.gameObject, "Add Discount Badge");
+            badge.raycastTarget = false;
+            badge.rectTransform.Place(new Vector2(0.92f, 0.36f), new Vector2(-4, 6), new Vector2(66, 28), new Vector2(1, 0));
+            Mark(badge, ShopCardPart.Part.DiscountBadge);
+            var label = Text(badge.transform, "DiscountText", "-30%", 18, Color.white, TextAlignmentOptions.Center, true);
+            label.rectTransform.Stretch(4, 2, 4, 2);
+            label.raycastTarget = false;
+            Mark(label, ShopCardPart.Part.DiscountText);
+            badge.gameObject.SetActive(false);
+            return badge.rectTransform;
+        }
+
+        /// <summary>Whether a card already has a discount badge (a marked or named Discount Badge part).</summary>
+        public static bool HasDiscountBadge(GameObject card) =>
+            card != null && ShopItemView.FindPart<Transform>(card, ShopCardPart.Part.DiscountBadge) != null;
+
+        [MenuItem(DiscountMenu, priority = 44)]
+        static void AddDiscountToSelected()
+        {
+            int done = 0;
+            foreach (var go in Selection.gameObjects)
+                if (AddDiscountBadge(go)) done++;
+            if (done == 0)
+                EditorUtility.DisplayDialog("Add Discount Badge", "Select a shop card prefab without a Discount Badge in the Project " +
+                                                                  "window (or open it in Prefab Mode), then try again.", "OK");
+        }
+
+        [MenuItem(DiscountMenu, true)]
+        static bool CanAddDiscountToSelected()
+        {
+            foreach (var go in Selection.gameObjects)
+                if (go != null && !HasDiscountBadge(go)) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// Adds the discount badge to a card prefab, in the part that bounces, above the content and under the can't-buy veil
+        /// (switched off: the game shows it on cards on sale). Prefab Mode: undoable, save the prefab; otherwise the asset is saved.
+        /// </summary>
+        public static bool AddDiscountBadge(GameObject card)
+        {
+            if (card == null || HasDiscountBadge(card)) return false;
+            return EditCard(card, (root, undo) =>
+            {
+                if (HasDiscountBadge(root)) return false;
+                var parent = OverlayParent(root);
+                var badge = MakeDiscountBadge(parent, undo);
+                PutUnderVeil(root, parent, badge);
+                return true;
+            });
         }
 
         // ------------------------------------------------------------------ the colour swipe

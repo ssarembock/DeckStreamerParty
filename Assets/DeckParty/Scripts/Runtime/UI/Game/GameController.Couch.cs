@@ -39,8 +39,8 @@ namespace DeckParty.UI
             uint seed = first.Seed ^ 0xC0C4u;
             var streamer = StreamerCatalog.Resolve(launch.OpponentStreamer, new System.Random((int)seed), Unlocks.StreamerMask());
             var second = PartyEngine.CreateGame(first.ScenarioId, seed, first.TotalNights, streamer, trophiesToWin: first.TrophiesToWin);
-            second.Shop.Clear();
-            second.Shop.AddRange(first.Shop);
+            // The same shop, and the same Random Mix sale.
+            PartyEngine.CopyShop(first, second);
             m_Local.AttachCouch(second);
             m_Local.TurnChanged += OnCouchTurnChanged;
             m_Local.RivalChanged += (_, __) => RenderAll();

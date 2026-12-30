@@ -58,6 +58,10 @@ namespace DeckParty.UI
         [Tooltip("Shown only on viewers that cancel Deplatform Risk (negative Risk: a shield).")]
         [SerializeField, FormerlySerializedAs("cancelsRiskBadge")] internal GameObject shieldBadge;
         [SerializeField] internal GameObject actionBadge;
+        [Tooltip("Shown only while the card is on sale for the whole game (Random Mix sales, 2026-12-29).")]
+        [SerializeField] internal GameObject discountBadge;
+        [Tooltip("Optional: how much is off (\"-30%\"), usually inside the Discount Badge.")]
+        [SerializeField] internal TMP_Text discountLabel;
 
         [Tooltip("The built-in card (set by the builder): UI Skin > Shop's card shape, border and pile step apply to it.")]
         [SerializeField] internal bool builtInCard;
@@ -220,11 +224,12 @@ namespace DeckParty.UI
         /// <summary>The shop's parts: price, copies left, pile, sold out, can't-buy look and the shop tooltip.</summary>
         void BindShopParts(GuestType type, GuestInfo info, PlayerState state, string blocker, int member, ShopLook look)
         {
-            // A price that isn't the printed one shows the old price struck through before it: the Lipstick Emperor's OMG, Buy It!, a
-            // rival's Saboteurs' surcharge, and The Student's Student Discount (every price 0 until the next buy; the struck
-            // price is what the card would cost without it).
+            // A price that isn't the printed one shows the old price struck through before it: a Random Mix sale (2026-12-29), the
+            // Lipstick Emperor's OMG, Buy It!, a rival's Saboteurs' surcharge, and The Student's Student Discount (every price 0
+            // until the next buy; the struck price is what the card would cost without it).
             int cost = PartyEngine.RecruitCost(state, type);
             int before = state.FreeBuys > 0 ? PartyEngine.FullRecruitCost(state, type) : info.Cost;
+            ShowSale(PartyEngine.IsDiscounted(state, type));
             bool affordable = state.Cash >= cost;
             if (priceLabel != null)
             {
@@ -383,6 +388,21 @@ namespace DeckParty.UI
                     if (pile != null) pile.SetActive(false);
             if (soldOutLabel != null) soldOutLabel.gameObject.SetActive(false);
             if (soldOutBadge != null) soldOutBadge.SetActive(false);
+            ShowSale(false);
+        }
+
+        /// <summary>
+        /// The Discount Badge part (and its "-30%" text) while the card is on sale for the whole game (Random Mix, 2026-12-29).
+        /// Never on owned or catalogue cards: a sale is a shop price.
+        /// </summary>
+        void ShowSale(bool onSale)
+        {
+            if (discountBadge != null && discountBadge.activeSelf != onSale) discountBadge.SetActive(onSale);
+            if (discountLabel == null) return;
+            // A text outside the badge hides with the sale too.
+            if (discountBadge == null || !discountLabel.transform.IsChildOf(discountBadge.transform))
+                discountLabel.gameObject.SetActive(onSale);
+            if (onSale) discountLabel.text = Loc.Get("shop.sale_tag", "percent", ShopDiscounts.Percent);
         }
 
         /// <summary>
@@ -495,6 +515,8 @@ namespace DeckParty.UI
             if (shieldBadge == null) shieldBadge = FindObject(parts, all, ShopCardPart.Part.ShieldBadge);
             if (actionBadge == null) actionBadge = FindObject(parts, all, ShopCardPart.Part.ActionBadge);
             if (soldOutBadge == null) soldOutBadge = FindObject(parts, all, ShopCardPart.Part.SoldOut);
+            if (discountBadge == null) discountBadge = FindObject(parts, all, ShopCardPart.Part.DiscountBadge);
+            if (discountLabel == null) discountLabel = Find<TMP_Text>(parts, all, ShopCardPart.Part.DiscountText);
             if (animRoot == null) animRoot = Find<RectTransform>(parts, all, ShopCardPart.Part.AnimRoot);
             if (animRoot == null) animRoot = (RectTransform)transform;
             if (communities == null) communities = FindCommunities(parts, all);
@@ -558,6 +580,9 @@ namespace DeckParty.UI
             // Parts renamed on 2026-11-15: objects still named after the old resource names count.
             { ShopCardPart.Part.Cash, new[] { "Clout" } },
             { ShopCardPart.Part.ShieldBadge, new[] { "Shield", "CancelsRiskBadge" } },
+            // Random Mix sales (2026-12-29).
+            { ShopCardPart.Part.DiscountBadge, new[] { "Discount", "Discounted", "Sale", "SaleBadge" } },
+            { ShopCardPart.Part.DiscountText, new[] { "SaleText", "DiscountLabel" } },
         };
 
         static bool NameMatches(string objectName, ShopCardPart.Part part)
@@ -583,6 +608,7 @@ namespace DeckParty.UI
                 case ShopCardPart.Part.Action:
                 case ShopCardPart.Part.Price:
                 case ShopCardPart.Part.CopiesLeft:
+                case ShopCardPart.Part.DiscountText:
                     return typeof(TMP_Text);
                 case ShopCardPart.Part.Background:
                 case ShopCardPart.Part.Frame:

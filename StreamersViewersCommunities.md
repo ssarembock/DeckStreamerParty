@@ -1,6 +1,6 @@
 # Audience Capture: Streamers, Viewers and Communities
 
-**Current rules (20 December 2026: section 2 has the four new streamers).** Everything below is what the game does today, including the card edits of 16
+**Current rules (30 December 2026: Dancing Jen and the Crypto Bro swapped resources, see the end of this paragraph; 20 December: section 2 has the four new streamers).** Everything below is what the game does today, including the card edits of 16
 November (Mods and the new Gatekeepers, Hype Men spare seats, Boomer levels, the Boomer Troll and the two
 Isolationists, and Loyal Fan and Fish in every shop) and of 18 November (the **Lurkers** community and five **risky
 variants**, section 3.4), two new streamers that start **locked** (Kai Sonnet and Train Wrex, section 2), and the
@@ -23,7 +23,7 @@ Streamhoven**) and the tutorial-only **The Student** (section 2), two new viewer
 Account**, in Monetization Meeting and Algorithm Magic), and Palmane's Pal Sphere without a price limit. On **6
 December**: a new community, **Copy Pasta** (section 4), with two new viewers (**Parody Account** and **Clip
 Reuploader**, section 3.2, in Brand Deal Wishlist and Algorithm Magic); every Hype Man's brought-in viewers now **score
-once right away** as well as at the end of the stream; and the tutorial set swaps the Producer for the Online Journalist
+once immediately** as well as at the end of the stream; and the tutorial set swaps the Producer for the Online Journalist
 and the Chat Admin for the Binge Bunny. On **7 December**: the Hype Men's spare seats are gone, and instead every Hype
 Men point makes the viewers they bring in **score once more on arrival** (up to 3 more, section 4); a new streamer,
 **AsmonPyrite** (Unclean The Room, section 2); and the tutorial set is now Chat Admin, Marketing Manager, Die Hard Fan,
@@ -39,7 +39,10 @@ levels** (section 5): Going Live, Hype Train, Birds of a Feather, Revolving Door
 Exchange Programme, Copy That and Random Mix. Clickbait Roulette, Brand Deal Wishlist, Monetization Meeting and
 Algorithm Magic are gone. Later on **9 December**: the **Producer is a Hype Man** too (its fetched viewer scores on
 arrival; cost 10), **Revolving Door** has no Mods (Gen-Z and Gatekeepers only), and a tenth level, **Corporate
-Synergy** (16), is about the Staff: their salaries against the Staff community's bonus.
+Synergy** (16), is about the Staff: their salaries against the Staff community's bonus. On **30 December**: **Dancing Jen** scores Influence and the
+**Crypto Bro** Cash, with the same tables (their prices follow: 12 and 5); every Hype Man's description says that the
+viewers it brings in score **immediately**, with how many times in brackets; and two pairs of identical effects share one
+name: **No Bad Press** (Executive PR and Master of Currency) and **Login Streak** (Binge Bunny and Gen Z with Job).
 
 **Changing it:**
 - Rewrite any rule, number, community list or name directly.
@@ -362,7 +365,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Cost** 10 (9 December, second batch: a Hype Man now; was 5) · **Scores** +2 Cash, −1 Influence
 - **Action · Shoutout:** choose any viewer in the queue to join chat, if there's room. Trophy viewers included: this is
   the same action as the Evangelist's. As a Hype Man (since 9 December, second batch), the viewer it fetches **scores
-  once right away**, plus once more per Hype Men point (section 4).
+  once immediately**, plus once more per Hype Men point (section 4). Its description says so, with the number of
+  times in brackets (30 December).
 - **Communities:** Staff, Hype Men
 - **Sets:** Corporate Synergy
 
@@ -448,7 +452,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Marketing Manager · `MarketingManager`
 - **Cost** 9 (pricing model since 8 December; was 5) · **Scores** +4 Cash, −1 Influence
-- **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores right away (banked;
+- **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores immediately (banked;
   since 6 December, every Hype Man's guests do; once more per Hype Men point since 7 December) and again with the
   stream. This can push chat over the Sub Cap.
 - **Communities:** Staff, Hype Men (since 26 November: every viewer that brings others in is a Hype Man)
@@ -467,7 +471,7 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Generous Donator · `GenerousDonator`
 - **Cost** 8 (pricing model since 8 December; was 5) · **Scores** +1 Cash, +1 Influence
-- **Effect · Give to the Rich!:** when joining, brings in the next viewer from the queue and scores them right away
+- **Effect · Give to the Rich!:** when joining, brings in the next viewer from the queue and scores them immediately
   (once, plus once more per Hype Men point since 7 December). That score is banked, so it's kept even if the stream
   fails.
 - **Communities:** Hype Men
@@ -475,7 +479,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Binge Bunny · `BingeBunny`
 - **Cost** 13 (pricing model since 8 December; was 5) · **Scores** +1 Cash
-- **Effect · Algorithmic Rabbit Hole** (since 8 December; it was +1 Cash per Loyal Fan): permanently gains +1
+- **Effect · Login Streak** (named Algorithmic Rabbit Hole until 30 December, when it took the name of Gen Z with Job's
+  identical effect; since 8 December; it was +1 Cash per Loyal Fan): permanently gains +1
   Influence every time it joins chat (up to 9 Influence printed), even if the stream then fails. This was Gen Z with
   Job's effect.
 - **Communities:** Core Fanbase, Gen-Z (Gen-Z since 8 December)
@@ -489,10 +494,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** Ghost Town
 
 #### Crypto Bro · `CryptoEnthusiast`
-- **Cost** 7 (pricing model since 8 December; was 6) · **Scores** as a group (below) · **Copies** up to 5
-- **Effect · To the Moon:** all Crypto Bros in chat score Influence together: 0 / 1 / 4 / 9 / 16 Influence in total for
-  1 / 2 / 3 / 4 / 5 of them. The total is split between the copies, with the remainder on the first one in chat.
-  The card says **+X** Influence; the hover pop-up lists X for 1 to 5 in chat. Named Crypto Bro since 2026-11-28 (it was
+- **Cost** 5 (30 December, now that it scores Cash; 7 from 8 December, 6 before) · **Scores** as a group (below) · **Copies** up to 5
+- **Effect · To the Moon:** all Crypto Bros in chat score Cash together: 0 / 1 / 4 / 9 / 16 Cash in total for
+  1 / 2 / 3 / 4 / 5 of them (Influence until 30 December). The total is split between the copies, with the remainder on
+  the first one in chat. The card says **+X** Cash; the hover pop-up lists X for 1 to 5 in chat. Named Crypto Bro since 2026-11-28 (it was
   Crypto Enthusiast; the code id is unchanged).
 - **Communities:** Millennials
 - **Sets:** Birds of a Feather, Generational Trauma
@@ -549,10 +554,10 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 - **Sets:** Revolving Door
 
 #### Dancing Jen · `DancingJen`
-- **Cost** 8 (pricing model since 8 December; was 7) · **Scores** as a group (below) · **Copies** up to 5
-- **Effect · Dance Break:** all Dancing Jens in chat score Cash together: 1 / 4 / 9 / 16 / 25 Cash in total for
-  1 / 2 / 3 / 4 / 5 of them. The total is split between the copies, with the remainder on the first one in chat.
-  The card says **+X** Cash; the hover pop-up lists X for 1 to 5 in chat (since 2026-11-28).
+- **Cost** 12 (30 December, now that it scores Influence; 8 from 8 December, 7 before) · **Scores** as a group (below) · **Copies** up to 5
+- **Effect · Dance Break:** all Dancing Jens in chat score Influence together: 1 / 4 / 9 / 16 / 25 Influence in total for
+  1 / 2 / 3 / 4 / 5 of them (Cash until 30 December). The total is split between the copies, with the remainder on the
+  first one in chat. The card says **+X** Influence; the hover pop-up lists X for 1 to 5 in chat (since 2026-11-28).
 - **Communities:** Millennials
 - **Sets:** Birds of a Feather, Exchange Programme
 
@@ -593,7 +598,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Master of Currency · `MasterOfCurrency`
 - **Cost** 15 (pricing model since 8 December; was 12) · **Scores** +1 Influence
-- **Effect · Chaos Ladder:** +2 Influence for every viewer in chat who carries Risk (cancelled Risk still counts).
+- **Effect · No Bad Press** (named Chaos Ladder until 30 December, when it took the name of the Executive PR's identical
+  effect): +2 Influence for every viewer in chat who carries Risk (cancelled Risk still counts).
 - **Communities:** Troll Army (left the Boomers on 8 December)
 - **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
@@ -625,8 +631,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Online Journalist · `OnlineJournalist`
 - **Cost** 19 (pricing model since 8 December; was 11) · **Scores** +2 Cash, +3 Influence
-- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score right
-  away (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
+- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score
+  immediately (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
   over the Sub Cap. (Called Online Scandal until 10 November.)
 - **Communities:** Hype Men
 - **Sets:** Hype Train
@@ -643,7 +649,8 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
 
 #### Gen Z with Job · `GenZWithJob`
 - **Cost** 6 (pricing model since 8 December; was 12) · **Scores** nothing printed at first
-- **Effect · Secure The Bag** (since 8 December it grows Cash; Binge Bunny took the Influence growth): permanently
+- **Effect · Login Streak** (named Secure The Bag until 30 December, when it took the Binge Bunny's name for the same
+  rule; since 8 December it grows Cash; Binge Bunny took the Influence growth): permanently
   gains +1 Cash every time they join chat (up to 9 Cash printed), even if the stream then fails.
 - **Communities:** Gen-Z
 - **Sets:** Revolving Door
@@ -710,7 +717,7 @@ them.
 
 #### Bigger Star · `BiggerStar`
 - **Cost** 33 (pricing model since 8 December; was 35) · **Scores** nothing
-- **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores right away (since 6
+- **Effect · Viral Moment:** brings the next viewer from the queue along when joining, who scores immediately (since 6
   December; once more per Hype Men point since 7 December) and again with the stream.
 - **Communities:** Hype Men
 - **Sets:** Hype Train, Copy That
@@ -748,7 +755,7 @@ them.
 
 #### Evangelist · `Evangelist`
 - **Cost** 38 (9 December; was 35) · **Scores** nothing
-- **Action · Shoutout:** choose any viewer in the queue to join chat, even another Trophy viewer; they score right away
+- **Action · Shoutout:** choose any viewer in the queue to join chat, even another Trophy viewer; they score immediately
   (since 6 December, as a Hype Man's guest; once more per Hype Men point since 7 December) and again with the stream.
   It needs a free seat (until 7 December a Hype Men spare seat also counted).
 - **Communities:** Hype Men
@@ -801,8 +808,8 @@ Game Database. It isn't in any preset set yet: it shows up in **Open Lobby** and
 #### Tabloid Reporter · `TabloidReporter`
 - **Variant of** Online Journalist
 - **Cost** 13 (pricing model since 8 December; was 8) · **Scores** +2 Cash, +3 Influence · **Risk** 1
-- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score right
-  away (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
+- **Effect · Unwanted Guests:** brings the next two viewers from the queue along when joining, who each score
+  immediately (since 6 December; once more per Hype Men point since 7 December) and again with the stream. This can push chat
   over the Sub Cap.
 - **Communities:** Hype Men
 - **Sets:** Hype Train
@@ -931,12 +938,15 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **Members (2):** PR Manager, Distraught Cat. *Two members means 1 point at most (6 viewers).*
 
 ### Hype Men · `HypeMen`
-- **Rule (7 December):** every viewer **a Hype Man brings in** scores **right away, once plus once more per point**
+- **Rule (7 December):** every viewer **a Hype Man brings in** scores **immediately, once plus once more per point**
   (1 point = twice, 2 = three times, 3 = four times). Those arrival scores are banked straight away, so they're kept
   even if the stream then fails. The guest also scores normally when the stream is scored.
 - **What counts as "brought in by a Hype Man":** the viewers Marketing Manager (since 26 November), Online Journalist,
   Tabloid Reporter and Bigger Star bring along, the viewer Generous Donator brings in, and the viewer the Evangelist's
-  or (since 9 December, second batch) the Producer's Shoutout fetches. Every viewer that brings others in as it joins is a Hype Man (26 November;
+  or (since 9 December, second batch) the Producer's Shoutout fetches. Since 30 December any viewer a Hype Man brings
+  into chat scores this way, whichever way it comes in (`PartyEngine.BringIn`), and every Hype Man's description says
+  so: "They score (1) time immediately", the bracket showing the number right now for a Hype Man in chat
+  (`card.hype_scores`, the `{hype}` placeholder; a card you take out of the Hype Men in the Game Database drops the line). Every viewer that brings others in as it joins is a Hype Man (26 November;
   `GuestCatalog.BringsOnJoin`, Game Database communities revision 11 adds it to your edits once).
 - **Details:** a guest who isn't still in chat once its own arrival is over (it crashed the server, for example)
   doesn't score. The number of arrival scorings is read when the guest arrives, so a Hype Man who joins and lifts the
@@ -1136,6 +1146,10 @@ of Currency, Bunker Billionaire and Power-Tripping Mod.
 - **Preset sets:** each one's shop sells the viewers listed.
 - **Random Mix:** sells Loyal Fan, Fish, 13 random regular viewers (at least 3 of them carrying Risk) and 3 random
   Trophy viewers, picked again every season. Until 18 November it was 12 regular viewers with no Risk rule.
+  - **Sales** (29 December): in half of all Random Mix games, some of the set's own picks are on sale for the whole
+    game, 30% off (rounded down, at least 1 Cash off). Out of 100 games: 50 have no sale, 39 have one card on sale, 10
+    have two and 1 has three. Trophy viewers can be on sale; Loyal Fan, Fish and 1-Cash cards never are. Every player in a
+    match gets the same sale (`ShopDiscounts.cs`, `PartyEngine.ShopPrice`).
 - **Open Lobby:** sells every buyable viewer.
 - **Custom Set** (7, added 29 November): sells the viewers the player picks in the Custom Set pop-up (any buyable viewers,
   at least one Trophy viewer; Loyal Fan and Fish are always in). The last set used is saved between runs. In a lobby the

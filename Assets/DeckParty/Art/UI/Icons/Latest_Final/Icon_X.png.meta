@@ -103,12 +103,12 @@ TextureImporter:
       name: Icon_X_0
       rect:
         serializedVersion: 2
-        x: 95
-        y: 95
-        width: 118
-        height: 118
+        x: 69
+        y: 78
+        width: 171
+        height: 157
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

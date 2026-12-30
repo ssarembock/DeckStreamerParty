@@ -65,6 +65,7 @@ Sorted by new price. "Old" is the price before this change.
 | Loyal Fan | 2 | **3** | +1 | 1 Influence +3 (9 December: it swapped with the Fish) |
 | Data Broker | 5 | **3** | -2 | 3 Cash +6, Risk -6, action Peek +3 |
 | Chat Admin | 4 | **4** | 0 | 1 Cash +2, -1 Influence -3, negative Influence -1, action Boot +4, 2 communities +2 |
+| Crypto Bro | 6 | **5** | -1 | group share at 4 copies (Cash) +4.5 (30 December: Cash, it was Influence) |
 | Hate-Watcher | 5 | **5** | 0 | 4 Cash +8, Risk every other entrance -3 |
 | Junior PR Manager | 5 | **5** | 0 | 2 Cash +4, -1 Influence -3, negative Influence -1, action Send Back +3, 2 communities +2 |
 | Account Manager | 5 | **6** | +1 | 3 Cash +6, -1 Influence -3, negative Influence -1, action Style +4 |
@@ -75,12 +76,10 @@ Sorted by new price. "Old" is the price before this change.
 | Bot Detector | 8 | **7** | -1 | 1 Cash +2, action Boot Pair +5 |
 | Bunker Billionaire | 7 | **7** | 0 | 1 Cash +2, Risk -6, Early Retirement +3, +1 Cash per empty space +4, 2 communities +2, Boomer +2 |
 | Chat Arbitrator | 7 | **7** | 0 | -1 Influence -3, negative Influence -1, action Calm +5, clears every Risk +6 |
-| Crypto Bro | 6 | **7** | +1 | group share at 4 copies (Influence) +6.75 |
 | Cybersecurity Engineer | 4 | **7** | +3 | 3 Cash +6, -1 Influence -3, negative Influence -1, action Peek +3, 2 communities +2 |
 | PR Manager | 6 | **7** | +1 | 3 Cash +6, -1 Influence -3, negative Influence -1, action Send Back +3, 2 communities +2 |
 | Promo Code User | 5 | **7** | +2 | 1 Cash +2, +3 Influence if chat is full +4.5 |
 | Social Media Manager | 8 | **7** | -1 | 3 Cash +6, -1 Influence -3, negative Influence -1, action Peek +3, 2 communities +2 |
-| Dancing Jen | 7 | **8** | +1 | group share at 4 copies (Cash) +8 |
 | Generous Donator | 5 | **8** | +3 | 1 Cash +2, 1 Influence +3, brings 1 +3 |
 | Highly Risky Collaborator | 6 | **8** | +2 | 4 Influence +12, Risk -6, 2 communities +2 |
 | Normie | 4 | **8** | +4 | 1 Cash +2, Shield +6 |
@@ -96,6 +95,7 @@ Sorted by new price. "Old" is the price before this change.
 | Doomer | 7 | **12** | +5 | 1 Cash +2, +2 Cash per Risk +8, 2 communities +2 |
 | Terminally Online | 5 | **12** | +7 | 1 Cash +2, Risk -6, +15 Cash with only Lurkers +7.5, +2 Cash per empty space +8, can't be removed -2, 2 communities +2 |
 | Billionaire Benefactor | 9 | **12** | +3 | 4 Influence +12 (9 December: Core Fanbase, no Early Retirement) |
+| Dancing Jen | 7 | **12** | +5 | group share at 4 copies (Influence) +12 (30 December: Influence, it was Cash) |
 | Clip Reuploader | 10 | **13** | +3 | 2 Cash +4, Risk -6, Copy Paste +5, can copy a Trophy viewer for good +10 |
 | Billionaire Isolationist | 10 | **13** | +3 | 1 Cash +2, Early Retirement +3, +1 Cash per empty space +4, 2 communities +2, Boomer +2 |
 | Binge Bunny | 5 | **13** | +8 | 1 Cash +2, +1 Influence for good every entrance +9, 2 communities +2 |
@@ -130,6 +130,7 @@ The formula only follows the rules above. These results are what those rules giv
 - **Shields cost more.** Normie 4 → 8, Die Hard Fan 7 → 13. A Shield is worth as much as Risk costs (6), as you set it.
 - **Hype Men cost more.** Marketing Manager 5 → 9, Online Journalist 11 → 19. Each brought-in viewer adds +3. **Tutorial:** in its third shop the player now can't afford the Marketing Manager (7 Cash), so Student Discount makes the Marketing Manager free, with its own panel ("Too expensive? Not now!"). The Online Journalist is the free card only for a player who could afford the Marketing Manager anyway. Streams 1 and 2 of the tutorial didn't change: the Chat Admin still costs 4, so 1 Cash is left and shop 2 still has nothing to buy.
 - **The Producer is a Hype Man** (9 December, second batch): its Shoutout's viewer scores on arrival, so it went from 5 to 10, and the Evangelist from 35 to 38. It's the cheapest way to fetch exactly the viewer you want, and with the Marketing Manager it makes Corporate Synergy's Hype Men point.
+- **Random Mix sales** (29 December): in half of all Random Mix games, 1 to 3 of the set's own cards cost 30% less (rounded down, at least 1 Cash off) for the whole game. The sale sits on top of the prices in this table, which don't change. Loyal Fan and Fish are never on sale. Details: `ShopSalesAndButtons_Guide.md`. In code, `PartyEngine.ShopPrice` gives a card's price in one season, and `ShopDiscounts.cs` holds the numbers.
 - **Power User** costs **8**, set by hand (10 December). The formula gives 15 (+3 Cash and +3 Influence), but buying one helps your rivals: every copy anyone buys makes the next one stronger, and they can still buy that next copy this shop while you can't (one per player per shop). It's the only price set by hand: `GuestPricing.TryGetSetPrice` (the `s_SetPrices` table, with the reason). The breakdown still lists what the formula gives, then one line takes it to 8.
 
 ## 5. Changing it
