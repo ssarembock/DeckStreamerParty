@@ -115,7 +115,7 @@ Build Everything changes these in your Puzzle Library. It only touches a star th
 or one set past stream 20. The other stars (Never Deplatformed, copies in a stream, and so on) are unchanged.
 
 **Not changed:**
-- **Versus the AI** is still 25 streams and 4 Trophies. Say if it should be 20 and 3 too. (Changed on 31 December:
+- **Versus the AI** is still 25 streams and 4 Trophies. Say if it should be 20 and 3 too. (Changed on 30 December:
   20 and 3. See CampaignAndStreamButtons_Guide.md.)
 - **Endless** is unchanged.
 
@@ -191,7 +191,7 @@ on. The streamer walks to the second area's first level.
 ## Calls made (say if you want them the other way)
 
 - Ready shows only **online** in Free For All, 2v2 and co-op. Couch play has no Ready (it's Take Turns).
-- **Versus the AI** stays at 25 streams and 4 Trophies (20 and 3 since 31 December).
+- **Versus the AI** stays at 25 streams and 4 Trophies (20 and 3 since 30 December).
 - "Win by stream" stars came forward by about 4/5.
 - The **Speedrunner** achievement (win a single-player season by stream 10) is easier with 3 Trophies.
 - The **Power User** now follows the general rule (4 + 2 per other player) instead of 4 per player.

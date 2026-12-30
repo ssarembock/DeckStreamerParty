@@ -103,7 +103,8 @@ namespace DeckParty
                 case PuzzleGoalKind.PermanentCopiesInStream: return SeasonFeats.Get(s, SeasonFeat.MostPermanentCopies) >= need;
                 case PuzzleGoalKind.NoRiskyAudience:
                     foreach (var g in s.Rolodex)
-                        if (g != null && !g.Temporary && g.BaseInfo.Trouble) return false;
+                        // A card that lost its Risk to an Easy Interview (2026-12-30) counts as clean.
+                        if (g != null && !g.Temporary && !g.RiskFree && g.BaseInfo.Trouble) return false;
                     return true;
                 case PuzzleGoalKind.CommunityMaxed: return SeasonFeats.Get(s, SeasonFeat.MostCommunityPoints, (int)community) >= PointsNeeded;
                 case PuzzleGoalKind.NeverShortOfInfluence: return SeasonFeats.Get(s, SeasonFeat.InfluenceShortfalls) == 0;
@@ -388,7 +389,7 @@ namespace DeckParty
 
         // ================================================================== areas (2026-12-18)
 
-        // Shown as "Campaign" since 2026-12-31 (the id stays "puzzles", it names CSV keys).
+        // Shown as "Campaign" since 2026-12-30 (the id stays "puzzles", it names CSV keys).
         static readonly PuzzleSection s_WholeMap = new PuzzleSection { id = "puzzles", fallbackName = "Campaign" };
 
         /// <summary>The number of areas (a library without any counts as one area holding every level).</summary>
@@ -492,12 +493,12 @@ namespace DeckParty
                 new PuzzleGoal(PuzzleGoalKind.EarlyRetirements, 3), new PuzzleGoal(PuzzleGoalKind.SameHeir, 3),
                 Focus(Community.Boomer, Community.Millennial), Viewers(GuestType.BigBoomer, GuestType.LegacyMediaMogul, GuestType.SeniorMarketingManager,
                     GuestType.BoomerTroll, GuestType.BillionaireIsolationist, GuestType.CryptoEnthusiast), StreamerType.Palmane),
-            // 6 Lurkers-only streams, and the Mods clearing the room. Ludwig van Streamhoven's Collab Symphony fills small chats'
-            //   communities.
+            // 6 Lurkers-only streams, and the Mods clearing the room. Soviet Softball's Easy Interview (2026-12-30, in Ludwig van
+            //   Streamhoven's place) takes the Risk off Terminally Online, which nothing can remove, kick or ban.
             Level("ghost_town", StudioId, ScenarioCatalog.GhostTownScenarioId, new Vector2(0.86f, 0.36f), new Color(0.55f, 0.95f, 0.78f),
                 new PuzzleGoal(PuzzleGoalKind.LurkerStreams, 2), new PuzzleGoal(PuzzleGoalKind.KicksInStream, 5),
                 Focus(Community.Lurkers, Community.Mods), Viewers(GuestType.ForeverAlone, GuestType.TerminallyOnline, GuestType.ChatAdmin,
-                    GuestType.BotDetector, GuestType.TechAdmin, GuestType.PlatformOwner), StreamerType.Streamhoven),
+                    GuestType.BotDetector, GuestType.TechAdmin, GuestType.PlatformOwner), StreamerType.SovietSoftball),
 
             // ----- The Big Leagues -----
             // 7 Influence from Cash: hold a pile of it. Train Wrex gambles, like the Degen Dog.

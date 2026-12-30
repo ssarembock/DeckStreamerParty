@@ -80,7 +80,7 @@ namespace DeckParty
                 case StreamerType.TrainWrex: return new Color32(46, 204, 113, 255);
                 case StreamerType.TheStudent: return new Color32(255, 140, 90, 255);
                 case StreamerType.XQueue: return new Color32(0, 200, 220, 255);
-                case StreamerType.Streamhoven: return new Color32(214, 168, 64, 255);
+                case StreamerType.SovietSoftball: return new Color32(212, 225, 87, 255); // softball optic yellow
                 case StreamerType.AsmonPyrite: return new Color32(132, 156, 58, 255); // fool's-gold olive
                 case StreamerType.JinnyTea: return new Color32(96, 206, 178, 255); // jasmine-tea mint
                 default: return UIPalette.TextDim;
@@ -108,7 +108,7 @@ namespace DeckParty
                 case StreamerType.TrainWrex: return "TW";
                 case StreamerType.TheStudent: return "ST";
                 case StreamerType.XQueue: return "XQ";
-                case StreamerType.Streamhoven: return "LV";
+                case StreamerType.SovietSoftball: return "SB";
                 case StreamerType.AsmonPyrite: return "AP";
                 case StreamerType.JinnyTea: return "JT";
                 default: return "?";
@@ -168,7 +168,7 @@ namespace DeckParty
             {
                 case StreamerType.MrShark:
                 case StreamerType.IRunFast:
-                case StreamerType.Streamhoven:
+                case StreamerType.SovietSoftball:
                 case StreamerType.AlcoholArms:
                 case StreamerType.BlackKnight:
                     return StreamPlatform.Cough;

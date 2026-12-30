@@ -59,7 +59,7 @@ namespace DeckParty.UI
         IOnlinePlatform m_AvatarPlatform;
         bool m_Applying;
         /// <summary>The host's custom set (their saved one), sent with the match settings (2026-11-29).</summary>
-        List<GuestType> m_HostCustom;
+        CustomSetChoice m_HostCustom;
         /// <summary>After the Character Set selector's arrows: the host's Custom Set button, or the others' See the Set.</summary>
         Button m_CustomButton;
         TMP_Text m_CustomLabel;
@@ -394,16 +394,18 @@ namespace DeckParty.UI
         void PushSettings()
         {
             if (m_Applying || m_Session == null || !m_Session.IsServer) return;
-            m_Session.ServerSetSettings(new MatchSettings
+            var settings = new MatchSettings
             {
                 ScenarioId = ScenarioCatalog.All[Mathf.Clamp(scenarioSelector.Index, 0, ScenarioCatalog.All.Count - 1)].Id,
                 Mode = ModeAt(modeSelector.Index),
                 Nights = (byte)s_NightOptions[Mathf.Clamp(nightsSelector.Index, 0, s_NightOptions.Length - 1)],
                 TurnSeconds = (ushort)SelectedTimer(),
                 ShopSeconds = (ushort)(shopTimerSelector != null ? ShopTimers.Presets[Mathf.Clamp(shopTimerSelector.Index, 0, ShopTimers.Presets.Length - 1)] : 0),
-                // The host's custom set travels with the settings (used when the Character Set is the custom set).
-                CustomSet = GuestSetMask.Of(m_HostCustom ?? CustomSetStore.Load()),
-            });
+            };
+            // The host's custom set (its viewers and discounts) travels with the settings (used when the Character Set is the
+            // custom set).
+            settings.SetCustom(m_HostCustom ?? CustomSetStore.Load());
+            m_Session.ServerSetSettings(settings);
         }
 
         // ------------------------------------------------------------------ the custom set (2026-11-29)
@@ -450,15 +452,15 @@ namespace DeckParty.UI
             if (m_CustomLabel != null) m_CustomLabel.text = Loc.Get(isHost ? (custom ? "lobby.custom_edit" : "lobby.custom_pick") : "lobby.custom_see");
             // Someone looking at the host's set sees it change as the host edits it (and it closes if the host picks another set).
             if (isHost) return;
-            if (custom) CustomSetView.RefreshView(settings.CustomViewers);
+            if (custom) CustomSetView.RefreshView(settings.CustomChoice);
             else CustomSetView.Cancel();
         }
 
         /// <summary>The summary's line on the custom set ("Custom set: 18 viewers, 2 Trophy viewers"), or null.</summary>
         static string CustomSetLine(MatchSettings settings)
         {
-            var viewers = settings.CustomViewers;
-            return viewers != null ? Loc.Get("lobby.custom_summary", "count", viewers.Count, "trophies", CustomSets.CountTrophies(viewers)) : null;
+            var set = settings.CustomChoice;
+            return set != null ? Loc.Get("lobby.custom_summary", "count", set.Count, "trophies", CustomSets.CountTrophies(set.Viewers)) : null;
         }
 
         void OnCustomSetClicked()
@@ -466,8 +468,8 @@ namespace DeckParty.UI
             if (m_Session == null) return;
             if (!m_Session.IsServer)
             {
-                var viewers = m_Session.Settings.CustomViewers;
-                if (viewers != null) CustomSetView.View(viewers);
+                var set = m_Session.Settings.CustomChoice;
+                if (set != null) CustomSetView.View(set);
                 return;
             }
             CustomSetView.Edit(m_HostCustom ?? CustomSetStore.Load(), set =>

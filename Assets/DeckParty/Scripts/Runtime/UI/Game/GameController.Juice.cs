@@ -504,8 +504,17 @@ namespace DeckParty.UI
                     case GameEventType.SubathonReady:
                     case GameEventType.DoubleDownReady:
                     case GameEventType.ReactReady:
-                    case GameEventType.SymphonyReady:
                         Consider(Sfx.Notify, 4);
+                        break;
+                    case GameEventType.EasyInterview:
+                        // Soviet Softball's Easy Interview (2026-12-30): which card lost its Risk, and a nod from the Audience button.
+                        if (partner == null && who == null)
+                        {
+                            ToastView.Show(Loc.Get("game.easy_interview", "viewer", GuestVisuals.NameTag(e.Guest)), ToastKind.Success);
+                            var audience = AudienceButtonRect();
+                            if (audience != null) Fx.Play(FxCue.CounterPunch, audience, 1.2f);
+                        }
+                        Consider(Sfx.Coin, 5);
                         break;
                     // --- 2026-12-05 (second batch) ---
                     case GameEventType.FreeBuyArmed:

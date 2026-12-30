@@ -142,16 +142,26 @@ namespace DeckParty.UI
 
         /// <summary>
         /// A viewer card from the catalogue, not one someone owns (2026-11-29: the character set screen and the Custom Set
-        /// pop-up): the card's face, its hover pop-up, no price or pile.
+        /// pop-up): the card's face, its hover pop-up, no price or pile. <paramref name="onSale"/>: a custom set's viewer on
+        /// discount (2026-12-30), with its Discount Badge.
         /// </summary>
-        public void ShowType(GuestType type, bool clickable)
+        public void ShowType(GuestType type, bool clickable, bool onSale = false)
         {
             if (Item == null) return;
             GuestId = -1;
             gameObject.SetActive(true);
-            Item.BindCatalogue(type, clickable);
+            Item.BindCatalogue(type, clickable, onSale);
             if (m_Tilt != null) m_Tilt.Refresh();
             ApplyLook();
         }
+
+        /// <summary>A catalogue card's discount on or off (its Discount Badge and the sale price in its hover pop-up).</summary>
+        public void SetSale(bool onSale)
+        {
+            if (Item != null) Item.ShowCatalogueSale(onSale);
+        }
+
+        /// <summary>Whether the card has a Discount Badge part of its own.</summary>
+        public bool HasSaleBadge => Item != null && Item.HasDiscountBadge;
     }
 }

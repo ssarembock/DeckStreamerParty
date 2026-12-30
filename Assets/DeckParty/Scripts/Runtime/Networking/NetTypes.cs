@@ -316,6 +316,8 @@ namespace DeckParty.Networking
         /// the host's own saved set, sent to everyone so the lobby can show it.
         /// </summary>
         public GuestSetMask CustomSet;
+        /// <summary>The custom set's viewers the host put on discount for the whole game (2026-12-30), a subset of <see cref="CustomSet"/>.</summary>
+        public GuestSetMask CustomDiscounts;
 
         public static MatchSettings Default => new MatchSettings
         {
@@ -337,18 +339,33 @@ namespace DeckParty.Networking
             serializer.SerializeValue(ref CustomSet.W1);
             serializer.SerializeValue(ref CustomSet.W2);
             serializer.SerializeValue(ref CustomSet.W3);
+            serializer.SerializeValue(ref CustomDiscounts.W0);
+            serializer.SerializeValue(ref CustomDiscounts.W1);
+            serializer.SerializeValue(ref CustomDiscounts.W2);
+            serializer.SerializeValue(ref CustomDiscounts.W3);
         }
 
         public bool Equals(MatchSettings other) => ScenarioId == other.ScenarioId && Nights == other.Nights && Mode == other.Mode && TurnSeconds == other.TurnSeconds && ShopSeconds == other.ShopSeconds
-            && CustomSet.Equals(other.CustomSet);
+            && CustomSet.Equals(other.CustomSet) && CustomDiscounts.Equals(other.CustomDiscounts);
         public override bool Equals(object obj) => obj is MatchSettings other && Equals(other);
-        public override int GetHashCode() => (ScenarioId * 397) ^ (Nights * 31) ^ (int)Mode ^ (TurnSeconds << 8) ^ (ShopSeconds << 20) ^ CustomSet.GetHashCode();
+        public override int GetHashCode() => (ScenarioId * 397) ^ (Nights * 31) ^ (int)Mode ^ (TurnSeconds << 8) ^ (ShopSeconds << 20) ^ CustomSet.GetHashCode()
+            ^ (CustomDiscounts.GetHashCode() * 7);
 
         /// <summary>Whether the stream and shop timers apply in this mode (not in Race, where everyone plays at their own pace).</summary>
         public bool TimersApply => Mode == MatchMode.Turns || Mode == MatchMode.SyncNights || MatchModes.IsTeam(Mode);
 
-        /// <summary>The custom set's viewers when this lobby plays it (made playable), else null.</summary>
-        public System.Collections.Generic.List<GuestType> CustomViewers => ScenarioId == ScenarioCatalog.CustomScenarioId ? CustomSets.Sanitise(CustomSet.ToList()) : null;
+        /// <summary>The custom set (its viewers and discounts) when this lobby plays it, made playable; else null.</summary>
+        public CustomSetChoice CustomChoice => ScenarioId == ScenarioCatalog.CustomScenarioId
+            ? CustomSets.Sanitise(new CustomSetChoice(CustomSet.ToList(), CustomDiscounts.ToList()))
+            : null;
+
+        /// <summary>Puts a custom set (viewers and discounts) into the settings, made playable.</summary>
+        public void SetCustom(CustomSetChoice choice)
+        {
+            var playable = CustomSets.Sanitise(choice);
+            CustomSet = GuestSetMask.Of(playable.Viewers);
+            CustomDiscounts = GuestSetMask.Of(playable.Discounted);
+        }
     }
 
     /// <summary>A lobby member plus a live summary of their season (what opponents see).</summary>

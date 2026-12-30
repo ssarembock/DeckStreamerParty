@@ -242,14 +242,6 @@ MonoBehaviour:
     m_Localized: "\u4E00\u628A\u88AB\u5750\u51FA\u4E3B\u4EBA\u5F62\u72B6\u7684\u7535\u7ADE\u6905\uFF0C\u7B2C\u4E8C\u5757\u5C4F\u5E55\u4E0A\u653E\u7740\u522B\u4EBA\u7684\u89C6\u9891\u3002"
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674119032835
-    m_Localized: "\u97F3\u4E50\u5385\u76F4\u64AD\u95F4"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674119032836
-    m_Localized: "\u4E00\u67B6\u4E09\u89D2\u94A2\u7434\u3001\u4E00\u9053\u5929\u9E45\u7ED2\u5E55\u5E03\uFF0C\u8FD8\u6709\u4E00\u4E2A\u4F1A\u6253\u62CD\u5B50\u7684\u76F4\u64AD\u95F4\u3002"
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108559010283520
     m_Localized: "\u810F\u4E71\u623F\u95F4"
     m_Metadata:
@@ -373,6 +365,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17948201530777601
     m_Localized: "\u4E00\u6839\u81EA\u62CD\u6746\u3001\u4E00\u5757\u7816\u5934\u5927\u5C0F\u7684\u5145\u7535\u5B9D\uFF0C\u8FD8\u6709\u4E00\u5EA7\u5730\u56FE\u4E0A\u627E\u4E0D\u5230\u7684\u706B\u8F66\u7AD9\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779180699648
+    m_Localized: "\u91C7\u8BBF\u6C99\u53D1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779214254080
+    m_Localized: "\u4E24\u628A\u6276\u624B\u6905\u3001\u4E00\u76CF\u73AF\u5F62\u8865\u5149\u706F\uFF0C\u8FD8\u6709\u4E00\u4EFD\u78E8\u6389\u4E86\u6240\u6709\u68F1\u89D2\u7684\u95EE\u9898\u6E05\u5355\u3002"
     m_Metadata:
       m_Items: []
   references:

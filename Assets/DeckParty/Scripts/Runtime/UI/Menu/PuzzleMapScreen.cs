@@ -2266,7 +2266,7 @@ namespace DeckParty.UI
                 // The Custom Game (2026-12-18): your saved Custom Set, Trophy viewers first (not Loyal Fan and Fish, always in).
                 var set = CustomSetStore.Load();
                 for (int pass = 0; pass < 2; pass++)
-                    foreach (var type in set)
+                    foreach (var type in set.Viewers)
                         if (!CustomSets.IsLocked(type) && CustomSets.IsTrophy(type) == (pass == 0) && !types.Contains(type) && types.Count < MaxKeyViewers)
                             types.Add(type);
                 return types;
@@ -3078,7 +3078,7 @@ namespace DeckParty.UI
             LaunchLevel(level, null);
         }
 
-        void LaunchLevel(PuzzleLevel level, List<GuestType> customSet)
+        void LaunchLevel(PuzzleLevel level, CustomSetChoice customSet)
         {
             var launch = new SinglePlayerLaunch
             {

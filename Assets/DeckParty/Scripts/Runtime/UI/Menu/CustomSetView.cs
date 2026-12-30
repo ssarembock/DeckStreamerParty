@@ -9,9 +9,11 @@ namespace DeckParty.UI
 {
     /// <summary>
     /// The Custom Set pop-up (2026-11-29): every viewer card that can be in a shop, in two sections (viewers, then Trophy
-    /// viewers). One click puts a card in the set or takes it out. Loyal Fan and Fish are always in (tagged "Always in"), and
-    /// Use This Set stays off until at least one Trophy viewer is picked. The set is saved (<see cref="CustomSetStore"/>) when
-    /// it's used, so the pop-up opens on it next time, also after a restart.
+    /// viewers). Each click moves a card on through three states (2026-12-30): not picked (darkened), picked, picked and on
+    /// discount for the whole game (the card's Discount Badge), then back to not picked. Darkened or not is the only picked
+    /// mark (no outline or tick since 2026-12-30). Loyal Fan and Fish are always in (tagged "Always in"; a click puts them on
+    /// discount or off it), and Use This Set stays off until at least one Trophy viewer is picked. The set is saved
+    /// (<see cref="CustomSetStore"/>) when it's used, so the pop-up opens on it next time, also after a restart.
     /// <para>Opened from the character set screen (the Custom Set entry and its Edit Set button) and from the lobby's
     /// Character Set selector (the host edits; the other players see the host's set, read-only). Built at runtime under the
     /// scene's dialog (no Rebuild), coloured from UI Skin > Custom set pop-up (<see cref="CustomSetLook"/>); the cards are the
@@ -27,23 +29,23 @@ namespace DeckParty.UI
 
         /// <summary>
         /// Opens the pop-up on <paramref name="current"/> to edit it. Use This Set saves the set and calls
-        /// <paramref name="onConfirm"/> with it (made playable); Cancel and Esc change nothing.
+        /// <paramref name="onConfirm"/> with it (made playable, with its discounts); Cancel and Esc change nothing.
         /// </summary>
-        public static void Edit(IEnumerable<GuestType> current, Action<List<GuestType>> onConfirm)
+        public static void Edit(CustomSetChoice current, Action<CustomSetChoice> onConfirm)
         {
             var view = Get();
             if (view != null) view.Show(current, onConfirm, false);
         }
 
         /// <summary>Shows a set without changing it (the host's custom set, seen by the other players in the lobby).</summary>
-        public static void View(IEnumerable<GuestType> set)
+        public static void View(CustomSetChoice set)
         {
             var view = Get();
             if (view != null) view.Show(set, null, true);
         }
 
         /// <summary>The set being looked at (read-only) changed, e.g. the host edited it: shows the new one.</summary>
-        public static void RefreshView(IEnumerable<GuestType> set)
+        public static void RefreshView(CustomSetChoice set)
         {
             if (!IsOpen || !s_Instance.m_ReadOnly) return;
             s_Instance.SetPicked(set);
@@ -104,26 +106,28 @@ namespace DeckParty.UI
         const float SectionHeadHeight = 46f;
         /// <summary>The fallback's chip size (no card prefab known yet: a scene from before the menu knew the built-in card).</summary>
         static readonly Vector2 ChipSize = new Vector2(230f, 64f);
-        /// <summary>The built-in frame sprite's line, in its own pixels (RuntimeSprites.RoundedFrame: 0.2 of a 32 px half).</summary>
-        const float FrameLinePixels = 6.4f;
         /// <summary>Seconds a short note (Loyal Fan and Fish are always in) replaces the count at the bottom.</summary>
         const float NoteSeconds = 2.4f;
+        /// <summary>Room above the first row for the "Always in" tag, which sits over the top edge of Loyal Fan and Fish.</summary>
+        const float TagRoom = 18f;
 
         sealed class Entry
         {
             public GuestType Type;
             public bool Locked;
+            public bool CanDiscount;
             public RectTransform Holder;
             public CollectionCard Card;
             public PopUpButton Chip;
             public CanvasGroup ChipGroup;
-            public Image Outline;
-            public RectTransform Badge;
-            public Image BadgeFill;
-            public Image BadgeIcon;
+            /// <summary>"Always in" on Loyal Fan and Fish.</summary>
             public RectTransform Tag;
             public Image TagFill;
             public TMP_Text TagLabel;
+            /// <summary>"Sale" on a discounted card whose card prefab has no Discount Badge of its own (and on the name chips).</summary>
+            public RectTransform SaleTag;
+            public Image SaleTagFill;
+            public TMP_Text SaleTagLabel;
         }
 
         sealed class Section
@@ -138,8 +142,10 @@ namespace DeckParty.UI
         bool m_Built;
         bool m_Open;
         bool m_ReadOnly;
-        Action<List<GuestType>> m_OnConfirm;
+        Action<CustomSetChoice> m_OnConfirm;
         readonly HashSet<GuestType> m_Picked = new HashSet<GuestType>();
+        /// <summary>Picked viewers on discount for the whole game (2026-12-30; always a subset of the picked ones).</summary>
+        readonly HashSet<GuestType> m_Discounted = new HashSet<GuestType>();
         GameObject m_Source;
         bool m_UsesCards;
 
@@ -167,7 +173,7 @@ namespace DeckParty.UI
 
         // ================================================================== showing
 
-        void Show(IEnumerable<GuestType> set, Action<List<GuestType>> onConfirm, bool readOnly)
+        void Show(CustomSetChoice set, Action<CustomSetChoice> onConfirm, bool readOnly)
         {
             m_ReadOnly = readOnly;
             m_OnConfirm = onConfirm;
@@ -187,9 +193,13 @@ namespace DeckParty.UI
             m_Sections[0].Heading.text = Loc.Get("custom.viewers_heading");
             m_Sections[1].Heading.text = Loc.Get("custom.trophies_heading");
             string alwaysIn = Loc.Get("custom.always_in");
+            string sale = Loc.Get("shop.sale_tag");
             foreach (var section in m_Sections)
                 foreach (var entry in section.Entries)
+                {
                     if (entry.TagLabel != null) entry.TagLabel.text = alwaysIn;
+                    if (entry.SaleTagLabel != null) entry.SaleTagLabel.text = sale;
+                }
 
             bool wasOpen = m_Open;
             m_Open = true;
@@ -214,46 +224,84 @@ namespace DeckParty.UI
             if (m_Layer != null) m_Layer.gameObject.SetActive(false);
         }
 
-        void SetPicked(IEnumerable<GuestType> set)
+        void SetPicked(CustomSetChoice set)
         {
             m_Picked.Clear();
-            foreach (var type in CustomSets.Sanitise(set)) m_Picked.Add(type);
+            m_Discounted.Clear();
+            var playable = CustomSets.Sanitise(set);
+            foreach (var type in playable.Viewers) m_Picked.Add(type);
+            foreach (var type in playable.Discounted) m_Discounted.Add(type);
         }
 
         bool IsPicked(Entry entry) => entry.Locked || m_Picked.Contains(entry.Type);
 
-        List<GuestType> PickedList()
+        bool IsDiscounted(Entry entry) => IsPicked(entry) && m_Discounted.Contains(entry.Type);
+
+        /// <summary>The set as it stands in the pop-up: the picked viewers (shop order) and the ones on discount.</summary>
+        CustomSetChoice PickedChoice()
         {
-            var list = new List<GuestType>();
+            var choice = new CustomSetChoice();
             foreach (var section in m_Sections)
                 foreach (var entry in section.Entries)
-                    if (IsPicked(entry)) list.Add(entry.Type);
-            return list;
+                {
+                    if (!IsPicked(entry)) continue;
+                    choice.Viewers.Add(entry.Type);
+                    if (IsDiscounted(entry)) choice.Discounted.Add(entry.Type);
+                }
+            return choice;
         }
 
         // ================================================================== input
 
+        /// <summary>
+        /// A click moves the card on (2026-12-30): not picked -> picked -> picked on discount -> not picked. A card that can't
+        /// be discounted (it would cost the same) skips the discount. Loyal Fan and Fish can't leave the set, so they go
+        /// picked -> on discount -> picked, with a note that they're in every set.
+        /// </summary>
         void Toggle(Entry entry)
         {
             if (m_ReadOnly || entry == null) return;
+            var type = entry.Type;
             if (entry.Locked)
             {
-                // Loyal Fan and Fish are in every set: say so instead of taking them out.
-                AudioService.Play(Sfx.Error);
+                if (entry.CanDiscount && !m_Discounted.Contains(type))
+                {
+                    m_Discounted.Add(type);
+                    UITween.Punch(this, entry.Holder, 0.06f, 0.16f);
+                    RefreshAll();
+                    return;
+                }
+                // Back off discount, or nothing to change: Loyal Fan and Fish are in every set, so say so instead of taking
+                // them out.
+                bool wasDiscounted = m_Discounted.Remove(type);
+                if (!wasDiscounted) AudioService.Play(Sfx.Error);
                 ShowNote(Loc.Get("custom.locked_note"));
                 UITween.Punch(this, entry.Holder, 0.05f, 0.18f);
+                if (wasDiscounted) RefreshAll();
                 return;
             }
-            if (!m_Picked.Remove(entry.Type)) m_Picked.Add(entry.Type);
+
+            if (!m_Picked.Contains(type)) m_Picked.Add(type);
+            else if (entry.CanDiscount && !m_Discounted.Contains(type)) m_Discounted.Add(type);
+            else
+            {
+                m_Picked.Remove(type);
+                m_Discounted.Remove(type);
+            }
             UITween.Punch(this, entry.Holder, 0.06f, 0.16f);
             RefreshAll();
         }
 
+        /// <summary>Select All picks every viewer (discounts kept); Clear All takes every one out, discounts too.</summary>
         void PickAll(bool on)
         {
             if (m_ReadOnly) return;
-            m_Picked.Clear();
-            if (on)
+            if (!on)
+            {
+                m_Picked.Clear();
+                m_Discounted.Clear();
+            }
+            else
                 foreach (var section in m_Sections)
                     foreach (var entry in section.Entries) m_Picked.Add(entry.Type);
             RefreshAll();
@@ -266,18 +314,18 @@ namespace DeckParty.UI
                 Close();
                 return;
             }
-            var list = PickedList();
-            if (!CustomSets.IsValid(list))
+            var choice = PickedChoice();
+            if (!CustomSets.IsValid(choice.Viewers))
             {
                 AudioService.Play(Sfx.Error);
                 ShowNote(Loc.Get("custom.need_trophy", "count", CustomSets.MinTrophies));
                 return;
             }
-            list = CustomSets.Sanitise(list);
-            CustomSetStore.Save(list);
+            choice = CustomSets.Sanitise(choice);
+            CustomSetStore.Save(choice);
             var callback = m_OnConfirm;
             Close();
-            callback?.Invoke(list);
+            callback?.Invoke(choice);
         }
 
         void ShowNote(string note)
@@ -328,7 +376,7 @@ namespace DeckParty.UI
         void RefreshStatus()
         {
             var look = CustomSetLook.OrDefault;
-            var list = PickedList();
+            var list = PickedChoice().Viewers;
             bool valid = CustomSets.IsValid(list);
             m_Use.Button.interactable = m_ReadOnly || valid;
             m_StatusWords = null;
@@ -351,39 +399,12 @@ namespace DeckParty.UI
             m_StatusWords = Loc.Get("custom.status", "count", list.Count, "trophies", trophies);
         }
 
-        /// <summary>A card's picked / not picked look: the outline and tick badge, or faded.</summary>
+        /// <summary>
+        /// A card's state (2026-12-30): not picked = darkened, picked = as it is, on discount = as it is with its Discount Badge
+        /// (or this pop-up's "Sale" tag when the card prefab has none). No outline or tick.
+        /// </summary>
         void PaintEntry(Entry entry, bool picked, CustomSetLook look)
         {
-            // Looking at the host's set, every card shown is in it: no outline, badge or fade.
-            bool mark = picked && !m_ReadOnly;
-            float width = look.selectedOutlineWidth;
-            entry.Outline.enabled = mark && width > 0f;
-            if (entry.Outline.enabled)
-            {
-                entry.Outline.color = look.Outline;
-                entry.Outline.pixelsPerUnitMultiplier = FrameLinePixels / Mathf.Max(0.5f, width);
-                float grow = width + 3f;
-                entry.Outline.rectTransform.offsetMin = new Vector2(-grow, -grow);
-                entry.Outline.rectTransform.offsetMax = new Vector2(grow, grow);
-            }
-
-            entry.Badge.gameObject.SetActive(mark);
-            if (mark)
-            {
-                float size = look.checkSize;
-                entry.Badge.sizeDelta = new Vector2(size, size);
-                entry.Badge.anchoredPosition = new Vector2(-size * 0.18f, -size * 0.18f);
-                bool own = look.checkIcon != null;
-                entry.BadgeFill.enabled = !own;
-                entry.BadgeFill.color = look.CheckBadge;
-                entry.BadgeIcon.sprite = own ? look.checkIcon : RuntimeSprites.Tick;
-                entry.BadgeIcon.color = Color.white;
-                var icon = entry.BadgeIcon.rectTransform;
-                float inset = own ? 0f : size * 0.2f;
-                icon.offsetMin = new Vector2(inset, inset);
-                icon.offsetMax = new Vector2(-inset, -inset);
-            }
-
             entry.Tag.gameObject.SetActive(entry.Locked);
             if (entry.Locked)
             {
@@ -391,6 +412,17 @@ namespace DeckParty.UI
                 entry.TagLabel.color = look.LockedTagText;
             }
 
+            bool discounted = picked && IsDiscounted(entry);
+            if (entry.Card != null) entry.Card.SetSale(discounted);
+            bool ownTag = discounted && (entry.Card == null || !entry.Card.HasSaleBadge);
+            entry.SaleTag.gameObject.SetActive(ownTag);
+            if (ownTag)
+            {
+                entry.SaleTagFill.color = look.DiscountTagFill;
+                entry.SaleTagLabel.color = look.DiscountTagText;
+            }
+
+            // Looking at the host's set, every card shown is in it: nothing is darkened.
             bool faded = !picked && !m_ReadOnly;
             if (entry.Card != null && entry.Card.Item != null) entry.Card.Item.SetDimmed(faded, look.UnpickedTint);
             if (entry.ChipGroup != null) entry.ChipGroup.alpha = faded ? Mathf.Clamp(look.UnpickedTint.a * 0.8f, 0.2f, 1f) : 1f;
@@ -470,9 +502,9 @@ namespace DeckParty.UI
 
             float spacing = Mathf.Max(8f, look.cardSpacing);
             var cell = m_UsesCards ? OwnedCards.Size(Mathf.Max(60f, look.cardWidth)) : ChipSize;
-            // Room above the first row for the tick badge that sits over a card's corner.
-            int top = Mathf.RoundToInt(Mathf.Max(spacing * 0.6f, look.checkSize * 0.45f + 4f));
-            int side = Mathf.RoundToInt(Mathf.Max(spacing * 0.6f, look.checkSize * 0.35f));
+            // Room above the first row for the "Always in" tag over Loyal Fan's and Fish's top edge.
+            int top = Mathf.RoundToInt(Mathf.Max(spacing * 0.6f, TagRoom));
+            int side = Mathf.RoundToInt(spacing * 0.6f);
             foreach (var section in m_Sections)
             {
                 if (!section.Grid.TryGetComponent<GridLayoutGroup>(out var grid)) continue;
@@ -691,6 +723,7 @@ namespace DeckParty.UI
                 var entry = m_UsesCards ? MakeCard(section.Grid, type) : MakeChip(section.Grid, type);
                 if (entry == null) continue;
                 entry.Locked = CustomSets.IsLocked(type);
+                entry.CanDiscount = CustomSets.CanDiscount(type);
                 AddMarks(entry);
                 section.Entries.Add(entry);
             }
@@ -714,42 +747,38 @@ namespace DeckParty.UI
             entry.Holder = chip.Rect;
             entry.ChipGroup = chip.gameObject.AddComponent<CanvasGroup>();
             var tooltip = chip.gameObject.AddComponent<TooltipTrigger>();
-            tooltip.Provider = () => GuestVisuals.Tooltip(type, catalogue: true);
+            tooltip.Provider = () => GuestVisuals.Tooltip(type, catalogue: true, catalogueDiscount: IsDiscounted(entry));
             return entry;
         }
 
-        /// <summary>The picked outline and tick badge, and the "Always in" tag, over a card (they don't catch clicks).</summary>
+        /// <summary>The "Always in" and "Sale" tags over a card (they don't catch clicks).</summary>
         void AddMarks(Entry entry)
         {
             var holder = entry.Holder;
-            entry.Outline = UiFactory.Image("PickedOutline", holder, SitePalette.Go, RuntimeSprites.RoundedFrame, true);
-            UiFactory.Stretch(entry.Outline.rectTransform);
-            entry.Outline.raycastTarget = false;
-
-            entry.Badge = UiFactory.Rect("PickedBadge", holder);
-            entry.Badge.anchorMin = entry.Badge.anchorMax = new Vector2(1f, 1f);
-            entry.Badge.pivot = new Vector2(0.5f, 0.5f);
-            entry.BadgeFill = UiFactory.Image("Fill", entry.Badge, SitePalette.Go, RuntimeSprites.Circle);
-            UiFactory.Stretch(entry.BadgeFill.rectTransform);
-            entry.BadgeFill.raycastTarget = false;
-            entry.BadgeIcon = UiFactory.Image("Tick", entry.Badge, Color.white, RuntimeSprites.Tick);
-            entry.BadgeIcon.preserveAspect = true;
-            entry.BadgeIcon.raycastTarget = false;
-            UiFactory.Stretch(entry.BadgeIcon.rectTransform);
-
-            entry.Tag = UiFactory.Rect("AlwaysIn", holder);
-            entry.Tag.anchorMin = entry.Tag.anchorMax = new Vector2(0.5f, 1f);
-            entry.Tag.pivot = new Vector2(0.5f, 0.5f);
-            entry.Tag.sizeDelta = new Vector2(132f, 30f);
-            entry.TagFill = UiFactory.Image("Fill", entry.Tag, SitePalette.SurfaceAlt, RuntimeSprites.Rounded, true);
-            entry.TagFill.pixelsPerUnitMultiplier = 2.6f;
-            UiFactory.Stretch(entry.TagFill.rectTransform);
-            entry.TagFill.raycastTarget = false;
-            entry.TagLabel = UiFactory.Text("Label", entry.Tag, 17f, SitePalette.Text, TextAlignmentOptions.Center);
-            entry.TagLabel.fontStyle = FontStyles.Bold;
-            UiFactory.Stretch(entry.TagLabel.rectTransform, 4f);
+            entry.Tag = MakeTag(holder, "AlwaysIn", new Vector2(0.5f, 1f), SitePalette.SurfaceAlt, SitePalette.Text, out entry.TagFill, out entry.TagLabel);
             entry.TagLabel.text = Loc.Get("custom.always_in");
-            entry.Tag.gameObject.SetActive(false);
+            // The fallback discount mark sits on the bottom edge, so it never covers the "Always in" tag.
+            entry.SaleTag = MakeTag(holder, "Sale", new Vector2(0.5f, 0f), SitePalette.Danger, Color.white, out entry.SaleTagFill, out entry.SaleTagLabel);
+            entry.SaleTagLabel.text = Loc.Get("shop.sale_tag");
+        }
+
+        /// <summary>A small rounded tag centred on a point of the card's edge (<paramref name="anchor"/>), hidden until shown.</summary>
+        static RectTransform MakeTag(RectTransform holder, string name, Vector2 anchor, Color fillColour, Color textColour, out Image fill, out TMP_Text label)
+        {
+            var tag = UiFactory.Rect(name, holder);
+            tag.anchorMin = tag.anchorMax = anchor;
+            tag.pivot = new Vector2(0.5f, 0.5f);
+            tag.sizeDelta = new Vector2(132f, 30f);
+            fill = UiFactory.Image("Fill", tag, fillColour, RuntimeSprites.Rounded, true);
+            fill.pixelsPerUnitMultiplier = 2.6f;
+            UiFactory.Stretch(fill.rectTransform);
+            fill.raycastTarget = false;
+            label = UiFactory.Text("Label", tag, 17f, textColour, TextAlignmentOptions.Center);
+            label.fontStyle = FontStyles.Bold;
+            label.raycastTarget = false;
+            UiFactory.Stretch(label.rectTransform, 4f);
+            tag.gameObject.SetActive(false);
+            return tag;
         }
 
         /// <summary>On top of the other overlays, but under the scene's dialog (a dialog opened over the pop-up shows above it).</summary>

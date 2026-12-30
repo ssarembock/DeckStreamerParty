@@ -753,9 +753,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606632
     m_Localized: 'Pull off one stream with <b>3 Trophy viewers in chat at the same
-      time</b>, and end it successfully before your last stream (the 20th; Versus
-      the AI: 4 Trophies by the 25th). Recruiting three Trophies isn''t enough: they
-      have to show up together.'
+      time</b>, and end it successfully before your last stream (the 20th). Recruiting
+      three Trophies isn''t enough: they have to show up together.'
     m_Metadata:
       m_Items: []
   - m_Id: 483606633
@@ -1694,7 +1693,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439570447392768
-    m_Localized: '{0}: one per player each shop. Buy another in the next shop.'
+    m_Localized: '{0}: you can buy another {1} {1:plural:shop|shops} from now.'
     m_Metadata:
       m_Items: []
   - m_Id: 9439570459975680
@@ -1779,11 +1778,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675712868360
     m_Localized: 'React Content! {viewer} scores again: {values}.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690675712868361
-    m_Localized: 'Collab Symphony is on: every community with a viewer in chat counts
-      {count} more different {count:plural:viewer|viewers}.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690675712868362
@@ -1960,6 +1954,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21621471806963712
     m_Localized: They score {times} {n:plural:time|times} immediately.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780715814912
+    m_Localized: 'Easy Interview: {viewer} loses its {icon:risk} permanently.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563648
+    m_Localized: Easy Interview! {viewer} loses its {icon:risk} permanently.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563649
+    m_Localized: No viewer in your Audience has {icon:risk}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563650
+    m_Localized: 'Easy Interview: its {icon:risk} is gone permanently.'
     m_Metadata:
       m_Items: []
   references:

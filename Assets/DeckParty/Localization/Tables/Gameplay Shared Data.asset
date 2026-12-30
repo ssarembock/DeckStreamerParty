@@ -1611,10 +1611,6 @@ MonoBehaviour:
     m_Key: log.react_scored
     m_Metadata:
       m_Items: []
-  - m_Id: 12690675712868361
-    m_Key: log.symphony_ready
-    m_Metadata:
-      m_Items: []
   - m_Id: 12690675712868362
     m_Key: log.ban_clip
     m_Metadata:
@@ -1773,6 +1769,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21621471806963712
     m_Key: card.hype_scores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780715814912
+    m_Key: log.easy_interview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563648
+    m_Key: game.easy_interview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563649
+    m_Key: err.power_no_risky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563650
+    m_Key: card.risk_removed
     m_Metadata:
       m_Items: []
   m_Metadata:

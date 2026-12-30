@@ -247,9 +247,6 @@ namespace DeckParty
 
         public static string Colored(string text, Color color) => $"<color={UIPalette.Tag(color)}>{text}</color>";
 
-        /// <summary>An old price struck through and faded, then a space (the shop card's look for a price that changed).</summary>
-        public static string Struck(int oldPrice) => $"<alpha=#A6><s>{oldPrice}</s><alpha=#FF> ";
-
         public static string NameTag(GuestType type) => Colored(DisplayName(type), Tint(type));
 
         static string Signed(int value) => (value >= 0 ? "+" : "") + value;
@@ -272,12 +269,14 @@ namespace DeckParty
         public static string ScoringIcons(GuestInfo info, int bonus = 0) => ScoringIcons(info, bonus, bonus);
 
         /// <summary>The scoring icons with separate permanent Cash and Influence bonuses (an owned card's own upgrades).</summary>
-        public static string ScoringIcons(GuestInfo info, int bonusCash, int bonusInfluence)
+        /// <param name="riskFree">An owned card that lost its Risk to an Easy Interview (2026-12-30): its Risk shows 0.</param>
+        public static string ScoringIcons(GuestInfo info, int bonusCash, int bonusInfluence, bool riskFree = false)
         {
             string Item(ResourceIcon icon, string value, bool zero, Color color) =>
                 GameIcons.Tag(icon) + " " + Colored(value, zero ? UIPalette.TextDim : color);
 
-            string risk = info.Trouble ? "+1" : info.CancelsTrouble ? "-1" : info.Type == GuestType.HateWatcher ? "0/+1" : "0";
+            string risk = riskFree ? (info.CancelsTrouble ? "-1" : "0")
+                : info.Trouble ? "+1" : info.CancelsTrouble ? "-1" : info.Type == GuestType.HateWatcher ? "0/+1" : "0";
             // Group-scoring cards: +X on their resource (the hover pop-up has X's table, GroupSteps). Since 2026-12-30 that's
             // Influence for Dancing Jen and Cash for the Crypto Bro.
             bool groupCash = IsGroupCard(info.Type) && !GameRules.GroupScoresInfluence(info.Type);
@@ -583,16 +582,18 @@ namespace DeckParty
         /// <param name="shopState">In the shop: the player whose shop it is, for the copies-remaining number.</param>
         /// <param name="catalogue">Outside a season (the character set screen, the Custom Set pop-up): adds how it scores.</param>
         /// <param name="shopMember">Teams: which player of the team is shopping.</param>
+        /// <param name="catalogueDiscount">A catalogue card the player put on discount in their custom set (2026-12-30): its price
+        /// is the sale price.</param>
         public static string Tooltip(GuestType type, GuestInstance instance = null, PlayerState state = null, PlayerState shopState = null,
-            int shopMember = 0, bool catalogue = false)
+            int shopMember = 0, bool catalogue = false, bool catalogueDiscount = false)
         {
             var info = GuestCatalog.Get(type);
-            // The price only where the card is for sale (shop, catalogue), not on a viewer you already have. A card on sale in
-            // this game's shop (Random Mix, 2026-12-29) shows its price struck through before the sale price.
-            bool onSale = shopState != null && instance == null && PartyEngine.IsDiscounted(shopState, type);
+            // The price only where the card is for sale (shop, catalogue), not on a viewer you already have. A card on discount
+            // (a Random Mix sale, a custom set's pick) just shows what it costs: the card's own Discount Badge says it's on
+            // discount, and the pop-up doesn't explain the rate (2026-12-30, user request).
             string price = !info.Purchasable || instance != null ? null
-                : onSale ? GameIcons.Tag(ResourceIcon.Cash) + " " + Struck(info.Cost) + PartyEngine.ShopPrice(shopState, type)
-                : GameIcons.Amount(ResourceIcon.Cash, info.Cost);
+                : shopState != null ? GameIcons.Amount(ResourceIcon.Cash, PartyEngine.ShopPrice(shopState, type))
+                : GameIcons.Amount(ResourceIcon.Cash, catalogueDiscount ? ShopDiscounts.SalePrice(info.Cost) : info.Cost);
             var tip = TipText.Titled(DisplayName(type), price);
             AddBehaviour(tip, type, instance, state);
 
@@ -619,8 +620,8 @@ namespace DeckParty
                 tip.Section().Line(ScoringIcons(info, bonus));
                 if (info.GrowthPerPurchase > 0)
                     tip.Line(TipText.Small(Colored(Loc.Get("shop.tip_growth", "count", PartyEngine.BoughtInMatch(shopState, type), "step", info.GrowthPerPurchase), UIPalette.Green)));
-                if (info.OnePerShop) tip.Line(TipText.Small(Loc.Get("shop.tip_one_per_shop")));
-                if (onSale) tip.Line(TipText.Small(Colored(Loc.Get("shop.tip_sale", "percent", ShopDiscounts.Percent), UIPalette.Green)));
+                // One per shop, then a wait (2026-12-30: the Power User skips the next shop after a purchase).
+                if (info.OnePerShop) tip.Line(TipText.Small(Loc.Get("shop.tip_one_per_shop", "count", info.ShopsBlockedAfterPurchase)));
                 int left = PartyEngine.ShopLeft(shopState, type, shopMember);
                 tip.Detail(left == int.MaxValue ? Loc.Get("shop.left_unlimited") : Loc.Get("shop.tip_remaining", "count", left));
             }
@@ -646,7 +647,10 @@ namespace DeckParty
                         instance.BonusInfluence != 0 ? InfluenceText(instance.BonusInfluence) : null);
                     tip.Line(Colored(Loc.Get("card.permanent", "value", values), UIPalette.Pink));
                 }
-                if (instance.Identity == GuestType.HateWatcher)
+                // Soviet Softball's Easy Interview (2026-12-30): this card's Risk is gone for the rest of the game.
+                if (instance.RiskFree)
+                    tip.Line(Colored(Loc.Get("card.risk_removed"), StreamerVisuals.Color(StreamerType.SovietSoftball)));
+                else if (instance.Identity == GuestType.HateWatcher)
                     tip.Line(Colored(Loc.Get(instance.Wolf ? "card.hate_watching" : "card.next_hate_watch"), UIPalette.Red));
                 if (instance.StrikeCount > 0) tip.Line(Colored(Loc.Get("card.strikes", "count", instance.StrikeCount), UIPalette.Orange));
                 if (instance.TrolledCount > 0) tip.Detail(Loc.Get("card.trolled", "count", instance.TrolledCount));

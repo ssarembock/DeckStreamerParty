@@ -123,5 +123,59 @@ namespace DeckParty.Core
 
         /// <summary>The set a player starts from before they've made one: Going Live's viewers (a gentle set with one Trophy).</summary>
         public static List<GuestType> Default() => Sanitise(ScenarioCatalog.Get(0).FixedShop);
+
+        /// <summary>
+        /// A viewer the player can put on discount in their custom set (2026-12-30): any viewer a set can hold whose sale
+        /// price would be lower (the same rate as Random Mix sales, <see cref="ShopDiscounts.Discount"/>). Loyal Fan and Fish
+        /// can be discounted too: a custom set is the player's own choice.
+        /// </summary>
+        public static bool CanDiscount(GuestType type) => CanChoose(type) && ShopDiscounts.Discount(GuestCatalog.Get(type).Cost) > 0;
+
+        /// <summary>
+        /// The custom set made playable (<see cref="Sanitise(IEnumerable{GuestType})"/>), keeping only discounts on viewers that
+        /// are in it and can be discounted, each once, in shop order.
+        /// </summary>
+        public static CustomSetChoice Sanitise(CustomSetChoice choice)
+        {
+            var viewers = Sanitise(choice?.Viewers);
+            var discounted = new List<GuestType>();
+            if (choice != null)
+                foreach (var type in choice.Discounted)
+                    if (viewers.Contains(type) && CanDiscount(type) && !discounted.Contains(type)) discounted.Add(type);
+            ScenarioCatalog.SortShop(discounted);
+            return new CustomSetChoice(viewers, discounted);
+        }
+
+        /// <summary>The starting custom set (<see cref="Default"/>) with nothing on discount.</summary>
+        public static CustomSetChoice DefaultChoice() => new CustomSetChoice(Default());
+    }
+
+    /// <summary>
+    /// A custom character set as the player made it (2026-12-30): its viewers and which of them are on discount for the whole
+    /// game (the Custom Set pop-up's third click). The discounted viewers sell at the Random Mix sale price
+    /// (<see cref="ShopDiscounts"/>) from the first shop to the last, for every player sharing the shop.
+    /// </summary>
+    public sealed class CustomSetChoice
+    {
+        /// <summary>The viewers in the set's shop.</summary>
+        public readonly List<GuestType> Viewers = new List<GuestType>();
+        /// <summary>The viewers on discount (all of them in <see cref="Viewers"/> once sanitised).</summary>
+        public readonly List<GuestType> Discounted = new List<GuestType>();
+
+        public CustomSetChoice() { }
+
+        public CustomSetChoice(IEnumerable<GuestType> viewers, IEnumerable<GuestType> discounted = null)
+        {
+            if (viewers != null) Viewers.AddRange(viewers);
+            if (discounted != null) Discounted.AddRange(discounted);
+        }
+
+        /// <summary>Viewers in the set.</summary>
+        public int Count => Viewers.Count;
+
+        public bool IsDiscounted(GuestType type) => Discounted.Contains(type);
+
+        /// <summary>A copy with the same viewers and discounts (the pop-up edits a copy until the set is used).</summary>
+        public CustomSetChoice Copy() => new CustomSetChoice(Viewers, Discounted);
     }
 }

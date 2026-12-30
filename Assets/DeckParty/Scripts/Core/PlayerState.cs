@@ -69,6 +69,11 @@ namespace DeckParty.Core
         /// unchanged.
         /// </summary>
         public byte Mimic = NoDisguise;
+        /// <summary>
+        /// Soviet Softball's Easy Interview (2026-12-30, state format v25): this card carries no Deplatform Risk for the rest of
+        /// the game, whatever it's printed with (or copies, or wears for a stream). Risk added during a stream still counts.
+        /// </summary>
+        public bool RiskFree;
 
         // Tonight only (cleared when the party ends)
         public int PartyCash;               // Cash this guest gained tonight.
@@ -159,6 +164,8 @@ namespace DeckParty.Core
         public int BonusInfluence;
         public int ActionUses;
         public bool Wolf;
+        /// <summary>It had lost its Risk to an Easy Interview (2026-12-30), so it comes back without it.</summary>
+        public bool RiskFree;
 
         public static RemovedCard Of(GuestInstance g) => new RemovedCard
         {
@@ -169,7 +176,27 @@ namespace DeckParty.Core
             BonusInfluence = g.BonusInfluence,
             ActionUses = g.ActionUses,
             Wolf = g.Wolf,
+            RiskFree = g.RiskFree,
         };
+    }
+
+    /// <summary>
+    /// A one-per-shop card (the Power User) a player can't buy again yet (2026-12-30, state format v24). Bought in a shop, it
+    /// waits <see cref="GuestInfo.ShopsBlockedAfterPurchase"/> stream starts: the Power User's 2 mean none in the next shop
+    /// and another in the shop after.
+    /// </summary>
+    public struct ShopWait
+    {
+        /// <summary>The card and team member: <c>(int)type * 2 + member</c> (member 0 outside teams).</summary>
+        public int Key;
+        /// <summary>Stream starts still to pass before this player can buy the card again (always above 0 while listed).</summary>
+        public int Streams;
+
+        public ShopWait(int key, int streams)
+        {
+            Key = key;
+            Streams = streams;
+        }
     }
 
     /// <summary>
@@ -265,10 +292,12 @@ namespace DeckParty.Core
         public int MatchPlayers = 1;
 
         /// <summary>
-        /// One-per-shop cards (the Power User) bought in this visit to the shop, as <c>(int)type * 2 + member</c>. Cleared when
-        /// the next stream starts (2026-11-26; state format v18).
+        /// One-per-shop cards (the Power User) this player can't buy again yet: one entry per card and team member, with the
+        /// stream starts still to pass (<see cref="ShopWait"/>). A purchase adds one for the rest of this visit to the shop
+        /// plus the card's <see cref="GuestInfo.ShopCooldown"/>; each stream start counts it down (2026-11-26 as "bought in this
+        /// shop", state format v18; a countdown since 2026-12-30, v24).
         /// </summary>
-        public readonly List<int> BoughtThisShop = new List<int>();
+        public readonly List<ShopWait> ShopWaits = new List<ShopWait>();
 
         // Special event: the hidden auction (multiplayer, 2026-11-26; state format v18)
         /// <summary>Streams still to start with the auction's extra Deplatform Risk (a rival won "+2 Risk for everyone else").</summary>
@@ -348,7 +377,7 @@ namespace DeckParty.Core
         public bool PartySubathon;     // The first viewer who would crash the server goes back to the queue instead (Subathon).
         public bool PartyDoubleDown;   // Scored: Cash again (capped); failed: lose Influence (Double or Nothing).
         public bool PartyReact;        // The newest viewer in chat scores again when the stream is scored (React Content, 2026-12-05).
-        public bool PartySymphony;     // Every community with a viewer in chat counts one more (Collab Symphony, 2026-12-05).
+        public bool PartySymphony;     // Collab Symphony (2026-12-05), retired 2026-12-30 with Ludwig van Streamhoven: never set now, kept in the save format.
 
         /// <summary>
         /// The Student's Student Discount (2026-12-05): the next viewers bought from the shop cost nothing. Kept until used

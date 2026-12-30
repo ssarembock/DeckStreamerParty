@@ -43,6 +43,8 @@ Synergy** (16), is about the Staff: their salaries against the Staff community's
 **Crypto Bro** Cash, with the same tables (their prices follow: 12 and 5); every Hype Man's description says that the
 viewers it brings in score **immediately**, with how many times in brackets; and two pairs of identical effects share one
 name: **No Bad Press** (Executive PR and Master of Currency) and **Login Streak** (Binge Bunny and Gen Z with Job).
+Later on **30 December**: **Soviet Softball** replaces Ludwig van Streamhoven in the same slot (Easy Interview takes one
+random viewer's Risk away permanently, section 2), and Ethical F**kboi is now called **Ethical Playboy**.
 
 **Changing it:**
 - Rewrite any rule, number, community list or name directly.
@@ -93,8 +95,8 @@ When you hand the file back, I compare it with this version to see exactly what 
   - Negative Influence (a viewer's "−1 Influence") is paid from your bank.
   - Every Influence you can't pay costs 7 Cash.
 - **Winning.** **3** Trophy viewers in one stream that gets scored win. Every **Campaign level** (called Puzzles until
-  31 December; tutorial, Random Mix and the Custom Game included) lasts **20** streams and needs 3 (since 30 December; it
-  was 25 streams and 4). So does **Versus the AI** (since 31 December; it was 25 and 4) and **competitive multiplayer**
+  30 December; tutorial, Random Mix and the Custom Game included) lasts **20** streams and needs 3 (since 30 December; it
+  was 25 streams and 4). So does **Versus the AI** (since 30 December; it was 25 and 4) and **competitive multiplayer**
   (online Take Turns, Free For All and 2v2, and Couch Competitive; since 18 November; online lobbies offer 10, 15, 20,
   25 or 30 streams, 20 by default).
 
@@ -162,7 +164,7 @@ The platform only changes the animated logo in the menu bar.
 
 **Locked streamers** (since 18 November 2026): a streamer can need an achievement first. Set it in the Game
 Database > Streamers > **Unlock Condition** (None = unlocked from the start; see AchievementsAndUnlocks_Guide.md).
-Kai Sonnet, Train Wrex, xQueue and Ludwig van Streamhoven start locked; every other streamer starts unlocked (AsmonPyrite
+Kai Sonnet, Train Wrex, xQueue and Soviet Softball start locked; every other streamer starts unlocked (AsmonPyrite
 included).
 
 ### Fate · `Fate`
@@ -201,7 +203,7 @@ included).
 - **Rule:** in your next stream, every viewer earns +1 Cash.
 - **Quote:** "Last viewer to leave chat wins!"
 
-### Ethical F**kboi · `EthicalFboi`
+### Ethical Playboy · `EthicalFboi` (called Ethical F**kboi until 30 December)
 - **Title:** The Mansion Socialist · **Platform:** Stomp
 - **Power: Wealth Tax** (active, rival, multiplayer only). Costs 1 Influence (+1 per use), cooldown 2.
 - **Rule:** pick a rival (with only one rival, it's picked for you). They pay you up to 2 Influence. The pick list shows each
@@ -272,14 +274,21 @@ included).
   Wrex's doubling sees it. Nothing if the stream fails or the chat is empty.
 - **Quote:** "Wait wait wait, pause it. PAUSE IT."
 
-### Ludwig van Streamhoven · `Streamhoven` (NEW 5 December, locked)
-- **Title:** The Maestro · **Platform:** Cough
-- **Unlock:** clear three Puzzles levels (new achievement `three_puzzles`, "Hat Trick").
-- **Power: Collab Symphony** (active, next stream). Costs 2 Influence (+1 per use), cooldown 2.
-- **Rule:** in your next stream, every community with at least one viewer in chat counts **one more different viewer**
-  (so a lone member already scores the first point, and every community's caps come one viewer sooner). Shows on the
-  Community Beats and in the scoring.
-- **Quote:** "Chat, from the top. And-a one, and-a two..."
+### Soviet Softball · `SovietSoftball` (NEW 30 December, replaced Ludwig van Streamhoven; locked)
+- **Title:** No Hard Questions · **Platform:** Cough
+- **Unlock:** clear three Campaign levels (achievement `three_puzzles`, "Hat Trick"); in single player, beat Ghost Town,
+  the Campaign level it streams.
+- **Power: Easy Interview** (active, instant, in the shop). Costs **10** Influence, then **5** more each use (10, 15, 20,
+  25...), once per shop.
+- **Rule:** one random viewer in your Audience that carries Risk loses it **permanently**: it never adds Risk again, in
+  any stream, for the rest of the game. A Hate-Watcher counts (it carries Risk every other stream). A temporary copy
+  doesn't. In a team, it picks from your own cards. Can't be used when no card in your Audience carries Risk.
+- **Shows:** a notice naming the viewer, a Stream Log line, no Risk badge on the card in the Audience and pickers, Risk 0
+  in its icon row, and an "Easy Interview" line in its hover pop-up. Remove it and bring it back with AsmonPyrite's
+  Unclean The Room, and it's still clean.
+- **Side effects:** the Troll Army pays per Risk, so a cleaned troll pays the Troll Army less. A cleaned card is no longer
+  the one the AI bans first, and it counts as clean for Random Mix's "no risky viewer" star.
+- **Quote:** "Great answer. Next question: why are you so great?"
 
 ### AsmonPyrite · `AsmonPyrite` (NEW 7 December)
 - **Title:** Lord of the Messy Room · **Platform:** Lookout
@@ -508,10 +517,11 @@ Every viewer also appears in **Open Lobby**, and every buyable one can appear in
   the pricing model gives 15; was 6) · **Scores** +3 Cash, +3 Influence, **plus 1 Cash and 1 Influence for every Power User bought before it** in
   the match (by anyone). The first one scores +3/+3, the next +4/+4, then +5/+5... The bonus is stamped on the copy for
   good when it's bought (the shop card shows what the next one gets).
-- **Effect · Levels Up:** the shop holds **4 for every player in the match** (8 in a 2-player match, 16 in 2v2, 4 in
-  single player; since 29 November, it used to be unlimited), and each player can buy **one per shop** (per turn). Other
-  players can still buy theirs in the same round; in a team each player can buy one. Removed and retired copies stay out
-  of the stack.
+- **Effect · Levels Up:** the shop holds **4 in single player and 2 more for each other player** (6 in a 2-player match,
+  10 in 2v2; since 30 December, it was 4 per player, and unlimited before 29 November). Each player can buy **one, then
+  skips a shop** (since 30 December: one bought in a shop means none in the next shop and another in the shop after; it
+  used to be one per shop). Other players can still buy theirs in the same round; in a team each player can buy one and
+  waits on their own. Removed and retired copies stay out of the stack.
 - **Communities:** Core Fanbase
 - **Sets:** none (Random Mix, Open Lobby and the custom set only)
 
@@ -1007,7 +1017,7 @@ kickers. The Mods' own old rule (a chance to cancel 1 Risk next stream) is gone.
 - **Under the hood:** a copy permanently is `GuestInstance.Mimic` (the card's bought `Type` stays, so the shop's stock and
   "gone permanently" are right); a copy for this stream is the same `Disguise` the Rickroll uses. A permanent copy's card
   shows a small **copy badge** (UI Skin > Copy Pasta copy badge, `IconCopied`), and its hover pop-up names what it was
-  bought as. Collab Symphony (+1 member per community present) gives a lone Copy Pasta viewer the point too.
+  bought as.
 - **Cap:** 1 point.
 - **Members (2):** Parody Account, Clip Reuploader.
 

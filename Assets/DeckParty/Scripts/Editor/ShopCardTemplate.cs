@@ -119,7 +119,7 @@ namespace DeckParty.EditorTools
             // An inner outline along the card's edge, lit only on viewers that have an action.
             MakeActionOutline(body, false);
 
-            // Random Mix sales (2026-12-29): a "-30%" tag on the picture's bottom-right corner, shown only while the card is on sale.
+            // Discounted cards (Random Mix sales 2026-12-29, custom set discounts 2026-12-30): a "Sale" tag on the picture's bottom-right corner, shown only while the card is on discount.
             MakeDiscountBadge(body, false);
 
             // Over everything: the veil while you can't buy the card (off until then) and the sold-out cross.
@@ -293,7 +293,7 @@ namespace DeckParty.EditorTools
         const string DiscountMenu = "Deck Party/Shop/Add Discount Badge";
 
         /// <summary>
-        /// A "DiscountBadge" tag (red, rounded) holding a "DiscountText" ("-30%" in white), on the bottom-right corner of the
+        /// A "DiscountBadge" tag (red, rounded) holding a "DiscountText" ("Sale" in white; the game fills in the CSV's shop.sale_tag, never the rate), on the bottom-right corner of the
         /// picture, switched off: the game shows it only while the card is on sale. Restyle or replace it freely; keep the
         /// names (or the Shop Card Part markers).
         /// </summary>
@@ -302,9 +302,9 @@ namespace DeckParty.EditorTools
             var badge = EditorUI.Image(parent, "DiscountBadge", SitePalette.Danger, EditorUI.RoundedSmall);
             if (undo) Undo.RegisterCreatedObjectUndo(badge.gameObject, "Add Discount Badge");
             badge.raycastTarget = false;
-            badge.rectTransform.Place(new Vector2(0.92f, 0.36f), new Vector2(-4, 6), new Vector2(66, 28), new Vector2(1, 0));
+            badge.rectTransform.Place(new Vector2(0.92f, 0.36f), new Vector2(-4, 6), new Vector2(82, 28), new Vector2(1, 0));
             Mark(badge, ShopCardPart.Part.DiscountBadge);
-            var label = Text(badge.transform, "DiscountText", "-30%", 18, Color.white, TextAlignmentOptions.Center, true);
+            var label = Text(badge.transform, "DiscountText", "Sale", 18, Color.white, TextAlignmentOptions.Center, true);
             label.rectTransform.Stretch(4, 2, 4, 2);
             label.raycastTarget = false;
             Mark(label, ShopCardPart.Part.DiscountText);

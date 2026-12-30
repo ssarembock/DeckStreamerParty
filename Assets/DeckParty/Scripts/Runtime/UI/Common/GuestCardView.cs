@@ -416,7 +416,8 @@ namespace DeckParty.UI
             if (statsLabel != null) statsLabel.text = live ? GuestVisuals.LiveStats(state, guest) : GuestVisuals.BaseStats(info);
 
             bool cleared = live && guest.TroubleCleared && PartyEngine.PrintedTrouble(guest);
-            bool trouble = live ? PartyEngine.HasTroubleProperty(state, guest) || cleared : info.Trouble;
+            // Out of a stream: its printed Risk, unless an Easy Interview took it away for good (2026-12-30).
+            bool trouble = live ? PartyEngine.HasTroubleProperty(state, guest) || cleared : info.Trouble && !guest.RiskFree;
             if (starBadge != null) starBadge.SetActive(info.IsDiamond);
             if (communities != null) communities.Bind(shown);
             if (troubleBadge != null) troubleBadge.SetActive(trouble);

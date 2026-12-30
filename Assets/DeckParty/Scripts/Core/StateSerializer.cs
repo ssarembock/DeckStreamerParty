@@ -27,9 +27,11 @@ namespace DeckParty.Core
         /// buys and the React Content / Collab Symphony actives armed for this stream (2026-12-05). v20: the viewer each Copy
         /// Pasta card copied for good (2026-12-06). v21: the cards taken out with Remove a Viewer and Unclean The Room waiting
         /// for the next stream (AsmonPyrite, 2026-12-07). v22: the season's feats for the Puzzles levels' themed stars (2026-12-09).
-        /// v23: the Random Mix shop's cards on sale for the whole game (2026-12-29).
+        /// v23: the Random Mix shop's cards on sale for the whole game (2026-12-29). v24: how many stream starts each
+        /// one-per-shop wait has left (the Power User skips a shop after a purchase, 2026-12-30). v25: which Audience cards (and
+        /// removed cards) lost their Risk permanently to Soviet Softball's Easy Interview (2026-12-30).
         /// </summary>
-        const byte FormatVersion = 23;
+        const byte FormatVersion = 25;
         const byte OldestReadableVersion = 2;
         const int MaxListLength = 4096;
 
@@ -178,8 +180,10 @@ namespace DeckParty.Core
                 w.Write((byte)Math.Min(255, Math.Max(0, s.AuctionShieldStreams)));
                 w.Write((byte)Math.Min(255, Math.Max(0, s.PartyAuctionRisk)));
                 w.Write((byte)Math.Min(255, Math.Max(0, s.PartyAuctionShield)));
-                w.Write((ushort)s.BoughtThisShop.Count);
-                for (int i = 0; i < s.BoughtThisShop.Count; i++) w.Write((ushort)Math.Min(ushort.MaxValue, Math.Max(0, s.BoughtThisShop[i])));
+                // (the one-per-shop waits' cards here; how long each still waits is in the v24 block)
+                int waitCount = Math.Min(MaxListLength, s.ShopWaits.Count);
+                w.Write((ushort)waitCount);
+                for (int i = 0; i < waitCount; i++) w.Write((ushort)Math.Min(ushort.MaxValue, Math.Max(0, s.ShopWaits[i].Key)));
 
                 // v19: the Student's free buys, xQueue's React Content and Streamhoven's Collab Symphony (2026-12-05)
                 w.Write((byte)Math.Min(255, Math.Max(0, s.FreeBuys)));
@@ -219,6 +223,14 @@ namespace DeckParty.Core
                 int saleCount = Math.Min(MaxListLength, s.Discounted.Count);
                 w.Write((ushort)saleCount);
                 for (int i = 0; i < saleCount; i++) w.Write((byte)s.Discounted[i]);
+
+                // v24: the stream starts each one-per-shop wait has left, in the order of the v18 list (2026-12-30)
+                w.Write((ushort)waitCount);
+                for (int i = 0; i < waitCount; i++) w.Write((byte)Math.Min(255, Math.Max(1, s.ShopWaits[i].Streams)));
+
+                // v25: Easy Interview's Risk-free cards (2026-12-30): the Audience in order, then the v21 removed cards in order
+                for (int i = 0; i < s.Rolodex.Count; i++) w.Write(s.Rolodex[i].RiskFree);
+                for (int i = 0; i < s.ShopRemoved.Count && i < MaxListLength; i++) w.Write(s.ShopRemoved[i].RiskFree);
 
                 int eventCount = events != null ? events.Count : 0;
                 w.Write((ushort)eventCount);
@@ -441,7 +453,8 @@ namespace DeckParty.Core
                     s.PartyAuctionRisk = r.ReadByte();
                     s.PartyAuctionShield = r.ReadByte();
                     int bought = ReadCount(r);
-                    for (int i = 0; i < bought; i++) s.BoughtThisShop.Add(r.ReadUInt16());
+                    // Before v24 a listed card was only blocked for the rest of this shop: one stream start.
+                    for (int i = 0; i < bought; i++) s.ShopWaits.Add(new ShopWait(r.ReadUInt16(), 1));
                 }
 
                 // v18 and older: no free buy waiting, nothing armed by the 2026-12-05 streamers.
@@ -503,6 +516,24 @@ namespace DeckParty.Core
                 {
                     int sales = ReadCount(r);
                     for (int i = 0; i < sales; i++) s.Discounted.Add(ReadType(r));
+                }
+
+                // v23 and older: every one-per-shop wait ends at the next stream start (as it did then).
+                if (version >= 24)
+                {
+                    int waits = ReadCount(r);
+                    for (int i = 0; i < waits; i++)
+                    {
+                        int streams = Math.Max(1, (int)r.ReadByte());
+                        if (i < s.ShopWaits.Count) s.ShopWaits[i] = new ShopWait(s.ShopWaits[i].Key, streams);
+                    }
+                }
+
+                // v24 and older: nobody had an Easy Interview (Soviet Softball arrived 2026-12-30).
+                if (version >= 25)
+                {
+                    for (int i = 0; i < s.Rolodex.Count; i++) s.Rolodex[i].RiskFree = r.ReadBoolean();
+                    for (int i = 0; i < s.ShopRemoved.Count; i++) s.ShopRemoved[i].RiskFree = r.ReadBoolean();
                 }
 
                 int eventCount = ReadCount(r);

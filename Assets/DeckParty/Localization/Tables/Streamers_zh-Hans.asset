@@ -147,7 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189474
-    m_Localized: "\u9053\u5FB7\u6E23\u7537"
+    m_Localized: "\u9053\u5FB7\u82B1\u82B1\u516C\u5B50"
     m_Metadata:
       m_Items: []
   - m_Id: 496189475
@@ -553,26 +553,6 @@ MonoBehaviour:
     m_Localized: "\u7B49\u7B49\u7B49\u7B49\uFF0C\u6682\u505C\u3002\u6682\u505C\uFF01"
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674588794889
-    m_Localized: "\u8DEF\u5FB7\u7EF4\u5E0C\xB7\u51E1\xB7\u65AF\u7279\u91CC\u59C6\u970D\u6587"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794890
-    m_Localized: "\u5927\u5E08"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794891
-    m_Localized: "\u8054\u52A8\u4EA4\u54CD\u66F2"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794892
-    m_Localized: "\u5728\u4F60\u7684\u4E0B\u4E00\u573A\u76F4\u64AD\u4E2D\uFF0C\u76F4\u64AD\u95F4\u91CC\u6BCF\u4E2A\u6709\u89C2\u4F17\u7684\u793E\u7FA4\u90FD\u591A\u7B97\u4E00\u4F4D\u4E0D\u540C\u7684\u89C2\u4F17\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794893
-    m_Localized: "\u5BB6\u4EBA\u4EEC\uFF0C\u4ECE\u5934\u6765\u3002\u4E00\u3001\u4E8C\u2026\u2026"
-    m_Metadata:
-      m_Items: []
   - m_Id: 12690674588794894
     m_Localized: "\u9996\u6B21 0"
     m_Metadata:
@@ -686,6 +666,27 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17948202029899781
     m_Localized: "IRL \u73AF\u7403\u4E4B\u65C5\uFF01"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779629490176
+    m_Localized: "\u82CF\u7EF4\u57C3\u5792\u7403"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821824
+    m_Localized: "\u4ECE\u4E0D\u95EE\u96BE\u9898"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821825
+    m_Localized: "\u8F7B\u677E\u91C7\u8BBF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821826
+    m_Localized: "\u4F60\u7684\u7C89\u4E1D\u56E2\u4E2D\u968F\u673A\u4E00\u4F4D\u5E26
+      {icon:risk} \u7684\u89C2\u4F17\u6C38\u4E45\u5931\u53BB\u5B83\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821827
+    m_Localized: "\u56DE\u7B54\u5F97\u592A\u597D\u4E86\u3002\u4E0B\u4E00\u4E2A\u95EE\u9898\uFF1A\u4F60\u4E3A\u4EC0\u4E48\u8FD9\u4E48\u5389\u5BB3\uFF1F"
     m_Metadata:
       m_Items: []
   references:

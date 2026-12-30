@@ -39,7 +39,7 @@ namespace DeckParty.UI
 
         /// <summary>
         /// The width the side panel takes from the main area while it shows (its width and one gap), as last laid out. With
-        /// no side panel the main area is this much wider (2026-12-31: <see cref="MainButtonsFit"/> keeps the stream's main
+        /// no side panel the main area is this much wider (2026-12-30: <see cref="MainButtonsFit"/> keeps the stream's main
         /// buttons in proportion with it).
         /// </summary>
         public float SideSpace { get; private set; }

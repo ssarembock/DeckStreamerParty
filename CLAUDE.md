@@ -88,7 +88,16 @@ The project memory is kept in `.claude/memory/` and imported here, so every sess
   Go Live Ready look's own background / hover / pressed art, shop stacks = single-player stack + 2 per other player,
   Puzzles levels 20 streams and 3 Trophies (win-by stars x0.8, Puzzle Library revision 6), solid grey-out, UI Skin entries
   "Deplatform Risk pip: empty" and "Inactive button" (shop toolbar + Add Viewer), area icons go to the next level,
-  protocol deckparty-49) and `CampaignAndStreamButtons_Guide.md` (31 December: the stream's own "Inactive button: Add
+  protocol deckparty-49) and `CampaignAndStreamButtons_Guide.md` (30 December: the stream's own "Inactive button: Add
   Viewer (stream)" UI Skin entry (SkinSlot.InactiveStreamButton 83, seeded from the shop's), "Puzzles" shown as
   "Campaign" in all 8 languages (code and editor names unchanged), Add Viewer / End the Stream widen with the chat window
-  in single player (MainButtonsFit, ContentFrame.SideSpace), Versus the AI 20 streams and 3 Trophies).
+  in single player (MainButtonsFit, ContentFrame.SideSpace), Versus the AI 20 streams and 3 Trophies) and
+  `DiscountsPowerUserAndEndless_Guide.md` (30 December, fourth batch: discounts never name their rate (no "30% off" line or
+  struck price in the shop pop-up, badge text "Sale"), the Power User skips a shop after a purchase (PlayerState.ShopWaits,
+  GameRules.PowerUserShopCooldown, state v24), custom set cards cycle not picked / picked / discounted with no outline or
+  tick (CustomSetChoice, MatchSettings.CustomDiscounts, protocol deckparty-50), Endless asks Continue or New Run in a
+  pop-up instead of the New Run button) and `SovietSoftballAndEthicalPlayboy_Guide.md` (30 December, fifth batch: Soviet
+  Softball replaces Ludwig van Streamhoven in slot 16 (StreamerType.SovietSoftball; Easy Interview, instant, 10 +5
+  Influence, once per shop: a random risky Audience card gets GuestInstance.RiskFree, state v25, protocol deckparty-51;
+  GameDatabase.StreamerDefaultsRevision 2, stage_streamhoven -> stage_sovietsoftball), Ethical F**kboi renamed Ethical
+  Playboy (name only, enum EthicalFboi kept)).

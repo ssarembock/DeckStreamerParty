@@ -93,7 +93,7 @@ namespace DeckParty.UI
         }
 
         /// <summary>
-        /// The UI Skin's stream Inactive button entry (2026-12-30; its own entry since 2026-12-31,
+        /// The UI Skin's stream Inactive button entry (2026-12-30; its own entry since 2026-12-30,
         /// <see cref="SkinSlot.InactiveStreamButton"/>, separate from the shop's) when this button uses it, can't be pressed
         /// right now and the entry has art; null otherwise (and in the editor).
         /// </summary>

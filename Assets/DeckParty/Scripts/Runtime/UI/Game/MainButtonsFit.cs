@@ -4,7 +4,7 @@ namespace DeckParty.UI
 {
     /// <summary>
     /// Keeps the stream's two main buttons, Add Viewer and End the Stream, in proportion with the Stream Chat window
-    /// (2026-12-31, user request). They're built for the window as wide as it is next to multiplayer's side panel (the
+    /// (2026-12-30, user request). They're built for the window as wide as it is next to multiplayer's side panel (the
     /// Players / emotes column): there their size and the gap between them are as designed. In single player that column is
     /// gone and the window is about 350 px wider, so their width and how far they sit from the middle grow by the same
     /// factor as the window, and they keep the same share of it. Their height and the band they sit in stay as built.

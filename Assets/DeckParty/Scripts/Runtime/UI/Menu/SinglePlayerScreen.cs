@@ -46,7 +46,7 @@ namespace DeckParty.UI
         readonly List<CollectionCard> m_Cards = new List<CollectionCard>();
         int m_Selected = -1;
         /// <summary>The custom set's viewers (the saved set, loaded as the screen opens).</summary>
-        List<GuestType> m_Custom;
+        CustomSetChoice m_Custom;
 
         public void Init(MainMenuController menu) => m_Menu = menu;
 
@@ -218,18 +218,21 @@ namespace DeckParty.UI
                 return;
             }
 
-            var shop = scenario.IsCustom ? CustomSets.Sanitise(m_Custom) : ScenarioCatalog.BuildShop(scenario.Id, 1);
+            var custom = scenario.IsCustom ? CustomSets.Sanitise(m_Custom) : null;
+            var shop = custom != null ? custom.Viewers : ScenarioCatalog.BuildShop(scenario.Id, 1);
             shopHeader.text = Loc.Get("single.set_header", "count", shop.Count);
-            ShowViewers(shop);
+            // The custom set's discounted viewers show their Discount Badge (2026-12-30).
+            ShowViewers(shop, custom);
         }
 
         // ------------------------------------------------------------------ the set's viewers (2026-11-29: cards)
 
         /// <summary>
         /// The set's viewers as the shop's cards (UI Skin > Shop > Card prefab, or the built-in one) in a scrolling grid,
-        /// with the 3D hover tilt and the hover pop-up. With no card prefab known, the old rows.
+        /// with the 3D hover tilt and the hover pop-up. With no card prefab known, the old rows. <paramref name="custom"/> (the
+        /// custom set) marks the viewers it puts on discount.
         /// </summary>
-        void ShowViewers(List<GuestType> shop)
+        void ShowViewers(List<GuestType> shop, CustomSetChoice custom = null)
         {
             int count = shop != null ? shop.Count : 0;
             bool cards = OwnedCards.Available;
@@ -259,7 +262,7 @@ namespace DeckParty.UI
                 }
                 var card = m_Cards[i];
                 card.transform.SetSiblingIndex(i);
-                card.ShowType(shop[i], false);
+                card.ShowType(shop[i], false, custom != null && custom.IsDiscounted(shop[i]));
             }
             for (int i = count; i < m_Cards.Count; i++) m_Cards[i].gameObject.SetActive(false);
 

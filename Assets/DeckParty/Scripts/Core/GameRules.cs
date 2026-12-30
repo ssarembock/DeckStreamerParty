@@ -15,13 +15,13 @@ namespace DeckParty.Core
         public const int DefaultNights = 25;
 
         /// <summary>
-        /// Streams in a Versus the AI season (2026-12-31, user request: 20, like the Campaign and competitive multiplayer; it was
+        /// Streams in a Versus the AI season (2026-12-30, user request: 20, like the Campaign and competitive multiplayer; it was
         /// 25). The AI's season copies the player's length.
         /// </summary>
         public const int VersusAiStreams = 20;
 
         /// <summary>
-        /// Trophies in one scored stream that win Versus the AI (2026-12-31, user request: 3, like the Campaign and competitive
+        /// Trophies in one scored stream that win Versus the AI (2026-12-30, user request: 3, like the Campaign and competitive
         /// multiplayer; it was 4). The AI's season copies the player's goal.
         /// </summary>
         public const int VersusAiTrophiesToWin = 3;
@@ -67,7 +67,7 @@ namespace DeckParty.Core
         public const int MaxRiskLimit = TeamRiskLimit;
 
         /// <summary>The old goal (4 Trophies in one scored stream): seasons saved before the per-season goal, and the goal old
-        /// saves are recognised by. Every mode sets its own now (3 since 2026-12-31 for the Campaign
+        /// saves are recognised by. Every mode sets its own now (3 since 2026-12-30 for the Campaign
         /// (<see cref="PuzzleTrophiesToWin"/>), Versus the AI (<see cref="VersusAiTrophiesToWin"/>) and competitive multiplayer).
         /// Each season keeps its own goal (<see cref="PlayerState.TrophiesToWin"/>, read through
         /// <see cref="PartyEngine.TrophiesToWin"/>).</summary>
@@ -125,6 +125,12 @@ namespace DeckParty.Core
         /// Removed and retired copies stay out of it, as for every card.
         /// </summary>
         public const int PowerUserStockPerPlayer = 4;
+
+        /// <summary>
+        /// Shops a player skips after buying a Power User before they can buy the next one (2026-12-30, user request: one
+        /// bought in a shop means none in the next shop, another in the shop after). It was 0 (one per shop).
+        /// </summary>
+        public const int PowerUserShopCooldown = 1;
 
         /// <summary>Highest printed Influence permanent bonuses can raise a viewer to (Affiliate's Checkout Code, Gen Z with Job).</summary>
         public const int PermanentInfluenceCap = 9;

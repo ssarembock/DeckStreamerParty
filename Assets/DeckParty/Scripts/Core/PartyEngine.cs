@@ -29,13 +29,14 @@ namespace DeckParty.Core
         /// <param name="members">1, or 2 for a team (2v2, co-op): each member gets the starting Audience and their own Sub Cap.</param>
         /// <param name="trophiesToWin">Trophies in one scored stream that win: 4 in single player, 3 in competitive multiplayer.</param>
         /// <param name="partnerStreamer">Teams: member 1's own streamer (member 0 plays <paramref name="streamer"/>). Never the same one.</param>
-        /// <param name="customSet">The custom set's viewers (only read for <see cref="ScenarioCatalog.CustomScenarioId"/>).</param>
+        /// <param name="customSet">The custom set's viewers and the ones the player put on discount (only read for
+        /// <see cref="ScenarioCatalog.CustomScenarioId"/>).</param>
         /// <param name="shopSeed">The shop's seed when it isn't <paramref name="seed"/> (0 = <paramref name="seed"/>): in a match every player
         /// has their own <paramref name="seed"/> (their queue, their draws) and the match seed builds the one shared shop (a Random
         /// Mix shop depends on it).</param>
         public static PlayerState CreateGame(int scenarioId, uint seed, int nights = GameRules.DefaultNights, StreamerType streamer = StreamerType.None,
             GameMode mode = GameMode.Classic, int members = 1, int trophiesToWin = GameRules.DiamondsToWin,
-            StreamerType partnerStreamer = StreamerType.None, IEnumerable<GuestType> customSet = null, uint shopSeed = 0)
+            StreamerType partnerStreamer = StreamerType.None, CustomSetChoice customSet = null, uint shopSeed = 0)
         {
             if (!StreamerCatalog.IsValid(streamer)) streamer = StreamerType.None;
             if (!StreamerCatalog.IsValid(partnerStreamer) || partnerStreamer == streamer) partnerStreamer = StreamerType.None;
@@ -56,9 +57,13 @@ namespace DeckParty.Core
                 TrophiesToWin = ScenarioCatalog.IsTutorial(scenarioId) ? GameRules.TutorialTrophiesToWin : Math.Max(1, trophiesToWin),
                 PartnerStreamer = members > 1 ? partnerStreamer : StreamerType.None,
             };
-            s.Shop.AddRange(ScenarioCatalog.BuildShop(scenarioId, shopSeed != 0 ? shopSeed : seed, customSet));
+            s.Shop.AddRange(ScenarioCatalog.BuildShop(scenarioId, shopSeed != 0 ? shopSeed : seed, customSet?.Viewers));
             // Random Mix sales (2026-12-29): rolled from the shop's seed, so every player sharing this shop gets the same sale.
             if (ShopDiscounts.AppliesTo(scenarioId)) s.Discounted.AddRange(ShopDiscounts.Roll(s.Shop, shopSeed != 0 ? shopSeed : seed));
+            // A custom set's own discounts (2026-12-30): the viewers the player put on discount, at the same sale price.
+            else if (ScenarioCatalog.Exists(scenarioId) && ScenarioCatalog.Get(scenarioId).IsCustom && customSet != null)
+                foreach (var type in CustomSets.Sanitise(customSet).Discounted)
+                    if (s.Shop.Contains(type) && !s.Discounted.Contains(type)) s.Discounted.Add(type);
 
             for (int member = 0; member < members; member++)
                 foreach (var (type, count) in s_StartingAudience)
@@ -130,18 +135,44 @@ namespace DeckParty.Core
 
         // ================================================================== queries: Deplatform Risk
 
-        /// <summary>Whether the card itself carries Deplatform Risk (a Hate-Watcher only while hate-watching).</summary>
+        /// <summary>
+        /// Whether the card itself carries Deplatform Risk (a Hate-Watcher only while hate-watching). A card that had an Easy
+        /// Interview (<see cref="GuestInstance.RiskFree"/>) never does.
+        /// </summary>
         public static bool PrintedTrouble(GuestInstance g)
         {
-            if (g == null) return false;
+            if (g == null || g.RiskFree) return false;
             return g.Info.Trouble || (g.Kind == GuestType.HateWatcher && g.Wolf);
         }
 
         /// <summary>Whether a guest waiting in the queue would bring Deplatform Risk in with them (a Hate-Watcher flips on entry).</summary>
         public static bool WouldArriveRisky(GuestInstance g)
         {
-            if (g == null || g.TroubleCleared) return false;
+            if (g == null || g.TroubleCleared || g.RiskFree) return false;
             return g.Info.Trouble || (g.Kind == GuestType.HateWatcher && !g.Wolf);
+        }
+
+        /// <summary>
+        /// Whether an owned card is printed with Deplatform Risk and still has it (no Easy Interview yet), in or out of a stream.
+        /// For pickers, the AI and the Puzzles goals; the stream's Risk itself is <see cref="GuestTrouble"/>.
+        /// </summary>
+        public static bool CarriesRisk(GuestInstance g) => g != null && !g.RiskFree && g.Info.Trouble;
+
+        /// <summary>
+        /// The cards Soviet Softball's Easy Interview can pick from (2026-12-30): this player's own Audience cards that carry
+        /// Risk (a Hate-Watcher too, as it does every other stream), never a temporary copy. Teams: the member's own cards.
+        /// </summary>
+        public static List<GuestInstance> EasyInterviewCandidates(PlayerState s, int member = 0)
+        {
+            var result = new List<GuestInstance>();
+            if (s == null) return result;
+            foreach (var g in s.Rolodex)
+            {
+                if (g == null || g.Temporary || g.RiskFree) continue;
+                if (s.IsTeam && g.Owner != member) continue;
+                if (g.BaseInfo.Trouble || g.Identity == GuestType.HateWatcher) result.Add(g);
+            }
+            return result;
         }
 
         /// <summary>How much Deplatform Risk this guest adds right now.</summary>
@@ -222,10 +253,7 @@ namespace DeckParty.Core
                 for (int c = 0; c < Communities.Count; c++)
                     if ((mask & (1 << c)) != 0) members[c]++;
             }
-            // Collab Symphony (Streamhoven, armed for this stream): every community with a viewer in chat counts one more.
-            if (s.PartySymphony)
-                for (int c = 0; c < members.Length; c++)
-                    if (members[c] > 0) members[c] += StreamerCatalog.SymphonyExtraMembers;
+            // (Collab Symphony's +1 per community left with Ludwig van Streamhoven on 2026-12-30.)
             return members;
         }
 
@@ -1122,7 +1150,8 @@ namespace DeckParty.Core
 
         /// <summary>
         /// Why this member can't recruit the viewer (null when they can). Nobody has a copy limit of their own (2026-11-26): only
-        /// the shared stack can run out. One-per-shop cards (the Power User) allow one copy per player per visit to the shop.
+        /// the shared stack can run out. One-per-shop cards (the Power User) allow one copy per player per visit to the shop,
+        /// and then none for <see cref="GuestInfo.ShopCooldown"/> more shops (2026-12-30).
         /// </summary>
         public static string GetBuyBlocker(PlayerState s, GuestType type, int member = 0)
         {
@@ -1130,7 +1159,8 @@ namespace DeckParty.Core
             if (!s.Shop.Contains(type)) return Err.Of("err.not_in_set");
             var info = GuestCatalog.Get(type);
             if (!info.Purchasable) return Err.Of("err.cant_buy", Err.Guest(type));
-            if (info.OnePerShop && BoughtThisShop(s, type, member)) return Err.Of("err.one_per_shop", Err.Guest(type));
+            int shopsToWait = ShopsUntilBuyable(s, type, member);
+            if (shopsToWait > 0) return Err.Of("err.one_per_shop", Err.Guest(type), shopsToWait);
             if (SharedLeft(s, type) <= 0) return Err.Of("err.sold_out", Err.Guest(type));
             int cost = RecruitCost(s, type);
             if (s.Cash < cost) return Err.Of("err.needs_cash_banked", cost);
@@ -1199,9 +1229,50 @@ namespace DeckParty.Core
 
         // ------------------------------------------------------------------ one-per-shop and growing cards (the Power User)
 
-        /// <summary>This member already bought their one copy of a one-per-shop card in this visit to the shop.</summary>
-        public static bool BoughtThisShop(PlayerState s, GuestType type, int member = 0) =>
-            s.BoughtThisShop.Contains(ShopPurchaseKey(s, type, member));
+        /// <summary>
+        /// This member can't buy another copy of a one-per-shop card yet: they bought one in this visit to the shop, or in a
+        /// recent one still inside the card's <see cref="GuestInfo.ShopCooldown"/> (the Power User: the shop before).
+        /// </summary>
+        public static bool BoughtThisShop(PlayerState s, GuestType type, int member = 0) => ShopsUntilBuyable(s, type, member) > 0;
+
+        /// <summary>
+        /// The visits to the shop, counting this one, before this member can buy the card again (0 = they can now): 2 right
+        /// after buying a Power User (not here, not in the next shop), 1 in the next shop.
+        /// </summary>
+        public static int ShopsUntilBuyable(PlayerState s, GuestType type, int member = 0)
+        {
+            if (s == null) return 0;
+            int key = ShopPurchaseKey(s, type, member);
+            foreach (var wait in s.ShopWaits)
+                if (wait.Key == key) return Math.Max(0, wait.Streams);
+            return 0;
+        }
+
+        /// <summary>A one-per-shop card was bought: this member waits the rest of this shop plus the card's cooldown.</summary>
+        static void StartShopWait(PlayerState s, GuestType type, int member)
+        {
+            int streams = GuestCatalog.Get(type).ShopsBlockedAfterPurchase;
+            if (streams <= 0) return;
+            int key = ShopPurchaseKey(s, type, member);
+            for (int i = 0; i < s.ShopWaits.Count; i++)
+            {
+                if (s.ShopWaits[i].Key != key) continue;
+                s.ShopWaits[i] = new ShopWait(key, Math.Max(streams, s.ShopWaits[i].Streams));
+                return;
+            }
+            s.ShopWaits.Add(new ShopWait(key, streams));
+        }
+
+        /// <summary>A stream starts (the shop visit is over): every wait counts down, and those done are dropped.</summary>
+        static void CountDownShopWaits(PlayerState s)
+        {
+            for (int i = s.ShopWaits.Count - 1; i >= 0; i--)
+            {
+                int left = s.ShopWaits[i].Streams - 1;
+                if (left <= 0) s.ShopWaits.RemoveAt(i);
+                else s.ShopWaits[i] = new ShopWait(s.ShopWaits[i].Key, left);
+            }
+        }
 
         static int ShopPurchaseKey(PlayerState s, GuestType type, int member) => (int)type * 2 + (s.IsTeam ? Math.Max(0, Math.Min(1, member)) : 0);
 
@@ -1317,8 +1388,8 @@ namespace DeckParty.Core
             }
 
             s.Phase = GamePhase.Party;
-            // The shop visit is over: one-per-shop cards (the Power User) can be bought again in the next one.
-            s.BoughtThisShop.Clear();
+            // The shop visit is over: one-per-shop cards (the Power User) count down to the shop where they can be bought again.
+            CountDownShopWaits(s);
             Emit(ev, GameEventType.NightStarted, null, s.Night);
             if (bots > 0) Emit(ev, GameEventType.BotsArrived, null, bots);
             if (uncleaned > 0) Emit(ev, GameEventType.RoomUncleaned, null, uncleaned);
@@ -1513,6 +1584,7 @@ namespace DeckParty.Core
                 g.BonusInfluence = r.BonusInfluence;
                 g.ActionUses = r.ActionUses;
                 g.Wolf = r.Wolf;
+                g.RiskFree = r.RiskFree;
                 count++;
             }
             return count;
@@ -2439,7 +2511,7 @@ namespace DeckParty.Core
                     target.Disguise = (byte)kindChosen;
                     target.HasCopy = false;
                     s.UsedAbilities.Remove(target.Id);
-                    if (GuestCatalog.Get(kindChosen).Trouble && !target.TroubleCleared) NotifyTroubleAdded(s, target, ev);
+                    if (GuestCatalog.Get(kindChosen).Trouble && !target.TroubleCleared && !target.RiskFree) NotifyTroubleAdded(s, target, ev);
                     CheckRaid(s, ev);
                     break;
                 }
@@ -3276,7 +3348,7 @@ namespace DeckParty.Core
                 g.BonusInfluence += bonus;
             }
             var info = GuestCatalog.Get(type);
-            if (info.OnePerShop) s.BoughtThisShop.Add(ShopPurchaseKey(s, type, member));
+            if (info.OnePerShop) StartShopWait(s, type, member);
             Emit(ev, GameEventType.GuestPurchased, g, cost, member);
             if (free) Emit(ev, GameEventType.FreeBuyUsed, g, fullPrice, s.FreeBuys, member);
             return CommandResult.Success;
@@ -3348,6 +3420,7 @@ namespace DeckParty.Core
             if (streamer == StreamerType.ManimMakethMan && s.Streak <= 0) return Err.Of("err.power_no_streak");
             if (streamer == StreamerType.TheStudent && s.FreeBuys > 0) return Err.Of("err.power_free_pending");
             if (streamer == StreamerType.LipstickEmperor && s.RecruitDiscount > 0) return Err.Of("err.power_sale_pending");
+            if (streamer == StreamerType.SovietSoftball && EasyInterviewCandidates(s, member).Count == 0) return Err.Of("err.power_no_risky");
             if (streamer == StreamerType.BroJogan && EpisodeRoom(s, member) <= 0) return Err.Of("err.sub_cap_maxed");
 
             int cost = StreamerCatalog.Cost(s, member);
@@ -3427,11 +3500,19 @@ namespace DeckParty.Core
                 s.RecruitDiscount += StreamerCatalog.FlashSaleDiscount;
                 Emit(ev, GameEventType.FlashSaleArmed, null, s.RecruitDiscount, 0, member);
             }
+            else if (streamer == StreamerType.SovietSoftball)
+            {
+                // Easy Interview (2026-12-30): one random risky card in the Audience loses its Risk for the rest of the game.
+                var candidates = EasyInterviewCandidates(s, member);
+                var g = candidates[DeterministicRandom.Range(ref s.RngState, candidates.Count)];
+                g.RiskFree = true;
+                Emit(ev, GameEventType.EasyInterview, g, 0, 0, member);
+            }
             return CommandResult.Success;
         }
 
         /// <summary>
-        /// A rival power (Fate's Raid, Ethical F**kboi's Wealth Tax). The host calls this with both players' states, since
+        /// A rival power (Fate's Raid, Ethical Playboy's Wealth Tax). The host calls this with both players' states, since
         /// the rules engine only ever sees one player at a time. Indexes are the players' positions, used for the log.
         /// </summary>
         /// <param name="actorMember">Teams: the member whose streamer's power it is.</param>
@@ -3570,10 +3651,7 @@ namespace DeckParty.Core
                     s.PartyReact = true;
                     Emit(ev, GameEventType.ReactReady, null, 0, 0, member);
                     break;
-                case StreamerType.Streamhoven:
-                    s.PartySymphony = true;
-                    Emit(ev, GameEventType.SymphonyReady, null, StreamerCatalog.SymphonyExtraMembers, 0, member);
-                    break;
+                // (2026-12-30) Soviet Softball's Easy Interview is instant; Collab Symphony left with Ludwig van Streamhoven.
                 case StreamerType.AsmonPyrite:
                     // Unclean The Room already did its work in BeginParty (the removed cards were put back before the
                     // queue was dealt, RoomUncleaned); arming it only had to last until then.

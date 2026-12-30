@@ -187,7 +187,8 @@ namespace DeckParty.UI
         }
 
         /// <summary>The card's face: picture, name, texts, what it scores (with <paramref name="bonusCash"/> / <paramref name="bonusInfluence"/> on top), badges, communities, frame.</summary>
-        void ShowFace(GuestType type, GuestInfo info, int bonusCash, int bonusInfluence, ShopLook look)
+        /// <param name="riskFree">An owned card that lost its Risk to Soviet Softball's Easy Interview (2026-12-30): no Risk badge, Risk 0.</param>
+        void ShowFace(GuestType type, GuestInfo info, int bonusCash, int bonusInfluence, ShopLook look, bool riskFree = false)
         {
             var sprite = GuestVisuals.Portrait(type);
             var art = GameDatabase.Instance.GetGuestArt(type);
@@ -201,11 +202,11 @@ namespace DeckParty.UI
             if (nameLabel != null) nameLabel.text = GuestVisuals.DisplayName(type);
             // Each action or effect name over its explanation (2026-12-22); the Action part shows the action name itself.
             if (descriptionLabel != null) descriptionLabel.text = GuestVisuals.CardDescription(type, actionTitle: actionLabel == null);
-            if (statsLabel != null) statsLabel.text = GuestVisuals.ScoringIcons(info, bonusCash, bonusInfluence);
+            if (statsLabel != null) statsLabel.text = GuestVisuals.ScoringIcons(info, bonusCash, bonusInfluence, riskFree);
             if (cashLabel != null) cashLabel.text = GuestVisuals.CashValue(info, bonusCash);
             if (influenceLabel != null) influenceLabel.text = GuestVisuals.InfluenceValue(info, bonusInfluence);
             if (actionLabel != null) actionLabel.text = info.HasAbility ? GuestVisuals.ActionName(type) : string.Empty;
-            if (riskBadge != null) riskBadge.SetActive(info.Trouble);
+            if (riskBadge != null) riskBadge.SetActive(info.Trouble && !riskFree);
             if (shieldBadge != null) shieldBadge.SetActive(info.CancelsTrouble);
             if (actionBadge != null) actionBadge.SetActive(info.HasAbility);
             ShowActionEffects(type, info.HasAbility);
@@ -307,7 +308,7 @@ namespace DeckParty.UI
             var info = guest.BaseInfo;
             var look = ShopLook.Current;
             ApplyShape(look);
-            ShowFace(guest.Identity, info, guest.BonusCash, guest.BonusInfluence, look);
+            ShowFace(guest.Identity, info, guest.BonusCash, guest.BonusInfluence, look, guest.RiskFree);
             ShowPurchaseParts(false);
             // The holder grows and tilts it (CardTilt3D): the card's own hover growth would double it.
             if (m_Feedback != null) m_Feedback.hoverScale = 1f;
@@ -337,8 +338,9 @@ namespace DeckParty.UI
         /// <summary>
         /// Shows a viewer card as it is in the catalogue (2026-11-29): the character set screen's set and the Custom Set
         /// pop-up. The card's face with no price, pile or copies left; the hover pop-up says what it does and scores.
+        /// <paramref name="onSale"/>: a viewer the player put on discount in their custom set (its Discount Badge shows).
         /// </summary>
-        public void BindCatalogue(GuestType type, bool clickable)
+        public void BindCatalogue(GuestType type, bool clickable, bool onSale = false)
         {
             Hook();
             InCollection = true;
@@ -353,8 +355,23 @@ namespace DeckParty.UI
             if (leftLabel != null) leftLabel.gameObject.SetActive(false);
             if (button != null) button.interactable = clickable;
             SetUnavailable(false, look);
-            if (tooltip != null) tooltip.Provider = () => GuestVisuals.Tooltip(type, catalogue: true);
+            ShowCatalogueSale(onSale);
         }
+
+        /// <summary>
+        /// A catalogue card's discount (2026-12-30, the Custom Set pop-up's third state and the character set screen): the
+        /// Discount Badge part, and the sale price in the hover pop-up. Does nothing on shop or owned cards.
+        /// </summary>
+        public void ShowCatalogueSale(bool onSale)
+        {
+            if (!InCollection || Instance != null) return;
+            ShowSale(onSale);
+            var type = Type;
+            if (tooltip != null) tooltip.Provider = () => GuestVisuals.Tooltip(type, catalogue: true, catalogueDiscount: onSale);
+        }
+
+        /// <summary>Whether the card has a Discount Badge part (else the Custom Set pop-up adds its own tag on discounted cards).</summary>
+        public bool HasDiscountBadge => discountBadge != null;
 
         /// <summary>
         /// Fades the whole card with <paramref name="tint"/> (the Custom Set pop-up's cards that aren't picked), whatever UI
@@ -392,8 +409,9 @@ namespace DeckParty.UI
         }
 
         /// <summary>
-        /// The Discount Badge part (and its "-30%" text) while the card is on sale for the whole game (Random Mix, 2026-12-29).
-        /// Never on owned or catalogue cards: a sale is a shop price.
+        /// The Discount Badge part (and its Discount Text) while the card is on discount for the whole game: a Random Mix sale
+        /// (2026-12-29) or a custom set's pick (2026-12-30). Never on owned cards. The text just says it's on discount, never by
+        /// how much (2026-12-30, user request); the price shows the rest.
         /// </summary>
         void ShowSale(bool onSale)
         {
@@ -402,7 +420,7 @@ namespace DeckParty.UI
             // A text outside the badge hides with the sale too.
             if (discountBadge == null || !discountLabel.transform.IsChildOf(discountBadge.transform))
                 discountLabel.gameObject.SetActive(onSale);
-            if (onSale) discountLabel.text = Loc.Get("shop.sale_tag", "percent", ShopDiscounts.Percent);
+            if (onSale) discountLabel.text = Loc.Get("shop.sale_tag");
         }
 
         /// <summary>

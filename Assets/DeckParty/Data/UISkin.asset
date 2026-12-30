@@ -755,6 +755,15 @@ MonoBehaviour:
     unavailableOpacity: 0
   - name: InactiveButton
     slot: 82
+    sprite: {fileID: -5643447673278309408, guid: c44e687710ba8e843a1e1c09f6b663fc, type: 3}
+    imageType: 1
+    pixelsPerUnitMultiplier: 1
+    overrideColor: 0
+    color: {r: 1, g: 1, b: 1, a: 1}
+    iconOffset: 0
+    unavailableOpacity: 0
+  - name: InactiveStreamButton
+    slot: 83
     sprite: {fileID: 21300000, guid: b16daa70a2e0e09428a87052b73b596e, type: 3}
     imageType: 1
     pixelsPerUnitMultiplier: 1
@@ -1062,7 +1071,7 @@ MonoBehaviour:
   - id: ShopItem/Anim/DiscountBadge/DiscountText
     label: Anim > Discount Badge > Discount Text
     group: Shop tiles
-    sample: -30%
+    sample: Sale
     source: ShopItem prefab
     missing: 0
     overrideColor: 0
@@ -1474,7 +1483,7 @@ MonoBehaviour:
     source: Game scene
     missing: 0
     overrideColor: 0
-    color: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+    color: {r: 1, g: 1, b: 1, a: 1}
   - id: Game/GameCanvas/Root/MainArea/Planning/Shop/Fill/Toolbar/AddStream/Cost
     label: Toolbar > Add Stream > Cost
     group: Shop
@@ -1490,7 +1499,7 @@ MonoBehaviour:
     source: Game scene
     missing: 0
     overrideColor: 0
-    color: {r: 0.05490196, g: 0.05490196, b: 0.0627451, a: 1}
+    color: {r: 1, g: 1, b: 1, a: 1}
   - id: Game/GameCanvas/Root/MainArea/Planning/Shop/Fill/Toolbar/AddShopViewer/Cost
     label: Toolbar > Add Shop Viewer > Cost
     group: Shop
@@ -2460,9 +2469,9 @@ MonoBehaviour:
       text: 0
       customText: 
       textColour:
-        use: 0
-        colour: {r: 0, g: 0, b: 0, a: 1}
-      textSize: 0
+        use: 1
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      textSize: 36
       readyShape: {fileID: 0}
       readyHoverShape: {fileID: 0}
       readyPressedShape: {fileID: 0}
@@ -2506,9 +2515,9 @@ MonoBehaviour:
       text: 0
       customText: 
       textColour:
-        use: 0
-        colour: {r: 0, g: 0, b: 0, a: 1}
-      textSize: 0
+        use: 1
+        colour: {r: 1, g: 1, b: 1, a: 1}
+      textSize: 36
       readyShape: {fileID: 0}
       readyHoverShape: {fileID: 0}
       readyPressedShape: {fileID: 0}
@@ -2720,6 +2729,12 @@ MonoBehaviour:
     unpickedTint:
       use: 0
       colour: {r: 0.5, g: 0.5, b: 0.55, a: 0.55}
+    discountTagFill:
+      use: 0
+      colour: {r: 0.8980392, g: 0.28235295, b: 0.3019608, a: 1}
+    discountTagText:
+      use: 0
+      colour: {r: 1, g: 1, b: 1, a: 1}
     lockedTagFill:
       use: 0
       colour: {r: 0.9372549, g: 0.9372549, b: 0.94509804, a: 1}

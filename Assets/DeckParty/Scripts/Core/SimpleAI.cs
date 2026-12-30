@@ -33,7 +33,8 @@ namespace DeckParty.Core
                 var g = s.Find(id);
                 if (g == null) continue;
                 var info = g.Info;
-                int score = (info.Trouble ? 0 : 1000) + (info.IsDiamond ? 500 : 0) + info.Cost;
+                // A card that lost its Risk to an Easy Interview (2026-12-30) is no longer the risky one.
+                int score = (PartyEngine.CarriesRisk(g) ? 0 : 1000) + (info.IsDiamond ? 500 : 0) + info.Cost;
                 if (score >= bestScore) continue;
                 best = id;
                 bestScore = score;

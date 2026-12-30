@@ -262,14 +262,6 @@ MonoBehaviour:
       o v\xEDdeo de outra pessoa."
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674119032835
-    m_Localized: Live na sala de concertos
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674119032836
-    m_Localized: Um piano de cauda, uma cortina de veludo e um chat que marca o compasso.
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108559010283520
     m_Localized: "O quarto bagun\xE7ado"
     m_Metadata:
@@ -411,6 +403,15 @@ MonoBehaviour:
   - m_Id: 17948201530777601
     m_Localized: "Um pau de selfie, um power bank do tamanho de um tijolo e uma esta\xE7\xE3o
       de trem que n\xE3o est\xE1 em mapa nenhum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779180699648
+    m_Localized: "Sof\xE1 de entrevistas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779214254080
+    m_Localized: Duas poltronas, um ring light e uma lista de perguntas sem nenhuma
+      aresta.
     m_Metadata:
       m_Items: []
   references:

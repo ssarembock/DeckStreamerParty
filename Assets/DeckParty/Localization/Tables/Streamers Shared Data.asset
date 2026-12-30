@@ -539,26 +539,6 @@ MonoBehaviour:
     m_Key: streamer.XQueue.quote
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674588794889
-    m_Key: streamer.Streamhoven.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794890
-    m_Key: streamer.Streamhoven.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794891
-    m_Key: streamer.Streamhoven.power
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794892
-    m_Key: streamer.Streamhoven.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794893
-    m_Key: streamer.Streamhoven.quote
-    m_Metadata:
-      m_Items: []
   - m_Id: 12690674588794894
     m_Key: streamer.cost_free_first
     m_Metadata:
@@ -669,6 +649,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17948202029899781
     m_Key: power.world_tour_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779629490176
+    m_Key: streamer.SovietSoftball.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821824
+    m_Key: streamer.SovietSoftball.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821825
+    m_Key: streamer.SovietSoftball.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821826
+    m_Key: streamer.SovietSoftball.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821827
+    m_Key: streamer.SovietSoftball.quote
     m_Metadata:
       m_Items: []
   m_Metadata:

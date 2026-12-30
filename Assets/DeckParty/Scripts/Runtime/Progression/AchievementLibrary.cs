@@ -25,7 +25,7 @@ namespace DeckParty
         // Puzzles (2026-12-05).
         public const string TutorialComplete = "tutorial_complete";
         public const string AllPuzzles = "all_puzzles";
-        // 2026-12-05 (second batch): unlocks Ludwig van Streamhoven online.
+        // 2026-12-05 (second batch): unlocks Ludwig van Streamhoven online (Soviet Softball, in his slot, since 2026-12-30).
         public const string ThreePuzzles = "three_puzzles";
 
         [Tooltip("The achievements, in the order the Achievements screen and the tester show them.")]
@@ -98,7 +98,7 @@ namespace DeckParty
             Make(AchievementCategory.GettingStarted, "streams_100", AchievementStat.StreamsScored, 100, "Hundred Stream Club", "End 100 streams with a score."),
             Make(AchievementCategory.GettingStarted, "streams_500", AchievementStat.StreamsScored, 500, "No Days Off", "End 500 streams with a score."),
 
-            // ---------------- Puzzles (shown as "Campaign" since 2026-12-31)
+            // ---------------- Puzzles (shown as "Campaign" since 2026-12-30)
             Make(AchievementCategory.Puzzles, TutorialComplete, AchievementStat.TutorialsCompleted, 1, "Stream School", "Finish the Campaign tutorial."),
             Make(AchievementCategory.Puzzles, ThreePuzzles, AchievementStat.PuzzleLevelsCleared, 3, "Hat Trick", "Clear three Campaign levels."),
             Make(AchievementCategory.Puzzles, "area_basement", AchievementStat.PuzzleAreaCleared, 1, "Moving Out", "Clear every level in The Basement.", PuzzleLibrary.BasementId),

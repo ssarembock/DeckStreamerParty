@@ -1,4 +1,4 @@
-# Campaign, stream buttons and Versus the AI (31 December)
+# Campaign, stream buttons and Versus the AI (30 December)
 
 Menu: **Deck Party > Open Campaign, Stream Buttons and Versus Guide**.
 

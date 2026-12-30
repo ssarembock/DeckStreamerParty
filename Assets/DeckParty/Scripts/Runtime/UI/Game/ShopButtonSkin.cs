@@ -134,7 +134,7 @@ namespace DeckParty.UI
         /// <summary>
         /// The UI Skin's "Inactive button: shop" entry (2026-12-30), when the button can't be used right now and that entry has
         /// art: the button's background swaps to it at full strength instead of fading. Null otherwise (and in the editor). The
-        /// stream's Add Viewer has its own entry since 2026-12-31 (<see cref="SkinSlot.InactiveStreamButton"/>).
+        /// stream's Add Viewer has its own entry since 2026-12-30 (<see cref="SkinSlot.InactiveStreamButton"/>).
         /// </summary>
         SkinEntry InactiveArt()
         {

@@ -17,9 +17,13 @@ the built-in card in the menu and the Audience title icon.
   **Custom Set pop-up**; **Edit Set** (top right of the viewers) opens it again.
 - The pop-up: every viewer card that can be in a shop, in two sections (**Viewers**, **Trophy viewers**), with
   "12 of 41 picked" beside each heading.
-  - **One click** puts a card in the set (green outline + tick) or takes it out (faded).
-  - **Loyal Fan and Fish** are tagged **Always in**: clicking them says so instead.
-  - Under the title: "Add or Remove Viewers". The confirm button is a **tick** (no words; hover it for "Use This Set").
+  - **One click** puts a card in the set or takes it out (faded). (Updated 30 December: each click moves a card on
+    through not picked (darkened), picked, and picked on discount (its Discount Badge), with no outline or tick. See
+    `DiscountsPowerUserAndEndless_Guide.md`.)
+  - **Loyal Fan and Fish** are tagged **Always in**: clicking them says so instead (since 30 December a click puts
+    them on discount or takes them off it).
+  - Under the title: "Add or Remove Viewers" (since 30 December: "Click a viewer to add it, again to discount it, and
+    again to remove it."). The confirm button is a **tick** (no words; hover it for "Use This Set").
     It stays off until at least **1 Trophy viewer** is picked; the line at the bottom says why.
   - The bottom line is the viewers icon with the number in the shop, then the Trophy icon with the number of Trophy
     viewers (hover it for the words).
@@ -50,7 +54,7 @@ nothing set it matches your other pop-ups.
 |---|---|
 | Pop-up | Backdrop, Size (1640 x 960), Inside colour and picture, Border on/off and colour, Lines |
 | Texts | Title, Headings, Main text (the count at the bottom), Small text, Warning (no Trophy yet) |
-| Cards | Card width, Space between cards, Picked outline colour and width, Picked badge picture / colour / size, Not picked tint (its alpha = how faded), "Always in" tag colour and text |
+| Cards | Card width, Space between cards, Not picked tint (its alpha = how faded), "Always in" tag colour (the picked outline and badge settings are gone since 30 December; the discounted "Sale" tag colours are new) and text |
 | Buttons | Clear All / Select All / Cancel, and the confirm (tick) button: inside, picture, border, caption, hover, pressed, can't-use opacity; the tick's picture (empty = the UI Skin's Tick icon) and size |
 | Character set screen | Card width and spacing of the set's cards |
 

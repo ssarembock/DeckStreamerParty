@@ -11,8 +11,9 @@ namespace DeckParty.EditorTools
     internal sealed partial class UISkinEditor
     {
         const string CustomSetHelp =
-            "The Custom Set pop-up: the grid of every viewer card where a player clicks cards in or out of their own character " +
-            "set (from Single Player's character sets, or the lobby's Character Set selector). Every colour you leave unticked " +
+            "The Custom Set pop-up: the grid of every viewer card where a player builds their own character set (from Single " +
+            "Player's character sets, the Campaign's Custom Game, or the lobby's Character Set selector). Each click moves a card " +
+            "on: not picked (darkened), picked, picked on discount (its Discount Badge), not picked again. Every colour you leave unticked " +
             "comes from the Site Colours panel picked in \"Colours from\" (Pop-ups by default). The cards themselves are the shop's " +
             "card (UI Skin > Shop > Card prefab). The last section sizes the cards on the character set screen. Changes show " +
             "straight away, also on an open pop-up.";
@@ -52,12 +53,9 @@ namespace DeckParty.EditorTools
             EditorGUILayout.LabelField("Cards", EditorStyles.boldLabel);
             Field(look, "cardWidth", "Card width", "Each card's width (its height follows the card's proportions).");
             Field(look, "cardSpacing", "Space between cards", "Room between cards (a hovered card tilts and grows into it).");
-            Field(look, "selectedOutline", "Picked: outline", "Tick for the outline colour round a picked card (unticked: green).");
-            Field(look, "selectedOutlineWidth", "Picked: outline width", "0 = no outline (the tick badge alone shows it).");
-            Field(look, "checkIcon", "Picked: badge picture", "Optional picture on a picked card's corner (empty = a white tick on a round badge).");
-            Field(look, "checkBadge", "Picked: badge colour", "Tick for the round badge's colour (unticked: the outline colour).");
-            Field(look, "checkSize", "Picked: badge size", "The badge's size.");
-            Field(look, "unpickedTint", "Not picked: tint", "Tick for the tint over cards that aren't picked (its alpha sets how much darker they get; they never turn see-through).");
+            Field(look, "unpickedTint", "Not picked: tint", "Tick for the tint over cards that aren't picked (its alpha sets how much darker they get; they never turn see-through). Picked cards show as they are: this is the only picked mark.");
+            Field(look, "discountTagFill", "Discounted: \"Sale\" tag", "A discounted card (the second click) shows its own Discount Badge from the card prefab. Only a card prefab without one gets this tag on its bottom edge: tick for its colour (unticked: red).");
+            Field(look, "discountTagText", "Discounted: tag text", "Tick for the \"Sale\" tag's text colour (unticked: white).");
             Field(look, "lockedTagFill", "\"Always in\" tag", "Tick for the tag's colour on Loyal Fan and Fish (unticked: the panel's soft fill).");
             Field(look, "lockedTagText", "\"Always in\" text", "Tick for the tag's text colour.");
 

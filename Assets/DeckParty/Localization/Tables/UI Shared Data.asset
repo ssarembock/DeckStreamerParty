@@ -4583,12 +4583,16 @@ MonoBehaviour:
     m_Key: shop.sale_tag
     m_Metadata:
       m_Items: []
-  - m_Id: 21310798875017216
-    m_Key: shop.tip_sale
-    m_Metadata:
-      m_Items: []
   - m_Id: 21621473140752384
     m_Key: shop.ready_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21725299663388672
+    m_Key: modes.endless_choice_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21725299738886144
+    m_Key: modes.endless_choice_body
     m_Metadata:
       m_Items: []
   m_Metadata:

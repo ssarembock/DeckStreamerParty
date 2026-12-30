@@ -73,13 +73,13 @@ namespace DeckParty
                 Style = VenueStyle.Apartment, SkyTop = 0x1A0F04, SkyBottom = 0x5A3A0E, Wall = 0x2E1E0A, Floor = 0x241A10, AccentA = 0xFFB020, AccentB = 0x9146FF },
             new Preset { Id = "stage_trainwrex", Name = "High Roller Lounge", Description = "Neon slot machines, a velvet rope and a very understanding accountant.",
                 Style = VenueStyle.Disco, SkyTop = 0x041A0C, SkyBottom = 0x0E4A24, Wall = 0x082A14, Floor = 0x10200F, AccentA = 0x2ECC71, AccentB = 0xFFC94A },
-            // 2026-12-05: the tutorial's The Student, and xQueue / Ludwig van Streamhoven.
+            // 2026-12-05: the tutorial's The Student and xQueue (and Ludwig van Streamhoven, whose slot is Soviet Softball's since 2026-12-30).
             new Preset { Id = "stage_thestudent", Name = "Dorm Room Desk", Description = "A borrowed webcam, a stack of textbooks and instant noodles for the third night running.",
                 Style = VenueStyle.Apartment, SkyTop = 0x1A1030, SkyBottom = 0x4A2E5E, Wall = 0x2A1E3E, Floor = 0x2E2430, AccentA = 0xFF8C5A, AccentB = 0x7CC8FF },
             new Preset { Id = "stage_xqueue", Name = "Reaction Throne", Description = "A gaming chair worn to the shape of its owner, and a second monitor playing someone else's video.",
                 Style = VenueStyle.Disco, SkyTop = 0x041A22, SkyBottom = 0x0E4A5A, Wall = 0x082A34, Floor = 0x0C1A22, AccentA = 0x00C8DC, AccentB = 0xFFC94A },
-            new Preset { Id = "stage_streamhoven", Name = "Concert Hall Stream", Description = "A grand piano, a velvet curtain and a chat that keeps time.",
-                Style = VenueStyle.Mansion, SkyTop = 0x1A1206, SkyBottom = 0x4A3410, Wall = 0x2E200A, Floor = 0x3A2A14, AccentA = 0xD6A840, AccentB = 0xB0405A },
+            new Preset { Id = "stage_sovietsoftball", Name = "Interview Couch", Description = "Two armchairs, a ring light and a list of questions with every sharp edge sanded off.",
+                Style = VenueStyle.Apartment, SkyTop = 0x220606, SkyBottom = 0x6A1414, Wall = 0x3A0C0C, Floor = 0x2A1A14, AccentA = 0xD4E157, AccentB = 0xD62626 },
             // 2026-12-07: AsmonPyrite.
             new Preset { Id = "stage_asmonpyrite", Name = "The Messy Room", Description = "Takeout boxes, a sticky keyboard and a mouse nobody has seen since the last patch.",
                 Style = VenueStyle.Apartment, SkyTop = 0x14160A, SkyBottom = 0x3A4214, Wall = 0x262A10, Floor = 0x2A2418, AccentA = 0x849C3A, AccentB = 0xFFB020 },
@@ -88,11 +88,12 @@ namespace DeckParty
         };
 
         /// <summary>
-        /// Stage ids of streamers who were replaced (2026-12-20): Build Everything moves the old setup asset to the new id, so the
-        /// Game Database's link (and any picture you put in it) carries over.
+        /// Stage ids of streamers who were replaced (2026-12-20, 2026-12-30): Build Everything moves the old setup asset to the new
+        /// id, so the Game Database's link (and any picture you put in it) carries over.
         /// </summary>
         public static readonly (string oldId, string newId)[] RenamedStages =
         {
+            ("stage_streamhoven", "stage_sovietsoftball"), // 2026-12-30
             ("stage_shinobi", "stage_alcoholarms"),
             ("stage_chaibiceps", "stage_alcoholarms"), // it was Chai Biceps for a few hours on 20 December
             ("stage_softhardbodyman", "stage_blackknight"),

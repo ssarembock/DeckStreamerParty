@@ -155,7 +155,11 @@ namespace DeckParty.Networking
         /// a Hype Man brings in scores on arrival, whichever way it came in (PartyEngine.BringIn; 2026-12-30).
         /// deckparty-49: shop stacks = the single-player stack + 2 per other player (GuestInfo.ShopStockFor,
         /// GameRules.ExtraStock), and Ready in the shop can be taken back (DeckPartyNetSession.CancelNextNightRpc; 2026-12-30).
-        public const string ProtocolVersion = "deckparty-49";
+        /// deckparty-50: the custom set's discounted viewers in the match settings (MatchSettings.CustomDiscounts), and the Power
+        /// User skips a shop after a purchase (PlayerState.ShopWaits, state format v24; 2026-12-30).
+        /// deckparty-51: Soviet Softball replaces Ludwig van Streamhoven (same slot): Easy Interview takes a random viewer's Risk
+        /// away permanently (GuestInstance.RiskFree, state format v25; 2026-12-30).
+        public const string ProtocolVersion = "deckparty-51";
         public const ushort DefaultPort = 7777;
         public const int MaxPlayers = 6;
         const string SessionPrefabPath = "Network/DeckPartyNetSession";

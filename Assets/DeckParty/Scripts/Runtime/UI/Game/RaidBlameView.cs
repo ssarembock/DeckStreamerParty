@@ -54,7 +54,7 @@ namespace DeckParty.UI
                 if (g == null) continue;
                 view.ShowGuest(g, s, false);
                 view.SetClickable(watching == null && PartyEngine.CanBeBanned(s, g.Id));
-                view.SetHighlight(g.Info.Trouble ? CardHighlight.Selectable : CardHighlight.None);
+                view.SetHighlight(PartyEngine.CarriesRisk(g) ? CardHighlight.Selectable : CardHighlight.None);
                 view.SetScale(CardScale);
             }
             for (int i = s.RaidSuspects.Count; i < m_Cards.Count; i++) m_Cards[i].gameObject.SetActive(false);

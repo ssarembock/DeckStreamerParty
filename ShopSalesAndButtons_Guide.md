@@ -43,7 +43,8 @@ Cards added with Endless's **Add a Viewer to the Shop** are never on sale.
 - **The card's price** shows the old price struck through and faded, then the sale price. It looks like The Student's
   Student Discount (~~10~~ 7). No setup needed: the card's **Price** part does it by itself.
 - **The Discount Badge** on the card, if your card prefab has one (next section).
-- **The hover pop-up** shows the struck price next to the name, and a green line: "On sale all game: 30% off."
+- **The hover pop-up** shows the sale price next to the name. (Updated 30 December: no struck price and no "30% off" line
+  any more; the badge on the card says it's on discount. See `DiscountsPowerUserAndEndless_Guide.md`.)
 
 Cards outside the shop never show the sale: the Audience view, the pickers, the character set screen and the auction.
 
@@ -54,7 +55,7 @@ The badge is an extra "on sale" tag. The game switches it on only on cards that 
 **The quick way.** In **UI Skin > Shop > Viewer cards**, under **Card prefab**, press **Add the discount badge**. You
 can also select the prefab in the Project window and choose **Deck Party > Shop > Add Discount Badge**. Either one adds:
 - **DiscountBadge**: a red rounded tag on the bottom-right corner of the picture, switched off;
-- **DiscountText** inside it, reading "-30%".
+- **DiscountText** inside it, reading "Sale" (it read "-30%" before 30 December).
 
 Both are placed above the card's content and under the can't-buy veil. Restyle, move or replace them as you like. If
 the prefab is open in Prefab Mode, the change is made there (Ctrl+Z undoes it): save the prefab afterwards.
@@ -65,11 +66,12 @@ the prefab is open in Prefab Mode, the change is made there (Ctrl+Z undoes it): 
 
 Leave it switched off in the prefab.
 
-For the "-30%" text, put a TextMeshPro text inside the badge and either:
+For the badge's text, put a TextMeshPro text inside the badge and either:
 - name it **DiscountText** (or SaleText, DiscountLabel);
 - or give it a Shop Card Part set to **Discount Text**.
 
-The game writes the text in the player's language (CSV row `shop.sale_tag`, "-{percent}%"). Leave the text out if
+The game writes the text in the player's language (CSV row `shop.sale_tag`: "Sale" since 30 December; it never says
+by how much). Leave the text out if
 your badge art already says it.
 
 Things to know:

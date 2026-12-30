@@ -239,14 +239,6 @@ MonoBehaviour:
     m_Key: venue.stage_xqueue.desc
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674119032835
-    m_Key: venue.stage_streamhoven
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674119032836
-    m_Key: venue.stage_streamhoven.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108559010283520
     m_Key: venue.stage_asmonpyrite
     m_Metadata:
@@ -369,6 +361,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17948201530777601
     m_Key: venue.stage_jinnytea.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779180699648
+    m_Key: venue.stage_sovietsoftball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779214254080
+    m_Key: venue.stage_sovietsoftball.desc
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -56,19 +56,23 @@ namespace DeckParty
         [Range(100f, 280f)] public float cardWidth = 150f;
         [Tooltip("The space between cards (a hovered card tilts and grows into it).")]
         [Range(8f, 60f)] public float cardSpacing = 24f;
-        [Tooltip("Tick for the colour of the outline round a picked card (unticked: green).")]
-        public OptionalColour selectedOutline = new OptionalColour(SitePalette.Go);
-        [Tooltip("How thick the outline round a picked card is (0 = no outline, the tick badge alone shows it).")]
-        [Range(0f, 16f)] public float selectedOutlineWidth = 6f;
-        [Tooltip("Optional picture for the badge on a picked card's corner. Empty = a white tick on a round badge.")]
-        public Sprite checkIcon;
-        [Tooltip("Tick for the round badge's colour behind the tick (unticked: the outline colour).")]
-        public OptionalColour checkBadge = new OptionalColour(SitePalette.Go);
-        [Tooltip("The size of the tick badge on a picked card's corner.")]
-        [Range(20f, 90f)] public float checkSize = 42f;
+        // Retired 2026-12-30 (user request): a picked card has no outline or tick any more, only the darkened look of the
+        // cards that aren't picked. Kept so skins saved with them still load; nothing reads them.
+        [HideInInspector] public OptionalColour selectedOutline = new OptionalColour(SitePalette.Go);
+        [HideInInspector] public float selectedOutlineWidth = 6f;
+        [HideInInspector] public Sprite checkIcon;
+        [HideInInspector] public OptionalColour checkBadge = new OptionalColour(SitePalette.Go);
+        [HideInInspector] public float checkSize = 42f;
+
         [Tooltip("Tick for the tint over cards that aren't picked (unticked: a soft grey that lets them sink back). The alpha " +
-                 "sets how much darker they get (2026-12-30: never see-through, so the icons on top stay solid).")]
+                 "sets how much darker they get (2026-12-30: never see-through, so the icons on top stay solid). Picked cards " +
+                 "show as they are: this is the only picked / not picked mark.")]
         public OptionalColour unpickedTint = new OptionalColour(new Color(0.5f, 0.5f, 0.55f, 0.55f));
+        [Tooltip("A discounted card shows its own Discount Badge (UI Skin > Shop > Card prefab). A card prefab without one gets " +
+                 "this pop-up's \"Sale\" tag on its bottom edge instead: tick for the tag's colour (unticked: red).")]
+        public OptionalColour discountTagFill = new OptionalColour(SitePalette.Danger);
+        [Tooltip("Tick for the \"Sale\" tag's text colour (unticked: white).")]
+        public OptionalColour discountTagText = new OptionalColour(Color.white);
         [Tooltip("Tick for the colour of the \"Always in\" tag on Loyal Fan and Fish (unticked: the panel's soft fill).")]
         public OptionalColour lockedTagFill = new OptionalColour(SitePalette.SurfaceAlt);
         [Tooltip("Tick for the \"Always in\" tag's text colour (unticked: the panel's text colour).")]
@@ -119,9 +123,9 @@ namespace DeckParty
         public Color Section => sectionColour.Or(Site(SiteColourRole.Text));
         public Color Text => textColour.Or(Site(SiteColourRole.Text));
         public Color SecondaryText => secondaryTextColour.Or(Site(SiteColourRole.SecondaryText));
-        public Color Outline => selectedOutline.Or(SitePalette.Go);
-        public Color CheckBadge => checkBadge.Or(Outline);
         public Color UnpickedTint => unpickedTint.Or(new Color(0.5f, 0.5f, 0.55f, 0.55f));
+        public Color DiscountTagFill => discountTagFill.Or(SitePalette.Danger);
+        public Color DiscountTagText => discountTagText.Or(Color.white);
         public Color LockedTagFill => lockedTagFill.Or(Site(SiteColourRole.SoftFill));
         public Color LockedTagText => lockedTagText.Or(Site(SiteColourRole.Text));
 

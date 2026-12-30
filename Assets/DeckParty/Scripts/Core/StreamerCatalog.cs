@@ -37,8 +37,11 @@ namespace DeckParty.Core
         TheStudent = 14,
         /// <summary>The React Andy (parody of a react streamer): React Content, the newest viewer in chat scores twice.</summary>
         XQueue = 15,
-        /// <summary>The Maestro (parody of an event-hosting streamer): Collab Symphony, every community in chat counts one more viewer.</summary>
-        Streamhoven = 16,
+        /// <summary>
+        /// Soviet Softball (2026-12-30, replaced Ludwig van Streamhoven in the same slot; parody of an interview streamer famous
+        /// for easy questions): Easy Interview, one random viewer in your Audience loses its Risk permanently.
+        /// </summary>
+        SovietSoftball = 16,
 
         // --- 2026-12-07 ---
         /// <summary>
@@ -119,8 +122,7 @@ namespace DeckParty.Core
         public const int XRayCount = 3;
         /// <summary>Student Discount (The Student): viewers made free per use.</summary>
         public const int StudentFreeBuys = 1;
-        /// <summary>Collab Symphony (Streamhoven): extra viewers every community with one in chat counts.</summary>
-        public const int SymphonyExtraMembers = 1;
+        // Collab Symphony (Ludwig van Streamhoven's +1 viewer per community) left with him on 2026-12-30.
         /// <summary>Beautiful Sequence (Manim Maketh Man): Cash per great stream in a row, up to this much.</summary>
         public const int StreakMaxBonus = 5;
         /// <summary>Three-Hour Episode (Bro Jogan): extra Sub Cap for the next stream only.</summary>
@@ -159,7 +161,8 @@ namespace DeckParty.Core
             // Student Discount: 0, 5, 10, 15... Influence; cooldown 0 = once per shop, so it's back in the next shop.
             new StreamerInfo(StreamerType.TheStudent, PowerKind.Instant, influence: 0, influenceStep: 5),
             new StreamerInfo(StreamerType.XQueue, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
-            new StreamerInfo(StreamerType.Streamhoven, PowerKind.NextStream, influence: 2, influenceStep: 1, cooldown: 2),
+            // Easy Interview (2026-12-30, user request): 10, 15, 20, 25... Influence, once per shop (cooldown 0).
+            new StreamerInfo(StreamerType.SovietSoftball, PowerKind.Instant, influence: 10, influenceStep: 5),
             // Unclean The Room (2026-12-07, user request): 5, 10, 15... Influence, no cooldown (the rising price is the limit).
             new StreamerInfo(StreamerType.AsmonPyrite, PowerKind.NextStream, influence: 5, influenceStep: 5),
             // IRL World Tour (2026-12-20): 2, 3, 4... Influence, then a shop without it.
@@ -175,7 +178,7 @@ namespace DeckParty.Core
             StreamerType.Fate, StreamerType.BroJogan, StreamerType.AlcoholArms, StreamerType.IRunFast,
             StreamerType.MrShark, StreamerType.EthicalFboi, StreamerType.BlackKnight, StreamerType.StrategicAbomination,
             StreamerType.Palmane, StreamerType.ManimMakethMan, StreamerType.LipstickEmperor, StreamerType.KaiSonnet, StreamerType.TrainWrex,
-            StreamerType.XQueue, StreamerType.Streamhoven, StreamerType.AsmonPyrite, StreamerType.JinnyTea,
+            StreamerType.XQueue, StreamerType.SovietSoftball, StreamerType.AsmonPyrite, StreamerType.JinnyTea,
         };
 
         /// <summary>

@@ -755,9 +755,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606632
     m_Localized: "Logra un stream con <b>3 espectadores Trofeo en el chat al mismo
-      tiempo</b> y term\xEDnalo con \xE9xito antes de tu \xFAltimo stream (el 20;
-      contra la IA: 4 Trofeos antes del 25). Reclutar tres Trofeos no alcanza: tienen
-      que aparecer juntos."
+      tiempo</b> y term\xEDnalo con \xE9xito antes de tu \xFAltimo stream (el 20).
+      Reclutar tres Trofeos no alcanza: tienen que aparecer juntos."
     m_Metadata:
       m_Items: []
   - m_Id: 483606633
@@ -1722,7 +1721,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439570447392768
-    m_Localized: "{0}: uno por jugador en cada tienda. Compra otro en la pr\xF3xima."
+    m_Localized: "{0}: podr\xE1s comprar otro dentro de {1} {1:plural:tienda|tiendas}."
     m_Metadata:
       m_Items: []
   - m_Id: 9439570459975680
@@ -1808,12 +1807,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675712868360
     m_Localized: "\xA1Contenido de reacci\xF3n! {viewer} punt\xFAa otra vez: {values}."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690675712868361
-    m_Localized: "Sinfon\xEDa colaborativa activada: cada comunidad con un espectador
-      en el chat cuenta {count} {count:plural:espectador distinto|espectadores distintos}
-      m\xE1s."
     m_Metadata:
       m_Items: []
   - m_Id: 12690675712868362
@@ -1994,6 +1987,22 @@ MonoBehaviour:
   - m_Id: 21621471806963712
     m_Localized: "Cada espectador que trae punt\xFAa {times} {n:plural:vez|veces}
       de inmediato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780715814912
+    m_Localized: "Entrevista f\xE1cil: {viewer} se queda sin su {icon:risk} permanentemente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563648
+    m_Localized: "\xA1Entrevista f\xE1cil! {viewer} se queda sin su {icon:risk} permanentemente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563649
+    m_Localized: "Ning\xFAn espectador de tu Audiencia tiene {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563650
+    m_Localized: "Entrevista f\xE1cil: su {icon:risk} desapareci\xF3 permanentemente."
     m_Metadata:
       m_Items: []
   references:

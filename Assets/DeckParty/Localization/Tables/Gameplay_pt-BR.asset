@@ -753,9 +753,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 483606632
     m_Localized: "Fa\xE7a uma live com <b>3 espectadores Trof\xE9u no chat ao mesmo
-      tempo</b> e encerre com sucesso antes da sua \xFAltima live (a 20\xAA; contra
-      a IA: 4 Trof\xE9us at\xE9 a 25\xAA). Recrutar tr\xEAs Trof\xE9us n\xE3o basta:
-      eles precisam aparecer juntos."
+      tempo</b> e encerre com sucesso antes da sua \xFAltima live (a 20\xAA). Recrutar
+      tr\xEAs Trof\xE9us n\xE3o basta: eles precisam aparecer juntos."
     m_Metadata:
       m_Items: []
   - m_Id: 483606633
@@ -1711,7 +1710,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439570447392768
-    m_Localized: "{0}: um por jogador a cada loja. Compre outro na pr\xF3xima."
+    m_Localized: "{0}: voc\xEA poder\xE1 comprar outro daqui a {1} {1:plural:loja|lojas}."
     m_Metadata:
       m_Items: []
   - m_Id: 9439570459975680
@@ -1798,12 +1797,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 12690675712868360
     m_Localized: "Conte\xFAdo de react! {viewer} pontua de novo: {values}."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690675712868361
-    m_Localized: 'Sinfonia de collab ativada: cada comunidade com um espectador no
-      chat conta {count} {count:plural:espectador diferente|espectadores diferentes}
-      a mais.'
     m_Metadata:
       m_Items: []
   - m_Id: 12690675712868362
@@ -1983,6 +1976,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21621471806963712
     m_Localized: Cada espectador trazido pontua {times} {n:plural:vez|vezes} imediatamente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780715814912
+    m_Localized: "Entrevista f\xE1cil: {viewer} fica sem o {icon:risk} permanentemente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563648
+    m_Localized: "Entrevista f\xE1cil! {viewer} fica sem o {icon:risk} permanentemente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563649
+    m_Localized: "Nenhum espectador da sua Audi\xEAncia tem {icon:risk}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765780753563650
+    m_Localized: "Entrevista f\xE1cil: o {icon:risk} sumiu permanentemente."
     m_Metadata:
       m_Items: []
   references:

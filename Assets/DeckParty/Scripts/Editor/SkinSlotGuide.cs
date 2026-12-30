@@ -136,9 +136,9 @@ namespace DeckParty.EditorTools
                 "when you can't afford them, it isn't your turn or you're watching. " +
                 "It replaces the button's background at full strength, in its own colours (tick Override Colour to tint it); the button's icon and text stay on top, unchanged. " +
                 "Empty: those buttons fade instead (their Unavailable opacity), the old look. Built when the game runs, so Find shows the buttons that use it. " +
-                "The stream's Add Viewer has its own entry just below (since 2026-12-31)."),
+                "The stream's Add Viewer has its own entry just below (since 2026-12-30)."),
             new Info(SkinSlot.InactiveStreamButton, Area.Shop, "Inactive button: Add Viewer (stream)", Kind.Frame,
-                "The background of Add Viewer in the Stream Chat window while it can't be pressed (since 2026-12-31; before that it shared the shop's entry above): the chat is full, the queue is empty, " +
+                "The background of Add Viewer in the Stream Chat window while it can't be pressed (since 2026-12-30; before that it shared the shop's entry above): the chat is full, the queue is empty, " +
                 "you're watching someone else or it isn't your turn. It replaces the button's background at full strength, in its own colours (tick Override Colour to tint it); the icon stays on top. " +
                 "Empty: Add Viewer fades instead (the \"Add Viewer button\" entry's Unavailable opacity). It started as a copy of the shop's inactive art, so put your stream art here. " +
                 "End the Stream never uses it. Built when the game runs, so Find shows nothing in the scene."),
@@ -199,7 +199,7 @@ namespace DeckParty.EditorTools
             new Info(SkinSlot.ModeButton, Area.Menus, "Mode buttons (single player and multiplayer)", Kind.Frame,
                 "The background of the three big buttons on the single-player mode screen (Campaign, Endless, Versus the AI) and on the multiplayer mode screen (Online Competitive, Online Co-Op Endless, Couch Competitive)."),
             new Info(SkinSlot.IconModePuzzles, Area.Menus, "Campaign button icon", Kind.Icon,
-                "The icon on the Campaign button of the single-player mode screen (it opens the map of levels; called Puzzles until 2026-12-31)."),
+                "The icon on the Campaign button of the single-player mode screen (it opens the map of levels; called Puzzles until 2026-12-30)."),
             new Info(SkinSlot.IconModeEndless, Area.Menus, "Endless button icon", Kind.Icon,
                 "The icon on the Endless button of the single-player mode screen."),
             new Info(SkinSlot.IconModeVersusAi, Area.Menus, "Versus the AI button icon", Kind.Icon,

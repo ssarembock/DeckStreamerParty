@@ -255,14 +255,6 @@ MonoBehaviour:
       playing someone else's video.
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674119032835
-    m_Localized: Concert Hall Stream
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674119032836
-    m_Localized: A grand piano, a velvet curtain and a chat that keeps time.
-    m_Metadata:
-      m_Items: []
   - m_Id: 13108559010283520
     m_Localized: The Messy Room
     m_Metadata:
@@ -403,6 +395,15 @@ MonoBehaviour:
   - m_Id: 17948201530777601
     m_Localized: A selfie stick, a power bank the size of a brick and a train station
       that isn't on any map.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779180699648
+    m_Localized: Interview Couch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779214254080
+    m_Localized: Two armchairs, a ring light and a list of questions with every sharp
+      edge sanded off.
     m_Metadata:
       m_Items: []
   references:

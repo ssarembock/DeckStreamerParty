@@ -1971,11 +1971,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668737
-    m_Localized: "Desaf\xEDos"
+    m_Localized: "Campa\xF1a"
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668738
-    m_Localized: Elencos hechos a mano, cada uno con su tienda. Junta 4 Trofeos en
+    m_Localized: Elencos hechos a mano, cada uno con su tienda. Junta 3 Trofeos en
       un stream para ganar.
     m_Metadata:
       m_Items: []
@@ -2006,7 +2006,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5802217975668745
     m_Localized: Elige tu streamer y el de tu rival, y compite con la IA en la misma
-      temporada. Gana quien junte primero 4 Trofeos en un stream.
+      temporada. Gana quien junte primero 3 Trofeos en un stream.
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668746
@@ -2799,7 +2799,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645377
-    m_Localized: Uno por jugador en cada tienda.
+    m_Localized: "Despu\xE9s de comprar uno, puedes comprar otro {count} {count:plural:tienda|tiendas}
+      m\xE1s tarde."
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645378
@@ -3014,7 +3015,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592772
-    m_Localized: Agrega o quita espectadores
+    m_Localized: "Haz clic en un espectador para agregarlo, otra vez para ponerlo
+      en oferta y otra m\xE1s para quitarlo."
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592773
@@ -3104,7 +3106,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537395826688
-    m_Localized: "Desaf\xEDos"
+    m_Localized: "Campa\xF1a"
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935552
@@ -3224,7 +3226,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935587
-    m_Localized: "Puedes volver a jugarlo cuando quieras desde el mapa de Desaf\xEDos.
+    m_Localized: "Puedes volver a jugarlo cuando quieras desde el mapa de la Campa\xF1a.
       El siguiente nivel se abre de todos modos."
     m_Metadata:
       m_Items: []
@@ -3385,7 +3387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935635
-    m_Localized: "Completa el tutorial de Desaf\xEDos."
+    m_Localized: "Completa el tutorial de la Campa\xF1a."
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935636
@@ -3393,7 +3395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935637
-    m_Localized: "Supera todos los niveles de Desaf\xEDos."
+    m_Localized: "Supera todos los niveles de la Campa\xF1a."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677235400704
@@ -3409,7 +3411,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315265
-    m_Localized: "Supera tres niveles de Desaf\xEDos."
+    m_Localized: "Supera tres niveles de la Campa\xF1a."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315266
@@ -3822,7 +3824,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13477881939443720
-    m_Localized: "Gana una temporada de {set} en Desaf\xEDos para desbloquearlo."
+    m_Localized: "Gana una temporada de {set} en la Campa\xF1a para desbloquearlo."
     m_Metadata:
       m_Items: []
   - m_Id: 13722198759129088
@@ -4300,7 +4302,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315463
-    m_Localized: "Desaf\xEDos"
+    m_Localized: "Campa\xF1a"
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315464
@@ -4388,7 +4390,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315485
-    m_Localized: "Consigue 15 estrellas en Desaf\xEDos."
+    m_Localized: "Consigue 15 estrellas en la Campa\xF1a."
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315486
@@ -4396,7 +4398,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315487
-    m_Localized: "Consigue todas las estrellas en Desaf\xEDos."
+    m_Localized: "Consigue todas las estrellas de la Campa\xF1a."
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315488
@@ -4404,7 +4406,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315489
-    m_Localized: "Consigue las tres estrellas en un nivel de Desaf\xEDos."
+    m_Localized: "Consigue las tres estrellas en un nivel de la Campa\xF1a."
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315490
@@ -4817,11 +4819,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315591
-    m_Localized: "Supera {set} en Desaf\xEDos para desbloquearlo."
+    m_Localized: "Supera {set} en la Campa\xF1a para desbloquearlo."
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315592
-    m_Localized: "Supera {level} en Desaf\xEDos para usar a este streamer en un jugador."
+    m_Localized: "Supera {level} en la Campa\xF1a para usar a este streamer en un
+      jugador."
     m_Metadata:
       m_Items: []
   - m_Id: 17557252195573760
@@ -4845,15 +4848,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21310798816296960
-    m_Localized: -{percent}%
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21310798875017216
-    m_Localized: 'En oferta toda la partida: {percent}% de descuento.'
+    m_Localized: Oferta
     m_Metadata:
       m_Items: []
   - m_Id: 21621473140752384
     m_Localized: "\xA1Listo! Pulsa otra vez para cancelar y seguir comprando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21725299663388672
+    m_Localized: Partida infinita en curso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21725299738886144
+    m_Localized: "Vas por el stream {night} de {total}. \xBFSigues con esta partida
+      o empiezas una nueva? La nueva la reemplaza en cuanto empieza."
     m_Metadata:
       m_Items: []
   references:

@@ -486,8 +486,9 @@ namespace DeckParty.Networking
         {
             if (!IsServer || Phase != MatchPhase.Lobby) return;
             settings.Nights = (byte)Mathf.Clamp(settings.Nights, 5, 40);
-            // The custom set always holds Loyal Fan, Fish and a Trophy viewer (2026-11-29), whatever the lobby sent.
-            if (settings.ScenarioId == ScenarioCatalog.CustomScenarioId) settings.CustomSet = GuestSetMask.Of(CustomSets.Sanitise(settings.CustomSet.ToList()));
+            // The custom set always holds Loyal Fan, Fish and a Trophy viewer (2026-11-29), whatever the lobby sent, and only
+            // its own viewers can be on discount (2026-12-30).
+            if (settings.ScenarioId == ScenarioCatalog.CustomScenarioId) settings.SetCustom(settings.CustomChoice);
             // Race was removed (2026-11-17): a lobby still set to it plays Take Turns.
             settings.Mode = MatchModes.Valid(settings.Mode);
             // Too many players for the mode: Free For All (a co-op lobby stays co-op and waits for a player to leave).
@@ -674,7 +675,7 @@ namespace DeckParty.Networking
                     // Each player's own seed (their queue and draws), the match seed for the one shared shop (2026-11-30: everyone
                     // used to get the match seed, so the same moves drew the same viewers).
                     m_Games[p.ClientId] = PartyEngine.CreateGame(settings.ScenarioId, PlayerSeed(seed, i), settings.Nights, streamer,
-                        trophiesToWin: MatchTrophiesToWin, customSet: settings.CustomViewers, shopSeed: seed);
+                        trophiesToWin: MatchTrophiesToWin, customSet: settings.CustomChoice, shopSeed: seed);
                     p.Rank = 0;
                     p.ReadyNextNight = false;
                     p.Member = 0;
@@ -736,7 +737,7 @@ namespace DeckParty.Networking
                 var partner = count > 1 ? ResolveDistinct(secondPick, m_Players[members[1]].StreamerMask, streamer, random) : StreamerType.None;
                 // The team's own seed (its queue and draws), the match seed for the shared shop.
                 var state = PartyEngine.CreateGame(settings.ScenarioId, PlayerSeed(seed, 100 + kv.Key), nights, streamer, mode, count, MatchTrophiesToWin,
-                    partner, settings.CustomViewers, seed);
+                    partner, settings.CustomChoice, seed);
                 for (int k = 0; k < members.Count; k++)
                 {
                     var p = m_Players[members[k]];
@@ -1305,7 +1306,7 @@ namespace DeckParty.Networking
             return NoPlayer;
         }
 
-        /// <summary>Fate's Raid / Ethical F**kboi's Wealth Tax: picks the rival (or uses the one chosen) and applies the power to both seasons.</summary>
+        /// <summary>Fate's Raid / Ethical Playboy's Wealth Tax: picks the rival (or uses the one chosen) and applies the power to both seasons.</summary>
         void ServerUseRivalPower(ulong sender, PlayerState state, int member, int requestedIndex)
         {
             ulong target = ClientAtIndex(requestedIndex);

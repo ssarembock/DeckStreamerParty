@@ -230,7 +230,7 @@ namespace DeckParty.UI
                 case GameEventType.FreeBuyUsed:
                 case GameEventType.ReactReady:
                 case GameEventType.ReactScored:
-                case GameEventType.SymphonyReady:
+                case GameEventType.EasyInterview:
                 case GameEventType.BanClipViral:
                 case GameEventType.AccountBurned:
                 case GameEventType.CopyPasted:

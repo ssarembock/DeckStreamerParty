@@ -241,8 +241,9 @@ namespace DeckParty
                     return GuestVisuals.Colored(Loc.Get("log.react_ready"), StreamerVisuals.Color(StreamerType.XQueue));
                 case GameEventType.ReactScored:
                     return GuestVisuals.Colored(Loc.Get("log.react_scored", "viewer", viewer, "values", Amounts(e.A, e.B)), StreamerVisuals.Color(StreamerType.XQueue));
-                case GameEventType.SymphonyReady:
-                    return GuestVisuals.Colored(Loc.Get("log.symphony_ready", "count", e.A), StreamerVisuals.Color(StreamerType.Streamhoven));
+                case GameEventType.EasyInterview:
+                    // Soviet Softball's Easy Interview (2026-12-30).
+                    return GuestVisuals.Colored(Loc.Get("log.easy_interview", "viewer", viewer), StreamerVisuals.Color(StreamerType.SovietSoftball));
                 case GameEventType.BanClipViral:
                     return GuestVisuals.Colored(Loc.Get("log.ban_clip", "viewer", GuestVisuals.NameTag(e.Guest), "cash", GuestVisuals.CashText(e.A)), UIPalette.Green);
                 case GameEventType.AccountBurned:

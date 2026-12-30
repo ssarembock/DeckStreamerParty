@@ -313,11 +313,21 @@ namespace DeckParty
         /// <summary>
         /// 1 (2026-12-20): Shinobi, Soft Hard Body Man and the Rude Radiologist were replaced by Alcohol Arms, the Black Knight and
         /// the Lipstick Emperor (same slots): their quotes, platform and colour go back to the new built-in ones once. Portraits,
-        /// animations and the stream setup link are kept until you assign new ones.
+        /// animations and the stream setup link are kept until you assign new ones. 2 (2026-12-30): Ludwig van Streamhoven was
+        /// replaced by Soviet Softball (same slot), the same way.
         /// </summary>
-        public const int StreamerDefaultsRevision = 1;
+        public const int StreamerDefaultsRevision = 2;
 
-        static readonly StreamerType[] s_ReplacedStreamers = { StreamerType.AlcoholArms, StreamerType.BlackKnight, StreamerType.LipstickEmperor };
+        /// <summary>The streamers each revision replaced (their slots take the new streamer's built-in quotes, platform and colour once).</summary>
+        static StreamerType[] ReplacedIn(int revision)
+        {
+            switch (revision)
+            {
+                case 1: return new[] { StreamerType.AlcoholArms, StreamerType.BlackKnight, StreamerType.LipstickEmperor };
+                case 2: return new[] { StreamerType.SovietSoftball };
+                default: return System.Array.Empty<StreamerType>();
+            }
+        }
 
         /// <summary>Whether a revision's built-in communities replace a roster card's (instead of merging into them).</summary>
         static bool IsRosterTableRevision(int revision) => revision == 3 || revision == 4 || revision == 6 || revision == 7;
@@ -703,11 +713,12 @@ namespace DeckParty
         public void EnsureAllStreamers()
         {
             streamers.RemoveAll(s => s == null || !StreamerCatalog.IsValid(s.type) || s.type == StreamerType.None);
-            if (streamersRevision < 1)
+            for (int revision = Math.Max(0, streamersRevision) + 1; revision <= StreamerDefaultsRevision; revision++)
             {
+                var replaced = ReplacedIn(revision);
                 foreach (var art in streamers)
                 {
-                    if (System.Array.IndexOf(s_ReplacedStreamers, art.type) < 0) continue;
+                    if (System.Array.IndexOf(replaced, art.type) < 0) continue;
                     art.quotes = new List<string>();
                     art.quotesSeeded = false;
                     art.platformSeeded = false;

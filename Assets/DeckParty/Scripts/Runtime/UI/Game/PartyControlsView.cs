@@ -78,14 +78,14 @@ namespace DeckParty.UI
             // this fixes those too until they're rebuilt). Since 2026-12-09 their backgrounds and pressed looks can be your own
             // art (UI Skin > Add Viewer button / pressed, End the Stream button / pressed); the icons keep their own entries.
             // While Add Viewer can't be pressed (a full chat), UI Skin > "Inactive button: Add Viewer (stream)" shows instead of the
-            // faded button (2026-12-30; its own entry, apart from the shop's, since 2026-12-31).
+            // faded button (2026-12-30; its own entry, apart from the shop's, since 2026-12-30).
             Paint(doorButton, SkinSlot.AddViewerButton, SkinSlot.AddViewerPressed, SitePalette.Go, inactiveArt: true);
             m_EndSkin = Paint(endButton, SkinSlot.EndStreamButton, SkinSlot.EndStreamPressed, SitePalette.Stop);
             // The rounded bases under the buttons are gone (2026-12-09); older scenes still have them.
             HideBase(doorBase);
             HideBase(endBase);
             // Single player has no side panel, so the Stream Chat window is wider: the buttons' width and the space between them
-            // grow with it, keeping the proportions they have next to multiplayer's panel (2026-12-31).
+            // grow with it, keeping the proportions they have next to multiplayer's panel (2026-12-30).
             if (doorButton != null && endButton != null && doorButton.transform.parent == endButton.transform.parent)
                 MainButtonsFit.Ensure(doorButton.transform.parent as RectTransform, (RectTransform)doorButton.transform, (RectTransform)endButton.transform);
             endButton.TryGetComponent(out m_EndTooltip);

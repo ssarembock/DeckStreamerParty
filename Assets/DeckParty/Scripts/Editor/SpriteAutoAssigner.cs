@@ -28,6 +28,7 @@ namespace DeckParty.EditorTools
         static readonly (string alias, StreamerType type)[] s_StreamerAliases =
         {
             ("ethicalfkboi", StreamerType.EthicalFboi), ("ethicalfuckboi", StreamerType.EthicalFboi), ("ethicalfboy", StreamerType.EthicalFboi),
+            ("ethicalplayboy", StreamerType.EthicalFboi), ("playboy", StreamerType.EthicalFboi), // its name since 2026-12-30
             ("abomination", StreamerType.StrategicAbomination),
             ("manim", StreamerType.ManimMakethMan), ("jogan", StreamerType.BroJogan),
             ("sonnet", StreamerType.KaiSonnet), ("wrex", StreamerType.TrainWrex),
@@ -37,6 +38,8 @@ namespace DeckParty.EditorTools
             ("theblackknight", StreamerType.BlackKnight),
             ("darkknight", StreamerType.BlackKnight), ("thedarkknight", StreamerType.BlackKnight), // its name for a few hours on 20 December
             ("lipstick", StreamerType.LipstickEmperor), ("lipstickemperor", StreamerType.LipstickEmperor), ("jinny", StreamerType.JinnyTea),
+            // 2026-12-30: Soviet Softball in Ludwig van Streamhoven's slot (old "streamhoven" files no longer match anyone)
+            ("soviet", StreamerType.SovietSoftball), ("softball", StreamerType.SovietSoftball),
         };
 
         /// <summary>Short names people are likely to use for files, on top of the full names and enum names.</summary>

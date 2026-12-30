@@ -190,7 +190,7 @@ namespace DeckParty.UI
                     : StreamerCatalog.Resolve(pick, new System.Random((int)seed), Unlocks.StreamerMask(!couchLaunch));
                 var mode = launch != null ? launch.Mode : GameMode.Classic;
                 // Couch play is competitive multiplayer: 20 streams and 3 Trophies to win, like an online match (2026-11-18).
-                // Campaign (Puzzles) levels too since 2026-12-30, and Versus the AI since 2026-12-31 (user requests; they
+                // Campaign (Puzzles) levels too since 2026-12-30, and Versus the AI since 2026-12-30 (user requests; they
                 // were 25 and 4): every classic season is 20 streams and 3 Trophies now.
                 bool couchMatch = launch != null && launch.Couch;
                 bool versusAi = launch != null && launch.VersusAi;

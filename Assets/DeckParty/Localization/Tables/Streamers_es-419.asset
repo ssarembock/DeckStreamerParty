@@ -145,7 +145,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189474
-    m_Localized: "F**kboy \xC9tico"
+    m_Localized: "Playboy \xC9tico"
     m_Metadata:
       m_Items: []
   - m_Id: 496189475
@@ -553,27 +553,6 @@ MonoBehaviour:
     m_Localized: "Espera, espera, espera, ponle pausa. \xA1PAUSA!"
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674588794889
-    m_Localized: Ludwig van Streamhoven
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794890
-    m_Localized: El Maestro
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794891
-    m_Localized: "Sinfon\xEDa colaborativa"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794892
-    m_Localized: "En tu pr\xF3ximo stream, cada comunidad con un espectador en el
-      chat cuenta un espectador distinto m\xE1s."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794893
-    m_Localized: Chat, desde el principio. Y-un, y-dos...
-    m_Metadata:
-      m_Items: []
   - m_Id: 12690674588794894
     m_Localized: 0 la primera vez
     m_Metadata:
@@ -689,6 +668,27 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17948202029899781
     m_Localized: "\xA1GIRA MUNDIAL IRL!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779629490176
+    m_Localized: "S\xF3ftbol Sovi\xE9tico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821824
+    m_Localized: "Nada de preguntas dif\xEDciles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821825
+    m_Localized: "Entrevista f\xE1cil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821826
+    m_Localized: "Un espectador al azar con {icon:risk} en tu Audiencia se queda
+      sin \xE9l permanentemente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821827
+    m_Localized: "Gran respuesta. Siguiente pregunta: \xBFpor qu\xE9 eres tan genial?"
     m_Metadata:
       m_Items: []
   references:

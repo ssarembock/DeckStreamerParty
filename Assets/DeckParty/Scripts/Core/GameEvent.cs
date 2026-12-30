@@ -131,7 +131,7 @@ namespace DeckParty.Core
         FreeBuyUsed = 97,      // Student Discount: this viewer was bought for nothing. Guest = the card, A = the price it would have cost, B = free buys left
         ReactReady = 98,       // React Content is on for this stream (the newest viewer in chat scores twice)
         ReactScored = 99,      // React Content: the newest viewer scored again. GuestId/Guest = that viewer, A = Cash, B = Influence
-        SymphonyReady = 100,   // Collab Symphony is on for this stream (every community in chat counts A more viewer)
+        SymphonyReady = 100,   // Retired 2026-12-30 with Ludwig van Streamhoven's Collab Symphony (never raised now; the value stays taken)
         BanClipViral = 101,    // Ban Speedrunner: removed with Remove a Viewer, the clip paid back the removal. Guest = the card, A = Cash gained
         AccountBurned = 102,   // Burner Account: burned for good and banked its cost. GuestId/Guest = the card, A = Influence banked
         // --- 2026-12-06 ---
@@ -142,6 +142,8 @@ namespace DeckParty.Core
         // --- 2026-12-20: the new streamers ---
         FlashSaleArmed = 106,  // The Lipstick Emperor's OMG, Buy It!: the next viewer bought in this shop costs A less Cash
         WorldTourArrived = 107, // Jinny Tea's IRL World Tour: this stream started with A viewers from the shop in the queue (temporary; they leave when it ends)
+        // --- 2026-12-30 ---
+        EasyInterview = 108,   // Soviet Softball's Easy Interview: GuestId/Guest = the Audience card that lost its Risk permanently, C = the member
     }
 
     public struct GameEvent

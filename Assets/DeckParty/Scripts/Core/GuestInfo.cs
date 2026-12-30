@@ -66,7 +66,8 @@ namespace DeckParty.Core
             bool unlimitedStock = false,
             bool onePerShop = false,
             int growthPerPurchase = 0,
-            int stockPerPlayer = 0)
+            int stockPerPlayer = 0,
+            int shopCooldown = 0)
         {
             Type = type;
             Name = name;
@@ -88,6 +89,7 @@ namespace DeckParty.Core
             OnePerShop = onePerShop;
             GrowthPerPurchase = growthPerPurchase;
             StockPerPlayer = stockPerPlayer < 0 ? 0 : stockPerPlayer;
+            ShopCooldown = onePerShop && shopCooldown > 0 ? shopCooldown : 0;
         }
 
         // 0 = the standard stack (GameRules.MaxCopiesPerGuest). Group-scoring cards (Dancing Jen, Crypto Enthusiast)
@@ -106,6 +108,19 @@ namespace DeckParty.Core
 
         /// <summary>Each player may buy one copy per visit to the shop (the Power User).</summary>
         public readonly bool OnePerShop;
+
+        /// <summary>
+        /// One-per-shop cards: the visits to the shop a player has to skip after buying one before they can buy the next
+        /// (2026-12-30, the Power User: 1, so a copy bought in one shop means none in the next and another in the one after).
+        /// 0 = the next shop already sells them another.
+        /// </summary>
+        public readonly int ShopCooldown;
+
+        /// <summary>
+        /// How many stream starts a purchase blocks the card for this player: the rest of this visit to the shop plus
+        /// <see cref="ShopCooldown"/> more (0 for cards that aren't one per shop).
+        /// </summary>
+        public int ShopsBlockedAfterPurchase => OnePerShop ? 1 + ShopCooldown : 0;
 
         /// <summary>
         /// Every copy bought before (by anyone in the match) adds this much Cash and Influence to the next copy, for good

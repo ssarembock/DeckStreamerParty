@@ -159,12 +159,12 @@ namespace DeckParty
         /// <summary>
         /// The background of any shop toolbar button you can't use right now (not enough Influence, not your turn...), instead
         /// of fading the button. Fully solid, in its own colours unless Override Colour is ticked; the button's icon stays on
-        /// top. Empty: the buttons fade (the old look). Since 2026-12-31 the stream's Add Viewer has its own entry,
+        /// top. Empty: the buttons fade (the old look). Since 2026-12-30 the stream's Add Viewer has its own entry,
         /// <see cref="InactiveStreamButton"/>.
         /// </summary>
         InactiveButton = 82,
 
-        // --- 2026-12-31: the stream's own inactive button ---
+        // --- 2026-12-30: the stream's own inactive button ---
         /// <summary>
         /// The background of Add Viewer (in the Stream Chat window) while it can't be pressed: the chat is full, the queue is
         /// empty, or it isn't your turn. Fully solid, in its own colours unless Override Colour is ticked; the icon stays on top.
@@ -392,7 +392,7 @@ namespace DeckParty
 
         /// <summary>
         /// A new entry that splits off an older one starts as a copy of it, so the game looks the same until you change it
-        /// (2026-12-31: the stream's Inactive button entry starts with the shop's Inactive button art).
+        /// (2026-12-30: the stream's Inactive button entry starts with the shop's Inactive button art).
         /// </summary>
         void SeedNewEntry(SkinEntry entry)
         {

@@ -1951,11 +1951,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668737
-    m_Localized: Puzzles
+    m_Localized: Campaign
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668738
-    m_Localized: Hand-made character sets, each with its own shop. Get 4 Trophies
+    m_Localized: Hand-made character sets, each with its own shop. Get 3 Trophies
       into one stream to win.
     m_Metadata:
       m_Items: []
@@ -1986,7 +1986,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5802217975668745
     m_Localized: Pick your streamer and your rival's, then race the AI through the
-      same season. First to 4 Trophies in one stream wins.
+      same season. First to 3 Trophies in one stream wins.
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668746
@@ -2769,7 +2769,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645377
-    m_Localized: One per player each shop.
+    m_Localized: After you buy one, you can buy another {count} {count:plural:shop|shops}
+      later.
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645378
@@ -2985,7 +2986,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592772
-    m_Localized: Add or Remove Viewers
+    m_Localized: Click a viewer to add it, again to discount it, and again to remove
+      it.
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592773
@@ -3073,7 +3075,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537395826688
-    m_Localized: Puzzles
+    m_Localized: Campaign
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935552
@@ -3192,7 +3194,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935587
-    m_Localized: You can play it again any time from the Puzzles map. The next level
+    m_Localized: You can play it again any time from the Campaign map. The next level
       opens either way.
     m_Metadata:
       m_Items: []
@@ -3349,7 +3351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935635
-    m_Localized: Finish the Puzzles tutorial.
+    m_Localized: Finish the Campaign tutorial.
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935636
@@ -3357,7 +3359,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935637
-    m_Localized: Clear every Puzzles level.
+    m_Localized: Clear every Campaign level.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677235400704
@@ -3373,7 +3375,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315265
-    m_Localized: Clear three Puzzles levels.
+    m_Localized: Clear three Campaign levels.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315266
@@ -3774,7 +3776,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13477881939443720
-    m_Localized: Win a {set} season in Puzzles to unlock it.
+    m_Localized: Win a {set} season in the Campaign to unlock it.
     m_Metadata:
       m_Items: []
   - m_Id: 13722198759129088
@@ -4248,7 +4250,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315463
-    m_Localized: Puzzles
+    m_Localized: Campaign
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315464
@@ -4336,7 +4338,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315485
-    m_Localized: Earn 15 stars in Puzzles.
+    m_Localized: Earn 15 stars in the Campaign.
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315486
@@ -4344,7 +4346,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315487
-    m_Localized: Earn every star in Puzzles.
+    m_Localized: Earn every star in the Campaign.
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315488
@@ -4352,7 +4354,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315489
-    m_Localized: Earn all three stars on a Puzzles level.
+    m_Localized: Earn all three stars on a Campaign level.
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315490
@@ -4762,11 +4764,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315591
-    m_Localized: Beat {set} in Puzzles to unlock it.
+    m_Localized: Beat {set} in the Campaign to unlock it.
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315592
-    m_Localized: Beat {level} in Puzzles to play them in single player.
+    m_Localized: Beat {level} in the Campaign to play them in single player.
     m_Metadata:
       m_Items: []
   - m_Id: 17557252195573760
@@ -4790,15 +4792,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21310798816296960
-    m_Localized: -{percent}%
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21310798875017216
-    m_Localized: 'On sale all game: {percent}% off.'
+    m_Localized: Sale
     m_Metadata:
       m_Items: []
   - m_Id: 21621473140752384
     m_Localized: Ready! Press again to cancel and keep shopping.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21725299663388672
+    m_Localized: Endless Run in Progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21725299738886144
+    m_Localized: You're on stream {night} of {total}. Continue this run, or start
+      a new one? A new run replaces it once it begins.
     m_Metadata:
       m_Items: []
   references:

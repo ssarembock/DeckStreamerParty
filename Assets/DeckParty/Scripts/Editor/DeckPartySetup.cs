@@ -148,10 +148,20 @@ namespace DeckParty.EditorTools
         [MenuItem("Deck Party/Open Ready, Shop Stacks, Puzzles and Buttons Guide", priority = 84)]
         public static void OpenReadyStockGuide() => OpenDoc("ReadyStockPuzzlesAndButtons_Guide.md");
 
-        // 2026-12-31: the stream's own inactive Add Viewer art, Puzzles shown as Campaign, the main buttons in proportion in
+        // 2026-12-30: the stream's own inactive Add Viewer art, Puzzles shown as Campaign, the main buttons in proportion in
         // single player, Versus the AI at 20 streams and 3 Trophies.
         [MenuItem("Deck Party/Open Campaign, Stream Buttons and Versus Guide", priority = 85)]
         public static void OpenCampaignButtonsGuide() => OpenDoc("CampaignAndStreamButtons_Guide.md");
+
+        // 2026-12-30, fourth batch: discounts never name their rate, the Power User skips a shop after a purchase, custom set
+        // cards cycle not picked / picked / discounted, and Endless asks Continue or New Run in a pop-up.
+        [MenuItem("Deck Party/Open Discounts, Power User and Endless Guide", priority = 86)]
+        public static void OpenDiscountsPowerUserGuide() => OpenDoc("DiscountsPowerUserAndEndless_Guide.md");
+
+        // 2026-12-30, fifth batch: Soviet Softball (Easy Interview) replaces Ludwig van Streamhoven, and Ethical F**kboi is
+        // now Ethical Playboy.
+        [MenuItem("Deck Party/Open Soviet Softball and Ethical Playboy Guide", priority = 87)]
+        public static void OpenSovietSoftballGuide() => OpenDoc("SovietSoftballAndEthicalPlayboy_Guide.md");
 
         [MenuItem("Deck Party/Select Puzzle Library", priority = 47)]
         public static void SelectPuzzleLibrary()

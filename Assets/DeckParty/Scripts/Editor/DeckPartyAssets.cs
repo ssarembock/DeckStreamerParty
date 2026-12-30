@@ -915,11 +915,11 @@ namespace DeckParty.EditorTools
             left.rectTransform.Box(new Vector2(0.6f, 0.02f), new Vector2(0.94f, 0.18f), Vector2.zero, Vector2.zero);
             left.fontSizeMin = 11;
 
-            // Random Mix sales (2026-12-29): a red "-30%" tag on the picture's bottom-right corner, only on cards on sale.
+            // Discounted cards (Random Mix sales 2026-12-29, custom set discounts 2026-12-30): a red "Sale" tag on the picture's bottom-right corner, only on cards on discount (the text never says by how much).
             var sale = EditorUI.Image(anim, "DiscountBadge", SitePalette.Danger, EditorUI.RoundedSmall);
             sale.raycastTarget = false;
-            sale.rectTransform.Place(new Vector2(0.93f, 0.19f), new Vector2(-5, 6), new Vector2(70, 30), new Vector2(1, 0));
-            var saleText = EditorUI.Text(sale.transform, "DiscountText", "-30%", 20, Color.white, TextAlignmentOptions.Center, true, false, false);
+            sale.rectTransform.Place(new Vector2(0.93f, 0.19f), new Vector2(-5, 6), new Vector2(86, 30), new Vector2(1, 0));
+            var saleText = EditorUI.Text(sale.transform, "DiscountText", "Sale", 20, Color.white, TextAlignmentOptions.Center, true, false, false);
             saleText.rectTransform.Stretch(4, 2, 4, 2);
             sale.gameObject.SetActive(false);
 

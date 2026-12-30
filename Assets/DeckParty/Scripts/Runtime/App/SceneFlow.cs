@@ -36,10 +36,11 @@ namespace DeckParty
         /// </summary>
         public bool Couch;
         /// <summary>
-        /// The custom set's viewers when <see cref="ScenarioId"/> is the custom set (2026-11-29). Null = the saved custom set
-        /// (<see cref="CustomSetStore"/>), so Play Again and a quick start in the Game scene use it too.
+        /// The custom set's viewers (and, since 2026-12-30, the ones on discount) when <see cref="ScenarioId"/> is the custom set
+        /// (2026-11-29). Null = the saved custom set (<see cref="CustomSetStore"/>), so Play Again and a quick start in the Game
+        /// scene use it too.
         /// </summary>
-        public System.Collections.Generic.List<Core.GuestType> CustomSet;
+        public Core.CustomSetChoice CustomSet;
         /// <summary>
         /// Puzzles (2026-12-05): the level of the puzzle map this season plays (a <see cref="PuzzleLevel.id"/>), or null.
         /// Finishing or quitting goes back to the map, which plays any unlock it earned.

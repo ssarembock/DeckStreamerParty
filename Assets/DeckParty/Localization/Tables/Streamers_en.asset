@@ -144,7 +144,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 496189474
-    m_Localized: Ethical F**kboi
+    m_Localized: Ethical Playboy
     m_Metadata:
       m_Items: []
   - m_Id: 496189475
@@ -552,27 +552,6 @@ MonoBehaviour:
     m_Localized: Wait wait wait, pause it. PAUSE IT.
     m_Metadata:
       m_Items: []
-  - m_Id: 12690674588794889
-    m_Localized: Ludwig van Streamhoven
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794890
-    m_Localized: The Maestro
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794891
-    m_Localized: Collab Symphony
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794892
-    m_Localized: In your next stream, every community with a viewer in chat counts
-      one more different viewer.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12690674588794893
-    m_Localized: Chat, from the top. And-a one, and-a two...
-    m_Metadata:
-      m_Items: []
   - m_Id: 12690674588794894
     m_Localized: 0 the first time
     m_Metadata:
@@ -686,6 +665,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17948202029899781
     m_Localized: IRL WORLD TOUR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779629490176
+    m_Localized: Soviet Softball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821824
+    m_Localized: No Hard Questions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821825
+    m_Localized: Easy Interview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821826
+    m_Localized: One random viewer with {icon:risk} in your Audience loses it permanently.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21765779679821827
+    m_Localized: 'Great answer. Next question: why are you so great?'
     m_Metadata:
       m_Items: []
   references:

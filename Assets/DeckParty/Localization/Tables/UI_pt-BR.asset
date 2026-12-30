@@ -1968,11 +1968,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668737
-    m_Localized: Desafios
+    m_Localized: Campanha
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668738
-    m_Localized: "Elencos feitos \xE0 m\xE3o, cada um com sua loja. Junte 4 Trof\xE9us
+    m_Localized: "Elencos feitos \xE0 m\xE3o, cada um com sua loja. Junte 3 Trof\xE9us
       numa live para vencer."
     m_Metadata:
       m_Items: []
@@ -2003,7 +2003,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5802217975668745
     m_Localized: "Escolha seu streamer e o do rival e dispute a mesma temporada com
-      a IA. Vence quem juntar primeiro 4 Trof\xE9us numa live."
+      a IA. Vence quem juntar primeiro 3 Trof\xE9us numa live."
     m_Metadata:
       m_Items: []
   - m_Id: 5802217975668746
@@ -2791,7 +2791,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645377
-    m_Localized: Um por jogador a cada loja.
+    m_Localized: "Depois de comprar um, voc\xEA pode comprar outro {count} {count:plural:loja|lojas}
+      depois."
     m_Metadata:
       m_Items: []
   - m_Id: 9439572028645378
@@ -3008,7 +3009,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592772
-    m_Localized: Adicione ou remova espectadores
+    m_Localized: "Clique num espectador para adicion\xE1-lo, de novo para dar desconto
+      e mais uma vez para remov\xEA-lo."
     m_Metadata:
       m_Items: []
   - m_Id: 10539801922592773
@@ -3097,7 +3099,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537395826688
-    m_Localized: Desafios
+    m_Localized: Campanha
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935552
@@ -3217,7 +3219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935587
-    m_Localized: "Voc\xEA pode jogar de novo quando quiser pelo mapa de Desafios.
+    m_Localized: "Voc\xEA pode jogar de novo quando quiser pelo mapa da Campanha.
       A pr\xF3xima fase abre de qualquer jeito."
     m_Metadata:
       m_Items: []
@@ -3378,7 +3380,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935635
-    m_Localized: Conclua o tutorial de Desafios.
+    m_Localized: Conclua o tutorial da Campanha.
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935636
@@ -3386,7 +3388,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12587537462935637
-    m_Localized: Conclua todas as fases de Desafios.
+    m_Localized: Conclua todas as fases da Campanha.
     m_Metadata:
       m_Items: []
   - m_Id: 12690677235400704
@@ -3403,7 +3405,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315265
-    m_Localized: "Conclua tr\xEAs fases de Desafios."
+    m_Localized: "Conclua tr\xEAs fases da Campanha."
     m_Metadata:
       m_Items: []
   - m_Id: 12690677298315266
@@ -3815,7 +3817,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 13477881939443720
-    m_Localized: "Ven\xE7a uma temporada de {set} em Desafios para desbloquear."
+    m_Localized: "Ven\xE7a uma temporada de {set} na Campanha para desbloquear."
     m_Metadata:
       m_Items: []
   - m_Id: 13722198759129088
@@ -4294,7 +4296,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315463
-    m_Localized: Desafios
+    m_Localized: Campanha
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315464
@@ -4382,7 +4384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315485
-    m_Localized: Ganhe 15 estrelas em Desafios.
+    m_Localized: Ganhe 15 estrelas na Campanha.
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315486
@@ -4390,7 +4392,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315487
-    m_Localized: Ganhe todas as estrelas em Desafios.
+    m_Localized: Ganhe todas as estrelas da Campanha.
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315488
@@ -4398,7 +4400,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315489
-    m_Localized: "Ganhe as tr\xEAs estrelas em uma fase de Desafios."
+    m_Localized: "Ganhe as tr\xEAs estrelas em uma fase da Campanha."
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315490
@@ -4811,11 +4813,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315591
-    m_Localized: "Ven\xE7a {set} em Desafios para desbloquear."
+    m_Localized: "Ven\xE7a {set} na Campanha para desbloquear."
     m_Metadata:
       m_Items: []
   - m_Id: 17329172231315592
-    m_Localized: "Ven\xE7a {level} em Desafios para jogar com este streamer no modo
+    m_Localized: "Ven\xE7a {level} na Campanha para jogar com este streamer no modo
       um jogador."
     m_Metadata:
       m_Items: []
@@ -4840,15 +4842,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21310798816296960
-    m_Localized: -{percent}%
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21310798875017216
-    m_Localized: "Em promo\xE7\xE3o a partida toda: {percent}% de desconto."
+    m_Localized: Oferta
     m_Metadata:
       m_Items: []
   - m_Id: 21621473140752384
     m_Localized: Pronto! Aperte de novo para cancelar e continuar comprando.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21725299663388672
+    m_Localized: Partida infinita em andamento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21725299738886144
+    m_Localized: "Voc\xEA est\xE1 na live {night} de {total}. Continuar esta partida
+      ou come\xE7ar uma nova? A nova substitui esta assim que come\xE7ar."
     m_Metadata:
       m_Items: []
   references:
